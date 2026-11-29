@@ -15,7 +15,7 @@
   },
   "devDependencies": {
     "@types/bun": "catalog:",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "bun-types": "catalog:"
   }
