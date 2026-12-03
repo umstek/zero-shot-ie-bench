@@ -33,8 +33,7 @@ Full recipe: [docs/adding-a-model.md](docs/adding-a-model.md). Checklist:
 | Code | Only for a **new API contract**: one adapter in `bench/src/providers/<provider>.ts` + a line in `bench/src/providers/index.ts`. The adapter's env key (e.g. `OPENROUTER_API_KEY`) is read by the bench | One model module in an existing island: `runners/<island>/src/<pkg>/models/<engine>.py`, registered in that package's `models/__init__.py` (`MODELS` + predict dispatch). New island only if its pins conflict with every existing one |
 | Runner tests | — | `cd runners/<island> && uv run pytest` (weight tests skip offline) |
 | Validate | `bun run validate` | `bun run validate` |
-| Trial gate | `bun run --cwd bench dev run --deployment <id> --suite decision/gate-12` | Start runner (`uv run uvicorn <pkg>.server:app --port …`), set `ZSIB_RUNNER_<ISLAND>=http://127.0.0.1:<port>`, then same command |
-| Bench | `--suite decision/mixed-pool`, then `decision/multilingual-pool`; NER models: `--suite ner/graded-pool` | Same. No runner URL → a `deferred` run is written (that's correct, not a failure) |
+| Bench | `bun run --cwd bench dev run --deployment <id> --suite decision/mixed-pool`, then `decision/multilingual-pool`; NER models: `--suite ner/graded-pool` | Start runner (`uv run uvicorn <pkg>.server:app --port …`), set `ZSIB_RUNNER_<ISLAND>=http://127.0.0.1:<port>`, then same command. No runner URL → a `deferred` run is written (that's correct, not a failure) |
 | Regenerate | `bun run render` (lake + README tables), commit `runs/` + README together | Same |
 
 Then check the **hand-maintained prose** that names model families (these are
@@ -78,7 +77,7 @@ from the catalog and need no edits.
 | Path | What |
 |---|---|
 | `catalog/` | models, providers, machines, languages, tracks (+ generated JSON schemas) |
-| `suites/` | versioned item pools (`decision/{gate-12,mixed-pool,multilingual-pool,canary}`, `ner/{graded-pool,canary}`) |
+| `suites/` | versioned item pools (`decision/{mixed-pool,multilingual-pool,canary}`, `ner/{graded-pool,canary}`) |
 | `runs/` | append-only run records |
 | `bench/` | Bun CLI: `run`, `canary`, `doctor`; provider adapters; scorers; README renderer |
 | `runners/` | Python/uv dependency islands speaking one HTTP protocol (`runners/_protocol`) |

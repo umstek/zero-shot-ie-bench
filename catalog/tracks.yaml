@@ -19,7 +19,7 @@
     secondary: []
   live: true
 - id: decision
-  description: typed decisions — choice/score/noul with calibrated probabilities on the System One contract; the v0 mixed-pool, multilingual and gate benchmarks are choice questions
+  description: typed decisions — choice/score/noul with calibrated probabilities on the System One contract; the v0 mixed-pool and multilingual benchmarks are choice questions
   metrics:
     primary: [accuracy]
     secondary: [brier, ece, p50_ms, p95_ms]

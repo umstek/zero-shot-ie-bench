@@ -2,7 +2,7 @@
 
 Systems found in the 2026-11-11 fan-out but not yet integrated, split by
 what unblocks them. Everything under "Needs a key" is otherwise ready to
-wire once the credential arrives; the gate-12 trial run decides each one.
+wire once the credential arrives; each one is then benched straight on the full pools.
 
 ## A. Needs a key / access (get these)
 

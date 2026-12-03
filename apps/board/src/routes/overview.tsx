@@ -20,7 +20,7 @@ const SYSTEM_TYPES: SystemType[] = [
     what: "Small and mid-size language models trained to answer one structured question. They pick one option, give a yes/no, or score text against a rubric. Instead of free text they return a probability for every allowed answer.",
     example:
       "“Is this review positive, negative, or mixed?” returns positive 0.91, mixed 0.07, negative 0.02.",
-    how: "Choice questions from the mixed pool (sentiment and topic), the 9-language multilingual pool, and the gate suite. We score accuracy, and Brier and ECE for whether the probabilities are trustworthy.",
+    how: "Choice questions from the mixed pool (sentiment and topic) and the 9-language multilingual pool. We score accuracy, and Brier and ECE for whether the probabilities are trustworthy.",
     families: "Decider, D1, Solar Decide, Laya, Lumma, Decision 2.0 / D3, TypeLLM, Clef…",
   },
   {

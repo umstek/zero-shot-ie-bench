@@ -21,12 +21,16 @@ import {
   tracks,
 } from "../src/tracks/index.ts";
 
-// known values printed by legacy/extract_suites.py when it wrote the suites
+// known values printed by legacy/extract_suites.py when it wrote the suites; the
+// canaries are pinned at their current content (decision/canary at v2) so that a
+// suite.yaml edit has to bump the version instead of sliding through unnoticed
 const KNOWN_HASHES: Record<string, string> = {
   "decision/mixed-pool": "sha256:900aba60ecb6c914ca0a04f86a4ac7e8f5c9e828799196ee02ad3b38c32cc711",
   "decision/multilingual-pool":
     "sha256:ec4631c6905b8114c066431a83d75ab8e5644b94428ac86d383d7a4dd5d112ae",
   "ner/graded-pool": "sha256:35af2f255ac13427a43c7d44aca9eed9b5b10f8e3b9ee714238df497ab9f1fd2",
+  "decision/canary": "sha256:c4b478fa9bf08fff53403ded067490e24130a604874d2b609e956e3cdaeecd40",
+  "ner/canary": "sha256:aa5ec2bbd4d5571cddf0b2d4dead8a31d3198f8d379b08b56eda5f41c00ff7f8",
 };
 
 // sha256("test\n" + "1\n" + "2\n") — suite.yaml then a.jsonl then b.jsonl
@@ -87,13 +91,24 @@ describe("suite loader", () => {
     expect(suite.suite_hash).toBe(knownHash("ner/graded-pool"));
   });
 
-  test("decision/gate-12 is the first 12 of the mixed pool", () => {
-    const gate = loadSuite("decision/gate-12");
+  test("decision/canary: rows identical to its parent suites, hash pinned", () => {
+    const canary = loadSuite("decision/canary");
+    expect(canary.meta.version).toBe(2);
     const mixed = loadSuite("decision/mixed-pool");
-    expect(gate.items).toHaveLength(12);
-    expect(gate.items.map((i) => i.item_id)).toEqual(
-      mixed.items.slice(0, 12).map((i) => i.item_id),
+    expect(canary.items.filter((i) => i.lang === "en")).toEqual(mixed.items.slice(0, 12));
+    const multilingual = loadSuite("decision/multilingual-pool");
+    const parentRows = new Map(
+      multilingual.items.map((i) => [`${i.item_id}|${i.lang}`, i] as const),
     );
+    const rest = canary.items.filter((i) => i.lang !== "en");
+    expect(rest.map((i) => parentRows.get(`${i.item_id}|${i.lang}`))).toEqual(rest);
+    expect(canary.suite_hash).toBe(knownHash("decision/canary"));
+  });
+
+  test("ner/canary: the whole graded pool verbatim, hash pinned", () => {
+    const canary = loadSuite("ner/canary");
+    expect(canary.items).toEqual(loadSuite("ner/graded-pool").items);
+    expect(canary.suite_hash).toBe(knownHash("ner/canary"));
   });
 
   test("hash covers every items/ entry in sorted filename order, raw bytes", () => {
@@ -352,12 +367,7 @@ describe("track registry", () => {
   test("tracks expose scorer + suites namespace", () => {
     expect(tracks.decision?.id).toBe("decision");
     expect(tracks.ner?.id).toBe("ner");
-    expect(tracks.decision?.suites.list()).toEqual([
-      "canary",
-      "gate-12",
-      "mixed-pool",
-      "multilingual-pool",
-    ]);
+    expect(tracks.decision?.suites.list()).toEqual(["canary", "mixed-pool", "multilingual-pool"]);
     expect(tracks.ner?.suites.list()).toEqual(["canary", "graded-pool"]);
     const loaded = tracks.ner?.suites.load("graded-pool");
     expect(loaded?.items).toHaveLength(18);
