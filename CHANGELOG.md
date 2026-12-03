@@ -4,6 +4,11 @@ One entry per release or arrival round. The run history itself lives in
 `runs/` (append-only); every table below is generated from the lake by
 `bun run render` — nothing here is a hand-edited number.
 
+## Unreleased
+
+- Removed the `decision/gate-12` trial gate suite; new models are now benched straight on the full pools (the 12 questions remain in `decision/mixed-pool`).
+- `decision/canary` is now version 2 — a notes-only edit that drops the gate reference; its items are unchanged, and both canary suite hashes are pinned in the tests.
+
 ## v1.0.2 (2026-11-26)
 
 - Wired [edge-comments](https://github.com/umstek/edge-comments) as a per-page feedback & discussion section across `apps/board` (Turnstile-protected posting, 1-level replies, pagination, and cookie-based self-delete; [PR #58](https://github.com/umstek/zero-shot-ie-bench/pull/58)).
