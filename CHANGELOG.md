@@ -8,6 +8,24 @@ One entry per release or arrival round. The run history itself lives in
 
 - Removed the `decision/gate-12` trial gate suite; new models are now benched straight on the full pools (the 12 questions remain in `decision/mixed-pool`).
 - `decision/canary` is now version 2 — a notes-only edit that drops the gate reference; its items are unchanged, and both canary suite hashes are pinned in the tests.
+- **2026-12-03 — new-system arrival round**: +9 hosted deployments on the
+  existing `openrouter.systemone` adapter, benched the same day straight on
+  the full pools — Gemini Decision 1 (first Google family in the catalog),
+  Microsoft Decision-1.1, Liquid D1.2-ultra and D1.3-ultra, Base Labs'
+  Mammoth 1 27B and Joey 1 2B, Drex Max, Perplexity's Decider V1.3 and
+  Decider Flash V1.3. The two Deciders ride `:free` slugs (their plain slugs
+  redirect there) and saw no rate-limit pauses.
+- Results — mixed: gemini-decision-1 / microsoft-decision-1.1 / mammoth-1
+  47/48, pplx-decider-v1.3 46/48, drex-max 45/48, d1.2-ultra / d1.3-ultra
+  44/48, pplx-decider-flash-v1.3 43/48, joey-1 40/48; multilingual: 54/54
+  everywhere except joey-1 at 48/54 (Icelandic 3/6, Sinhala 4/6, Welsh
+  5/6). 0 item errors anywhere; p50 0.28–0.87 s.
+- Open weights settled four licenses and sizes: Mammoth 1 / Joey 1 are
+  MIT + Apache-2.0 on HF, Decider V1.3 / Flash V1.3 are Apache-2.0 (both
+  ungated), and Drex Max's are Open RAIL-M (`nace-ai/drex-max-v1`).
+  Gemini Decision 1 is the round's only †: its listing's data policy
+  retains prompts for 55 days. Every other new endpoint lists
+  `retainsPrompts: false`.
 
 ## v1.0.2 (2026-11-26)
 
