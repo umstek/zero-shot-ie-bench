@@ -1,0 +1,32 @@
+{
+ "run_id": "mixed-pool-mx7ukd28-1q55cxwj4296h",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "d1.2-ultra.openrouter",
+ "model_version": "d1.2-ultra@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter"
+ },
+ "suite": "decision/mixed-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:900aba60ecb6c914ca0a04f86a4ac7e8f5c9e828799196ee02ad3b38c32cc711",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "07399efb758372e1073a3eb05310041db93bf586"
+ },
+ "started_at": "2026-12-03T17:47:36.931Z",
+ "finished_at": "2026-12-03T17:47:36.931Z",
+ "totals": {
+  "items": 48,
+  "correct": 44,
+  "cost_usd": 0.00010512600000000001,
+  "p50_ms": 566,
+  "p95_ms": 668,
+  "errors": 0
+ },
+ "source": "bench"
+}

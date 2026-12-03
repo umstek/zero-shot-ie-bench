@@ -20,6 +20,10 @@ versions:
   hf_revision: null
   api_slug: liquid/d1-ultra
   released: '2026-10-15'
+- id: d1.2-ultra@2026-12
+  hf_revision: null
+  api_slug: liquid/d1.2-ultra
+  released: '2026-11-16'
 deployments:
 - id: d1-ultra.openrouter
   kind: hosted
@@ -32,7 +36,20 @@ deployments:
     the same Liquid routing.'
   display: D1-ultra (OpenRouter)
   zdr_safe: false
+- id: d1.2-ultra.openrouter
+  kind: hosted
+  version: d1.2-ultra@2026-12
+  provider: openrouter
+  endpoint: liquid/d1.2-ultra
+  adapter: openrouter.systemone
+  notes: 'Liquid''s 2026-11-16 successor to D1-ultra on the same System One contract, now with 64k ctx
+    (double D1-ultra''s 32k); $0.042/M input, output free. One Liquid endpoint, whose listing data policy
+    is retainsPrompts false (is_zdr true), so no † - the older d1 rows'' † stays their own record. Benched
+    2026-12-03 straight to the pools: 44/48 mixed, 54/54 multilingual, 0 errors, p50 ~0.57s, ~$2.2e-6/q.'
+  display: D1.2-ultra (OpenRouter)
+  zdr_safe: true
 notes: Hosted size undisclosed - params_b null. claims.languages is the v0-measured baseline (100% on
-  the 9-language suite).
+  the 9-language suite). The d1.2-ultra listing declares image input (it calls the model omnimodal) -
+  claims.modalities stays at the measured text baseline.
 v0:
   benched: true
