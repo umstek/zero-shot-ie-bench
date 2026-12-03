@@ -30,8 +30,8 @@ deployments:
   adapter: openrouter.systemone
   notes: 'Span-01''s successor with anytime reasoning - deadline-budgeted decisions that refine until
     the budget expires - and 4-image input. Same System One contract as the benched span-01; open
-    weights on HF (respanai/span-02, ungated, 15.8B). Benched 2026-11-11 straight to the pools (gate
-    skipped, user override): 43/48 mixed, 53/54 multilingual, p50 ~0.7s, ~$1.2e-6/q.'
+    weights on HF (respanai/span-02, ungated, 15.8B). Benched 2026-11-11 straight to the pools: 43/48
+    mixed, 53/54 multilingual, p50 ~0.7s, ~$1.2e-6/q.'
   display: Span-02 (OpenRouter)
   zdr_safe: false
 notes: 'The span-01 wire quirks (plain-string state, criteria omitted) did not carry over - the stock
