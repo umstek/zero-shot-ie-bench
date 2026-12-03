@@ -66,6 +66,7 @@ questions. † = hosted via a non-ZDR endpoint.
 <!-- gen:mixed-pool -->
 | System | Classification | s/question | NER exact | s/question |
 |---|---|---|---|---|
+| Mammoth 1 27B (OpenRouter) | **97.9%** | 0.522 | n/a |  |
 | Gemini Decision 1 (OpenRouter) † | **97.9%** | 0.531 | n/a |  |
 | Microsoft Decision-1.1 (OpenRouter) | **97.9%** | 0.563 | n/a |  |
 | Solar Decide (OpenRouter) † | **97.9%** | 0.654 | n/a |  |
@@ -207,6 +208,7 @@ values, flagged in the run meta).
 | Reflex (OpenRouter) † | $0.000208 | $0.000251 | $0.00000434 |
 | Drex Max Finance (OpenRouter) † | $0.000275 | $0.000333 | $0.00000572 |
 | Gemini Decision 1 (OpenRouter) † | $0.000487 | $0.000576 | $0.00001016 |
+| Mammoth 1 27B (OpenRouter) | $0.000496 | $0.000591 | $0.00001034 |
 <!-- /gen:cost -->
 
 ## Multilingual benchmark (9 languages, no English)
@@ -241,6 +243,7 @@ The same 54 parallel texts per system; tiers are the language grouping
 | D1.3-ultra (OpenRouter) | 100% | 100% | 100% | **100%** |
 | Drex Max Finance (OpenRouter) † | 100% | 100% | 100% | **100%** |
 | Gemini Decision 1 (OpenRouter) † | 100% | 100% | 100% | **100%** |
+| Mammoth 1 27B (OpenRouter) | 100% | 100% | 100% | **100%** |
 | Microsoft Decision-1.1 (OpenRouter) | 100% | 100% | 100% | **100%** |
 | Reflex (OpenRouter) † | 100% | 100% | 100% | **100%** |
 | winnow e4b (Ollaya) | 100% | 100% | 94% | 98% |

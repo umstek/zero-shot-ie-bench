@@ -1,0 +1,32 @@
+{
+ "run_id": "mixed-pool-mx7uqa3y-38e75xzqkeucf",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "mammoth-1.openrouter",
+ "model_version": "mammoth-1@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter"
+ },
+ "suite": "decision/mixed-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:900aba60ecb6c914ca0a04f86a4ac7e8f5c9e828799196ee02ad3b38c32cc711",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "e53a6ec54677376c51bf7aabc0de3f1ec11f60a1"
+ },
+ "started_at": "2026-12-03T17:52:15.197Z",
+ "finished_at": "2026-12-03T17:52:15.197Z",
+ "totals": {
+  "items": 48,
+  "correct": 47,
+  "cost_usd": 0.0004960999999999998,
+  "p50_ms": 522,
+  "p95_ms": 1183,
+  "errors": 0
+ },
+ "source": "bench"
+}
