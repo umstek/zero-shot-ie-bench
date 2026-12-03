@@ -87,15 +87,6 @@ describe("suite loader", () => {
     expect(suite.suite_hash).toBe(knownHash("ner/graded-pool"));
   });
 
-  test("decision/gate-12 is the first 12 of the mixed pool", () => {
-    const gate = loadSuite("decision/gate-12");
-    const mixed = loadSuite("decision/mixed-pool");
-    expect(gate.items).toHaveLength(12);
-    expect(gate.items.map((i) => i.item_id)).toEqual(
-      mixed.items.slice(0, 12).map((i) => i.item_id),
-    );
-  });
-
   test("hash covers every items/ entry in sorted filename order, raw bytes", () => {
     const dir = mkdtempSync(join(tmpdir(), "zsib-tracks-"));
     try {
@@ -352,12 +343,7 @@ describe("track registry", () => {
   test("tracks expose scorer + suites namespace", () => {
     expect(tracks.decision?.id).toBe("decision");
     expect(tracks.ner?.id).toBe("ner");
-    expect(tracks.decision?.suites.list()).toEqual([
-      "canary",
-      "gate-12",
-      "mixed-pool",
-      "multilingual-pool",
-    ]);
+    expect(tracks.decision?.suites.list()).toEqual(["canary", "mixed-pool", "multilingual-pool"]);
     expect(tracks.ner?.suites.list()).toEqual(["canary", "graded-pool"]);
     const loaded = tracks.ner?.suites.load("graded-pool");
     expect(loaded?.items).toHaveLength(18);
