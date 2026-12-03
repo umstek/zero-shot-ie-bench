@@ -1,0 +1,42 @@
+id: base-labs/joey-1
+family: joey
+org: Base Labs
+license: MIT + Apache-2.0 (weights on HF)
+open_weights: true
+params_b: 2
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  - image
+  languages: en
+status: active
+links:
+  card: https://openrouter.ai/baseten/joey-1
+  paper: null
+versions:
+- id: joey-1@2026-12
+  hf_revision: null
+  api_slug: baseten/joey-1
+  released: '2026-10-27'
+deployments:
+- id: joey-1.openrouter
+  kind: hosted
+  version: joey-1@2026-12
+  provider: openrouter
+  endpoint: baseten/joey-1
+  adapter: openrouter.systemone
+  notes: 'Base Labs'' 2B decision model (Qwen3.5-2B post-trained), served by Baseten on the System One
+    contract - the smallest of the elephant-1 / mammoth-1 / joey-1 siblings. 16k ctx; $0.01/M input, output
+    free - a paid endpoint, so no :free rate limit. One BaseTen endpoint whose listing data policy is
+    retainsPrompts false (is_zdr true; the card says zero data retention by default), so no †. Weights
+    ungated on HF baselabs/joey-1 (safetensors confirm 2.7B). Benched 2026-12-03 straight to the pools:
+    40/48 mixed, 48/54 multilingual (Icelandic 3/6, Sinhala 4/6, Welsh 5/6), 0 errors, p50 ~0.51s,
+    ~$1.0e-6/q.'
+  display: Joey 1 2B (OpenRouter)
+  zdr_safe: true
+notes: 'claims.modalities follows the card ("text, optionally with images"; the listing declares text+image
+  too) - the suites are text-only. claims.languages is the card''s own language: en. released is the HF
+  repo creation date; OpenRouter listed it 2026-10-29.'

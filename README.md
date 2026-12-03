@@ -120,6 +120,7 @@ questions. † = hosted via a non-ZDR endpoint.
 | decima 321M (Ollaya) | 83.3% | 0.256 | n/a |  |
 | decima small 122M (Ollaya) | 83.3% | 0.103 | n/a |  |
 | mxbai-rerank-large-v2 | 83.3% | 4.255 | n/a |  |
+| Joey 1 2B (OpenRouter) | 83.3% | 0.514 | n/a |  |
 | gliclass-base | 81.2% | 0.110 | n/a |  |
 | decision 0.75B (Ollaya) | 81.2% | 0.817 | n/a |  |
 | gliclass-large | 81.2% | 0.411 | n/a |  |
@@ -199,6 +200,7 @@ values, flagged in the run meta).
 | Jev (cloud, jev-1.14.0) | $0 | $0.00027 | $0 |
 | Solar Decide (OpenRouter) † | $0 | $0.001 | $0 |
 | TypeLLM (hosted) † | $0 | $0.00017 | $0 |
+| Joey 1 2B (OpenRouter) | $0.00005 | $0.000059 | $0.00000103 |
 | D1.1 (OpenRouter) † | $0.00005 | $0.000064 | $0.00000104 |
 | Span-02 (OpenRouter) † | $0.000056 | $0.000066 | $0.00000117 |
 | Drex v2.0 (OpenRouter) † | $0.00009 | $0.000125 | $0.00000188 |
@@ -268,6 +270,7 @@ The same 54 parallel texts per system; tiers are the language grouping
 | GLiNER2.5-multi (Fastino) | 100% | 100% | 67% | 89% |
 | decision 0.75B (Ollaya) | 100% | 94% | 72% | 89% |
 | Intern-Decision 0.8B | 94% | 94% | 78% | 89% |
+| Joey 1 2B (OpenRouter) | 100% | 100% | 67% | 89% |
 | Span-01 Lite † | 100% | 100% | 61% | 87% |
 | Decision 3.0 Lite 0.85B (local) | 100% | 100% | 61% | 87% |
 | decider 0.8B (local) | 100% | 100% | 50% | 83% |

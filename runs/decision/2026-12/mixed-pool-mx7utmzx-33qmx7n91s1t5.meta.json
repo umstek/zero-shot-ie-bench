@@ -1,0 +1,32 @@
+{
+ "run_id": "mixed-pool-mx7utmzx-33qmx7n91s1t5",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "joey-1.openrouter",
+ "model_version": "joey-1@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter"
+ },
+ "suite": "decision/mixed-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:900aba60ecb6c914ca0a04f86a4ac7e8f5c9e828799196ee02ad3b38c32cc711",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "b36a68700445e5abe21b24daa5740fc389a4d3f8"
+ },
+ "started_at": "2026-12-03T17:54:47.061Z",
+ "finished_at": "2026-12-03T17:54:47.061Z",
+ "totals": {
+  "items": 48,
+  "correct": 40,
+  "cost_usd": 0.000049609999999999994,
+  "p50_ms": 514,
+  "p95_ms": 533,
+  "errors": 0
+ },
+ "source": "bench"
+}
