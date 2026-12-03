@@ -1,0 +1,42 @@
+id: nace-ai/drex-max
+family: drex
+org: Nace AI
+license: openrail-m
+open_weights: true
+params_b: 27
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  - image
+  languages: null
+status: active
+links:
+  card: https://openrouter.ai/nace-ai/drex-max
+  paper: null
+versions:
+- id: drex-max@2026-12
+  hf_revision: null
+  api_slug: nace-ai/drex-max
+  released: '2026-10-16'
+deployments:
+- id: drex-max.openrouter
+  kind: hosted
+  version: drex-max@2026-12
+  provider: openrouter
+  endpoint: nace-ai/drex-max
+  adapter: openrouter.systemone
+  notes: 'Drex Max, Nace''s largest decision model (27B dense, text + up to four images) and the successor
+    to the benched drex-v2.0 - the general sibling of drex-max-finance. Same System One contract on
+    OpenRouter; 262k ctx; $0.06/M input, output free. One DeepInfra endpoint whose listing data policy is
+    retainsPrompts false (is_zdr true), so no †. Open weights are on HF as nace-ai/drex-max-v1 (Nace.AI
+    Open RAIL-M; safetensors confirm 26.1B). Benched 2026-12-03 straight to the pools: 45/48 mixed, 54/54
+    multilingual, 0 errors, p50 ~0.62s, ~$5.9e-6/q.'
+  display: Drex Max (OpenRouter)
+  zdr_safe: true
+notes: 'The OpenRouter slug is unversioned and neither the listing nor the endpoint says which Drex Max
+  build it serves; v1 is the only build with weights on HF - a standing silent-change risk for the version
+  pin. released is the OpenRouter endpoint''s own date (nace-ai/drex-max-20261016). claims.languages is
+  null - the listing states none. Text questions only in the current suites.'

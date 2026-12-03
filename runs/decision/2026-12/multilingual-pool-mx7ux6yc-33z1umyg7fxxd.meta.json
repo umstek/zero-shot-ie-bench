@@ -1,0 +1,32 @@
+{
+ "run_id": "multilingual-pool-mx7ux6yc-33z1umyg7fxxd",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "drex-max.openrouter",
+ "model_version": "drex-max@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter"
+ },
+ "suite": "decision/multilingual-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:ec4631c6905b8114c066431a83d75ab8e5644b94428ac86d383d7a4dd5d112ae",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "e105ac943173ebddd0e0b78cd78728497ea2dd54"
+ },
+ "started_at": "2026-12-03T17:57:44.648Z",
+ "finished_at": "2026-12-03T17:57:44.648Z",
+ "totals": {
+  "items": 54,
+  "correct": 54,
+  "cost_usd": 0.0003424199999999999,
+  "p50_ms": 624,
+  "p95_ms": 1108,
+  "errors": 0
+ },
+ "source": "bench"
+}

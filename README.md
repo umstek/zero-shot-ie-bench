@@ -76,6 +76,7 @@ questions. † = hosted via a non-ZDR endpoint.
 | Decider V1 27B (OpenRouter) | 93.8% | 0.075 | n/a |  |
 | Decider V1.1 27B (OpenRouter) | 93.8% | 0.080 | n/a |  |
 | Reflex (OpenRouter) † | 93.8% | 0.604 | n/a |  |
+| Drex Max (OpenRouter) | 93.8% | 0.624 | n/a |  |
 | Microsoft Decision-1 (OpenRouter) | 91.7% | 0.065 | n/a |  |
 | TypeLLM thinking (hosted) † | 91.7% | 0.338 | n/a |  |
 | Decision 3.0 Nano 2B (local) | 91.7% | 9.376 | n/a |  |
@@ -209,6 +210,7 @@ values, flagged in the run meta).
 | D1.3-ultra (OpenRouter) | $0.000105 | $0.000135 | $0.00000219 |
 | Reflex (OpenRouter) † | $0.000208 | $0.000251 | $0.00000434 |
 | Drex Max Finance (OpenRouter) † | $0.000275 | $0.000333 | $0.00000572 |
+| Drex Max (OpenRouter) | $0.000283 | $0.000342 | $0.0000059 |
 | Gemini Decision 1 (OpenRouter) † | $0.000487 | $0.000576 | $0.00001016 |
 | Mammoth 1 27B (OpenRouter) | $0.000496 | $0.000591 | $0.00001034 |
 <!-- /gen:cost -->
@@ -243,6 +245,7 @@ The same 54 parallel texts per system; tiers are the language grouping
 | D1.1 (OpenRouter) † | 100% | 100% | 100% | **100%** |
 | D1.2-ultra (OpenRouter) | 100% | 100% | 100% | **100%** |
 | D1.3-ultra (OpenRouter) | 100% | 100% | 100% | **100%** |
+| Drex Max (OpenRouter) | 100% | 100% | 100% | **100%** |
 | Drex Max Finance (OpenRouter) † | 100% | 100% | 100% | **100%** |
 | Gemini Decision 1 (OpenRouter) † | 100% | 100% | 100% | **100%** |
 | Mammoth 1 27B (OpenRouter) | 100% | 100% | 100% | **100%** |
