@@ -91,6 +91,7 @@ questions. † = hosted via a non-ZDR endpoint.
 | Clef-omni (Workers AI) | 89.6% | 0.040 | n/a |  |
 | arbiter 4B (Ollaya) | 89.6% | 4.878 | n/a |  |
 | Jev (cloud, jev-1.14.0) | 89.6% | 0.246 | n/a |  |
+| Decider Flash V1.3 (OpenRouter) | 89.6% | 0.289 | n/a |  |
 | GLiDE (Fastino) | 89.6% | 0.656 | n/a |  |
 | Span-02 (OpenRouter) † | 89.6% | 0.717 | n/a |  |
 | Drex Max Finance (OpenRouter) † | 89.6% | 0.72 | n/a |  |
@@ -194,6 +195,7 @@ values, flagged in the run meta).
 | cohere-rerank-4-pro † | $0.120 | $0.135 | $0.0025 |
 | Clef (Workers AI) | $0 | $0.0021 | $0 |
 | D1-ultra (OpenRouter) † | $0 | $0.000171 | $0 |
+| Decider Flash V1.3 (OpenRouter) | $0 | $0 | $0 (free tier) |
 | Decider V1.2 27B (OpenRouter) | $0 | $0.000124 | $0 |
 | Decider V1.3 27B (OpenRouter) | $0 | $0 | $0 (free tier) |
 | Drex v1.5 (OpenRouter) | $0 | $0.000101 | $0 |
@@ -247,6 +249,7 @@ The same 54 parallel texts per system; tiers are the language grouping
 | D1.1 (OpenRouter) † | 100% | 100% | 100% | **100%** |
 | D1.2-ultra (OpenRouter) | 100% | 100% | 100% | **100%** |
 | D1.3-ultra (OpenRouter) | 100% | 100% | 100% | **100%** |
+| Decider Flash V1.3 (OpenRouter) | 100% | 100% | 100% | **100%** |
 | Decider V1.3 27B (OpenRouter) | 100% | 100% | 100% | **100%** |
 | Drex Max (OpenRouter) | 100% | 100% | 100% | **100%** |
 | Drex Max Finance (OpenRouter) † | 100% | 100% | 100% | **100%** |
