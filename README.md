@@ -70,6 +70,7 @@ questions. † = hosted via a non-ZDR endpoint.
 | Gemini Decision 1 (OpenRouter) † | **97.9%** | 0.531 | n/a |  |
 | Microsoft Decision-1.1 (OpenRouter) | **97.9%** | 0.563 | n/a |  |
 | Solar Decide (OpenRouter) † | **97.9%** | 0.654 | n/a |  |
+| Decider V1.3 27B (OpenRouter) | 95.8% | 0.357 | n/a |  |
 | GPT-6 Luna Decisions (OpenRouter) † | 95.8% | 0.419 | n/a |  |
 | D1 (OpenRouter) † | 93.8% | 0.031 | n/a |  |
 | Solar Decide Flash (OpenRouter) † | 93.8% | 0.069 | n/a |  |
@@ -194,6 +195,7 @@ values, flagged in the run meta).
 | Clef (Workers AI) | $0 | $0.0021 | $0 |
 | D1-ultra (OpenRouter) † | $0 | $0.000171 | $0 |
 | Decider V1.2 27B (OpenRouter) | $0 | $0.000124 | $0 |
+| Decider V1.3 27B (OpenRouter) | $0 | $0 | $0 (free tier) |
 | Drex v1.5 (OpenRouter) | $0 | $0.000101 | $0 |
 | Elephant-1 9B (OpenRouter) † | $0 | $0 | $0 (free tier) |
 | GLiDE (Fastino) | $0 | $0.00071 | $0 |
@@ -245,6 +247,7 @@ The same 54 parallel texts per system; tiers are the language grouping
 | D1.1 (OpenRouter) † | 100% | 100% | 100% | **100%** |
 | D1.2-ultra (OpenRouter) | 100% | 100% | 100% | **100%** |
 | D1.3-ultra (OpenRouter) | 100% | 100% | 100% | **100%** |
+| Decider V1.3 27B (OpenRouter) | 100% | 100% | 100% | **100%** |
 | Drex Max (OpenRouter) | 100% | 100% | 100% | **100%** |
 | Drex Max Finance (OpenRouter) † | 100% | 100% | 100% | **100%** |
 | Gemini Decision 1 (OpenRouter) † | 100% | 100% | 100% | **100%** |
