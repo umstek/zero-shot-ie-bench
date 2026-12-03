@@ -1,0 +1,32 @@
+{
+ "run_id": "multilingual-pool-mx7unobu-31j35ly1pvyjq",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "d1.3-ultra.openrouter",
+ "model_version": "d1.3-ultra@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter"
+ },
+ "suite": "decision/multilingual-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:ec4631c6905b8114c066431a83d75ab8e5644b94428ac86d383d7a4dd5d112ae",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "116363b0b6c8bfa17b3e7276c7a190cabc49dc7c"
+ },
+ "started_at": "2026-12-03T17:50:32.326Z",
+ "finished_at": "2026-12-03T17:50:32.326Z",
+ "totals": {
+  "items": 54,
+  "correct": 54,
+  "cost_usd": 0.00013482,
+  "p50_ms": 869,
+  "p95_ms": 1576,
+  "errors": 0
+ },
+ "source": "bench"
+}

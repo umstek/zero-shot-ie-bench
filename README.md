@@ -83,6 +83,7 @@ questions. † = hosted via a non-ZDR endpoint.
 | D1.2-ultra (OpenRouter) | 91.7% | 0.566 | n/a |  |
 | D1-ultra (OpenRouter) † | 91.7% | 0.602 | n/a |  |
 | D1.1 (OpenRouter) † | 91.7% | 0.708 | n/a |  |
+| D1.3-ultra (OpenRouter) | 91.7% | 0.817 | n/a |  |
 | Mercury Decide (OpenRouter) † | 89.6% | 0.051 | n/a |  |
 | Clef-omni (Workers AI) | 89.6% | 0.040 | n/a |  |
 | arbiter 4B (Ollaya) | 89.6% | 4.878 | n/a |  |
@@ -202,6 +203,7 @@ values, flagged in the run meta).
 | Drex v2.0 (OpenRouter) † | $0.00009 | $0.000125 | $0.00000188 |
 | Microsoft Decision-1.1 (OpenRouter) | $0.000104 | $0.000129 | $0.00000217 |
 | D1.2-ultra (OpenRouter) | $0.000105 | $0.000135 | $0.00000219 |
+| D1.3-ultra (OpenRouter) | $0.000105 | $0.000135 | $0.00000219 |
 | Reflex (OpenRouter) † | $0.000208 | $0.000251 | $0.00000434 |
 | Drex Max Finance (OpenRouter) † | $0.000275 | $0.000333 | $0.00000572 |
 | Gemini Decision 1 (OpenRouter) † | $0.000487 | $0.000576 | $0.00001016 |
@@ -236,6 +238,7 @@ The same 54 parallel texts per system; tiers are the language grouping
 | GPT-6 Luna Decisions (OpenRouter) † | 100% | 100% | 100% | **100%** |
 | D1.1 (OpenRouter) † | 100% | 100% | 100% | **100%** |
 | D1.2-ultra (OpenRouter) | 100% | 100% | 100% | **100%** |
+| D1.3-ultra (OpenRouter) | 100% | 100% | 100% | **100%** |
 | Drex Max Finance (OpenRouter) † | 100% | 100% | 100% | **100%** |
 | Gemini Decision 1 (OpenRouter) † | 100% | 100% | 100% | **100%** |
 | Microsoft Decision-1.1 (OpenRouter) | 100% | 100% | 100% | **100%** |
