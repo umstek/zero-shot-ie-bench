@@ -17,7 +17,10 @@ every existing one.
 ## 2. Bench
 
 `bun run --cwd bench dev run --deployment <id> --suite decision/mixed-pool`
-(then the multilingual pool). The run lands in `runs/`, the lake picks
-it up, `bun run render` regenerates the README tables, and CI's
-`render && git diff --exit-code` keeps every human-facing number
-generated.
+(then the multilingual pool). NER models: `--suite ner/graded-pool`. A local
+model needs its island runner first: `uv run uvicorn <pkg>.server:app
+--port …`, `ZSIB_RUNNER_<ISLAND>=http://127.0.0.1:<port>`. Without a runner
+URL the bench writes a `deferred` run — that is correct, not a failure. The
+run lands in `runs/`, the lake picks it up, `bun run render` regenerates the
+README tables, and CI's `render && git diff --exit-code` keeps every
+human-facing number generated. Commit `runs/` and the README together.
