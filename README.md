@@ -66,6 +66,7 @@ questions. † = hosted via a non-ZDR endpoint.
 <!-- gen:mixed-pool -->
 | System | Classification | s/question | NER exact | s/question |
 |---|---|---|---|---|
+| Gemini Decision 1 (OpenRouter) † | **97.9%** | 0.531 | n/a |  |
 | Solar Decide (OpenRouter) † | **97.9%** | 0.654 | n/a |  |
 | GPT-6 Luna Decisions (OpenRouter) † | 95.8% | 0.419 | n/a |  |
 | D1 (OpenRouter) † | 93.8% | 0.031 | n/a |  |
@@ -199,6 +200,7 @@ values, flagged in the run meta).
 | Drex v2.0 (OpenRouter) † | $0.00009 | $0.000125 | $0.00000188 |
 | Reflex (OpenRouter) † | $0.000208 | $0.000251 | $0.00000434 |
 | Drex Max Finance (OpenRouter) † | $0.000275 | $0.000333 | $0.00000572 |
+| Gemini Decision 1 (OpenRouter) † | $0.000487 | $0.000576 | $0.00001016 |
 <!-- /gen:cost -->
 
 ## Multilingual benchmark (9 languages, no English)
@@ -230,6 +232,7 @@ The same 54 parallel texts per system; tiers are the language grouping
 | GPT-6 Luna Decisions (OpenRouter) † | 100% | 100% | 100% | **100%** |
 | D1.1 (OpenRouter) † | 100% | 100% | 100% | **100%** |
 | Drex Max Finance (OpenRouter) † | 100% | 100% | 100% | **100%** |
+| Gemini Decision 1 (OpenRouter) † | 100% | 100% | 100% | **100%** |
 | Reflex (OpenRouter) † | 100% | 100% | 100% | **100%** |
 | winnow e4b (Ollaya) | 100% | 100% | 94% | 98% |
 | Span-01 † | 100% | 100% | 94% | 98% |

@@ -1,0 +1,41 @@
+id: google/gemini-decision-1
+family: gemini-decision
+org: Google
+license: proprietary
+open_weights: false
+params_b: null
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  - image
+  - audio
+  - video
+  languages: null
+status: active
+links:
+  card: https://openrouter.ai/google/gemini-decision-1
+  paper: null
+versions:
+- id: gemini-decision-1@2026-12
+  hf_revision: null
+  api_slug: google/gemini-decision-1
+  released: '2026-11-11'
+deployments:
+- id: gemini-decision-1.openrouter
+  kind: hosted
+  version: gemini-decision-1@2026-12
+  provider: openrouter
+  endpoint: google/gemini-decision-1
+  adapter: openrouter.systemone
+  notes: 'Google''s Decisions-API model on the System One contract (true/false, choice up to 255 options,
+    score). 262k ctx; $0.10/M input, output free; one endpoint (Google AI Studio). The listing''s data policy
+    says retainsPrompts true with a 55-day retention, so the row carries †. Benched 2026-12-03 straight to the
+    pools: 47/48 mixed, 54/54 multilingual, 0 errors, p50 ~0.53s, ~$1.0e-5/q.'
+  display: Gemini Decision 1 (OpenRouter)
+  zdr_safe: false
+notes: 'Hosted only: no HF repo exists and the size is undisclosed, so open_weights false and params_b null.
+  claims.modalities is the listing''s own input set (it also lists generic ''file'' input, which the schema
+  has no modality for); the suites are text-only. claims.languages is null - the listing states none.'
