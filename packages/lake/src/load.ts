@@ -15,11 +15,14 @@ import {
   type RunItemOut,
   RunMeta,
   type RunMetaOut,
+  SuiteItem,
+  type SuiteItemOut,
   Track,
   type TrackOut,
 } from "@zsib/schema";
 import { parse as parseYaml } from "yaml";
 import { z } from "zod";
+import type { SuiteItems } from "./aggregate.ts";
 
 const repoRoot = join(import.meta.dir, "..", "..", "..");
 
@@ -108,4 +111,30 @@ export function loadRuns(): LoadedRun[] {
       });
     return { meta, items };
   });
+}
+
+/** a suite's items keyed `${item_id}|${lang}` — the lake reads a stored
+ *  probability distribution against the options its question asked for.
+ *  Suites keep one live version on disk; a run made against an older hash is
+ *  read with the current items (ids and options are stable across the
+ *  pools' history). */
+export function loadSuiteItems(suiteId: string): SuiteItems {
+  const dir = join(repoRoot, "suites", ...suiteId.split("/"), "items");
+  const out = new Map<string, SuiteItemOut>();
+  if (!existsSync(dir)) return out;
+  for (const name of readdirSync(dir).sort()) {
+    if (!name.endsWith(".jsonl")) continue;
+    const path = `suites/${suiteId}/items/${name}`;
+    readFileSync(join(dir, name), "utf8")
+      .split("\n")
+      .forEach((line, idx) => {
+        if (line.trim().length === 0) return;
+        const result = SuiteItem.safeParse(JSON.parse(line));
+        if (!result.success) {
+          throw new Error(`${path} [line ${idx + 1}]: ${result.error.issues[0]?.message}`);
+        }
+        out.set(`${result.data.item_id}|${result.data.lang}`, result.data);
+      });
+  }
+  return out;
 }

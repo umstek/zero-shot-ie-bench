@@ -2,8 +2,8 @@
 // Plain TypeScript aggregation; build/ is gitignored board/render input.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { aggregateRun } from "./aggregate.ts";
-import { loadCatalog, loadRuns } from "./load.ts";
+import { aggregateRun, type SuiteItems } from "./aggregate.ts";
+import { loadCatalog, loadRuns, loadSuiteItems } from "./load.ts";
 
 const repoRoot = join(import.meta.dir, "..", "..", "..");
 const buildDir = join(repoRoot, "build");
@@ -15,6 +15,18 @@ console.log(
   `lake: ${catalog.models.length} models, ${runs.length} runs (${catalog.tracks.length} tracks)`,
 );
 
+// each suite's items, read once: a stored probability distribution is scored
+// against the options its question asked for
+const suiteItems = new Map<string, SuiteItems>();
+const itemsOf = (suite: string): SuiteItems => {
+  let loaded = suiteItems.get(suite);
+  if (!loaded) {
+    loaded = loadSuiteItems(suite);
+    suiteItems.set(suite, loaded);
+  }
+  return loaded;
+};
+
 // group runs by track (runs/<track>/…)
 const byTrack = new Map<string, typeof runs>();
 for (const run of runs) {
@@ -25,7 +37,9 @@ for (const run of runs) {
 }
 
 for (const [track, trackRuns] of byTrack) {
-  const aggregates = trackRuns.map(({ meta, items }) => aggregateRun(meta, items));
+  const aggregates = trackRuns.map(({ meta, items }) =>
+    aggregateRun(meta, items, itemsOf(meta.suite)),
+  );
   aggregates.sort((a, b) => a.started_at.localeCompare(b.started_at));
   writeFileSync(join(buildDir, `${track}.runs.json`), `${JSON.stringify(aggregates, null, 2)}\n`);
 
@@ -58,7 +72,7 @@ for (const [track, trackRuns] of byTrack) {
   for (const { meta, items } of runs) {
     if (meta.suite !== "decision/mixed-pool") continue;
     if (meta.status === "failed" || meta.status === "deferred") continue;
-    if (aggregateRun(meta, items).accuracy == null) continue;
+    if (aggregateRun(meta, items, itemsOf(meta.suite)).accuracy == null) continue;
     const prev = canonical.get(meta.deployment);
     const newer =
       !prev ||
@@ -106,14 +120,21 @@ for (const [track, trackRuns] of byTrack) {
 // deployments: catalog flattened + latest run per deployment + machine feasibility
 const latestByDeployment = new Map<
   string,
-  (typeof runs)[number]["meta"] & { accuracy: number | null }
+  (typeof runs)[number]["meta"] & {
+    accuracy: number | null;
+    brier: number | null;
+    ece: number | null;
+  }
 >();
 for (const { meta, items } of runs) {
   const prev = latestByDeployment.get(meta.deployment);
   if (!prev || prev.started_at < meta.started_at) {
+    const agg = aggregateRun(meta, items, itemsOf(meta.suite));
     latestByDeployment.set(meta.deployment, {
       ...meta,
-      accuracy: aggregateRun(meta, items).accuracy,
+      accuracy: agg.accuracy,
+      brier: agg.brier,
+      ece: agg.ece,
     });
   }
 }
@@ -166,6 +187,9 @@ const deployments = catalog.models.flatMap((model) =>
             suite: latest.suite,
             started_at: latest.started_at,
             accuracy: latest.accuracy,
+            // null when that run stored no probabilities
+            brier: latest.brier,
+            ece: latest.ece,
             cost_usd: latest.totals.cost_usd,
           }
         : undefined,
