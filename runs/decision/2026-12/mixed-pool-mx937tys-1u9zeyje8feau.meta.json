@@ -1,0 +1,34 @@
+{
+ "run_id": "mixed-pool-mx937tys-1u9zeyje8feau",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "drex-max.openrouter",
+ "model_version": "drex-max@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "nace-ai/drex-max",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/mixed-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:900aba60ecb6c914ca0a04f86a4ac7e8f5c9e828799196ee02ad3b38c32cc711",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "6e1a842d7d2328d6b8f244be9d7f95e1af6c6953"
+ },
+ "started_at": "2026-12-04T14:37:42.630Z",
+ "finished_at": "2026-12-04T14:37:42.630Z",
+ "totals": {
+  "items": 48,
+  "correct": 45,
+  "cost_usd": 0.00028325999999999997,
+  "p50_ms": 613,
+  "p95_ms": 1145,
+  "errors": 0
+ },
+ "source": "bench"
+}
