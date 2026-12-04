@@ -9,6 +9,7 @@
 //
 // The Brier and ECE formulas live with their math in @zsib/lake
 // (calibration.ts), which the lake also runs over the stored records.
+import { brierScore, optionDistribution } from "@zsib/lake";
 export type DecisionScored = {
   correct: boolean;
   score: 0 | 1; // 1 = exact match (RunItem.score for this track)
@@ -59,22 +60,14 @@ export function scoreDecision(
   const correct = choice !== null && choice === gold;
 
   let brier: number | null = null;
-  if (probs !== null) {
+  // only a complete distribution is scored: a map that dropped an option
+  // would read that option as probability 0 and understate the error
+  const dist = optionDistribution(probs, opts.options);
+  if (dist) {
     // Option order: the item's option list when present (keys outside it are
     // ignored), else the sorted prob keys for determinism.
-    const keys =
-      opts.options && opts.options.length > 0 ? [...opts.options] : Object.keys(probs).sort();
-    let sum = 0;
-    let usable = keys.length > 0;
-    for (const key of keys) {
-      const p = probs[key] ?? 0;
-      if (!Number.isFinite(p)) {
-        usable = false;
-        break;
-      }
-      sum += (p - (gold === key ? 1 : 0)) ** 2;
-    }
-    if (usable) brier = sum;
+    const keys = opts.options && opts.options.length > 0 ? opts.options : Object.keys(dist).sort();
+    brier = brierScore(dist, gold, keys);
   }
 
   return { correct, score: correct ? 1 : 0, prob, brier };

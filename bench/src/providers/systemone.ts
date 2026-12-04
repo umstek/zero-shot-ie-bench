@@ -6,10 +6,13 @@
 // OpenRouter's /systemone route answers a choice with the picked label as a
 // sibling string and the distribution keyed by label:
 //   {choice: "label", probabilities: {label: p, …}, confidence: p}
+// Its `confidence` is a quantity of the route's own, not the picked label's
+// probability, and is not recorded.
 // Cloudflare's /ai/run wraps the payload in the REST v4 envelope
 // ({success, result: {model, answers, usage}}), so the unwrap tolerates
 // both flat and wrapped responses (jev_client.ask unwraps `result` when
 // `answers` is not top-level).
+import { optionDistribution } from "@zsib/lake";
 import type { TrackRequestOut, TrackResponseOut } from "@zsib/schema";
 import { type AdapterContext, AdapterError } from "./types.ts";
 import { bodyModel, inputText, mergeUsage, postJson, safeJson } from "./wire.ts";
@@ -49,64 +52,57 @@ type AnswerRow = {
   /** option probabilities: the TypeSafe wire's option-aligned list, or — on
    *  OpenRouter's decisions route — keyed by option label */
   probabilities?: number[] | Record<string, number>;
-  /** OpenRouter's own confidence in the picked option */
-  confidence?: number;
   noul?: unknown;
   score?: unknown;
 };
+
+/** the options a choice question asked for (null for any other question) */
+function choiceOptions(item: TrackItem): string[] | null {
+  const q = item.question as { type?: string; options?: string[] } | undefined;
+  return q?.type === "choice" && q.options && q.options.length > 0 ? q.options : null;
+}
 
 function finite(n: unknown): number | null {
   return typeof n === "number" && Number.isFinite(n) ? n : null;
 }
 
-/** the distribution when the wire keys it by option label (every value a
- *  finite number); null for a list, a scalar, or anything malformed */
-function labelledProbs(value: unknown): Record<string, number> | null {
-  if (typeof value !== "object" || value === null || Array.isArray(value)) return null;
-  const out: Record<string, number> = {};
-  for (const [label, p] of Object.entries(value)) {
-    const n = finite(p);
-    if (n === null) return null;
-    out[label] = n;
-  }
-  return out;
-}
-
 /** RunItem.prob is the picked option's own probability and RunItem.probs the
- *  labelled distribution. OpenRouter answers a choice with
- *  {choice: "label", probabilities: {label: p, …}, confidence: p}: the label
- *  is looked up, never assumed to be the maximum, and `confidence` stands in
- *  when the picked label is missing from the distribution or there is none.
+ *  labelled distribution. A map on the wire is kept only when it is a
+ *  complete distribution over the requested options (optionDistribution) —
+ *  a partial or unnormalized one yields neither — and prob is read from the
+ *  picked label's entry in it, never from a maximum or a separate confidence.
  *  An unlabelled list (the TypeSafe wire) only tells the maximum. */
 function choiceProbabilities(
   pick: string | null,
-  row: Pick<AnswerRow, "probabilities" | "confidence">,
+  row: Pick<AnswerRow, "probabilities">,
+  options: readonly string[] | null,
 ): { prob: number | null; probs?: Record<string, number> } {
-  const labelled = labelledProbs(row.probabilities);
-  if (labelled) {
-    if (pick === null) return { prob: null, probs: labelled };
-    const own = finite(labelled[pick]) ?? finite(row.confidence);
-    return { prob: own, probs: labelled };
+  const raw = row.probabilities;
+  if (typeof raw === "object" && raw !== null && !Array.isArray(raw)) {
+    const labelled = optionDistribution(raw, options);
+    const own = labelled && pick !== null ? (labelled[pick] ?? null) : null;
+    return { prob: own, ...(labelled ? { probs: labelled } : {}) };
   }
-  const list = row.probabilities;
+  const list = raw;
   if (Array.isArray(list) && list.length > 0) return { prob: finite(Math.max(...list)) };
-  return { prob: finite(row.confidence) };
+  return { prob: null };
 }
 
-function mapAnswerRow(answer: unknown): MappedAnswer {
+function mapAnswerRow(answer: unknown, options: readonly string[] | null): MappedAnswer {
   const row = answer as AnswerRow | undefined;
   if (typeof row?.choice === "string") {
     // the v0 readers (jev_client/bench) read answers[name].choice directly
     // as the picked option string
-    const { prob, probs } = choiceProbabilities(row.choice, row);
+    const { prob, probs } = choiceProbabilities(row.choice, row, options);
     return { prediction: row.choice, prob, ...(probs ? { probs } : {}), error: null };
   }
   if (row && typeof row.choice === "object" && row.choice !== null) {
     const pick = typeof row.choice.pick === "string" ? row.choice.pick : null;
-    const { prob, probs } = choiceProbabilities(pick, {
-      probabilities: row.choice.probabilities ?? row.probabilities,
-      confidence: row.confidence,
-    });
+    const { prob, probs } = choiceProbabilities(
+      pick,
+      { probabilities: row.choice.probabilities ?? row.probabilities },
+      options,
+    );
     return {
       prediction: pick,
       prob,
@@ -201,7 +197,7 @@ export async function sendSystemone(
     compute_ms: 0, // hosted: measured client-side by the bench, not here
     usage: usageRows.length === 1 ? (usageRows[0] ?? null) : mergeUsage(usageRows),
     results: req.items.map((item) => {
-      const mapped = mapAnswerRow(answers.get(item.item_id));
+      const mapped = mapAnswerRow(answers.get(item.item_id), choiceOptions(item));
       return { item_id: item.item_id, ...mapped };
     }),
   };

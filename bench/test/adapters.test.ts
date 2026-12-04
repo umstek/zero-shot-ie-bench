@@ -502,7 +502,9 @@ describe("openrouter.systemone", () => {
     });
   });
 
-  test("a bare confidence is the prob when the answer carries no distribution", async () => {
+  // ROUTE_ANSWER.confidence (0.9944) differs from the picked label's own
+  // probability (0.9963): prob above is the latter
+  test("the route's confidence never stands in for the picked label's probability", async () => {
     const { fetchImpl } = mockFetch(() =>
       Response.json({ answers: { "mp-001": { choice: "neutral", confidence: 0.4 } } }),
     );
@@ -510,8 +512,28 @@ describe("openrouter.systemone", () => {
       req("base-labs/joey-1", [choiceItem("mp-001", "It was fine.")]),
       { ...ctx, fetchImpl },
     );
-    expect(res.results[0]).toMatchObject({ prediction: "neutral", prob: 0.4, error: null });
+    expect(res.results[0]).toMatchObject({ prediction: "neutral", prob: null, error: null });
     expect(res.results[0]).not.toHaveProperty("probs");
+  });
+
+  test("a map that is not a complete distribution yields neither prob nor probs", async () => {
+    const answers = [
+      // drops a requested option
+      { choice: "negative", probabilities: { negative: 0.7, neutral: 0.3 } },
+      // mass above 1
+      { choice: "negative", probabilities: { positive: 0.1, negative: 0.8, neutral: 0.2 } },
+      // outside [0, 1]
+      { choice: "negative", probabilities: { positive: 1.1, negative: -0.1, neutral: 0 } },
+    ];
+    for (const answer of answers) {
+      const { fetchImpl } = mockFetch(() => Response.json({ answers: { "mp-001": answer } }));
+      const res = await openrouterSystemone.send(
+        req("base-labs/joey-1", [choiceItem("mp-001", "It was fine.")]),
+        { ...ctx, fetchImpl },
+      );
+      expect(res.results[0]).toMatchObject({ prediction: "negative", prob: null, error: null });
+      expect(res.results[0]).not.toHaveProperty("probs");
+    }
   });
 });
 

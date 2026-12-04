@@ -82,3 +82,50 @@ export function expectedCalibrationError(
   }
   return ece;
 }
+
+/** Brier score of one answer (the sum form above) over `keys`, any order.
+ *  `probs` must already be a complete distribution (optionDistribution): a
+ *  key it lacks is a probability the provider rounded to 0, not an option
+ *  it skipped. */
+export function brierScore(
+  probs: Record<string, number>,
+  gold: unknown,
+  keys: readonly string[],
+): number {
+  let sum = 0;
+  for (const key of keys) sum += ((probs[key] ?? 0) - (gold === key ? 1 : 0)) ** 2;
+  return sum;
+}
+
+/** How far a distribution's mass may sit from 1 before it is rejected.
+ *  Providers round their probabilities; three decimals over a handful of
+ *  options lands well inside this, while a map that dropped an option lands
+ *  far outside it. */
+export const DISTRIBUTION_SUM_TOLERANCE = 0.01;
+
+/** `value` read as an option → probability distribution, or null when it is
+ *  not one: every value a finite number in [0, 1], every requested option
+ *  present, and the mass over those options within DISTRIBUTION_SUM_TOLERANCE
+ *  of 1. Without an option list only the range and the total mass can be
+ *  checked. A list (the TypeSafe wire's option-aligned probabilities) is
+ *  never a distribution here. */
+export function optionDistribution(
+  value: unknown,
+  options: readonly string[] | null | undefined,
+): Record<string, number> | null {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return null;
+  const out: Record<string, number> = {};
+  for (const [label, p] of Object.entries(value)) {
+    if (typeof p !== "number" || !Number.isFinite(p) || p < 0 || p > 1) return null;
+    out[label] = p;
+  }
+  const keys = options && options.length > 0 ? options : Object.keys(out);
+  if (keys.length === 0) return null;
+  let sum = 0;
+  for (const key of keys) {
+    const p = out[key];
+    if (p === undefined) return null; // a requested option the map does not cover
+    sum += p;
+  }
+  return Math.abs(sum - 1) <= DISTRIBUTION_SUM_TOLERANCE ? out : null;
+}
