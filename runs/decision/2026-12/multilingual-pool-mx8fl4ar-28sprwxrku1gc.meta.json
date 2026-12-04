@@ -1,0 +1,34 @@
+{
+ "run_id": "multilingual-pool-mx8fl4ar-28sprwxrku1gc",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "pplx-decider-v1.3.openrouter-free",
+ "model_version": "pplx-decider-v1.3@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "perplexity/pplx-decider-v1.3:free",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/multilingual-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:ec4631c6905b8114c066431a83d75ab8e5644b94428ac86d383d7a4dd5d112ae",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "a0f1a992a79dcf8263ec1de35afb82e82cd8ca2b"
+ },
+ "started_at": "2026-12-04T03:35:57.536Z",
+ "finished_at": "2026-12-04T03:35:57.536Z",
+ "totals": {
+  "items": 54,
+  "correct": 54,
+  "cost_usd": 0,
+  "p50_ms": 344,
+  "p95_ms": 636,
+  "errors": 0
+ },
+ "source": "bench"
+}

@@ -66,32 +66,32 @@ questions. † = hosted via a non-ZDR endpoint.
 <!-- gen:mixed-pool -->
 | System | Classification | s/question | NER exact | s/question |
 |---|---|---|---|---|
-| Mammoth 1 27B (OpenRouter) | **97.9%** | 0.522 | n/a |  |
-| Gemini Decision 1 (OpenRouter) † | **97.9%** | 0.531 | n/a |  |
-| Microsoft Decision-1.1 (OpenRouter) | **97.9%** | 0.563 | n/a |  |
+| Gemini Decision 1 (OpenRouter) † | **97.9%** | 0.534 | n/a |  |
+| Microsoft Decision-1.1 (OpenRouter) | **97.9%** | 0.561 | n/a |  |
+| Mammoth 1 27B (OpenRouter) | **97.9%** | 0.57 | n/a |  |
 | Solar Decide (OpenRouter) † | **97.9%** | 0.654 | n/a |  |
-| Decider V1.3 27B (OpenRouter) | 95.8% | 0.357 | n/a |  |
+| Decider V1.3 27B (OpenRouter) | 95.8% | 0.345 | n/a |  |
 | GPT-6 Luna Decisions (OpenRouter) † | 95.8% | 0.419 | n/a |  |
 | D1 (OpenRouter) † | 93.8% | 0.031 | n/a |  |
 | Solar Decide Flash (OpenRouter) † | 93.8% | 0.069 | n/a |  |
 | Decider V1 27B (OpenRouter) | 93.8% | 0.075 | n/a |  |
 | Decider V1.1 27B (OpenRouter) | 93.8% | 0.080 | n/a |  |
+| Drex Max (OpenRouter) | 93.8% | 0.598 | n/a |  |
 | Reflex (OpenRouter) † | 93.8% | 0.604 | n/a |  |
-| Drex Max (OpenRouter) | 93.8% | 0.624 | n/a |  |
 | Microsoft Decision-1 (OpenRouter) | 91.7% | 0.065 | n/a |  |
 | TypeLLM thinking (hosted) † | 91.7% | 0.338 | n/a |  |
 | Decision 3.0 Nano 2B (local) | 91.7% | 9.376 | n/a |  |
 | Drex v1.5 (OpenRouter) | 91.7% | 0.537 | n/a |  |
 | Decider V1.2 27B (OpenRouter) | 91.7% | 0.539 | n/a |  |
-| D1.2-ultra (OpenRouter) | 91.7% | 0.566 | n/a |  |
+| D1.2-ultra (OpenRouter) | 91.7% | 0.543 | n/a |  |
+| D1.3-ultra (OpenRouter) | 91.7% | 0.572 | n/a |  |
 | D1-ultra (OpenRouter) † | 91.7% | 0.602 | n/a |  |
 | D1.1 (OpenRouter) † | 91.7% | 0.708 | n/a |  |
-| D1.3-ultra (OpenRouter) | 91.7% | 0.817 | n/a |  |
 | Mercury Decide (OpenRouter) † | 89.6% | 0.051 | n/a |  |
 | Clef-omni (Workers AI) | 89.6% | 0.040 | n/a |  |
 | arbiter 4B (Ollaya) | 89.6% | 4.878 | n/a |  |
 | Jev (cloud, jev-1.14.0) | 89.6% | 0.246 | n/a |  |
-| Decider Flash V1.3 (OpenRouter) | 89.6% | 0.289 | n/a |  |
+| Decider Flash V1.3 (OpenRouter) | 89.6% | 0.266 | n/a |  |
 | GLiDE (Fastino) | 89.6% | 0.656 | n/a |  |
 | Span-02 (OpenRouter) † | 89.6% | 0.717 | n/a |  |
 | Drex Max Finance (OpenRouter) † | 89.6% | 0.72 | n/a |  |
@@ -123,7 +123,7 @@ questions. † = hosted via a non-ZDR endpoint.
 | decima 321M (Ollaya) | 83.3% | 0.256 | n/a |  |
 | decima small 122M (Ollaya) | 83.3% | 0.103 | n/a |  |
 | mxbai-rerank-large-v2 | 83.3% | 4.255 | n/a |  |
-| Joey 1 2B (OpenRouter) | 83.3% | 0.514 | n/a |  |
+| Joey 1 2B (OpenRouter) | 83.3% | 0.551 | n/a |  |
 | gliclass-base | 81.2% | 0.110 | n/a |  |
 | decision 0.75B (Ollaya) | 81.2% | 0.817 | n/a |  |
 | gliclass-large | 81.2% | 0.411 | n/a |  |

@@ -1,0 +1,34 @@
+{
+ "run_id": "mixed-pool-mx8fkp89-5ifjwei503xv",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "pplx-decider-v1.3.openrouter-free",
+ "model_version": "pplx-decider-v1.3@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "perplexity/pplx-decider-v1.3:free",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/mixed-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:900aba60ecb6c914ca0a04f86a4ac7e8f5c9e828799196ee02ad3b38c32cc711",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "a0f1a992a79dcf8263ec1de35afb82e82cd8ca2b"
+ },
+ "started_at": "2026-12-04T03:35:35.686Z",
+ "finished_at": "2026-12-04T03:35:35.686Z",
+ "totals": {
+  "items": 48,
+  "correct": 46,
+  "cost_usd": 0,
+  "p50_ms": 345,
+  "p95_ms": 642,
+  "errors": 0
+ },
+ "source": "bench"
+}

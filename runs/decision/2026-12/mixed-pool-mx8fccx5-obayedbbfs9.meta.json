@@ -1,0 +1,34 @@
+{
+ "run_id": "mixed-pool-mx8fccx5-obayedbbfs9",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "microsoft-decision-1.1.openrouter",
+ "model_version": "microsoft-decision-1.1@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "microsoft/microsoft-decision-1.1",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/mixed-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:900aba60ecb6c914ca0a04f86a4ac7e8f5c9e828799196ee02ad3b38c32cc711",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "a0f1a992a79dcf8263ec1de35afb82e82cd8ca2b"
+ },
+ "started_at": "2026-12-04T03:29:16.646Z",
+ "finished_at": "2026-12-04T03:29:16.646Z",
+ "totals": {
+  "items": 48,
+  "correct": 47,
+  "cost_usd": 0.00010394999999999999,
+  "p50_ms": 561,
+  "p95_ms": 746,
+  "errors": 0
+ },
+ "source": "bench"
+}

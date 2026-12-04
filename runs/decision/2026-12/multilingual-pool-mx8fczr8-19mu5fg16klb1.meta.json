@@ -1,0 +1,34 @@
+{
+ "run_id": "multilingual-pool-mx8fczr8-19mu5fg16klb1",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "microsoft-decision-1.1.openrouter",
+ "model_version": "microsoft-decision-1.1@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "microsoft/microsoft-decision-1.1",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/multilingual-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:ec4631c6905b8114c066431a83d75ab8e5644b94428ac86d383d7a4dd5d112ae",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "a0f1a992a79dcf8263ec1de35afb82e82cd8ca2b"
+ },
+ "started_at": "2026-12-04T03:29:47.592Z",
+ "finished_at": "2026-12-04T03:29:47.592Z",
+ "totals": {
+  "items": 54,
+  "correct": 54,
+  "cost_usd": 0.000128646,
+  "p50_ms": 558,
+  "p95_ms": 623,
+  "errors": 0
+ },
+ "source": "bench"
+}
