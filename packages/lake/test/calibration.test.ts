@@ -1,7 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import {
   brierScore,
-  DISTRIBUTION_SUM_TOLERANCE,
   expectedCalibrationError,
   optionDistribution,
   reliabilityBins,
