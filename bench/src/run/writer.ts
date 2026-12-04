@@ -38,6 +38,10 @@ export class RunWriter {
   readonly runId: string;
   private readonly dir: string;
   private readonly items: RunItemOut[] = [];
+  // a run begins when its writer does: the run loop creates it just before the
+  // first item request and writes it after the last, so this — not the write —
+  // is the run's start
+  private readonly startedAt = new Date();
 
   constructor(
     readonly identity: RunIdentity,
@@ -48,7 +52,7 @@ export class RunWriter {
     this.runId = runId;
     this.dir = rootOverride
       ? join(rootOverride, identity.suite.split("/")[0] ?? "unknown")
-      : runDir(identity.suite.split("/")[0] ?? "unknown", new Date());
+      : runDir(identity.suite.split("/")[0] ?? "unknown", this.startedAt);
   }
 
   push(item: RunItemOut): void {
@@ -73,7 +77,7 @@ export class RunWriter {
     if (existsSync(metaPath) || existsSync(itemsPath)) {
       throw new Error(`run ${this.runId} already exists — runs are append-only`);
     }
-    const now = new Date().toISOString();
+    const finishedAt = new Date().toISOString();
     const runMeta: RunMetaOut = {
       run_id: this.runId,
       status: meta.status,
@@ -88,8 +92,8 @@ export class RunWriter {
       params: this.identity.params,
       params_hash: null,
       bench: { version: "0.1.0", git_sha: await gitSha() },
-      started_at: now,
-      finished_at: now,
+      started_at: this.startedAt.toISOString(),
+      finished_at: finishedAt,
       totals: meta.totals,
       source: meta.source ?? "bench",
     };

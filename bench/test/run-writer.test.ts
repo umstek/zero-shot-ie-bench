@@ -116,4 +116,23 @@ describe("RunWriter", () => {
     expect(item.probs).toEqual({ positive: 0.996, negative: 0.004 });
     expect(item.choice_options).toEqual(["positive", "negative"]);
   });
+
+  test("started_at is the writer's creation, finished_at the write", async () => {
+    const w = new RunWriter(
+      identity,
+      { kind: "local", machine: "seoul", runtime: {} },
+      "testrun-c",
+      tmpRoot(),
+    );
+    const created = Date.now();
+    await Bun.sleep(20);
+    const { metaPath } = await w.write({
+      status: "ok",
+      totals: { items: 0, correct: null, cost_usd: 0, p50_ms: null, p95_ms: null, errors: 0 },
+    });
+    const meta = JSON.parse(await Bun.file(metaPath).text());
+    // written after the pause, started before it: the interval is the run's
+    expect(Date.parse(meta.started_at)).toBeLessThanOrEqual(created);
+    expect(Date.parse(meta.finished_at)).toBeGreaterThanOrEqual(created + 20);
+  });
 });
