@@ -40,6 +40,10 @@ describe("optionDistribution", () => {
     expect(optionDistribution({ positive: 0.52, negative: 0.5, neutral: 0 }, options)).toBeNull();
   });
 
+  test("rejects an unexpected label even when the requested options sum to 1", () => {
+    expect(optionDistribution({ yes: 0.9, no: 0.1, other: 1 }, ["yes", "no"])).toBeNull();
+  });
+
   test("without an option list only the range and the total mass are checked", () => {
     expect(optionDistribution({ b: 0.2, a: 0.8 }, null)).toEqual({ b: 0.2, a: 0.8 });
     expect(optionDistribution({ b: 0.2, a: 0.5 }, null)).toBeNull();

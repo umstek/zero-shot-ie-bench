@@ -535,6 +535,20 @@ describe("openrouter.systemone", () => {
       expect(res.results[0]).not.toHaveProperty("probs");
     }
   });
+
+  test("an unexpected pick cannot supply a probability", async () => {
+    const { fetchImpl } = mockFetch(() =>
+      Response.json({
+        answers: { "mp-001": { choice: "other", probabilities: { yes: 0.9, no: 0.1, other: 1 } } },
+      }),
+    );
+    const res = await openrouterSystemone.send(
+      req("base-labs/joey-1", [choiceItem("mp-001", "It was fine.", ["yes", "no"])]),
+      { ...ctx, fetchImpl },
+    );
+    expect(res.results[0]).toMatchObject({ prediction: "other", prob: null });
+    expect(res.results[0]).not.toHaveProperty("probs");
+  });
 });
 
 describe("openrouter.rerank", () => {

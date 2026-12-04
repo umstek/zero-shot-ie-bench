@@ -204,6 +204,8 @@ async function runDeployment(
           score: scored.score,
           prob: result?.prob ?? null,
           probs: probsOf(result),
+          choice_options:
+            item.question.type === "choice" ? (item.question.options ?? undefined) : undefined,
           latency_ms: Math.round(latencyMs),
           compute_ms: response.compute_ms || null,
           cost_usd: usage.cost_usd,
@@ -317,6 +319,8 @@ async function runDeployment(
         score: scored.score,
         prob: result?.prob ?? null,
         probs: probsOf(result),
+        choice_options:
+          item.question.type === "choice" ? (item.question.options ?? undefined) : undefined,
         latency_ms: Math.round(latencyMs),
         compute_ms: response.compute_ms || null,
         cost_usd: 0,

@@ -1,6 +1,6 @@
 // Pure aggregation over run items — no filesystem here so tests can drive it.
 // Docs: docs/plan/02-architecture.md (metrics per track), 04 (run shapes).
-import type { RunItemOut as RunItem, RunMetaOut as RunMeta, SuiteItemOut } from "@zsib/schema";
+import type { RunItemOut as RunItem, RunMetaOut as RunMeta } from "@zsib/schema";
 import {
   brierScore,
   type CalibrationSample,
@@ -71,16 +71,7 @@ export function percentile(sortedValues: number[], p: 50 | 95): number | null {
   return sortedValues[idx] ?? null;
 }
 
-/** a suite's items keyed `${item_id}|${lang}` (loadSuiteItems): the option
- *  list a stored distribution is checked against. Optional — without it only
- *  the range and the total mass can be checked. */
-export type SuiteItems = ReadonlyMap<string, SuiteItemOut>;
-
-export function aggregateRun(
-  meta: RunMeta,
-  items: RunItem[],
-  suiteItems?: SuiteItems,
-): RunAggregate {
+export function aggregateRun(meta: RunMeta, items: RunItem[]): RunAggregate {
   // local runs: the runner's server-measured compute_ms is the latency of
   // record (docs/plan/02) — HTTP round-trip stays on the item but never
   // pollutes the percentiles
@@ -136,16 +127,26 @@ export function aggregateRun(
   const calibration: CalibrationSample[] = [];
   for (const i of items) {
     if (typeof i.correct !== "boolean") continue;
-    const options = suiteItems?.get(`${i.item_id}|${i.lang}`)?.question.options ?? null;
+    const options = i.choice_options;
     if (i.probs != null) {
       // a stored distribution counts only when it is a complete one, and its
       // picked-label entry is the confidence — never the bare `prob` beside it
       const dist = optionDistribution(i.probs, options);
       if (!dist) continue;
-      brierScores.push(brierScore(dist, i.gold, options ?? Object.keys(dist)));
-      const own = typeof i.prediction === "string" ? dist[i.prediction] : undefined;
+      if (typeof i.gold === "string" && Object.hasOwn(dist, i.gold)) {
+        brierScores.push(brierScore(dist, i.gold, Object.keys(dist)));
+      }
+      const own =
+        typeof i.prediction === "string" && Object.hasOwn(dist, i.prediction)
+          ? dist[i.prediction]
+          : undefined;
       if (own !== undefined) calibration.push({ prob: own, correct: i.correct });
-    } else if (typeof i.prob === "number" && i.prob >= 0 && i.prob <= 1) {
+    } else if (
+      typeof i.prob === "number" &&
+      i.prob >= 0 &&
+      i.prob <= 1 &&
+      (!options?.length || (typeof i.prediction === "string" && options.includes(i.prediction)))
+    ) {
       // a picked-label probability with no distribution (the local runners)
       calibration.push({ prob: i.prob, correct: i.correct });
     }

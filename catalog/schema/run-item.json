@@ -45,6 +45,12 @@
         }
       ]
     },
+    "choice_options": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "latency_ms": {
       "type": [
         "number",

@@ -103,29 +103,25 @@ export function brierScore(
  *  far outside it. */
 export const DISTRIBUTION_SUM_TOLERANCE = 0.01;
 
-/** `value` read as an option → probability distribution, or null when it is
- *  not one: every value a finite number in [0, 1], every requested option
- *  present, and the mass over those options within DISTRIBUTION_SUM_TOLERANCE
- *  of 1. Without an option list only the range and the total mass can be
- *  checked. A list (the TypeSafe wire's option-aligned probabilities) is
- *  never a distribution here. */
+/** Validate the label set when options are known, then check every value
+ *  and the total mass. Older records supply only the distribution. */
 export function optionDistribution(
   value: unknown,
   options: readonly string[] | null | undefined,
 ): Record<string, number> | null {
   if (typeof value !== "object" || value === null || Array.isArray(value)) return null;
-  const out: Record<string, number> = {};
-  for (const [label, p] of Object.entries(value)) {
-    if (typeof p !== "number" || !Number.isFinite(p) || p < 0 || p > 1) return null;
-    out[label] = p;
+  const entries = Object.entries(value);
+  if (entries.length === 0) return null;
+  if (options && options.length > 0) {
+    const labels = new Set(options);
+    if (labels.size !== entries.length || entries.some(([label]) => !labels.has(label))) {
+      return null;
+    }
   }
-  const keys = options && options.length > 0 ? options : Object.keys(out);
-  if (keys.length === 0) return null;
   let sum = 0;
-  for (const key of keys) {
-    const p = out[key];
-    if (p === undefined) return null; // a requested option the map does not cover
+  for (const [, p] of entries) {
+    if (typeof p !== "number" || !Number.isFinite(p) || p < 0 || p > 1) return null;
     sum += p;
   }
-  return Math.abs(sum - 1) <= DISTRIBUTION_SUM_TOLERANCE ? out : null;
+  return Math.abs(sum - 1) <= DISTRIBUTION_SUM_TOLERANCE ? Object.fromEntries(entries) : null;
 }

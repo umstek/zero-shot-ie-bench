@@ -30,6 +30,8 @@ jobs:
           git diff --exit-code README.md
       - name: unified site builds and prerenders
         run: bun run build:site
+      - name: hosted tryer starts without Node globals
+        run: bun scripts/smoke-tryer.ts
       - name: cf deploy dry-run (prod & staging)
         env:
           CF_SEND_TELEMETRY: "false"

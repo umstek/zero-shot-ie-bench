@@ -12,7 +12,10 @@
 // ({success, result: {model, answers, usage}}), so the unwrap tolerates
 // both flat and wrapped responses (jev_client.ask unwraps `result` when
 // `answers` is not top-level).
-import { optionDistribution } from "@zsib/lake";
+// The calibration check rides the lake's pure subpath on purpose: this module
+// is loaded by the browser tryer (apps/cloud), and the package's main entry
+// brings the filesystem loader with it.
+import { optionDistribution } from "@zsib/lake/calibration";
 import type { TrackRequestOut, TrackResponseOut } from "@zsib/schema";
 import { type AdapterContext, AdapterError } from "./types.ts";
 import { bodyModel, inputText, mergeUsage, postJson, safeJson } from "./wire.ts";
@@ -36,12 +39,10 @@ export function systemoneQuestion(item: TrackItem): unknown {
     | { type?: string; options?: string[]; instructions?: string }
     | undefined;
   if (q?.type === "choice" && q.options) {
-    const criteria: Record<string, string | null> = {};
-    for (const option of q.options) criteria[option] = null;
     return {
       type: "choice",
       instructions: q.instructions ?? "Choose the best option.",
-      criteria,
+      criteria: Object.fromEntries(q.options.map((option) => [option, null])),
     };
   }
   return item.question;
@@ -77,10 +78,11 @@ function choiceProbabilities(
   row: Pick<AnswerRow, "probabilities">,
   options: readonly string[] | null,
 ): { prob: number | null; probs?: Record<string, number> } {
+  if (pick === null || (options && !options.includes(pick))) return { prob: null };
   const raw = row.probabilities;
   if (typeof raw === "object" && raw !== null && !Array.isArray(raw)) {
     const labelled = optionDistribution(raw, options);
-    const own = labelled && pick !== null ? (labelled[pick] ?? null) : null;
+    const own = labelled && Object.hasOwn(labelled, pick) ? (labelled[pick] ?? null) : null;
     return { prob: own, ...(labelled ? { probs: labelled } : {}) };
   }
   const list = raw;

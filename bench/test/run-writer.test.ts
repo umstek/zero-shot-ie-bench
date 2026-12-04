@@ -94,6 +94,7 @@ describe("RunWriter", () => {
       score: 1,
       prob: 0.996,
       probs: { positive: 0.996, negative: 0.004 },
+      choice_options: ["positive", "negative"],
       latency_ms: 12,
       compute_ms: null,
       cost_usd: 0,
@@ -113,5 +114,6 @@ describe("RunWriter", () => {
     });
     const item = JSON.parse((await Bun.file(itemsPath).text()).trim());
     expect(item.probs).toEqual({ positive: 0.996, negative: 0.004 });
+    expect(item.choice_options).toEqual(["positive", "negative"]);
   });
 });

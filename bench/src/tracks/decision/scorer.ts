@@ -7,9 +7,9 @@
 //     A null prediction (no parseable choice, e.g. transport/parse error)
 //     is simply incorrect.
 //
-// The Brier and ECE formulas live with their math in @zsib/lake
-// (calibration.ts), which the lake also runs over the stored records.
-import { brierScore, optionDistribution } from "@zsib/lake";
+// The Brier and ECE formulas live with their math in the lake's pure
+// calibration subpath, which the lake also runs over the stored records.
+import { brierScore, optionDistribution } from "@zsib/lake/calibration";
 export type DecisionScored = {
   correct: boolean;
   score: 0 | 1; // 1 = exact match (RunItem.score for this track)
