@@ -115,7 +115,8 @@ export function ModelPage() {
         <h2>Calibration</h2>
         <p className="muted">
           Latest scored mixed-pool run per deployment. Brier and ECE measure how trustworthy the
-          reported probabilities are — lower is better. “—” means the run stored none.
+          reported probabilities are — lower is better. “—” means that metric is unavailable. Brier
+          requires a full probability distribution over the options.
         </p>
         {calibrationRuns.length > 0 ? (
           <div className="table-wrap">

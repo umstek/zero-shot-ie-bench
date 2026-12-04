@@ -64,9 +64,11 @@ export function scoreDecision(
   // would read that option as probability 0 and understate the error
   const dist = optionDistribution(probs, opts.options);
   if (dist) {
-    // Option order: the item's option list when present (keys outside it are
-    // ignored), else the sorted prob keys for determinism.
-    const keys = opts.options && opts.options.length > 0 ? opts.options : Object.keys(dist).sort();
+    // Count each label once, in item order when available.
+    const keys =
+      opts.options && opts.options.length > 0
+        ? [...new Set(opts.options)]
+        : Object.keys(dist).sort();
     brier = brierScore(dist, gold, keys);
   }
 

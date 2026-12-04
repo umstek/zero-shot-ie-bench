@@ -213,6 +213,14 @@ describe("decision scorer (exact-choice)", () => {
     expect(keyless.brier).toBeCloseTo(0.08, 12);
   });
 
+  test("counts repeated option labels once in the Brier score", () => {
+    const result = scoreDecision("a", "a", {
+      options: ["a", "a", "b"],
+      probs: { a: 0.8, b: 0.2 },
+    });
+    expect(result.brier).toBeCloseTo(0.08);
+  });
+
   test("brier is null without a full vector or with non-finite probabilities", () => {
     expect(scoreDecision("a", "a", { prob: 0.9 }).brier).toBeNull();
     expect(scoreDecision("a", "a").brier).toBeNull();
