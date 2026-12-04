@@ -57,7 +57,7 @@ touch when adding or updating a model.
 Planned tracks with schemas but no suites yet: `typed-extract`,
 `schema-extract`, `event` (see [`catalog/tracks.yaml`](catalog/tracks.yaml)).
 
-## Mixed-pool spectrum benchmark (all 78 systems)
+## Mixed-pool spectrum benchmark
 
 Every system answers the same 48 mixed classification questions
 (sentiment + topic, measured difficulty); extractors also answer 18 NER
