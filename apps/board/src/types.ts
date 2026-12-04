@@ -34,6 +34,10 @@ export interface Run {
   errors: number;
   p50_ms: number | null;
   p95_ms: number | null;
+  /** calibration over the items that stored probabilities — null when the
+   *  run stored none (every run from before the capture) */
+  brier: number | null;
+  ece: number | null;
   per_language: PerLanguageStat[] | null;
   /** legacy-v0 bookkeeping: per-question cost figure (list-price derived when
    *  the provider reported tokens but no $); present on all lake rows */
@@ -68,6 +72,9 @@ export interface DeploymentLatestRun {
   started_at: string;
   accuracy: number | null;
   cost_usd: number;
+  /** of that latest run; null when it stored no probabilities */
+  brier?: number | null;
+  ece?: number | null;
 }
 
 export interface DeploymentClaims {

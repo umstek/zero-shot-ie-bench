@@ -3,10 +3,15 @@ import { useEffect, useMemo } from "react";
 import { EChart } from "../charts/echart";
 import { historyLineOption, languageHeatmapOption } from "../charts/options";
 import { fmtCostPer1k, fmtDate, fmtMs, fmtPct } from "../lib/format";
+import { latestMixedPoolRun } from "../lib/latest";
 import { useBoardData } from "../queries/data";
 
 // /model/<model_id> — splat route, because model ids contain a slash
 // (e.g. fastino/gliner2.5-base) and one model can own several deployments.
+
+// calibration cells: 3 decimals, the page's — when the run stored no
+// probabilities (lower is better for both)
+const fmtCalibration = (v: number | null | undefined): string => (v == null ? "—" : v.toFixed(3));
 
 export function ModelPage() {
   const params = useParams({ from: "/model/$" });
@@ -34,6 +39,12 @@ export function ModelPage() {
     () => languageHeatmapOption(modelRuns, modelDeployments),
     [modelRuns, modelDeployments],
   );
+  // latest scored mixed-pool run per deployment of this model, in the
+  // deployments' own order; runs without probabilities still appear (— cells)
+  const calibrationRuns = useMemo(() => {
+    const latest = latestMixedPoolRun(runs);
+    return modelDeployments.map((d) => latest.get(d.deployment_id)).filter((r) => r !== undefined);
+  }, [runs, modelDeployments]);
 
   // Refine the tab title once the display name resolves (SEO title comes from
   // the prerenderer, which knows the name at build time).
@@ -98,6 +109,40 @@ export function ModelPage() {
             </tbody>
           </table>
         </div>
+      </div>
+
+      <div className="card">
+        <h2>Calibration</h2>
+        <p className="muted">
+          Latest scored mixed-pool run per deployment. Brier and ECE measure how trustworthy the
+          reported probabilities are — lower is better. “—” means the run stored none.
+        </p>
+        {calibrationRuns.length > 0 ? (
+          <div className="table-wrap">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Deployment</th>
+                  <th>Accuracy</th>
+                  <th>Brier ↓</th>
+                  <th>ECE ↓</th>
+                </tr>
+              </thead>
+              <tbody>
+                {calibrationRuns.map((r) => (
+                  <tr key={r.deployment}>
+                    <td className="mono">{r.deployment}</td>
+                    <td>{fmtPct(r.accuracy)}</td>
+                    <td>{fmtCalibration(r.brier)}</td>
+                    <td>{fmtCalibration(r.ece)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p className="muted">No scored mixed-pool run recorded for this model.</p>
+        )}
       </div>
 
       <div className="card">
