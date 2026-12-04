@@ -45,6 +45,21 @@ One entry per release or arrival round. The run history itself lives in
 - **Hosted runs record their resolved `endpoint` and `adapter`** in
   `where`: `bench.git_sha` is HEAD at run time, which need not hold the
   catalog entry yet.
+- **Elephant-1's free endpoint was withdrawn.** OpenRouter's
+  `baseten/elephant-1:free` answers 404 (observed 2026-12-04) and names the
+  paid `baseten/elephant-1` as its replacement. The catalog gains that paid
+  deployment, benched on both pools; the free one keeps its earlier runs as
+  history and cannot be rebenched.
+- **Three licenses corrected from Hugging Face.** Decider V1.2 and Decider
+  Flash V1.2 have ungated Apache-2.0 weights (`perplexity-ai/pplx-decider-v1.2`
+  and `…-flash-v1.2`), so both are open-weights models, not proprietary;
+  span-02's license is Apache-2.0, not proprietary — its notes already said
+  the weights were open.
+- **Runs record when they started.** `started_at` is now the moment a run
+  begins — the bench creates its writer just before the first item — and
+  `finished_at` the moment it is written, so the interval is the run's
+  duration. Runs this bench wrote before the change carry the write time in
+  both fields; those records stay as written.
 
 ## v1.0.2 (2026-11-26)
 
