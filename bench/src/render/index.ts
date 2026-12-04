@@ -8,7 +8,7 @@ import { join } from "node:path";
 import type { RunAggregate } from "@zsib/lake";
 import { parse as parseYaml } from "yaml";
 import type { DeploymentInfo } from "./formatters.ts";
-import { costTable, mixedPoolTable, multilingualTable } from "./formatters.ts";
+import { calibrationTable, costTable, mixedPoolTable, multilingualTable } from "./formatters.ts";
 
 const repoRoot = join(import.meta.dir, "..", "..", "..");
 
@@ -64,7 +64,8 @@ function replaceSection(readmeText: string, name: string, body: string): string 
 
 let out = readme;
 out = replaceSection(out, "mixed-pool", mixedPoolTable(decisionRuns, nerRuns, deployments));
+out = replaceSection(out, "calibration", calibrationTable(decisionRuns, deployments));
 out = replaceSection(out, "multilingual", multilingualTable(decisionRuns, deployments, tierOf));
 out = replaceSection(out, "cost", costTable(decisionRuns, deployments));
 writeFileSync(join(repoRoot, "README.md"), out);
-console.log("bench render: mixed-pool, multilingual, cost sections updated");
+console.log("bench render: mixed-pool, calibration, multilingual, cost sections updated");

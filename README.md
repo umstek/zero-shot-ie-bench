@@ -163,6 +163,30 @@ questions. † = hosted via a non-ZDR endpoint.
 | Clef (Workers AI) | 0.0% | n/a | n/a |  |
 <!-- /gen:mixed-pool -->
 
+## Calibration (mixed pool)
+
+Lower is better for both columns. Brier is the mean per-item multiclass
+Brier over the mixed-pool questions and needs the model's full option
+distribution; ECE is the 10-bin expected calibration error on the picked
+label's own probability. Only runs that stored probabilities appear —
+systems benched before probabilities were captured have none — and the
+board's model pages show the same values.
+
+<!-- gen:calibration -->
+| System | Accuracy | Brier ↓ | ECE ↓ |
+|---|---|---|---|
+| Microsoft Decision-1.1 (OpenRouter) | 97.9% | 0.044 | 0.052 |
+| Decider Flash V1.3 (OpenRouter) | 89.6% | 0.149 | 0.058 |
+| Mammoth 1 27B (OpenRouter) | 97.9% | 0.049 | 0.069 |
+| Decider V1.3 27B (OpenRouter) | 95.8% | 0.097 | 0.075 |
+| D1.2-ultra (OpenRouter) | 91.7% | 0.146 | 0.088 |
+| D1.3-ultra (OpenRouter) | 91.7% | 0.147 | 0.094 |
+| Drex Max (OpenRouter) | 93.8% | 0.109 | 0.094 |
+| Gemini Decision 1 (OpenRouter) † | 97.9% | 0.079 | 0.098 |
+| Joey 1 2B (OpenRouter) | 83.3% | 0.296 | 0.126 |
+| von-1.0 (option-marker) | 75.0% | n/a | 0.215 |
+<!-- /gen:calibration -->
+
 ### Measured cost per hosted run
 
 The provider's own usage accounting per run — never list-price

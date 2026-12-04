@@ -110,6 +110,51 @@ export function mixedPoolTable(
   ].join("\n");
 }
 
+// | System | Accuracy | Brier ↓ | ECE ↓ |
+// Fresh table (no v0 counterpart): one row per deployment whose latest
+// decision/mixed-pool run stored any probability — runs from before the
+// capture read null on both and are left out. ECE ascending with nulls last,
+// then accuracy desc, then name; the mixed-pool naming (v0 overlay, †
+// markers) and the same accuracy format; Brier/ECE cells at 3 decimals.
+export function calibrationTable(
+  decisionRuns: RunAggregate[],
+  deployments: DeploymentInfo[],
+): string {
+  const rows: { cells: string[]; ece: number | null; acc: number }[] = [];
+  for (const dep of deployments) {
+    const cls = latestRun(decisionRuns, dep.deployment_id, "decision/mixed-pool");
+    if (!cls) continue;
+    if (cls.ece === null && cls.brier === null) continue; // never stored probabilities
+    const fallbackName = dep.display ?? dep.deployment_id;
+    const name = cls.v0_cells?.name ?? (dep.dagger ? `${fallbackName} †` : fallbackName);
+    rows.push({
+      cells: [
+        name,
+        cls.accuracy === null ? "n/a" : pct(cls.accuracy),
+        cls.brier === null ? "n/a" : cls.brier.toFixed(3),
+        cls.ece === null ? "n/a" : cls.ece.toFixed(3),
+      ],
+      ece: cls.ece,
+      acc: cls.accuracy ?? -1,
+    });
+  }
+  // nulls sort last: ECE-less runs (picked-label probability only) rank
+  // below every measured one
+  const byEce = (a: number | null, b: number | null) =>
+    a === null && b === null ? 0 : a === null ? 1 : b === null ? -1 : a - b;
+  rows.sort(
+    (a, b) =>
+      byEce(a.ece, b.ece) || b.acc - a.acc || (a.cells[0] ?? "").localeCompare(b.cells[0] ?? ""),
+  );
+  const header = ["System", "Accuracy", "Brier ↓", "ECE ↓"];
+  const line = (cells: string[]) => `| ${cells.join(" | ")} |`;
+  return [
+    line(header),
+    `|${header.map(() => "---").join("|")}|`,
+    ...rows.map((r) => line(r.cells)),
+  ].join("\n");
+}
+
 const intPct = (accuracy: number | null): string =>
   accuracy === null ? "n/a" : `${Math.round(accuracy * 100)}%`;
 
