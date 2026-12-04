@@ -30,7 +30,14 @@ One entry per release or arrival round. The run history itself lives in
   date — v0's included — stored `prob: null` and could feed neither ECE nor
   Brier. A choice answer now records the picked label's own probability in
   `prob` and the label-keyed distribution in a new `probs` field on the run
-  item. Hosted runs outside this round keep `prob: null` until rebenched.
+  item; a label map is kept only when it covers every requested option, lies
+  in [0, 1] and sums to 1, and OpenRouter's separate `confidence` is never
+  used as the picked label's probability. Hosted runs outside this round
+  keep `prob: null` until rebenched.
+- **Calibration is published.** The lake now computes Brier and ECE per run
+  from the stored probabilities — `brier` and `ece` on every run in
+  `build/*.runs.json`, `null` when a run has none — published in a generated
+  calibration table in the README and on the board's model pages.
 - **Hosted runs record their resolved `endpoint` and `adapter`** in
   `where`: `bench.git_sha` is HEAD at run time, which need not hold the
   catalog entry yet.
