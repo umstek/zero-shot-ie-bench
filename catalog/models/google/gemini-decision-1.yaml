@@ -32,8 +32,8 @@ deployments:
   adapter: openrouter.systemone
   notes: 'Google''s Decisions-API model on the System One contract (true/false, choice up to 255 options,
     score). 262k ctx; $0.10/M input, output free; one endpoint (Google AI Studio). The listing''s data policy
-    says retainsPrompts true with a 55-day retention, so the row carries †. Benched 2026-12-03 straight to the
-    pools: 47/48 mixed, 54/54 multilingual, 0 errors, p50 ~0.53s, ~$1.0e-5/q.'
+    says retainsPrompts true with a 55-day retention, so the row carries †. Benched 2026-12-03 straight on
+    the full pools.'
   display: Gemini Decision 1 (OpenRouter)
   zdr_safe: false
 notes: 'Hosted only: no HF repo exists and the size is undisclosed, so open_weights false and params_b null.

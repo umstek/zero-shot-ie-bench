@@ -31,10 +31,9 @@ deployments:
   notes: 'Decider Flash V1.2''s successor (4B on Qwen3.5-4B, distilled from the 27B Decider V1.3; same
     request schema, image input and locate extraction mode on a separate route, not benched here) on the
     System One contract. Free on OpenRouter - the plain slug redirects to the :free variant; the
-    2026-12-03 runs saw no rate-limit pauses (48 items in ~16s, 54 in ~18s). 262k ctx per the listing;
-    $0. The free endpoint''s listing data policy is retainsPrompts false (is_zdr true), so no †. Weights
+    runs saw no rate-limit pauses. 262k ctx per the listing; $0. The free endpoint''s listing data policy is retainsPrompts false (is_zdr true), so no †. Weights
     ungated on HF perplexity-ai/pplx-decider-flash-v1.3 (Apache-2.0; safetensors confirm 4.5B). Benched
-    2026-12-03 straight to the pools: 43/48 mixed, 54/54 multilingual, 0 errors, p50 ~0.29s, $0.'
+    2026-12-03 straight on the full pools.'
   display: Decider Flash V1.3 (OpenRouter)
   zdr_safe: true
 notes: 'Unlike the V1.0-V1.2 rows the V1.3 card documents image input, so claims.modalities includes it

@@ -32,9 +32,8 @@ deployments:
     contract - the smallest of the elephant-1 / mammoth-1 / joey-1 siblings. 16k ctx; $0.01/M input, output
     free - a paid endpoint, so no :free rate limit. One BaseTen endpoint whose listing data policy is
     retainsPrompts false (is_zdr true; the card says zero data retention by default), so no †. Weights
-    ungated on HF baselabs/joey-1 (safetensors confirm 2.7B). Benched 2026-12-03 straight to the pools:
-    40/48 mixed, 48/54 multilingual (Icelandic 3/6, Sinhala 4/6, Welsh 5/6), 0 errors, p50 ~0.51s,
-    ~$1.0e-6/q.'
+    ungated on HF baselabs/joey-1 (safetensors confirm 2.7B). Benched 2026-12-03 straight on
+    the full pools.'
   display: Joey 1 2B (OpenRouter)
   zdr_safe: true
 notes: 'claims.modalities follows the card ("text, optionally with images"; the listing declares text+image

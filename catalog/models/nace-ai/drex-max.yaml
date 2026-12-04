@@ -32,8 +32,8 @@ deployments:
     to the benched drex-v2.0 - the general sibling of drex-max-finance. Same System One contract on
     OpenRouter; 262k ctx; $0.06/M input, output free. One DeepInfra endpoint whose listing data policy is
     retainsPrompts false (is_zdr true), so no †. Open weights are on HF as nace-ai/drex-max-v1 (Nace.AI
-    Open RAIL-M; safetensors confirm 26.1B). Benched 2026-12-03 straight to the pools: 45/48 mixed, 54/54
-    multilingual, 0 errors, p50 ~0.62s, ~$5.9e-6/q.'
+    Open RAIL-M; safetensors confirm 26.1B). Benched 2026-12-03 straight on the full
+    pools.'
   display: Drex Max (OpenRouter)
   zdr_safe: true
 notes: 'The OpenRouter slug is unversioned and neither the listing nor the endpoint says which Drex Max

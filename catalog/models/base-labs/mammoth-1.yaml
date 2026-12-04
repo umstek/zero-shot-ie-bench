@@ -32,7 +32,7 @@ deployments:
     contract - elephant-1''s larger sibling. 16k ctx; $0.10/M input, output free. One paid BaseTen endpoint
     whose listing data policy is retainsPrompts false (is_zdr true), so no † (unlike elephant-1''s :free
     endpoint). Weights ungated on HF baselabs/mammoth-1 (safetensors confirm 27.4B). Benched 2026-12-03
-    straight to the pools: 47/48 mixed, 54/54 multilingual, 0 errors, p50 ~0.52-0.56s, ~$1.0e-5/q.'
+    straight on the full pools.'
   display: Mammoth 1 27B (OpenRouter)
   zdr_safe: true
 notes: 'claims.modalities follows the card ("text, optionally with images"; the listing declares text+image
