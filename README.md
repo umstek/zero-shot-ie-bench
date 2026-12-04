@@ -92,6 +92,7 @@ questions. † = hosted via a non-ZDR endpoint.
 | arbiter 4B (Ollaya) | 89.6% | 4.878 | n/a |  |
 | Jev (cloud, jev-1.14.0) | 89.6% | 0.246 | n/a |  |
 | Decider Flash V1.3 (OpenRouter) | 89.6% | 0.278 | n/a |  |
+| Elephant-1 9B (OpenRouter, paid) | 89.6% | 0.554 | n/a |  |
 | GLiDE (Fastino) | 89.6% | 0.656 | n/a |  |
 | Span-02 (OpenRouter) † | 89.6% | 0.717 | n/a |  |
 | Drex Max Finance (OpenRouter) † | 89.6% | 0.72 | n/a |  |
@@ -212,6 +213,7 @@ values, flagged in the run meta).
 | Microsoft Decision-1.1 (OpenRouter) | $0.000104 | $0.000129 | $0.00000217 |
 | D1.2-ultra (OpenRouter) | $0.000105 | $0.000135 | $0.00000219 |
 | D1.3-ultra (OpenRouter) | $0.000105 | $0.000135 | $0.00000219 |
+| Elephant-1 9B (OpenRouter, paid) | $0.000174 | $0.000207 | $0.00000362 |
 | Reflex (OpenRouter) † | $0.000208 | $0.000251 | $0.00000434 |
 | Drex Max Finance (OpenRouter) † | $0.000275 | $0.000333 | $0.00000572 |
 | Drex Max (OpenRouter) | $0.000283 | $0.000342 | $0.0000059 |
@@ -233,6 +235,7 @@ board's model pages show the same values.
 |---|---|---|---|
 | Microsoft Decision-1.1 (OpenRouter) | 97.9% | 0.044 | 0.052 |
 | Mammoth 1 27B (OpenRouter) | 97.9% | 0.049 | 0.069 |
+| Elephant-1 9B (OpenRouter, paid) | 89.6% | 0.198 | 0.074 |
 | Decider V1.3 27B (OpenRouter) | 95.8% | 0.097 | 0.075 |
 | Decider Flash V1.3 (OpenRouter) | 89.6% | 0.152 | 0.075 |
 | D1.2-ultra (OpenRouter) | 91.7% | 0.146 | 0.088 |
@@ -277,6 +280,7 @@ The same 54 parallel texts per system; tiers are the language grouping
 | Decider V1.3 27B (OpenRouter) | 100% | 100% | 100% | **100%** |
 | Drex Max (OpenRouter) | 100% | 100% | 100% | **100%** |
 | Drex Max Finance (OpenRouter) † | 100% | 100% | 100% | **100%** |
+| Elephant-1 9B (OpenRouter, paid) | 100% | 100% | 100% | **100%** |
 | Gemini Decision 1 (OpenRouter) † | 100% | 100% | 100% | **100%** |
 | Mammoth 1 27B (OpenRouter) | 100% | 100% | 100% | **100%** |
 | Microsoft Decision-1.1 (OpenRouter) | 100% | 100% | 100% | **100%** |

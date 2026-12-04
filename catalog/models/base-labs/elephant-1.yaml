@@ -28,11 +28,24 @@ deployments:
   endpoint: baseten/elephant-1:free
   adapter: openrouter.systemone
   notes: Base Labs' Qwen3.5-9B decision model served by Baseten on the System One contract (choice/noul/score
-    with calibrated probabilities). The plain baseten/elephant-1 slug answers no endpoints - all traffic
-    rides :free (20 req/min paced the multilingual run to 2.97 s/text). MIT weights on HF baselabs/elephant-1.
-    The free endpoint documents no retention policy, so the row carries †. Measured $0.
+    with calibrated probabilities) over OpenRouter's free tier. That endpoint was withdrawn - on 2026-12-04
+    the free slug answers 404 "unavailable for free" - so this deployment keeps its earlier runs as history
+    and cannot be rebenched; elephant-1.openrouter is the live one. MIT weights on HF baselabs/elephant-1.
+    The free endpoint documented no retention policy, so the row keeps its dagger.
   display: Elephant-1 9B (OpenRouter)
   zdr_safe: false
+- id: elephant-1.openrouter
+  kind: hosted
+  version: elephant-1@2026-10
+  provider: openrouter
+  endpoint: baseten/elephant-1
+  adapter: openrouter.systemone
+  notes: 'The paid endpoint that replaced the free one - the 404 on the free slug names it - served
+    by Baseten (baseten/elephant-1-20261021, 16k ctx) at $0.035 per million prompt tokens and $0 completion.
+    The listing''s data policy is retainsPrompts false (is_zdr true), so no dagger. Benched 2026-12-04 straight
+    on the full pools.'
+  display: Elephant-1 9B (OpenRouter, paid)
+  zdr_safe: true
 notes: claims.languages is the v0-measured baseline (perfect 54/54 multilingual run).
 v0:
   benched: true
