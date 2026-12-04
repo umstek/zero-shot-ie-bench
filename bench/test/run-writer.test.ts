@@ -72,4 +72,46 @@ describe("RunWriter", () => {
       }),
     ).rejects.toThrow(/append-only/);
   });
+
+  test("a hosted run records the resolved endpoint and adapter, and an item its probabilities", async () => {
+    const w = new RunWriter(
+      identity,
+      {
+        kind: "hosted",
+        provider: "openrouter",
+        endpoint: "baseten/joey-1",
+        adapter: "openrouter.systemone",
+      },
+      "testrun-b",
+      tmpRoot(),
+    );
+    w.push({
+      item_id: "mp-001",
+      lang: "en",
+      prediction: "positive",
+      gold: "positive",
+      correct: true,
+      score: 1,
+      prob: 0.996,
+      probs: { positive: 0.996, negative: 0.004 },
+      latency_ms: 12,
+      compute_ms: null,
+      cost_usd: 0,
+      usage: null,
+      error: null,
+    });
+    const { metaPath, itemsPath } = await w.write({
+      status: "ok",
+      totals: { items: 1, correct: 1, cost_usd: 0, p50_ms: 12, p95_ms: 12, errors: 0 },
+    });
+    const meta = JSON.parse(await Bun.file(metaPath).text());
+    expect(meta.where).toEqual({
+      kind: "hosted",
+      provider: "openrouter",
+      endpoint: "baseten/joey-1",
+      adapter: "openrouter.systemone",
+    });
+    const item = JSON.parse((await Bun.file(itemsPath).text()).trim());
+    expect(item.probs).toEqual({ positive: 0.996, negative: 0.004 });
+  });
 });

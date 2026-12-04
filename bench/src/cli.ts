@@ -176,7 +176,14 @@ async function runDeployment(
         }
       }
     };
-    const writer = new RunWriter(identity, { kind: "hosted", provider: provider.id });
+    const writer = new RunWriter(identity, {
+      kind: "hosted",
+      provider: provider.id,
+      // the resolved call, recorded on the run: bench.git_sha is HEAD, which
+      // need not hold the catalog entry yet
+      endpoint: deployment.endpoint,
+      adapter: deployment.adapter,
+    });
     for (const item of suite.items) {
       try {
         const t0 = performance.now();

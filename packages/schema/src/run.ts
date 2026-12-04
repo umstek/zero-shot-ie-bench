@@ -9,6 +9,10 @@ export const RunWhere = z.discriminatedUnion("kind", [
   z.looseObject({
     kind: z.literal("hosted"),
     provider: z.string(),
+    // the resolved deployment, so a run describes its own call without the
+    // catalog at bench.git_sha (runs before 2026-12-04 carry neither)
+    endpoint: z.string().optional(),
+    adapter: z.string().optional(),
   }),
   z.looseObject({
     kind: z.literal("local"),
