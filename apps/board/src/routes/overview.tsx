@@ -21,7 +21,8 @@ const SYSTEM_TYPES: SystemType[] = [
     example:
       "“Is this review positive, negative, or mixed?” returns positive 0.91, mixed 0.07, negative 0.02.",
     how: "Choice questions from the mixed pool (sentiment and topic) and the 9-language multilingual pool. We score accuracy, and Brier and ECE for whether the probabilities are trustworthy.",
-    families: "Decider, D1, Solar Decide, Laya, Lumma, Decision 2.0 / D3, TypeLLM, Clef…",
+    families:
+      "Decider, D1, Solar Decide, Laya, Lumma, Decision 2.0 / D3, TypeLLM, Clef, Gemini Decision, Mammoth, Joey…",
   },
   {
     key: "classify",
