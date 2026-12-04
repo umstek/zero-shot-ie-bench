@@ -29,6 +29,22 @@
         "null"
       ]
     },
+    "probs": {
+      "anyOf": [
+        {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
     "latency_ms": {
       "type": [
         "number",

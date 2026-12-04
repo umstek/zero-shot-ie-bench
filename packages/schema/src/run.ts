@@ -55,6 +55,9 @@ export const RunItem = z.looseObject({
   correct: z.boolean().nullable(),
   score: z.number().nullable(),
   prob: z.number().nullable(),
+  // full option → probability vector for a choice answer, when the adapter
+  // reported one (prob alone feeds ECE; Brier needs the vector). Absent = none.
+  probs: z.record(z.string(), z.number()).nullable().optional(),
   latency_ms: z.number().nullable(),
   compute_ms: z.number().nullable(), // measured inside the runner, not over HTTP
   cost_usd: z.number(),
