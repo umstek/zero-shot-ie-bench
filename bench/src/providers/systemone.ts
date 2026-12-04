@@ -3,10 +3,19 @@
 // engines/jev_client.py is the contract: POST {model, state, questions}
 // with Bearer auth; answer rows come back keyed by question name as
 //   {choice: {pick, probabilities}} | {noul: number} | {score: number}
+// OpenRouter's /systemone route answers a choice with the picked label as a
+// sibling string and the distribution keyed by label:
+//   {choice: "label", probabilities: {label: p, …}, confidence: p}
+// Its `confidence` is a quantity of the route's own, not the picked label's
+// probability, and is not recorded.
 // Cloudflare's /ai/run wraps the payload in the REST v4 envelope
 // ({success, result: {model, answers, usage}}), so the unwrap tolerates
 // both flat and wrapped responses (jev_client.ask unwraps `result` when
 // `answers` is not top-level).
+// The calibration check rides the lake's pure subpath on purpose: this module
+// is loaded by the browser tryer (apps/cloud), and the package's main entry
+// brings the filesystem loader with it.
+import { optionDistribution } from "@zsib/lake/calibration";
 import type { TrackRequestOut, TrackResponseOut } from "@zsib/schema";
 import { type AdapterContext, AdapterError } from "./types.ts";
 import { bodyModel, inputText, mergeUsage, postJson, safeJson } from "./wire.ts";
@@ -15,7 +24,10 @@ type TrackItem = TrackRequestOut["items"][number];
 
 type ResultRow = TrackResponseOut["results"][number];
 
-type MappedAnswer = Pick<ResultRow, "prediction" | "prob" | "error">;
+type MappedAnswer = Pick<ResultRow, "prediction" | "prob" | "error"> & {
+  /** option → probability, set only when the wire labels the distribution */
+  probs?: Record<string, number>;
+};
 
 /** The bench's track-typed question → the System One question row.
  *  jev_client.choice() is the contract: {type: "choice", instructions,
@@ -27,12 +39,10 @@ export function systemoneQuestion(item: TrackItem): unknown {
     | { type?: string; options?: string[]; instructions?: string }
     | undefined;
   if (q?.type === "choice" && q.options) {
-    const criteria: Record<string, string | null> = {};
-    for (const option of q.options) criteria[option] = null;
     return {
       type: "choice",
       instructions: q.instructions ?? "Choose the best option.",
-      criteria,
+      criteria: Object.fromEntries(q.options.map((option) => [option, null])),
     };
   }
   return item.question;
@@ -40,28 +50,65 @@ export function systemoneQuestion(item: TrackItem): unknown {
 
 type AnswerRow = {
   choice?: string | { pick?: string; probabilities?: number[] };
-  probabilities?: number[];
+  /** option probabilities: the TypeSafe wire's option-aligned list, or — on
+   *  OpenRouter's decisions route — keyed by option label */
+  probabilities?: number[] | Record<string, number>;
   noul?: unknown;
   score?: unknown;
 };
 
-function mapAnswerRow(answer: unknown): MappedAnswer {
+/** the options a choice question asked for (null for any other question) */
+function choiceOptions(item: TrackItem): string[] | null {
+  const q = item.question as { type?: string; options?: string[] } | undefined;
+  return q?.type === "choice" && q.options && q.options.length > 0 ? q.options : null;
+}
+
+function finite(n: unknown): number | null {
+  return typeof n === "number" && Number.isFinite(n) ? n : null;
+}
+
+/** RunItem.prob is the picked option's own probability and RunItem.probs the
+ *  labelled distribution. A map on the wire is kept only when it is a
+ *  complete distribution over the requested options (optionDistribution) —
+ *  a partial or unnormalized one yields neither — and prob is read from the
+ *  picked label's entry in it, never from a maximum or a separate confidence.
+ *  An unlabelled list (the TypeSafe wire) only tells the maximum. */
+function choiceProbabilities(
+  pick: string | null,
+  row: Pick<AnswerRow, "probabilities">,
+  options: readonly string[] | null,
+): { prob: number | null; probs?: Record<string, number> } {
+  if (pick === null || (options && !options.includes(pick))) return { prob: null };
+  const raw = row.probabilities;
+  if (typeof raw === "object" && raw !== null && !Array.isArray(raw)) {
+    const labelled = optionDistribution(raw, options);
+    const own = labelled && Object.hasOwn(labelled, pick) ? (labelled[pick] ?? null) : null;
+    return { prob: own, ...(labelled ? { probs: labelled } : {}) };
+  }
+  const list = raw;
+  if (Array.isArray(list) && list.length > 0) return { prob: finite(Math.max(...list)) };
+  return { prob: null };
+}
+
+function mapAnswerRow(answer: unknown, options: readonly string[] | null): MappedAnswer {
   const row = answer as AnswerRow | undefined;
   if (typeof row?.choice === "string") {
     // the v0 readers (jev_client/bench) read answers[name].choice directly
     // as the picked option string
-    return {
-      prediction: row.choice,
-      prob: pickProb(row.probabilities),
-      error: null,
-    };
+    const { prob, probs } = choiceProbabilities(row.choice, row, options);
+    return { prediction: row.choice, prob, ...(probs ? { probs } : {}), error: null };
   }
   if (row && typeof row.choice === "object" && row.choice !== null) {
     const pick = typeof row.choice.pick === "string" ? row.choice.pick : null;
-    const probs = row.choice.probabilities ?? row.probabilities;
+    const { prob, probs } = choiceProbabilities(
+      pick,
+      { probabilities: row.choice.probabilities ?? row.probabilities },
+      options,
+    );
     return {
       prediction: pick,
-      prob: pickProb(probs),
+      prob,
+      ...(probs ? { probs } : {}),
       error: pick === null ? "choice answer without pick" : null,
     };
   }
@@ -78,10 +125,6 @@ function mapAnswerRow(answer: unknown): MappedAnswer {
     prob: null,
     error: answer === undefined ? "no answer for item" : "unrecognized answer row",
   };
-}
-
-function pickProb(probs: number[] | undefined): number | null {
-  return Array.isArray(probs) && probs.length > 0 ? Math.max(...probs) : null;
 }
 
 /** Cloudflare's REST v4 failure envelope can ride HTTP 200
@@ -156,7 +199,7 @@ export async function sendSystemone(
     compute_ms: 0, // hosted: measured client-side by the bench, not here
     usage: usageRows.length === 1 ? (usageRows[0] ?? null) : mergeUsage(usageRows),
     results: req.items.map((item) => {
-      const mapped = mapAnswerRow(answers.get(item.item_id));
+      const mapped = mapAnswerRow(answers.get(item.item_id), choiceOptions(item));
       return { item_id: item.item_id, ...mapped };
     }),
   };

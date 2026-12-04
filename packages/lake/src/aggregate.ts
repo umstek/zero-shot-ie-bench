@@ -1,6 +1,12 @@
 // Pure aggregation over run items — no filesystem here so tests can drive it.
 // Docs: docs/plan/02-architecture.md (metrics per track), 04 (run shapes).
 import type { RunItemOut as RunItem, RunMetaOut as RunMeta } from "@zsib/schema";
+import {
+  brierScore,
+  type CalibrationSample,
+  expectedCalibrationError,
+  optionDistribution,
+} from "./calibration.ts";
 
 export type LangMetrics = {
   lang: string;
@@ -26,6 +32,12 @@ export type RunAggregate = {
   errors: number;
   p50_ms: number | null;
   p95_ms: number | null;
+  // calibration, over the items that stored probabilities: mean per-item
+  // Brier (needs the full option distribution) and 10-bin ECE (needs the
+  // picked label's probability). null when no item qualifies — every run
+  // from before probabilities were captured, not 0.
+  brier: number | null;
+  ece: number | null;
   per_language: LangMetrics[];
   // legacy-v0 bookkeeping: row order in the v0 README table (arrival order),
   // the sort tiebreak where v0 used the repo's arrival history
@@ -109,6 +121,37 @@ export function aggregateRun(meta: RunMeta, items: RunItem[]): RunAggregate {
     }
   }
 
+  // calibration over the items that stored probabilities — a run from
+  // before they were captured has none, and reads null rather than 0
+  const brierScores: number[] = [];
+  const calibration: CalibrationSample[] = [];
+  for (const i of items) {
+    if (typeof i.correct !== "boolean") continue;
+    const options = i.choice_options;
+    if (i.probs != null) {
+      // a stored distribution counts only when it is a complete one, and its
+      // picked-label entry is the confidence — never the bare `prob` beside it
+      const dist = optionDistribution(i.probs, options);
+      if (!dist) continue;
+      if (typeof i.gold === "string" && Object.hasOwn(dist, i.gold)) {
+        brierScores.push(brierScore(dist, i.gold, Object.keys(dist)));
+      }
+      const own =
+        typeof i.prediction === "string" && Object.hasOwn(dist, i.prediction)
+          ? dist[i.prediction]
+          : undefined;
+      if (own !== undefined) calibration.push({ prob: own, correct: i.correct });
+    } else if (
+      typeof i.prob === "number" &&
+      i.prob >= 0 &&
+      i.prob <= 1 &&
+      (!options?.length || (typeof i.prediction === "string" && options.includes(i.prediction)))
+    ) {
+      // a picked-label probability with no distribution (the local runners)
+      calibration.push({ prob: i.prob, correct: i.correct });
+    }
+  }
+
   return {
     run_id: meta.run_id,
     deployment: meta.deployment,
@@ -130,6 +173,11 @@ export function aggregateRun(meta: RunMeta, items: RunItem[]): RunAggregate {
     errors: items.filter((i) => typeof i.error === "string").length,
     p50_ms: percentile(latencies, 50) ?? meta.totals.p50_ms ?? null,
     p95_ms: percentile(latencies, 95) ?? meta.totals.p95_ms ?? null,
+    brier:
+      brierScores.length > 0
+        ? brierScores.reduce((sum, b) => sum + b, 0) / brierScores.length
+        : null,
+    ece: expectedCalibrationError(calibration),
     v0_rank:
       typeof (meta as { v0_rank?: unknown }).v0_rank === "number"
         ? ((meta as { v0_rank?: number }).v0_rank ?? null)

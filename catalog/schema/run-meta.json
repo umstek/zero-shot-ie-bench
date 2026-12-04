@@ -44,6 +44,12 @@
             },
             "provider": {
               "type": "string"
+            },
+            "endpoint": {
+              "type": "string"
+            },
+            "adapter": {
+              "type": "string"
             }
           },
           "required": [

@@ -2,9 +2,12 @@
 // its suites namespace. The run loop (bench CLI) is generic over this shape:
 // for each suite item it calls track.scorer({prediction, prob, probs}, item)
 // and writes the ScoredItem fields onto the run item (docs/plan/04).
+
+import type { CalibrationSample, ReliabilityBin } from "@zsib/lake/calibration";
+import { expectedCalibrationError, reliabilityBins } from "@zsib/lake/calibration";
 import type { SuiteItemOut } from "@zsib/schema";
-import type { CalibrationSample, DecisionScored, ReliabilityBin } from "./decision/scorer.ts";
-import { expectedCalibrationError, reliabilityBins, scoreDecision } from "./decision/scorer.ts";
+import type { DecisionScored } from "./decision/scorer.ts";
+import { scoreDecision } from "./decision/scorer.ts";
 import type { NerAggregate, NerItemScore, Prf } from "./ner/scorer.ts";
 import { aggregateNer, prf, scoreNer } from "./ner/scorer.ts";
 import type { LoadedSuite, SuiteFile, SuitesNamespace } from "./suite.ts";

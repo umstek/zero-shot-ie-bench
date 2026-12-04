@@ -1,0 +1,41 @@
+id: liquid/d1.2-ultra
+family: d1
+org: Liquid AI
+license: proprietary
+open_weights: false
+params_b: null
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  - image
+  languages: null
+status: active
+links:
+  card: https://openrouter.ai/liquid/d1.2-ultra
+  paper: null
+versions:
+- id: d1.2-ultra@2026-12
+  hf_revision: null
+  api_slug: liquid/d1.2-ultra
+  released: '2026-11-16'
+deployments:
+- id: d1.2-ultra.openrouter
+  kind: hosted
+  version: d1.2-ultra@2026-12
+  provider: openrouter
+  endpoint: liquid/d1.2-ultra
+  adapter: openrouter.systemone
+  notes: 'Liquid''s 2026-11-16 successor to D1-ultra on the same System One contract, now with 64k ctx
+    (double D1-ultra''s 32k); $0.042/M input, output free. One Liquid endpoint, whose listing data policy
+    is retainsPrompts false (is_zdr true), so no † - the older d1 rows'' † stays their own record. Benched
+    2026-12-03 straight on the full pools.'
+  display: D1.2-ultra (OpenRouter)
+  zdr_safe: true
+notes: 'A separate entry rather than a version of d1-ultra: the claims are per model, and d1.2-ultra
+  lists image input (Liquid calls it omnimodal) where the D1-ultra row is text-only. Hosted only: no HF
+  weights exist under this name, so open_weights false and the size is undisclosed (params_b null).
+  claims.modalities is the listing''s own input set - the suites are text-only. claims.languages is null -
+  the listing states none.'

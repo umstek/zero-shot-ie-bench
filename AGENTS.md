@@ -19,6 +19,10 @@ layout rules. This file is the checklist of *what to touch* for common tasks.
    hash; add a new suite version instead of rewriting a live one.
 5. **Runners never import each other.** TS imports only `packages/*`;
    `apps/*` may import `@zsib/bench/providers` and nothing else from `bench`.
+   The tryer loads the providers in a browser, so nothing reachable from them
+   may import a Node builtin — the lake's main entry does; take pure math from
+   a browser-safe subpath such as `@zsib/lake/calibration`
+   (`bench/test/browser-graph.test.ts` enforces it).
 6. Run JS/TS tests with `NODE_ENV=test` (the dev shell may export
    `NODE_ENV=production`).
 
@@ -94,6 +98,7 @@ NODE_ENV=test bun run check      # typecheck + tests + biome
 bun run validate                 # catalog shape
 bun run render && git diff --exit-code README.md   # generated tables current
 bun run build:site               # board + tryer + prerender
+bun scripts/smoke-tryer.ts       # built tryer starts without Node globals
 ```
 
 CI also runs schema-diff, the phase acceptance scripts, the append-only check,

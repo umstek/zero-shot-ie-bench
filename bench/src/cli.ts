@@ -1,6 +1,7 @@
 // bench CLI — run | canary | doctor (docs/plan/05 phase 4).
 // `bun src/cli.ts <command>` (or `bun run dev`).
 import { loadCatalog } from "@zsib/lake";
+import type { RunItemOut, TrackResponseOut } from "@zsib/schema";
 import {
   fetchInfo,
   matchMachine,
@@ -106,6 +107,16 @@ function totalsOf(
   };
 }
 
+/** the option → probability vector an adapter attached to a result row
+ *  (TrackResponse rows are loose; the systemone adapters add `probs` when the
+ *  wire labels the distribution) */
+function probsOf(
+  result: TrackResponseOut["results"][number] | undefined,
+): NonNullable<RunItemOut["probs"]> | null {
+  const p = (result as { probs?: unknown } | undefined)?.probs;
+  return typeof p === "object" && p !== null ? (p as Record<string, number>) : null;
+}
+
 async function runDeployment(
   deploymentId: string,
   suiteId: string,
@@ -165,7 +176,14 @@ async function runDeployment(
         }
       }
     };
-    const writer = new RunWriter(identity, { kind: "hosted", provider: provider.id });
+    const writer = new RunWriter(identity, {
+      kind: "hosted",
+      provider: provider.id,
+      // the resolved call, recorded on the run: bench.git_sha is HEAD, which
+      // need not hold the catalog entry yet
+      endpoint: deployment.endpoint,
+      adapter: deployment.adapter,
+    });
     for (const item of suite.items) {
       try {
         const t0 = performance.now();
@@ -185,6 +203,9 @@ async function runDeployment(
           correct: scored.correct,
           score: scored.score,
           prob: result?.prob ?? null,
+          probs: probsOf(result),
+          choice_options:
+            item.question.type === "choice" ? (item.question.options ?? undefined) : undefined,
           latency_ms: Math.round(latencyMs),
           compute_ms: response.compute_ms || null,
           cost_usd: usage.cost_usd,
@@ -297,6 +318,9 @@ async function runDeployment(
         correct: scored.correct,
         score: scored.score,
         prob: result?.prob ?? null,
+        probs: probsOf(result),
+        choice_options:
+          item.question.type === "choice" ? (item.question.options ?? undefined) : undefined,
         latency_ms: Math.round(latencyMs),
         compute_ms: response.compute_ms || null,
         cost_usd: 0,

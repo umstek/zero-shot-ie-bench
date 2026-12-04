@@ -48,8 +48,16 @@ const isExempt = (rowName: string) => {
   return false;
 };
 
-// compare by matching headings; report every missing/extra/differing table
-const byHeading = (ts: MdTable[]) => new Map(ts.map((t) => [t.heading, t]));
+// compare by matching headings; report every missing/extra/differing table.
+// A heading is keyed without its trailing parenthetical: the count in
+// "Mixed-pool spectrum benchmark (all 78 systems)" went stale as systems were
+// added, so the README no longer carries it — the table is still the v0 one.
+const headingKey = (heading: string) =>
+  heading
+    .replace(/\s*\([^()]*\)\s*$/, "")
+    .trim()
+    .toLowerCase();
+const byHeading = (ts: MdTable[]) => new Map(ts.map((t) => [headingKey(t.heading), t]));
 const target = byHeading(targetTables);
 const generated = byHeading(generatedTables);
 
@@ -118,9 +126,10 @@ if (benchmarkHeadings.length === 0) {
 }
 
 for (const heading of benchmarkHeadings) {
-  const t = target.get(heading);
+  const key = headingKey(heading);
+  const t = target.get(key);
   if (!t) continue;
-  compare(t, generated.get(heading), "v0");
+  compare(t, generated.get(key), "v0");
 }
 
 console.log(`phase-2 acceptance: ${benchmarkHeadings.length} target tables, ${failures} failures`);

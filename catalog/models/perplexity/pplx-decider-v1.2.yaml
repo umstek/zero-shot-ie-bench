@@ -1,8 +1,8 @@
 id: perplexity/pplx-decider-v1.2
 family: pplx-decider
 org: Perplexity
-license: proprietary
-open_weights: false
+license: Apache-2.0
+open_weights: true
 params_b: 27
 claims:
   tracks:
@@ -32,6 +32,6 @@ deployments:
     expose no per-endpoint retention policy, so the family's no-† carries.
   display: Decider V1.2 27B (OpenRouter)
   zdr_safe: true
-notes: Same family caveats (image listed, not live; languages = measured baseline).
+notes: Same family caveats (image listed, not live; languages = measured baseline). Weights ungated on HF perplexity-ai/pplx-decider-v1.2 (Apache-2.0).
 v0:
   benched: true

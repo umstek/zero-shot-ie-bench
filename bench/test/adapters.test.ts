@@ -5,7 +5,7 @@ import { describe, expect, test } from "bun:test";
 import type { TrackRequestOut } from "@zsib/schema";
 import { chat as fastinoChat, systemone as fastinoSystemone } from "../src/providers/fastino.ts";
 import { AdapterError, getAdapter } from "../src/providers/index.ts";
-import { rerank } from "../src/providers/openrouter.ts";
+import { systemone as openrouterSystemone, rerank } from "../src/providers/openrouter.ts";
 import { generate as typellmGenerate } from "../src/providers/typellm.ts";
 import { systemone as typesafeSystemone } from "../src/providers/typesafe.ts";
 import { clef as workersaiClef } from "../src/providers/workersai.ts";
@@ -455,6 +455,99 @@ describe("typellm.generate", () => {
       5000,
       /typellm HTTP 429/,
     );
+  });
+});
+
+describe("openrouter.systemone", () => {
+  // an answer row from /api/v1/systemone as returned on 2026-12-04
+  // (perplexity/pplx-decider-flash-v1.3:free): the picked label is a sibling
+  // string and the distribution is keyed by label
+  const ROUTE_ANSWER = {
+    type: "choice",
+    choice: "positive",
+    probabilities: {
+      positive: 0.9963254045044043,
+      negative: 0.0014431327107717522,
+      neutral: 0.0022314627848240916,
+    },
+    confidence: 0.9944881067566065,
+  };
+  const ctx = {
+    baseUrl: "https://openrouter.ai/api/v1",
+    auth: { OPENROUTER_API_KEY: "or-key" },
+    endpoint: "baseten/joey-1",
+  };
+
+  test("keeps the picked label's probability and the labelled distribution", async () => {
+    const { fetchImpl, calls } = mockFetch(() =>
+      Response.json({
+        model: "baseten/joey-1",
+        answers: { "mp-001": ROUTE_ANSWER },
+        usage: { input_tokens: 82, output_tokens: 1 },
+      }),
+    );
+    const res = await openrouterSystemone.send(
+      req("base-labs/joey-1", [choiceItem("mp-001", "The hotel was lovely.")]),
+      { ...ctx, fetchImpl },
+    );
+    expect(calls[0]?.url).toBe("https://openrouter.ai/api/v1/systemone");
+    expect(calls[0]?.headers.authorization).toBe("Bearer or-key");
+    expect(calls[0]?.body.model).toBe("baseten/joey-1");
+    expect(res.results[0]).toEqual({
+      item_id: "mp-001",
+      prediction: "positive",
+      prob: 0.9963254045044043,
+      probs: ROUTE_ANSWER.probabilities,
+      error: null,
+    });
+  });
+
+  // ROUTE_ANSWER.confidence (0.9944) differs from the picked label's own
+  // probability (0.9963): prob above is the latter
+  test("the route's confidence never stands in for the picked label's probability", async () => {
+    const { fetchImpl } = mockFetch(() =>
+      Response.json({ answers: { "mp-001": { choice: "neutral", confidence: 0.4 } } }),
+    );
+    const res = await openrouterSystemone.send(
+      req("base-labs/joey-1", [choiceItem("mp-001", "It was fine.")]),
+      { ...ctx, fetchImpl },
+    );
+    expect(res.results[0]).toMatchObject({ prediction: "neutral", prob: null, error: null });
+    expect(res.results[0]).not.toHaveProperty("probs");
+  });
+
+  test("a map that is not a complete distribution yields neither prob nor probs", async () => {
+    const answers = [
+      // drops a requested option
+      { choice: "negative", probabilities: { negative: 0.7, neutral: 0.3 } },
+      // mass above 1
+      { choice: "negative", probabilities: { positive: 0.1, negative: 0.8, neutral: 0.2 } },
+      // outside [0, 1]
+      { choice: "negative", probabilities: { positive: 1.1, negative: -0.1, neutral: 0 } },
+    ];
+    for (const answer of answers) {
+      const { fetchImpl } = mockFetch(() => Response.json({ answers: { "mp-001": answer } }));
+      const res = await openrouterSystemone.send(
+        req("base-labs/joey-1", [choiceItem("mp-001", "It was fine.")]),
+        { ...ctx, fetchImpl },
+      );
+      expect(res.results[0]).toMatchObject({ prediction: "negative", prob: null, error: null });
+      expect(res.results[0]).not.toHaveProperty("probs");
+    }
+  });
+
+  test("an unexpected pick cannot supply a probability", async () => {
+    const { fetchImpl } = mockFetch(() =>
+      Response.json({
+        answers: { "mp-001": { choice: "other", probabilities: { yes: 0.9, no: 0.1, other: 1 } } },
+      }),
+    );
+    const res = await openrouterSystemone.send(
+      req("base-labs/joey-1", [choiceItem("mp-001", "It was fine.", ["yes", "no"])]),
+      { ...ctx, fetchImpl },
+    );
+    expect(res.results[0]).toMatchObject({ prediction: "other", prob: null });
+    expect(res.results[0]).not.toHaveProperty("probs");
   });
 });
 

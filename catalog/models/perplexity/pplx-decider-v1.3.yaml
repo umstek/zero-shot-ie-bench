@@ -1,0 +1,41 @@
+id: perplexity/pplx-decider-v1.3
+family: pplx-decider
+org: Perplexity
+license: apache-2.0
+open_weights: true
+params_b: 27
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  - image
+  languages: null
+status: active
+links:
+  card: https://openrouter.ai/perplexity/pplx-decider-v1.3
+  paper: null
+versions:
+- id: pplx-decider-v1.3@2026-12
+  hf_revision: null
+  api_slug: perplexity/pplx-decider-v1.3
+  released: '2026-11-09'
+deployments:
+- id: pplx-decider-v1.3.openrouter-free
+  kind: hosted
+  version: pplx-decider-v1.3@2026-12
+  provider: openrouter
+  endpoint: perplexity/pplx-decider-v1.3:free
+  adapter: openrouter.systemone
+  notes: 'Decider V1.2''s successor (27B on Qwen3.8-27B; it also adds a locate extraction mode on a separate
+    route, not benched here) on the same System One contract. Free on OpenRouter - the plain slug redirects
+    to the :free variant; the runs saw no rate-limit pauses.
+    262k ctx per the listing; $0. The free endpoint''s listing data policy is retainsPrompts false
+    (is_zdr true), so no †. Weights ungated on HF perplexity-ai/pplx-decider-v1.3 (Apache-2.0; safetensors
+    confirm 26.1B). Benched 2026-12-03 straight on the full pools.'
+  display: Decider V1.3 27B (OpenRouter)
+  zdr_safe: true
+notes: 'Unlike the V1.0-V1.2 rows the V1.3 card documents image input, so claims.modalities includes it
+  (the suites are text-only). claims.languages is null - the card states none. released is the HF repo
+  creation date; OpenRouter listed it 2026-11-12.'

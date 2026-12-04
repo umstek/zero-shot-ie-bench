@@ -106,14 +106,21 @@ for (const [track, trackRuns] of byTrack) {
 // deployments: catalog flattened + latest run per deployment + machine feasibility
 const latestByDeployment = new Map<
   string,
-  (typeof runs)[number]["meta"] & { accuracy: number | null }
+  (typeof runs)[number]["meta"] & {
+    accuracy: number | null;
+    brier: number | null;
+    ece: number | null;
+  }
 >();
 for (const { meta, items } of runs) {
   const prev = latestByDeployment.get(meta.deployment);
   if (!prev || prev.started_at < meta.started_at) {
+    const agg = aggregateRun(meta, items);
     latestByDeployment.set(meta.deployment, {
       ...meta,
-      accuracy: aggregateRun(meta, items).accuracy,
+      accuracy: agg.accuracy,
+      brier: agg.brier,
+      ece: agg.ece,
     });
   }
 }
@@ -166,6 +173,9 @@ const deployments = catalog.models.flatMap((model) =>
             suite: latest.suite,
             started_at: latest.started_at,
             accuracy: latest.accuracy,
+            // null when that run stored no probabilities
+            brier: latest.brier,
+            ece: latest.ece,
             cost_usd: latest.totals.cost_usd,
           }
         : undefined,

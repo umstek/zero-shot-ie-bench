@@ -1,0 +1,32 @@
+{
+ "run_id": "mixed-pool-mx7uwdaj-1c1buapaqxplm",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "drex-max.openrouter",
+ "model_version": "drex-max@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter"
+ },
+ "suite": "decision/mixed-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:900aba60ecb6c914ca0a04f86a4ac7e8f5c9e828799196ee02ad3b38c32cc711",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "e105ac943173ebddd0e0b78cd78728497ea2dd54"
+ },
+ "started_at": "2026-12-03T17:57:07.173Z",
+ "finished_at": "2026-12-03T17:57:07.173Z",
+ "totals": {
+  "items": 48,
+  "correct": 45,
+  "cost_usd": 0.00028325999999999997,
+  "p50_ms": 624,
+  "p95_ms": 1368,
+  "errors": 0
+ },
+ "source": "bench"
+}

@@ -1,0 +1,39 @@
+id: microsoft/microsoft-decision-1.1
+family: microsoft-decision-1
+org: Microsoft
+license: proprietary
+open_weights: false
+params_b: null
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  - image
+  languages: null
+status: active
+links:
+  card: https://openrouter.ai/microsoft/microsoft-decision-1.1
+  paper: null
+versions:
+- id: microsoft-decision-1.1@2026-12
+  hf_revision: null
+  api_slug: microsoft/microsoft-decision-1.1
+  released: '2026-11-17'
+deployments:
+- id: microsoft-decision-1.1.openrouter
+  kind: hosted
+  version: microsoft-decision-1.1@2026-12
+  provider: openrouter
+  endpoint: microsoft/microsoft-decision-1.1
+  adapter: openrouter.systemone
+  notes: 'The successor to Microsoft-Decision-1 on the same System One contract. Azure is again the only
+    endpoint, and its listing data policy is retainsPrompts false (is_zdr true), so no †. 33K ctx; $0.042/M
+    input, output free. Benched 2026-12-03 straight on the full pools.'
+  display: Microsoft Decision-1.1 (OpenRouter)
+  zdr_safe: true
+notes: 'A separate entry rather than a version of microsoft-decision-1: the claims are per model, and
+  1.1 declares image input where 1.0 is text-only. Hosted only: no HF repo exists and the 1.1 listing
+  states no size, so open_weights false and params_b null. claims.modalities is the listing''s own input
+  set - the suites are text-only. claims.languages is null - the listing states none.'

@@ -8,6 +8,58 @@ One entry per release or arrival round. The run history itself lives in
 
 - Removed the `decision/gate-12` trial gate suite; new models are now benched straight on the full pools (the 12 questions remain in `decision/mixed-pool`).
 - `decision/canary` is now version 2 — a notes-only edit that drops the gate reference; its items are unchanged, and both canary suite hashes are pinned in the tests.
+- **2026-12-03 — new-system arrival round**: +9 hosted deployments on the
+  existing `openrouter.systemone` adapter, benched the same day straight on
+  the full pools — Gemini Decision 1 (first Google family in the catalog),
+  Microsoft Decision-1.1, Liquid D1.2-ultra and D1.3-ultra, Base Labs'
+  Mammoth 1 27B and Joey 1 2B, Drex Max, Perplexity's Decider V1.3 and
+  Decider Flash V1.3. The two Deciders ride `:free` slugs (their plain slugs
+  redirect there) and saw no rate-limit pauses. Rebenched on 2026-12-04 after
+  the adapter fix below, so each model's latest run carries probabilities.
+  Scores, latency and cost are in the generated README tables and on each
+  model's board page, not repeated here.
+- Open weights settled four licenses and sizes: Mammoth 1 / Joey 1 are
+  MIT + Apache-2.0 on HF, Decider V1.3 / Flash V1.3 are Apache-2.0 (both
+  ungated), and Drex Max's are Open RAIL-M (`nace-ai/drex-max-v1`).
+  Gemini Decision 1 is the round's only †: its listing's data policy
+  retains prompts for 55 days. Every other new endpoint lists
+  `retainsPrompts: false`.
+- **The System One adapter keeps probabilities.** OpenRouter answers a
+  choice with `{choice: "label", probabilities: {label: p, …}, confidence:
+  p}`; the adapter only read an option-aligned list, so every hosted run to
+  date — v0's included — stored `prob: null` and could feed neither ECE nor
+  Brier. A choice answer now records the picked label's own probability in
+  `prob` and the label-keyed distribution in a new `probs` field on the run
+  item; a label map is kept only when its labels are exactly the requested
+  options, its values lie in [0, 1] and its mass is within 0.01 of 1, the
+  picked label's probability is recorded only when the pick is one of those
+  options, and OpenRouter's separate `confidence` is never used as the
+  picked label's probability. Every choice item also stores the labels it
+  was asked for, in `choice_options`, so a later suite version cannot change
+  how a stored distribution is scored. Hosted runs outside this round keep
+  `prob: null` until rebenched.
+- **Calibration is published.** The lake now computes Brier and ECE per run
+  from the stored probabilities — `brier` and `ece` on every run in
+  `build/*.runs.json`, `null` when a run has none — published in a generated
+  calibration table in the README and on the board's model pages.
+- **Hosted runs record their resolved `endpoint` and `adapter`** in
+  `where`: `bench.git_sha` is HEAD at run time, which need not hold the
+  catalog entry yet.
+- **Elephant-1's free endpoint was withdrawn.** OpenRouter's
+  `baseten/elephant-1:free` answers 404 (observed 2026-12-04) and names the
+  paid `baseten/elephant-1` as its replacement. The catalog gains that paid
+  deployment, benched on both pools; the free one keeps its earlier runs as
+  history and cannot be rebenched.
+- **Three licenses corrected from Hugging Face.** Decider V1.2 and Decider
+  Flash V1.2 have ungated Apache-2.0 weights (`perplexity-ai/pplx-decider-v1.2`
+  and `…-flash-v1.2`), so both are open-weights models, not proprietary;
+  span-02's license is Apache-2.0, not proprietary — its notes already said
+  the weights were open.
+- **Runs record when they started.** `started_at` is now the moment a run
+  begins — the bench creates its writer just before the first item — and
+  `finished_at` the moment it is written, so the interval is the run's
+  duration. Runs this bench wrote before the change carry the write time in
+  both fields; those records stay as written.
 
 ## v1.0.2 (2026-11-26)
 

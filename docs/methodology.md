@@ -18,6 +18,19 @@ are never averaged across tracks.
 | typed-extract / schema-extract | field-value accuracy | p_null honesty, offset grounding |
 | rerank | nDCG@k, MRR | — |
 
+The decision track's calibration metrics are computed per run by the
+lake (`packages/lake/src/calibration.ts`) from the `prob` / `probs`
+stored on each item: Brier is the mean per-item multiclass Brier and
+needs the model's full option distribution; ECE is the 10-bin expected
+calibration error on the picked label's own probability. A stored
+distribution counts only when its labels match the requested options, its
+values lie in [0, 1], and its mass is within 0.01 of 1. New choice records
+store the requested labels in `choice_options`. Earlier records with a
+distribution use its stored labels. Calibration stays tied to the run when
+suites change. Runs without stored probabilities carry `null` and are left
+out of the README's calibration table. The board's model pages also show
+both metrics.
+
 Cost per item, latency and failure rate apply to every track. Local
 latency is the runner's server-measured `compute_ms`; hosted latency is
 client-side around the adapter call, with the provider's own usage block

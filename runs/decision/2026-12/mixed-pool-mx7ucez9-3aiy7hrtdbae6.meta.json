@@ -1,0 +1,32 @@
+{
+ "run_id": "mixed-pool-mx7ucez9-3aiy7hrtdbae6",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "gemini-decision-1.openrouter",
+ "model_version": "gemini-decision-1@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter"
+ },
+ "suite": "decision/mixed-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:900aba60ecb6c914ca0a04f86a4ac7e8f5c9e828799196ee02ad3b38c32cc711",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "2aeb31f991329ddad48c3b4373bf9ee2faf1d2dd"
+ },
+ "started_at": "2026-12-03T17:41:25.116Z",
+ "finished_at": "2026-12-03T17:41:25.116Z",
+ "totals": {
+  "items": 48,
+  "correct": 47,
+  "cost_usd": 0.0004874999999999996,
+  "p50_ms": 531,
+  "p95_ms": 731,
+  "errors": 0
+ },
+ "source": "bench"
+}

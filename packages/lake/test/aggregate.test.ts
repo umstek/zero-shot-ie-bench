@@ -84,4 +84,89 @@ describe("aggregateRun", () => {
     expect(agg.p50_ms).toBe(210);
     expect(agg.cost_usd).toBeCloseTo(0.004);
   });
+
+  describe("calibration", () => {
+    test("mean per-item Brier and 10-bin ECE over items with a distribution", () => {
+      const agg = aggregateRun(meta, [
+        // (0.8−1)² + 0.1² + 0.1² = 0.06
+        item({
+          prediction: "a",
+          gold: "a",
+          correct: true,
+          prob: 0.8,
+          probs: { a: 0.8, b: 0.1, c: 0.1 },
+          choice_options: ["a", "b", "c"],
+        }),
+        // (0.4−1)² + 0.6² + 0² = 0.72
+        item({
+          prediction: "b",
+          gold: "a",
+          correct: false,
+          prob: 0.6,
+          probs: { a: 0.4, b: 0.6, c: 0 },
+          choice_options: ["a", "b", "c"],
+        }),
+        item({ prediction: "a", gold: "a", correct: true }),
+      ]);
+      expect(agg.brier).toBeCloseTo((0.06 + 0.72) / 2, 12);
+      // one sample per bin: ½·|1 − 0.8| + ½·|0 − 0.6|
+      expect(agg.ece).toBeCloseTo(0.4, 12);
+    });
+
+    test("null, not 0, when no item stored probabilities", () => {
+      const agg = aggregateRun(meta, [
+        item({ prediction: "a", gold: "a", correct: true }),
+        item({ prediction: "b", gold: "a", correct: false }),
+      ]);
+      expect(agg.brier).toBeNull();
+      expect(agg.ece).toBeNull();
+    });
+
+    test("an incomplete stored distribution is skipped, not scored", () => {
+      // the map drops option c
+      const agg = aggregateRun(meta, [
+        item({
+          prediction: "a",
+          gold: "a",
+          correct: true,
+          prob: 1,
+          probs: { a: 1, b: 0 },
+          choice_options: ["a", "b", "c"],
+        }),
+      ]);
+      expect(agg.brier).toBeNull();
+      expect(agg.ece).toBeNull();
+    });
+
+    test("a picked-label probability without a distribution still feeds ECE", () => {
+      const agg = aggregateRun(meta, [
+        item({ prediction: "a", gold: "a", correct: true, prob: 0.9 }),
+        item({ prediction: "a", gold: "a", correct: true, prob: 0.9 }),
+        item({ prediction: "b", gold: "a", correct: false, prob: 0.9 }),
+      ]);
+      expect(agg.brier).toBeNull();
+      expect(agg.ece).toBeCloseTo(Math.abs(2 / 3 - 0.9), 12);
+    });
+
+    test("older records use the stored distribution labels independently of the live suite", () => {
+      const agg = aggregateRun(meta, [
+        item({ prediction: "a", gold: "a", correct: true, probs: { a: 0.75, b: 0.25 } }),
+      ]);
+      expect(agg.brier).toBeCloseTo(0.0625 + 0.0625, 12);
+      expect(agg.ece).toBeCloseTo(0.25, 12);
+    });
+
+    test("an unexpected picked label is excluded from ECE", () => {
+      const agg = aggregateRun(meta, [
+        item({
+          prediction: "other",
+          gold: "a",
+          correct: false,
+          prob: 1,
+          choice_options: ["a", "b"],
+        }),
+      ]);
+      expect(agg.ece).toBeNull();
+    });
+  });
 });

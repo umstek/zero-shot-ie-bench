@@ -202,12 +202,23 @@ describe("decision scorer (exact-choice)", () => {
       probs: { positive: 0.6, negative: 0.3, neutral: 0.1 },
     });
     expect(three.brier).toBeCloseTo(1.26, 12);
-    // missing option probability counts as 0 → the [0,2] maximum
-    const worst = scoreDecision("a", "c", { options: ["a", "b", "c"], probs: { a: 1 } });
+    // every option spelled out, two of them at probability 0 → the [0,2] maximum
+    const worst = scoreDecision("a", "c", {
+      options: ["a", "b", "c"],
+      probs: { a: 1, b: 0, c: 0 },
+    });
     expect(worst.brier).toBeCloseTo(2, 12);
     // without an option list, the sorted prob keys bound the sum
     const keyless = scoreDecision("a", "a", { probs: { b: 0.2, a: 0.8 } });
     expect(keyless.brier).toBeCloseTo(0.08, 12);
+  });
+
+  test("counts repeated option labels once in the Brier score", () => {
+    const result = scoreDecision("a", "a", {
+      options: ["a", "a", "b"],
+      probs: { a: 0.8, b: 0.2 },
+    });
+    expect(result.brier).toBeCloseTo(0.08);
   });
 
   test("brier is null without a full vector or with non-finite probabilities", () => {
@@ -216,6 +227,22 @@ describe("decision scorer (exact-choice)", () => {
     expect(
       scoreDecision("a", "a", { options: ["a", "b"], probs: { a: 0.5, b: Number.NaN } }).brier,
     ).toBeNull();
+  });
+
+  test("brier is null unless the vector covers every option and sums to 1", () => {
+    // an option missing from the map is not a probability of 0: the vector
+    // is incomplete, and scoring it would understate the error
+    expect(scoreDecision("a", "c", { options: ["a", "b", "c"], probs: { a: 1 } }).brier).toBeNull();
+    expect(
+      scoreDecision("a", "a", { options: ["a", "b"], probs: { a: 0.8, b: 0.3 } }).brier,
+    ).toBeNull();
+    expect(
+      scoreDecision("a", "a", { options: ["a", "b"], probs: { a: 1.2, b: -0.2 } }).brier,
+    ).toBeNull();
+    // rounding is forgiven: 0.999 over three options
+    expect(
+      scoreDecision("a", "a", { options: ["a", "b", "c"], probs: { a: 0.999, b: 0, c: 0 } }).brier,
+    ).toBeCloseTo(0.000001, 12);
   });
 
   test("object predictions: {choice, prob, probs}", () => {
