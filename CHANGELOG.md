@@ -14,18 +14,26 @@ One entry per release or arrival round. The run history itself lives in
   Microsoft Decision-1.1, Liquid D1.2-ultra and D1.3-ultra, Base Labs'
   Mammoth 1 27B and Joey 1 2B, Drex Max, Perplexity's Decider V1.3 and
   Decider Flash V1.3. The two Deciders ride `:free` slugs (their plain slugs
-  redirect there) and saw no rate-limit pauses.
-- Results — mixed: gemini-decision-1 / microsoft-decision-1.1 / mammoth-1
-  47/48, pplx-decider-v1.3 46/48, drex-max 45/48, d1.2-ultra / d1.3-ultra
-  44/48, pplx-decider-flash-v1.3 43/48, joey-1 40/48; multilingual: 54/54
-  everywhere except joey-1 at 48/54 (Icelandic 3/6, Sinhala 4/6, Welsh
-  5/6). 0 item errors anywhere; p50 0.28–0.87 s.
+  redirect there) and saw no rate-limit pauses. Rebenched on 2026-12-04 after
+  the adapter fix below, so each model's latest run carries probabilities.
+  Scores, latency and cost are in the generated README tables and on each
+  model's board page, not repeated here.
 - Open weights settled four licenses and sizes: Mammoth 1 / Joey 1 are
   MIT + Apache-2.0 on HF, Decider V1.3 / Flash V1.3 are Apache-2.0 (both
   ungated), and Drex Max's are Open RAIL-M (`nace-ai/drex-max-v1`).
   Gemini Decision 1 is the round's only †: its listing's data policy
   retains prompts for 55 days. Every other new endpoint lists
   `retainsPrompts: false`.
+- **The System One adapter keeps probabilities.** OpenRouter answers a
+  choice with `{choice: "label", probabilities: {label: p, …}, confidence:
+  p}`; the adapter only read an option-aligned list, so every hosted run to
+  date — v0's included — stored `prob: null` and could feed neither ECE nor
+  Brier. A choice answer now records the picked label's own probability in
+  `prob` and the label-keyed distribution in a new `probs` field on the run
+  item. Hosted runs outside this round keep `prob: null` until rebenched.
+- **Hosted runs record their resolved `endpoint` and `adapter`** in
+  `where`: `bench.git_sha` is HEAD at run time, which need not hold the
+  catalog entry yet.
 
 ## v1.0.2 (2026-11-26)
 
