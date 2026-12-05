@@ -40,8 +40,8 @@ jobs:
       - name: Build unified site (staging)
         run: bun run build:site
 
-      - name: Deploy to Cloudflare (staging)
-        run: npx cf deploy ./dist-site --mode staging
+      - name: Deploy with Alchemy (staging)
+        run: bunx alchemy deploy --stage staging --yes --adopt --no-input
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
