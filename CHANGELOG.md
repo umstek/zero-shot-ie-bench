@@ -4,7 +4,7 @@ One entry per release or arrival round. The run history itself lives in
 `runs/` (append-only); every table below is generated from the lake by
 `bun run render` — nothing here is a hand-edited number.
 
-## Unreleased
+## v1.1.0 (2026-12-05)
 
 - Removed the `decision/gate-12` trial gate suite; new models are now benched straight on the full pools (the 12 questions remain in `decision/mixed-pool`).
 - `decision/canary` is now version 2 — a notes-only edit that drops the gate reference; its items are unchanged, and both canary suite hashes are pinned in the tests.
