@@ -4,6 +4,10 @@ One entry per release or arrival round. The run history itself lives in
 `runs/` (append-only); every table below is generated from the lake by
 `bun run render` — nothing here is a hand-edited number.
 
+## v1.1.1 (2026-12-05)
+
+- Migrated Cloudflare staging and production deployments to Alchemy ([PR #66](https://github.com/umstek/zero-shot-ie-bench/pull/66)).
+
 ## v1.1.0 (2026-12-05)
 
 - Removed the `decision/gate-12` trial gate suite; new models are now benched straight on the full pools (the 12 questions remain in `decision/mixed-pool`).
