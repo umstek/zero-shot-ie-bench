@@ -16,10 +16,14 @@
     "bun-types": "^1.4.5"
   },
   "devDependencies": {
+    "@alchemy.run/cloudflare": "^2.0.0-beta.88",
     "@biomejs/biome": "^2.6.9",
+    "@effect/platform-bun": "^4.2.0",
+    "@effect/platform-node": "^4.2.0",
     "@types/bun": "catalog:",
+    "alchemy": "^2.0.0-beta.88",
     "bun-types": "catalog:",
-    "cf": "^1.0.0-rc.7",
+    "effect": "^4.2.0",
     "typescript": "catalog:",
     "yaml": "catalog:"
   },

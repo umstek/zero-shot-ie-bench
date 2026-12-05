@@ -39,8 +39,8 @@ jobs:
       - name: Build unified site (production)
         run: bun run build:site
 
-      - name: Deploy to Cloudflare (production)
-        run: npx cf deploy ./dist-site
+      - name: Deploy with Alchemy (production)
+        run: bunx alchemy deploy --stage production --yes --adopt --no-input
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
