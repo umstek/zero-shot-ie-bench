@@ -4,6 +4,10 @@ One entry per release or arrival round. The run history itself lives in
 `runs/` (append-only); every table below is generated from the lake by
 `bun run render` — nothing here is a hand-edited number.
 
+## v1.1.2 (2026-12-06)
+
+- Added a GitHub repository icon link to the board navigation bar and matching icons to all overview action buttons ([PR #68](https://github.com/umstek/zero-shot-ie-bench/pull/68)).
+
 ## v1.1.1 (2026-12-05)
 
 - Migrated Cloudflare staging and production deployments to Alchemy ([PR #66](https://github.com/umstek/zero-shot-ie-bench/pull/66)).
