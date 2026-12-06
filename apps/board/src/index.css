@@ -77,6 +77,19 @@ code,
   border-bottom: 2px solid var(--accent);
 }
 
+.nav a.nav-github {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: none;
+}
+
+.nav a.nav-github:hover {
+  color: var(--ink);
+  border-bottom: none;
+}
+
 /* layout */
 
 .page-head {
@@ -324,7 +337,9 @@ code,
 }
 
 .btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   padding: 8px 14px;
   border-radius: 8px;
   border: 1px solid var(--line);
@@ -333,6 +348,10 @@ code,
   text-decoration: none;
   font-weight: 600;
   font-size: 14px;
+}
+
+.btn svg {
+  flex-shrink: 0;
 }
 
 .btn:hover {
