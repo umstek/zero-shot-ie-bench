@@ -17,7 +17,7 @@
   },
   "devDependencies": {
     "@alchemy.run/cloudflare": "^2.0.0-beta.88",
-    "@biomejs/biome": "^2.6.9",
+    "@biomejs/biome": "^2.6.10",
     "@effect/platform-bun": "^4.2.0",
     "@effect/platform-node": "^4.2.0",
     "@types/bun": "catalog:",
