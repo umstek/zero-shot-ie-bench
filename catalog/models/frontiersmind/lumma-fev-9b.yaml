@@ -1,0 +1,57 @@
+id: frontiersmind/lumma-fev-9b
+family: lumma
+org: FrontiersMind
+license: Apache 2.0
+open_weights: true
+params_b: 7.9
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  languages: null
+  capabilities:
+    ner_spans: false
+    text_classification: true
+    one_pass: true
+    relations: false
+    span_attributes: false
+    structured_records: false
+    ordinal_rubrics: true
+    yes_no: true
+    text_embeddings: false
+    runs_offline: true
+    image_input: true
+status: active
+links:
+  card: https://huggingface.co/FrontiersMind/Lumma-fev-9b
+  paper: null
+versions:
+- id: lumma-fev-9b@unversioned
+  hf_revision: null
+  api_slug: null
+  released: null
+  params_b: 7.9
+  hf_repo: FrontiersMind/Lumma-fev-9b
+  notes: 7.9B Lumma-Fev checkpoint (~14.79 GB bf16 weights); GPU-benchmarked sibling of Lumma-fev-4b
+deployments:
+- id: lumma-fev-9b.local
+  kind: local
+  version: lumma-fev-9b@unversioned
+  runner: small-decisions
+  runtime:
+    engine: torch
+    dtype: bf16
+    quant: null
+    device: cuda
+  requires:
+    vram_gb: 17
+    ram_gb: 16
+    accel: cuda
+    note: ~14.79 GB bf16 weights + activations on CUDA GPU
+  notes: transformers AutoModel(trust_remote_code=True, dtype=bfloat16) in-process path with LUMMA_DEVICE=cuda
+  display: Lumma-fev 9B
+  zdr_safe: true
+v0:
+  benched: false

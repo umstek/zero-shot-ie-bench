@@ -32,12 +32,13 @@ from __future__ import annotations
 
 from typing import Any
 
-from . import d1, decision2, d3, intern_decision, k2type, mojev, ollaya
+from . import d1, decision2, d3, intern_decision, k2type, lumma, mojev, ollaya
 
 MODELS: list[dict[str, Any]] = [
     *decision2.ENTRIES,
     *d3.ENTRIES,
     *intern_decision.ENTRIES,
+    *lumma.ENTRIES,
     k2type.ENTRY,
     mojev.ENTRY,
     *ollaya.ENTRIES,
@@ -49,6 +50,7 @@ _PREDICT: dict[str, tuple[Any, bool]] = {
     **{model_id: (decision2.predict, True) for model_id in decision2.MODEL_IDS},
     **{model_id: (d3.predict, True) for model_id in d3.MODEL_IDS},
     **{model_id: (intern_decision.predict, True) for model_id in intern_decision.MODEL_IDS},
+    **{model_id: (lumma.predict, True) for model_id in lumma.MODEL_IDS},
     **{model_id: (ollaya.predict, True) for model_id in ollaya.TAGS},
     **{model_id: (d1.predict, True) for model_id in d1.MODEL_IDS},
     k2type.MODEL_ID: (k2type.predict, False),

@@ -1,0 +1,38 @@
+{
+ "run_id": "mixed-pool-mxdogfb2-1lhiztqlkttw3",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "decision-2.0-lux-9b.local",
+ "model_version": "decision-2.0-lux-9b@unversioned",
+ "served_version": "decision-2.0-lux-9b@unversioned",
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "bf16",
+   "quant": null,
+   "device": "cuda"
+  }
+ },
+ "suite": "decision/mixed-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:900aba60ecb6c914ca0a04f86a4ac7e8f5c9e828799196ee02ad3b38c32cc711",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "d341f8d1bdad19b289b710eded500cddb813247c"
+ },
+ "started_at": "2026-12-07T19:42:44.606Z",
+ "finished_at": "2026-12-07T19:42:48.891Z",
+ "totals": {
+  "items": 48,
+  "correct": 44,
+  "cost_usd": 0,
+  "p50_ms": 88,
+  "p95_ms": 90,
+  "errors": 0
+ },
+ "source": "bench"
+}

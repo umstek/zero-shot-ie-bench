@@ -24,6 +24,7 @@ export function newRunId(prefix: string): string {
 }
 
 export async function gitSha(): Promise<string> {
+  if (process.env.ZSIB_GIT_SHA) return process.env.ZSIB_GIT_SHA;
   return (await Bun.$`git rev-parse HEAD`.cwd(repoRoot).text()).trim();
 }
 

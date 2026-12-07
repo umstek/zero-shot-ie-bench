@@ -1,0 +1,38 @@
+{
+ "run_id": "graded-pool-mxdo65uu-wycdkhj16fv6",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "gliner-relex-multi-v1.0.local",
+ "model_version": "gliner-relex-multi-v1.0@unversioned",
+ "served_version": "gliner-relex-multi-v1.0@unversioned",
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cpu"
+  }
+ },
+ "suite": "ner/graded-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:35af2f255ac13427a43c7d44aca9eed9b5b10f8e3b9ee714238df497ab9f1fd2",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "d341f8d1bdad19b289b710eded500cddb813247c"
+ },
+ "started_at": "2026-12-07T19:34:45.798Z",
+ "finished_at": "2026-12-07T19:34:46.989Z",
+ "totals": {
+  "items": 18,
+  "correct": 11,
+  "cost_usd": 0,
+  "p50_ms": 34,
+  "p95_ms": 336,
+  "errors": 0
+ },
+ "source": "bench"
+}

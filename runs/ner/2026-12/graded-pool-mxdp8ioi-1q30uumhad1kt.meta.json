@@ -1,0 +1,38 @@
+{
+ "run_id": "graded-pool-mxdp8ioi-1q30uumhad1kt",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "relik-relation-extraction-small.local",
+ "model_version": "relik-relation-extraction-small@unversioned",
+ "served_version": "relik-relation-extraction-small@unversioned",
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cpu"
+  }
+ },
+ "suite": "ner/graded-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:35af2f255ac13427a43c7d44aca9eed9b5b10f8e3b9ee714238df497ab9f1fd2",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "d341f8d1bdad19b289b710eded500cddb813247c"
+ },
+ "started_at": "2026-12-07T20:04:35.345Z",
+ "finished_at": "2026-12-07T20:04:37.064Z",
+ "totals": {
+  "items": 18,
+  "correct": 0,
+  "cost_usd": 0,
+  "p50_ms": 93,
+  "p95_ms": 107,
+  "errors": 0
+ },
+ "source": "bench"
+}

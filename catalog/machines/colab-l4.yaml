@@ -1,0 +1,15 @@
+id: colab-l4
+kind: rented
+cpu: Intel(R) Xeon(R) CPU @ 2.20GHz (6 cores / 12 threads)
+ram_gb: 52
+gpus:
+- model: NVIDIA L4
+  vram_gb: 22.5
+os: Ubuntu 24.04.4 LTS (Linux 6.6.159+ x86_64, Google Colab)
+# Measured via `colab usage` on 2026-12-07: 2.73 CU/hr on Standard L4
+# (`gpu-l4-s-ass1b0-v5tpojmu9esj`, Driver 580.82.07, CUDA 13.0, 23034 MiB VRAM).
+# At Google Colab Pay-As-You-Go ($9.99 / 100 CU ≈ $0.10/CU), 2.73 CU/hr ≈ $0.273/hr.
+cost_per_hour_usd: 0.273
+cost_basis: null
+fingerprint_match:
+  hostname: null

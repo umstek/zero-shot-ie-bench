@@ -81,6 +81,7 @@ questions. † = hosted via a non-ZDR endpoint.
 | Microsoft Decision-1 (OpenRouter) | 91.7% | 0.065 | n/a |  |
 | TypeLLM thinking (hosted) † | 91.7% | 0.338 | n/a |  |
 | Decision 3.0 Nano 2B (local) | 91.7% | 9.376 | n/a |  |
+| Decision 2.0 Lux 9B (local) | 91.7% | 0.087 | n/a |  |
 | Drex v1.5 (OpenRouter) | 91.7% | 0.537 | n/a |  |
 | Decider V1.2 27B (OpenRouter) | 91.7% | 0.539 | n/a |  |
 | D1.2-ultra (OpenRouter) | 91.7% | 0.595 | n/a |  |
@@ -100,6 +101,9 @@ questions. † = hosted via a non-ZDR endpoint.
 | Elephant-1 9B (OpenRouter) † | 89.6% | 3.361 | n/a |  |
 | winnow e4b (Ollaya) | **87.5%** | 8.138 | n/a |  |
 | qwen3-reranker-8b (OpenRouter) † | 87.5% | 0.564 | n/a |  |
+| decider 2B (local) | 87.5% | 0.067 | n/a |  |
+| Decision 3.0 Mini 4.5B (local) | 87.5% | 0.077 | n/a |  |
+| Decision 3.0 Flash 8.4B (local) | 87.5% | 0.083 | n/a |  |
 | TypeLLM (hosted) † | 87.5% | 0.411 | n/a |  |
 | GLiNER2.5-Decide | 85.4% | 0.412 | 61% | 0.476 |
 | GLiNER2.5-Decide (Fastino) | 85.4% | 0.853 | 56% | 0.832 |
@@ -139,7 +143,9 @@ questions. † = hosted via a non-ZDR endpoint.
 | Span-01 Lite † | 79.2% | 0.440 | n/a |  |
 | voyage-rerank-2.5 (OpenRouter) † | 79.2% | 0.373 | n/a |  |
 | Decision 2.0 Eos 0.8B (local) | 79.2% | 0.981 | n/a |  |
+| Decision 2.0 Nox 4B (local) | 79.2% | 0.083 | n/a |  |
 | Intern-Decision 0.8B | 77.1% | 1.585 | n/a |  |
+| Lumma-fev 9B | 77.1% | 0.083 | n/a |  |
 | nemotron-rerank-1b-v2 | 75.0% | 0.838 | n/a |  |
 | von-1.0 (option-marker) | 75.0% | 0.13 | n/a |  |
 | Kev 0.8B (local) | 72.9% | 0.587 | n/a |  |
@@ -157,6 +163,7 @@ questions. † = hosted via a non-ZDR endpoint.
 | GLiFormer-base | 66.7% | 0.139 | 56% | 0.145 |
 | gliclass-modern-base | 66.7% | 0.051 | n/a |  |
 | K2-Type 0.9B (local) | 66.7% | 0.601 | n/a |  |
+| Laya multilingual (local) | 66.7% | 0.036 | n/a |  |
 | voyage-rerank-2.5-lite (OpenRouter) † | 64.6% | 0.358 | n/a |  |
 | GTE-rerank-ModernBERT-base | 60.4% | 0.183 | n/a |  |
 | Lumma-fev 0.15B | 56.2% | 0.256 | n/a |  |
@@ -234,16 +241,23 @@ board's model pages show the same values.
 | System | Accuracy | Brier ↓ | ECE ↓ |
 |---|---|---|---|
 | Microsoft Decision-1.1 (OpenRouter) | 97.9% | 0.044 | 0.052 |
+| Decision 3.0 Flash 8.4B (local) | 87.5% | n/a | 0.054 |
 | Mammoth 1 27B (OpenRouter) | 97.9% | 0.049 | 0.069 |
 | Elephant-1 9B (OpenRouter, paid) | 89.6% | 0.198 | 0.074 |
 | Decider V1.3 27B (OpenRouter) | 95.8% | 0.097 | 0.075 |
 | Decider Flash V1.3 (OpenRouter) | 89.6% | 0.152 | 0.075 |
+| Decision 3.0 Mini 4.5B (local) | 87.5% | n/a | 0.086 |
 | D1.2-ultra (OpenRouter) | 91.7% | 0.146 | 0.088 |
 | D1.3-ultra (OpenRouter) | 91.7% | 0.147 | 0.093 |
 | Drex Max (OpenRouter) | 93.8% | 0.108 | 0.094 |
 | Gemini Decision 1 (OpenRouter) † | 97.9% | 0.079 | 0.098 |
+| Lumma-fev 9B | 77.1% | n/a | 0.099 |
+| Decision 2.0 Lux 9B (local) | 91.7% | n/a | 0.117 |
 | Joey 1 2B (OpenRouter) | 83.3% | 0.296 | 0.126 |
+| Decision 2.0 Nox 4B (local) | 79.2% | n/a | 0.139 |
+| decider 2B (local) | 87.5% | n/a | 0.201 |
 | von-1.0 (option-marker) | 75.0% | n/a | 0.215 |
+| Laya multilingual (local) | 66.7% | n/a | 0.236 |
 <!-- /gen:calibration -->
 
 ## Multilingual benchmark (9 languages, no English)
@@ -278,6 +292,10 @@ The same 54 parallel texts per system; tiers are the language grouping
 | D1.3-ultra (OpenRouter) | 100% | 100% | 100% | **100%** |
 | Decider Flash V1.3 (OpenRouter) | 100% | 100% | 100% | **100%** |
 | Decider V1.3 27B (OpenRouter) | 100% | 100% | 100% | **100%** |
+| Decision 2.0 Lux 9B (local) | 100% | 100% | 100% | **100%** |
+| Decision 2.0 Nox 4B (local) | 100% | 100% | 100% | **100%** |
+| Decision 3.0 Flash 8.4B (local) | 100% | 100% | 100% | **100%** |
+| Decision 3.0 Mini 4.5B (local) | 100% | 100% | 100% | **100%** |
 | Drex Max (OpenRouter) | 100% | 100% | 100% | **100%** |
 | Drex Max Finance (OpenRouter) † | 100% | 100% | 100% | **100%** |
 | Elephant-1 9B (OpenRouter, paid) | 100% | 100% | 100% | **100%** |
@@ -294,6 +312,7 @@ The same 54 parallel texts per system; tiers are the language grouping
 | Drex v1.5 (OpenRouter) | 100% | 100% | 94% | 98% |
 | Decider Flash V1.2 (OpenRouter) | 100% | 100% | 94% | 98% |
 | Drex v2.0 (OpenRouter) † | 100% | 100% | 94% | 98% |
+| Lumma-fev 9B | 100% | 100% | 94% | 98% |
 | Span-02 (OpenRouter) † | 94% | 100% | 100% | 98% |
 | qwen3-reranker-8b (OpenRouter) † | 100% | 100% | 89% | 96% |
 | Lumma-fev 4B | 100% | 100% | 89% | 96% |
@@ -307,6 +326,7 @@ The same 54 parallel texts per system; tiers are the language grouping
 | GLiNER2.5-multi (Fastino) | 100% | 100% | 67% | 89% |
 | decision 0.75B (Ollaya) | 100% | 94% | 72% | 89% |
 | Intern-Decision 0.8B | 94% | 94% | 78% | 89% |
+| decider 2B (local) | 100% | 100% | 67% | 89% |
 | Joey 1 2B (OpenRouter) | 100% | 100% | 67% | 89% |
 | Span-01 Lite † | 100% | 100% | 61% | 87% |
 | Decision 3.0 Lite 0.85B (local) | 100% | 100% | 61% | 87% |
@@ -325,6 +345,7 @@ The same 54 parallel texts per system; tiers are the language grouping
 | Decision 2.0 Kai 0.6B (local) | 94% | 83% | 44% | 74% |
 | voyage-rerank-2.5 (OpenRouter) † | 83% | 78% | 61% | 74% |
 | nemotron-rerank-1b-v2 | 89% | 72% | 61% | 74% |
+| Laya multilingual (local) | 89% | 83% | 44% | 72% |
 | nli deberta-v3-large (Ollaya) | 89% | 78% | 39% | 69% |
 | GLiNER2.5-Decide | 89% | 83% | 33% | 69% |
 | GLiNER2.5-Decide (Fastino) | 89% | 83% | 33% | 69% |

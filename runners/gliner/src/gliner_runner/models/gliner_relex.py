@@ -28,6 +28,7 @@ validated 4.57.6 pin) — only their loading/mapping logic lives on here:
 from __future__ import annotations
 
 import json
+import os
 from typing import Any
 
 from gliner_runner.models._common import as_text, label_keys
@@ -56,7 +57,8 @@ def load(repo: str) -> Any:
     if repo not in _LOADED:
         from gliner import GLiNER  # the classic gliner package (>=0.2.29)
 
-        _LOADED[repo] = GLiNER.from_pretrained(repo).to("cpu").eval()
+        device = os.environ.get("GLINER_DEVICE", "cpu")
+        _LOADED[repo] = GLiNER.from_pretrained(repo).to(device).eval()
     return _LOADED[repo]
 
 

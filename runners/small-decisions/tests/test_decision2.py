@@ -37,11 +37,13 @@ class _StubEngine:
 
 # ------------------------------------------------------------ Decision 2.0
 class TestDecision2Sizes:
-    def test_sizes_cover_the_three_benched_checkpoints(self):
+    def test_sizes_cover_the_five_catalog_checkpoints(self):
         assert decision2.SIZES == {
             "kai-0.6b": "Decision-2.0-Kai-0.6B",
             "eos-0.8b": "Decision-2.0-Eos-0.8B",
             "sol-2b": "Decision-2.0-Sol-2B",
+            "nox-4b": "Decision-2.0-Nox-4B",
+            "lux-9b": "Decision-2.0-Lux-9B",
         }
         assert decision2.DEFAULT_SIZE == "kai-0.6b"
 
@@ -49,14 +51,17 @@ class TestDecision2Sizes:
         assert decision2.normalize_size(None) == "kai-0.6b"
         assert decision2.normalize_size("Kai-0.6B") == "kai-0.6b"
         assert decision2.normalize_size("vllm-sr/Decision-2.0-Sol-2B") == "sol-2b"
-        with pytest.raises(ValueError, match="nox-4b"):
-            decision2.normalize_size("nox-4b")
+        assert decision2.normalize_size("nox-4b") == "nox-4b"
+        with pytest.raises(ValueError, match="vega-27b"):
+            decision2.normalize_size("vega-27b")
 
     def test_catalog_ids_map_to_their_sizes(self):
         assert decision2.MODEL_IDS == {
             "vllm-sr/decision-2.0-kai": "kai-0.6b",
             "vllm-sr/decision-2.0-eos": "eos-0.8b",
             "vllm-sr/decision-2.0-sol": "sol-2b",
+            "vllm-sr/decision-2.0-nox": "nox-4b",
+            "vllm-sr/decision-2.0-lux": "lux-9b",
         }
 
 
@@ -117,13 +122,21 @@ class TestDecision2Predict:
 
 # ------------------------------------------------------------ Decision 3.0
 class TestD3SizesAndHomes:
-    def test_sizes_cover_the_three_benched_checkpoints(self):
-        assert d3.SIZES == {"edge": "d3-edge", "lite": "d3-lite", "nano": "d3-nano"}
+    def test_sizes_cover_the_five_catalog_checkpoints(self):
+        assert d3.SIZES == {
+            "edge": "d3-edge",
+            "lite": "d3-lite",
+            "nano": "d3-nano",
+            "mini": "d3-mini",
+            "flash": "d3-flash",
+        }
         assert d3.DEFAULT_SIZE == "edge"
         assert d3.MODEL_IDS == {
             "vllm-sr/d3-edge": "edge",
             "vllm-sr/d3-lite": "lite",
             "vllm-sr/d3-nano": "nano",
+            "vllm-sr/d3-mini": "mini",
+            "vllm-sr/d3-flash": "flash",
         }
 
     def test_normalize_takes_shorthand_repo_or_none(self):
