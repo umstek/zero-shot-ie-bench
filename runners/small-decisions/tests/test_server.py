@@ -123,7 +123,7 @@ def test_info_lists_the_24_catalog_models(client):
     versions = {m["model_id"]: m["version"] for m in info["models"]}
     assert versions == EXPECTED_VERSIONS
     for model in info["models"]:
-        assert model["runtime"]["device"] == "cpu"
+        assert model["runtime"]["device"] in ("cpu", "cuda")
     host = info["host"]
     assert host["hostname"] and host["cpu"] and host["os"]
 

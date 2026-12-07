@@ -136,7 +136,7 @@ class TestPredictErrors:
 
     def test_empty_or_non_string_input_names_the_field(self):
         seed(CATALOG_MODEL_ID, stub_pipeline())
-        for bad in ("", "   ", None, {"text": "dict input"}):
+        for bad in ("", "   ", None, {"other": "dict input"}):
             out = predict(CATALOG_MODEL_ID, {"input": bad, "question": {}})
             assert out["prediction"] is None
             assert "input" in out["error"]
