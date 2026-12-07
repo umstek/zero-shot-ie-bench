@@ -1,0 +1,38 @@
+{
+ "run_id": "multilingual-pool-mxdogitt-6evmi1swcqg0",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "decision-2.0-lux-9b.local",
+ "model_version": "decision-2.0-lux-9b@unversioned",
+ "served_version": "decision-2.0-lux-9b@unversioned",
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "bf16",
+   "quant": null,
+   "device": "cuda"
+  }
+ },
+ "suite": "decision/multilingual-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:ec4631c6905b8114c066431a83d75ab8e5644b94428ac86d383d7a4dd5d112ae",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "d341f8d1bdad19b289b710eded500cddb813247c"
+ },
+ "started_at": "2026-12-07T19:42:49.169Z",
+ "finished_at": "2026-12-07T19:42:53.952Z",
+ "totals": {
+  "items": 54,
+  "correct": 54,
+  "cost_usd": 0,
+  "p50_ms": 88,
+  "p95_ms": 94,
+  "errors": 0
+ },
+ "source": "bench"
+}

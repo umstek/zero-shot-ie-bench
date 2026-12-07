@@ -1,0 +1,38 @@
+{
+ "run_id": "mixed-pool-mxdo5i83-3kc8ovwvzhifh",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "laya-multilingual.local",
+ "model_version": "laya-multilingual@unversioned",
+ "served_version": "laya-multilingual@unversioned",
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "fp32",
+   "quant": null,
+   "device": "cpu"
+  }
+ },
+ "suite": "decision/mixed-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:900aba60ecb6c914ca0a04f86a4ac7e8f5c9e828799196ee02ad3b38c32cc711",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "d341f8d1bdad19b289b710eded500cddb813247c"
+ },
+ "started_at": "2026-12-07T19:34:15.171Z",
+ "finished_at": "2026-12-07T19:34:17.141Z",
+ "totals": {
+  "items": 48,
+  "correct": 32,
+  "cost_usd": 0,
+  "p50_ms": 37,
+  "p95_ms": 42,
+  "errors": 0
+ },
+ "source": "bench"
+}
