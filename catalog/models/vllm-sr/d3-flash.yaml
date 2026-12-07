@@ -1,0 +1,59 @@
+id: vllm-sr/d3-flash
+family: d3
+org: vLLM Semantic Router contributors
+license: Apache 2.0
+open_weights: true
+params_b: 8.39
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  - image
+  - video
+  languages: null
+  capabilities:
+    ner_spans: false
+    text_classification: true
+    one_pass: true
+    relations: false
+    span_attributes: false
+    structured_records: false
+    ordinal_rubrics: true
+    yes_no: true
+    text_embeddings: false
+    runs_offline: true
+    image_input: true
+status: active
+links:
+  card: https://huggingface.co/vllm-sr/d3-flash
+  paper: null
+versions:
+- id: d3-flash@unversioned
+  hf_revision: null
+  api_slug: null
+  released: '2026-10-10'
+  params_b: 8.39
+  hf_repo: vllm-sr/d3-flash
+  notes: 8.39B Qwen3.5-9B fine-tune (~15.64 GB bf16 weights); GPU-benchmarked sibling of d3-nano
+deployments:
+- id: d3-flash.local
+  kind: local
+  version: d3-flash@unversioned
+  runner: small-decisions
+  runtime:
+    engine: torch
+    dtype: bf16
+    quant: null
+    device: cuda
+  requires:
+    vram_gb: 18
+    ram_gb: 16
+    accel: cuda
+    note: ~15.64 GB bf16 weights + activations on CUDA GPU
+  notes: d3_runtime in-process path with D3_DEVICE=cuda
+  display: Decision 3.0 Flash 8.4B (local)
+  zdr_safe: true
+v0:
+  benched: false

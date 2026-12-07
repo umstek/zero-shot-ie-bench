@@ -42,6 +42,8 @@ MODEL_IDS = {
     "vllm-sr/d3-edge": "edge",
     "vllm-sr/d3-lite": "lite",
     "vllm-sr/d3-nano": "nano",
+    "vllm-sr/d3-mini": "mini",
+    "vllm-sr/d3-flash": "flash",
 }
 
 # benchmark/demo shorthand -> snapshot directory name under the home prefix
@@ -49,19 +51,27 @@ SIZES = {
     "edge": "d3-edge",
     "lite": "d3-lite",
     "nano": "d3-nano",
+    "mini": "d3-mini",
+    "flash": "d3-flash",
 }
 DEFAULT_SIZE = "edge"
 
-# Transcribed from catalog/models/vllm-sr/d3-*.yaml, deployment d3-*.local
-# (all three share the runtime shape).
+# Transcribed from catalog/models/vllm-sr/d3-*.yaml, deployment d3-*.local.
 RUNTIME = {"engine": "torch", "dtype": "bf16", "quant": None, "device": "cpu"}
+CUDA_RUNTIME = {"engine": "torch", "dtype": "bf16", "quant": None, "device": "cuda"}
 
 ENTRIES: list[dict[str, Any]] = [
-    {"model_id": model_id, "version": f"d3-{short}@unversioned", "runtime": dict(RUNTIME)}
+    {
+        "model_id": model_id,
+        "version": f"d3-{short}@unversioned",
+        "runtime": dict(CUDA_RUNTIME if short in ("mini", "flash") else RUNTIME),
+    }
     for model_id, short in (
         ("vllm-sr/d3-edge", "edge"),
         ("vllm-sr/d3-lite", "lite"),
         ("vllm-sr/d3-nano", "nano"),
+        ("vllm-sr/d3-mini", "mini"),
+        ("vllm-sr/d3-flash", "flash"),
     )
 ]
 
@@ -134,7 +144,8 @@ def _load(size: str, verify: str = "fast") -> Any:
         del sys.modules[stale]
     from d3_runtime import D3  # noqa: PLC0415 — the heavy stack, lazy  # pyrefly: ignore[missing-import] — snapshot-resolved
 
-    return D3.from_pretrained(home, device="cpu", verify=verify)
+    device = os.environ.get("D3_DEVICE", "cpu")
+    return D3.from_pretrained(home, device=device, verify=verify)
 
 
 def predict(model_id: str, payload: dict[str, Any]) -> dict[str, Any]:

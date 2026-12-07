@@ -1,0 +1,57 @@
+id: vllm-sr/decision-2.0-lux
+family: decision
+org: vLLM Semantic Router contributors
+license: Apache 2.0
+open_weights: true
+params_b: 9.0
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  languages: null
+  capabilities:
+    ner_spans: false
+    text_classification: true
+    one_pass: true
+    relations: false
+    span_attributes: false
+    structured_records: false
+    ordinal_rubrics: true
+    yes_no: true
+    text_embeddings: false
+    runs_offline: true
+    image_input: false
+status: active
+links:
+  card: https://huggingface.co/vllm-sr/Decision-2.0-Lux-9B
+  paper: null
+versions:
+- id: decision-2.0-lux-9b@unversioned
+  hf_revision: null
+  api_slug: null
+  released: null
+  params_b: 9.0
+  hf_repo: vllm-sr/Decision-2.0-Lux-9B
+  notes: 9B Decision 2.0 checkpoint (~16.70 GB bf16 weights); GPU-benchmarked sibling of Sol-2B
+deployments:
+- id: decision-2.0-lux-9b.local
+  kind: local
+  version: decision-2.0-lux-9b@unversioned
+  runner: small-decisions
+  runtime:
+    engine: torch
+    dtype: bf16
+    quant: null
+    device: cuda
+  requires:
+    vram_gb: 19
+    ram_gb: 16
+    accel: cuda
+    note: ~16.70 GB bf16 weights + activations on CUDA GPU
+  notes: decision2 in-process path with DECISION2_DEVICE=cuda
+  display: Decision 2.0 Lux 9B (local)
+  zdr_safe: true
+v0:
+  benched: false

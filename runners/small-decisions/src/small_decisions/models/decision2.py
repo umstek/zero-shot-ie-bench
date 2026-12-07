@@ -40,6 +40,8 @@ MODEL_IDS = {
     "vllm-sr/decision-2.0-kai": "kai-0.6b",
     "vllm-sr/decision-2.0-eos": "eos-0.8b",
     "vllm-sr/decision-2.0-sol": "sol-2b",
+    "vllm-sr/decision-2.0-nox": "nox-4b",
+    "vllm-sr/decision-2.0-lux": "lux-9b",
 }
 
 # benchmark/demo shorthand -> snapshot directory name under the home prefix
@@ -47,19 +49,27 @@ SIZES = {
     "kai-0.6b": "Decision-2.0-Kai-0.6B",
     "eos-0.8b": "Decision-2.0-Eos-0.8B",
     "sol-2b": "Decision-2.0-Sol-2B",
+    "nox-4b": "Decision-2.0-Nox-4B",
+    "lux-9b": "Decision-2.0-Lux-9B",
 }
 DEFAULT_SIZE = "kai-0.6b"
 
-# Transcribed from catalog/models/vllm-sr/decision-2.0-*.yaml, deployment
-# *.local (all three share the runtime shape).
+# Transcribed from catalog/models/vllm-sr/decision-2.0-*.yaml, deployment *.local.
 RUNTIME = {"engine": "torch", "dtype": "fp32", "quant": None, "device": "cpu"}
+CUDA_RUNTIME = {"engine": "torch", "dtype": "bf16", "quant": None, "device": "cuda"}
 
 ENTRIES: list[dict[str, Any]] = [
-    {"model_id": model_id, "version": f"decision-2.0-{short}@unversioned", "runtime": dict(RUNTIME)}
+    {
+        "model_id": model_id,
+        "version": f"decision-2.0-{short}@unversioned",
+        "runtime": dict(CUDA_RUNTIME if short in ("nox-4b", "lux-9b") else RUNTIME),
+    }
     for model_id, short in (
         ("vllm-sr/decision-2.0-kai", "kai-0.6b"),
         ("vllm-sr/decision-2.0-eos", "eos-0.8b"),
         ("vllm-sr/decision-2.0-sol", "sol-2b"),
+        ("vllm-sr/decision-2.0-nox", "nox-4b"),
+        ("vllm-sr/decision-2.0-lux", "lux-9b"),
     )
 ]
 
@@ -166,7 +176,8 @@ def _load(size: str) -> Any:
     from decision2.api import Decision2  # noqa: PLC0415 — the heavy stack, lazy
 
     _patch_windows_fingerprint()
-    return Decision2.from_pretrained(model_dir(size), device="cpu")
+    device = os.environ.get("DECISION2_DEVICE", "cpu")
+    return Decision2.from_pretrained(model_dir(size), device=device)
 
 
 def predict(model_id: str, payload: dict[str, Any]) -> dict[str, Any]:

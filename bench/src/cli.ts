@@ -271,12 +271,16 @@ async function runDeployment(
     }
     throw err;
   }
-  const machine = matchMachine(info, catalog.machines);
+  const envMachine = process.env.ZSIB_MACHINE?.trim();
+  const machine = envMachine || matchMachine(info, catalog.machines);
   if (!machine) {
     throw new Error(`runner host fingerprint ${info.host.hostname} matches no catalog machine`);
   }
   // resource gate: requirements vs machine (deferred with reason when short)
   const machineSpec = catalog.machines.find((m) => m.id === machine);
+  if (!machineSpec) {
+    throw new Error(`ZSIB_MACHINE=${machine} matches no catalog machine`);
+  }
   const requires = deployment.requires;
   const vramTotal = machineSpec?.gpus.reduce((s, g) => s + g.vram_gb, 0) ?? 0;
   if (requires?.vram_gb != null && requires.vram_gb > vramTotal) {
