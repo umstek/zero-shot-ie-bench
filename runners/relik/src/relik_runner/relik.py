@@ -294,9 +294,9 @@ def resolve_track(model_id: str, question: dict[str, Any],
 
 
 def _text_of(payload: dict[str, Any]) -> str:
-    """The item's text: a plain string input (the ner/relation islands'
-    convention; anything else is a caller bug and gets a clear error)."""
-    text = payload.get("input")
+    """The item's text: accepts a plain string or {'text': str}."""
+    raw = payload.get("input")
+    text = raw.get("text") if isinstance(raw, dict) else raw
     if not isinstance(text, str) or not text.strip():
         raise ValueError("relik expects a non-empty text string as `input`")
     return text
