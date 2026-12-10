@@ -4,9 +4,9 @@ One entry per release or arrival round. The run history itself lives in
 `runs/` (append-only); every table below is generated from the lake by
 `bun run render` — nothing here is a hand-edited number.
 
-## Unreleased
+## v1.2.0 (2026-12-10)
 
-- **2026-12-07 — Colab L4 GPU self-hosted benchmark round**: benched previously unbenchmarked local deployments (`decider-2b.local`, `laya-multilingual.local`, `gliner-relex-multi-v1.0.local`, `relik-relation-extraction-small.local`) and added + benched larger GPU-only open-weight siblings on Google Colab NVIDIA L4 (`colab-l4`, `gpu-l4-s-ass1b0-v5tpojmu9esj`, `2.73 CU/hr`): `vllm-sr/d3-mini`, `vllm-sr/d3-flash`, `vllm-sr/decision-2.0-nox`, `vllm-sr/decision-2.0-lux`, and `frontiersmind/lumma-fev-9b`. Added CUDA device env-var support to `small-decisions` and `gliner`, added the `lumma` module to `small-decisions`, and added `ZSIB_MACHINE` / `ZSIB_GIT_SHA` overrides to `bench`. Scores and latencies are in the generated README tables and on each model's board page.
+- **2026-12-07 — Colab L4 GPU self-hosted benchmark round** ([PR #72](https://github.com/umstek/zero-shot-ie-bench/pull/72)): benched previously unbenchmarked local deployments (`decider-2b.local`, `laya-multilingual.local`, `gliner-relex-multi-v1.0.local`, `relik-relation-extraction-small.local`) and added + benched larger GPU-only open-weight siblings on Google Colab NVIDIA L4 (`colab-l4`, `gpu-l4-s-ass1b0-v5tpojmu9esj`, `2.73 CU/hr`): `vllm-sr/d3-mini`, `vllm-sr/d3-flash`, `vllm-sr/decision-2.0-nox`, `vllm-sr/decision-2.0-lux`, and `frontiersmind/lumma-fev-9b`. Added CUDA device env-var support to `small-decisions` and `gliner`, added the `lumma` module to `small-decisions`, and added `ZSIB_MACHINE` / `ZSIB_GIT_SHA` overrides to `bench`. Scores and latencies are in the generated README tables and on each model's board page.
 
 ## v1.1.2 (2026-12-06)
 
