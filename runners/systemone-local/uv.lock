@@ -887,7 +887,7 @@ dev = [
     { name = "datamodel-code-generator", specifier = ">=0.86" },
     { name = "httpx", specifier = ">=0.28" },
     { name = "pyrefly", specifier = ">=1.4" },
-    { name = "pytest", specifier = ">=9.1" },
+    { name = "pytest", specifier = ">=9.2.0" },
 ]
 
 [[package]]
@@ -1001,7 +1001,7 @@ requires-dist = [
 dev = [
     { name = "httpx", specifier = ">=0.28" },
     { name = "pyrefly", specifier = ">=1" },
-    { name = "pytest", specifier = ">=8" },
+    { name = "pytest", specifier = ">=9.2.0" },
 ]
 
 [[package]]
