@@ -1,0 +1,34 @@
+{
+ "run_id": "mixed-pool-mxxfl8lm-wy3xoey6q3x8",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "celeris-1.1-decision.openrouter",
+ "model_version": "celeris-1.1-decision@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "celeris/celeris-1.1-decision",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/mixed-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:900aba60ecb6c914ca0a04f86a4ac7e8f5c9e828799196ee02ad3b38c32cc711",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "0f223fad2211ba9e537de66dac3f77141fe3247b"
+ },
+ "started_at": "2026-12-21T15:29:56.170Z",
+ "finished_at": "2026-12-21T15:30:12.053Z",
+ "totals": {
+  "items": 48,
+  "correct": 43,
+  "cost_usd": 0.000022092,
+  "p50_ms": 283,
+  "p95_ms": 502,
+  "errors": 0
+ },
+ "source": "bench"
+}

@@ -66,12 +66,14 @@ questions. † = hosted via a non-ZDR endpoint.
 <!-- gen:mixed-pool -->
 | System | Classification | s/question | NER exact | s/question |
 |---|---|---|---|---|
+| Nemotron 3.5 Decision 8B (OpenRouter) | **97.9%** | 0.328 | n/a |  |
 | Gemini Decision 1 (OpenRouter) † | **97.9%** | 0.53 | n/a |  |
 | Microsoft Decision-1.1 (OpenRouter) | **97.9%** | 0.598 | n/a |  |
 | Mammoth 1 27B (OpenRouter) | **97.9%** | 0.599 | n/a |  |
 | Solar Decide (OpenRouter) † | **97.9%** | 0.654 | n/a |  |
 | Decider V1.3 27B (OpenRouter) | 95.8% | 0.36 | n/a |  |
 | GPT-6 Luna Decisions (OpenRouter) † | 95.8% | 0.419 | n/a |  |
+| Gemini Decision 2 (OpenRouter) | 95.8% | 0.552 | n/a |  |
 | D1 (OpenRouter) † | 93.8% | 0.031 | n/a |  |
 | Solar Decide Flash (OpenRouter) † | 93.8% | 0.069 | n/a |  |
 | Decider V1 27B (OpenRouter) | 93.8% | 0.075 | n/a |  |
@@ -82,6 +84,11 @@ questions. † = hosted via a non-ZDR endpoint.
 | TypeLLM thinking (hosted) † | 91.7% | 0.338 | n/a |  |
 | Decision 3.0 Nano 2B (local) | 91.7% | 9.376 | n/a |  |
 | Decision 2.0 Lux 9B (local) | 91.7% | 0.087 | n/a |  |
+| Jev 1.16 (OpenRouter) | 91.7% | 0.302 | n/a |  |
+| Guardian 1 Decider (OpenRouter) | 91.7% | 0.34 | n/a |  |
+| Groundhog 1 26B-A4B (OpenRouter) | 91.7% | 0.406 | n/a |  |
+| Bison 1 31B (OpenRouter) | 91.7% | 0.41 | n/a |  |
+| Drex Max v2 (OpenRouter) | 91.7% | 0.447 | n/a |  |
 | Drex v1.5 (OpenRouter) | 91.7% | 0.537 | n/a |  |
 | Decider V1.2 27B (OpenRouter) | 91.7% | 0.539 | n/a |  |
 | D1.2-ultra (OpenRouter) | 91.7% | 0.595 | n/a |  |
@@ -92,9 +99,14 @@ questions. † = hosted via a non-ZDR endpoint.
 | Clef-omni (Workers AI) | 89.6% | 0.040 | n/a |  |
 | arbiter 4B (Ollaya) | 89.6% | 4.878 | n/a |  |
 | Jev (cloud, jev-1.14.0) | 89.6% | 0.246 | n/a |  |
+| Clef-omni (OpenRouter) | 89.6% | 0.251 | n/a |  |
 | Decider Flash V1.3 (OpenRouter) | 89.6% | 0.278 | n/a |  |
+| Celeris 1.1 Decision (OpenRouter) † | 89.6% | 0.283 | n/a |  |
+| D1.3 (OpenRouter) | 89.6% | 0.428 | n/a |  |
+| HeyGen Decision 1 Turbo (OpenRouter) † | 89.6% | 0.461 | n/a |  |
 | Elephant-1 9B (OpenRouter, paid) | 89.6% | 0.554 | n/a |  |
 | GLiDE (Fastino) | 89.6% | 0.656 | n/a |  |
+| HeyGen Decision 1 (OpenRouter) † | 89.6% | 0.662 | n/a |  |
 | Span-02 (OpenRouter) † | 89.6% | 0.717 | n/a |  |
 | Drex Max Finance (OpenRouter) † | 89.6% | 0.72 | n/a |  |
 | Drex v2.0 (OpenRouter) † | 89.6% | 0.856 | n/a |  |
@@ -104,6 +116,8 @@ questions. † = hosted via a non-ZDR endpoint.
 | decider 2B (local) | 87.5% | 0.067 | n/a |  |
 | Decision 3.0 Mini 4.5B (local) | 87.5% | 0.077 | n/a |  |
 | Decision 3.0 Flash 8.4B (local) | 87.5% | 0.083 | n/a |  |
+| Clef (OpenRouter) | 87.5% | 0.37 | n/a |  |
+| D1.2 (OpenRouter) | 87.5% | 0.409 | n/a |  |
 | TypeLLM (hosted) † | 87.5% | 0.411 | n/a |  |
 | GLiNER2.5-Decide | 85.4% | 0.412 | 61% | 0.476 |
 | GLiNER2.5-Decide (Fastino) | 85.4% | 0.853 | 56% | 0.832 |
@@ -113,6 +127,9 @@ questions. † = hosted via a non-ZDR endpoint.
 | jevk5 4B (Ollaya) | 85.4% | 7.299 | n/a |  |
 | credence 7.5B (Ollaya) | 85.4% | 6.775 | n/a |  |
 | Intern-Decision 4B | 85.4% | 8.0 | n/a |  |
+| Clef 2 (OpenRouter) | 85.4% | 0.282 | n/a |  |
+| Sage2 (OpenRouter) | 85.4% | 0.55 | n/a |  |
+| LingDT Decision Fast 1.0 (OpenRouter) † | 85.4% | 1.139 | n/a |  |
 | GLiNER2.5-base | 83.3% | 0.111 | 61% | 0.135 |
 | GLiNER2.5-base (Fastino) | 83.3% | 0.834 | 56% | 0.856 |
 | Clef-flash (Workers AI) | 83.3% | 0.083 | n/a |  |
@@ -128,6 +145,7 @@ questions. † = hosted via a non-ZDR endpoint.
 | decima 321M (Ollaya) | 83.3% | 0.256 | n/a |  |
 | decima small 122M (Ollaya) | 83.3% | 0.103 | n/a |  |
 | mxbai-rerank-large-v2 | 83.3% | 4.255 | n/a |  |
+| Clef-flash (OpenRouter) | 83.3% | 0.4 | n/a |  |
 | Joey 1 2B (OpenRouter) | 83.3% | 0.58 | n/a |  |
 | gliclass-base | 81.2% | 0.110 | n/a |  |
 | decision 0.75B (Ollaya) | 81.2% | 0.817 | n/a |  |
@@ -144,10 +162,15 @@ questions. † = hosted via a non-ZDR endpoint.
 | voyage-rerank-2.5 (OpenRouter) † | 79.2% | 0.373 | n/a |  |
 | Decision 2.0 Eos 0.8B (local) | 79.2% | 0.981 | n/a |  |
 | Decision 2.0 Nox 4B (local) | 79.2% | 0.083 | n/a |  |
+| qwen3-reranker-0.6b (OpenRouter) | 79.2% | 0.569 | n/a |  |
+| cohere-rerank-5-pro (OpenRouter) | 79.2% | 0.628 | n/a |  |
 | Intern-Decision 0.8B | 77.1% | 1.585 | n/a |  |
 | Lumma-fev 9B | 77.1% | 0.083 | n/a |  |
+| amazon-rerank-v1 (OpenRouter) | 77.1% | 0.573 | n/a |  |
 | nemotron-rerank-1b-v2 | 75.0% | 0.838 | n/a |  |
 | von-1.0 (option-marker) | 75.0% | 0.13 | n/a |  |
+| nemotron-3.5-rerank-8b (OpenRouter) | 75.0% | 0.58 | n/a |  |
+| voyage-rerank-3 (OpenRouter) † | 75.0% | 0.634 | n/a |  |
 | Kev 0.8B (local) | 72.9% | 0.587 | n/a |  |
 | bge-reranker-v2-m3 | 72.9% | 0.339 | n/a |  |
 | MoJev 0.85B | 72.9% | 3.375 | n/a |  |
@@ -156,6 +179,7 @@ questions. † = hosted via a non-ZDR endpoint.
 | Laya typed-decisions | 70.8% | 1.243 | n/a |  |
 | mxbai-rerank-base-v2 | 70.8% | 1.338 | n/a |  |
 | cohere-rerank-4-fast (OpenRouter) † | 70.8% | 0.371 | n/a |  |
+| cohere-rerank-5-fast (OpenRouter) | 70.8% | 0.591 | n/a |  |
 | Laya (local) | 68.8% | 0.143 | n/a |  |
 | Lumma-fev 4B | 68.8% | 2.921 | n/a |  |
 | cohere-rerank-v3.5 (OpenRouter) † | 66.7% | 0.500 | n/a |  |
@@ -165,6 +189,7 @@ questions. † = hosted via a non-ZDR endpoint.
 | K2-Type 0.9B (local) | 66.7% | 0.601 | n/a |  |
 | Laya multilingual (local) | 66.7% | 0.036 | n/a |  |
 | voyage-rerank-2.5-lite (OpenRouter) † | 64.6% | 0.358 | n/a |  |
+| voyage-rerank-3-lite (OpenRouter) † | 62.5% | 0.597 | n/a |  |
 | GTE-rerank-ModernBERT-base | 60.4% | 0.183 | n/a |  |
 | Lumma-fev 0.15B | 56.2% | 0.256 | n/a |  |
 | Lumma-fev 0.6B | 54.2% | 0.587 | n/a |  |
@@ -211,21 +236,46 @@ values, flagged in the run meta).
 | GLiDE (Fastino) | $0 | $0.00071 | $0 |
 | GPT-6 Luna Decisions (OpenRouter) † | $0 | $0.000759 | $0 |
 | Jev (cloud, jev-1.14.0) | $0 | $0.00027 | $0 |
+| LingDT Decision Fast 1.0 (OpenRouter) † | $0 | $0 | $0 (free tier) |
 | Solar Decide (OpenRouter) † | $0 | $0.001 | $0 |
 | TypeLLM (hosted) † | $0 | $0.00017 | $0 |
+| Celeris 1.1 Decision (OpenRouter) † | $0.000022 | $0.000026 | $0.00000046 |
+| voyage-rerank-3-lite (OpenRouter) † | $0.000034 | $0.000083 | $0.00000071 |
+| cohere-rerank-5-fast (OpenRouter) | $0.000046 | $0.000109 | $0.00000095 |
 | Joey 1 2B (OpenRouter) | $0.00005 | $0.000059 | $0.00000103 |
 | D1.1 (OpenRouter) † | $0.00005 | $0.000064 | $0.00000104 |
+| D1.2 (OpenRouter) | $0.00005 | $0.000064 | $0.00000104 |
+| D1.3 (OpenRouter) | $0.00005 | $0.000064 | $0.00000104 |
 | Span-02 (OpenRouter) † | $0.000056 | $0.000066 | $0.00000117 |
+| Guardian 1 Decider (OpenRouter) | $0.000079 | $0.000097 | $0.00000165 |
+| voyage-rerank-3 (OpenRouter) † | $0.000086 | $0.000208 | $0.00000178 |
 | Drex v2.0 (OpenRouter) † | $0.00009 | $0.000125 | $0.00000188 |
 | Microsoft Decision-1.1 (OpenRouter) | $0.000104 | $0.000129 | $0.00000217 |
 | D1.2-ultra (OpenRouter) | $0.000105 | $0.000135 | $0.00000219 |
 | D1.3-ultra (OpenRouter) | $0.000105 | $0.000135 | $0.00000219 |
+| cohere-rerank-5-pro (OpenRouter) | $0.000108 | $0.000207 | $0.00000226 |
+| nemotron-3.5-rerank-8b (OpenRouter) | $0.000156 | $0.000314 | $0.00000325 |
 | Elephant-1 9B (OpenRouter, paid) | $0.000174 | $0.000207 | $0.00000362 |
+| Groundhog 1 26B-A4B (OpenRouter) | $0.000176 | $0.000205 | $0.00000366 |
 | Reflex (OpenRouter) † | $0.000208 | $0.000251 | $0.00000434 |
+| Drex Max v2 (OpenRouter) | $0.00026 | $0.000316 | $0.00000542 |
 | Drex Max Finance (OpenRouter) † | $0.000275 | $0.000333 | $0.00000572 |
+| Clef-flash (OpenRouter) | $0.000275 | $0.000315 | $0.00000573 |
 | Drex Max (OpenRouter) | $0.000283 | $0.000342 | $0.0000059 |
+| Nemotron 3.5 Decision 8B (OpenRouter) | $0.000306 | $0.000367 | $0.00000637 |
+| Jev 1.16 (OpenRouter) | $0.000312 | $0.000361 | $0.0000065 |
+| Gemini Decision 2 (OpenRouter) | $0.000418 | $0.000501 | $0.00000871 |
 | Gemini Decision 1 (OpenRouter) † | $0.000487 | $0.000576 | $0.00001016 |
+| Sage2 (OpenRouter) | $0.00049 | $0.00058 | $0.00001021 |
 | Mammoth 1 27B (OpenRouter) | $0.000496 | $0.000591 | $0.00001034 |
+| Bison 1 31B (OpenRouter) | $0.000502 | $0.000587 | $0.00001046 |
+| HeyGen Decision 1 Turbo (OpenRouter) † | $0.000662 | $0.000567 | $0.00001379 |
+| HeyGen Decision 1 (OpenRouter) † | $0.001054 | $0.000882 | $0.00002196 |
+| Clef-omni (OpenRouter) | $0.001065 | $0.001266 | $0.00002218 |
+| Clef (OpenRouter) | $0.00139 | $0.001593 | $0.00002896 |
+| Clef 2 (OpenRouter) | $0.001738 | $0.001989 | $0.00003621 |
+| qwen3-reranker-0.6b (OpenRouter) | $0.002829 | $0.003231 | $0.00005894 |
+| amazon-rerank-v1 (OpenRouter) | $0.048 | $0.054 | $0.001 |
 <!-- /gen:cost -->
 
 ### Calibration (mixed pool)
@@ -240,24 +290,49 @@ board's model pages show the same values.
 <!-- gen:calibration -->
 | System | Accuracy | Brier ↓ | ECE ↓ |
 |---|---|---|---|
+| HeyGen Decision 1 (OpenRouter) † | 89.6% | 0.159 | 0.039 |
+| Jev 1.16 (OpenRouter) | 91.7% | 0.095 | 0.040 |
+| Clef 2 (OpenRouter) | 85.4% | 0.226 | 0.040 |
+| Groundhog 1 26B-A4B (OpenRouter) | 91.7% | 0.157 | 0.050 |
+| Bison 1 31B (OpenRouter) | 91.7% | 0.128 | 0.050 |
 | Microsoft Decision-1.1 (OpenRouter) | 97.9% | 0.044 | 0.052 |
+| Sage2 (OpenRouter) | 85.4% | 0.077 | 0.053 |
 | Decision 3.0 Flash 8.4B (local) | 87.5% | n/a | 0.054 |
+| Nemotron 3.5 Decision 8B (OpenRouter) | 97.9% | 0.057 | 0.059 |
+| Drex Max v2 (OpenRouter) | 91.7% | 0.159 | 0.067 |
 | Mammoth 1 27B (OpenRouter) | 97.9% | 0.049 | 0.069 |
+| D1.2 (OpenRouter) | 87.5% | 0.167 | 0.069 |
 | Elephant-1 9B (OpenRouter, paid) | 89.6% | 0.198 | 0.074 |
 | Decider V1.3 27B (OpenRouter) | 95.8% | 0.097 | 0.075 |
 | Decider Flash V1.3 (OpenRouter) | 89.6% | 0.152 | 0.075 |
+| Guardian 1 Decider (OpenRouter) | 91.7% | 0.112 | 0.075 |
+| Celeris 1.1 Decision (OpenRouter) † | 89.6% | 0.152 | 0.077 |
+| Clef (OpenRouter) | 87.5% | 0.200 | 0.085 |
+| LingDT Decision Fast 1.0 (OpenRouter) † | 85.4% | 0.211 | 0.086 |
 | Decision 3.0 Mini 4.5B (local) | 87.5% | n/a | 0.086 |
 | D1.2-ultra (OpenRouter) | 91.7% | 0.146 | 0.088 |
+| D1.3 (OpenRouter) | 89.6% | 0.155 | 0.089 |
 | D1.3-ultra (OpenRouter) | 91.7% | 0.147 | 0.093 |
 | Drex Max (OpenRouter) | 93.8% | 0.108 | 0.094 |
+| Clef-omni (OpenRouter) | 89.6% | 0.167 | 0.096 |
 | Gemini Decision 1 (OpenRouter) † | 97.9% | 0.079 | 0.098 |
 | Lumma-fev 9B | 77.1% | n/a | 0.099 |
+| HeyGen Decision 1 Turbo (OpenRouter) † | 89.6% | 0.169 | 0.101 |
+| Gemini Decision 2 (OpenRouter) | 95.8% | 0.069 | 0.104 |
 | Decision 2.0 Lux 9B (local) | 91.7% | n/a | 0.117 |
 | Joey 1 2B (OpenRouter) | 83.3% | 0.296 | 0.126 |
 | Decision 2.0 Nox 4B (local) | 79.2% | n/a | 0.139 |
+| Clef-flash (OpenRouter) | 83.3% | 0.251 | 0.160 |
 | decider 2B (local) | 87.5% | n/a | 0.201 |
 | von-1.0 (option-marker) | 75.0% | n/a | 0.215 |
 | Laya multilingual (local) | 66.7% | n/a | 0.236 |
+| voyage-rerank-3-lite (OpenRouter) † | 62.5% | n/a | 0.317 |
+| cohere-rerank-5-fast (OpenRouter) | 70.8% | n/a | 0.415 |
+| voyage-rerank-3 (OpenRouter) † | 75.0% | n/a | 0.444 |
+| nemotron-3.5-rerank-8b (OpenRouter) | 75.0% | n/a | 0.457 |
+| amazon-rerank-v1 (OpenRouter) | 77.1% | n/a | 0.479 |
+| qwen3-reranker-0.6b (OpenRouter) | 79.2% | n/a | 0.487 |
+| cohere-rerank-5-pro (OpenRouter) | 79.2% | n/a | 0.497 |
 <!-- /gen:calibration -->
 
 ## Multilingual benchmark (9 languages, no English)
@@ -287,8 +362,13 @@ The same 54 parallel texts per system; tiers are the language grouping
 | D1-ultra (OpenRouter) † | 100% | 100% | 100% | **100%** |
 | Elephant-1 9B (OpenRouter) † | 100% | 100% | 100% | **100%** |
 | GPT-6 Luna Decisions (OpenRouter) † | 100% | 100% | 100% | **100%** |
+| Bison 1 31B (OpenRouter) | 100% | 100% | 100% | **100%** |
+| Celeris 1.1 Decision (OpenRouter) † | 100% | 100% | 100% | **100%** |
+| Clef (OpenRouter) | 100% | 100% | 100% | **100%** |
 | D1.1 (OpenRouter) † | 100% | 100% | 100% | **100%** |
+| D1.2 (OpenRouter) | 100% | 100% | 100% | **100%** |
 | D1.2-ultra (OpenRouter) | 100% | 100% | 100% | **100%** |
+| D1.3 (OpenRouter) | 100% | 100% | 100% | **100%** |
 | D1.3-ultra (OpenRouter) | 100% | 100% | 100% | **100%** |
 | Decider Flash V1.3 (OpenRouter) | 100% | 100% | 100% | **100%** |
 | Decider V1.3 27B (OpenRouter) | 100% | 100% | 100% | **100%** |
@@ -298,11 +378,19 @@ The same 54 parallel texts per system; tiers are the language grouping
 | Decision 3.0 Mini 4.5B (local) | 100% | 100% | 100% | **100%** |
 | Drex Max (OpenRouter) | 100% | 100% | 100% | **100%** |
 | Drex Max Finance (OpenRouter) † | 100% | 100% | 100% | **100%** |
+| Drex Max v2 (OpenRouter) | 100% | 100% | 100% | **100%** |
 | Elephant-1 9B (OpenRouter, paid) | 100% | 100% | 100% | **100%** |
 | Gemini Decision 1 (OpenRouter) † | 100% | 100% | 100% | **100%** |
+| Gemini Decision 2 (OpenRouter) | 100% | 100% | 100% | **100%** |
+| Groundhog 1 26B-A4B (OpenRouter) | 100% | 100% | 100% | **100%** |
+| Guardian 1 Decider (OpenRouter) | 100% | 100% | 100% | **100%** |
+| HeyGen Decision 1 (OpenRouter) † | 100% | 100% | 100% | **100%** |
+| HeyGen Decision 1 Turbo (OpenRouter) † | 100% | 100% | 100% | **100%** |
+| Jev 1.16 (OpenRouter) | 100% | 100% | 100% | **100%** |
 | Mammoth 1 27B (OpenRouter) | 100% | 100% | 100% | **100%** |
 | Microsoft Decision-1.1 (OpenRouter) | 100% | 100% | 100% | **100%** |
 | Reflex (OpenRouter) † | 100% | 100% | 100% | **100%** |
+| Sage2 (OpenRouter) | 100% | 100% | 100% | **100%** |
 | winnow e4b (Ollaya) | 100% | 100% | 94% | 98% |
 | Span-01 † | 100% | 100% | 94% | 98% |
 | Kev 4B (OpenRouter) † | 100% | 100% | 94% | 98% |
@@ -317,8 +405,11 @@ The same 54 parallel texts per system; tiers are the language grouping
 | qwen3-reranker-8b (OpenRouter) † | 100% | 100% | 89% | 96% |
 | Lumma-fev 4B | 100% | 100% | 89% | 96% |
 | arbiter 4B (Ollaya) | 100% | 100% | 89% | 96% |
+| Clef-flash (OpenRouter) | 100% | 100% | 89% | 96% |
+| Clef-omni (OpenRouter) | 89% | 100% | 94% | 94% |
 | Decision 3.0 Nano 2B (local) | 100% | 100% | 78% | 93% |
 | decima 321M (Ollaya) | 100% | 100% | 78% | 93% |
+| Nemotron 3.5 Decision 8B (OpenRouter) | 100% | 100% | 78% | 93% |
 | Intern-Decision 2B | 100% | 100% | 72% | 91% |
 | D1 3B (local) | 100% | 100% | 72% | 91% |
 | snap 2B (Ollaya) | 100% | 100% | 72% | 91% |
@@ -330,6 +421,7 @@ The same 54 parallel texts per system; tiers are the language grouping
 | Joey 1 2B (OpenRouter) | 100% | 100% | 67% | 89% |
 | Span-01 Lite † | 100% | 100% | 61% | 87% |
 | Decision 3.0 Lite 0.85B (local) | 100% | 100% | 61% | 87% |
+| Clef 2 (OpenRouter) | 83% | 94% | 83% | 87% |
 | decider 0.8B (local) | 100% | 100% | 50% | 83% |
 | OpenThai 0.8B (local) | 100% | 100% | 50% | 83% |
 | MoJev 0.85B | 100% | 100% | 50% | 83% |
@@ -341,26 +433,34 @@ The same 54 parallel texts per system; tiers are the language grouping
 | Decision 2.0 Eos 0.8B (local) | 89% | 89% | 61% | 80% |
 | Kev 0.8B (local) | 94% | 89% | 50% | 78% |
 | JevK5-Lite | 100% | 89% | 44% | 78% |
+| nemotron-3.5-rerank-8b (OpenRouter) | 83% | 83% | 67% | 78% |
 | Laya Router (mmBERT) | 89% | 94% | 44% | 76% |
+| voyage-rerank-3 (OpenRouter) † | 89% | 83% | 56% | 76% |
 | Decision 2.0 Kai 0.6B (local) | 94% | 83% | 44% | 74% |
 | voyage-rerank-2.5 (OpenRouter) † | 83% | 78% | 61% | 74% |
 | nemotron-rerank-1b-v2 | 89% | 72% | 61% | 74% |
+| cohere-rerank-5-fast (OpenRouter) | 100% | 89% | 28% | 72% |
 | Laya multilingual (local) | 89% | 83% | 44% | 72% |
+| LingDT Decision Fast 1.0 (OpenRouter) † | 89% | 89% | 39% | 72% |
 | nli deberta-v3-large (Ollaya) | 89% | 78% | 39% | 69% |
 | GLiNER2.5-Decide | 89% | 83% | 33% | 69% |
 | GLiNER2.5-Decide (Fastino) | 89% | 83% | 33% | 69% |
 | decima small 122M (Ollaya) | 72% | 67% | 67% | 69% |
 | gliclass-base | 94% | 67% | 39% | 67% |
 | bge-reranker-v2-m3 | 67% | 67% | 67% | 67% |
+| amazon-rerank-v1 (OpenRouter) | 78% | 78% | 44% | 67% |
 | cohere-rerank-v3.5 (OpenRouter) † | 67% | 67% | 67% | 65% |
 | voyage-rerank-2.5-lite (OpenRouter) † | 94% | 61% | 39% | 65% |
 | Decision 3.0 Edge 0.6B (local) | 94% | 72% | 28% | 65% |
 | GLiFormer-large | 94% | 61% | 33% | 63% |
 | AgentJev 0.6B (local) | 83% | 83% | 22% | 63% |
 | Laya typed-decisions | 100% | 44% | 33% | 59% |
+| cohere-rerank-5-pro (OpenRouter) | 67% | 67% | 39% | 57% |
 | GLiNER2.5-base | 89% | 50% | 28% | 56% |
 | GLiNER2.5-base (Fastino) | 89% | 50% | 28% | 56% |
 | cohere-rerank-4-fast (OpenRouter) † | 72% | 61% | 33% | 56% |
+| qwen3-reranker-0.6b (OpenRouter) | 72% | 67% | 28% | 56% |
+| voyage-rerank-3-lite (OpenRouter) † | 67% | 67% | 33% | 56% |
 | GLiFormer-base | 83% | 44% | 33% | 54% |
 | D1-omni 600M (local) | 83% | 39% | 33% | 52% |
 | von-1.0 (option-marker) | 72% | 33% | 39% | 48% |

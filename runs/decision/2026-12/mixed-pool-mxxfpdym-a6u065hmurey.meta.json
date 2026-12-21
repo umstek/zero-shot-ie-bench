@@ -1,0 +1,34 @@
+{
+ "run_id": "mixed-pool-mxxfpdym-a6u065hmurey",
+ "status": "partial",
+ "deferred_reason": null,
+ "deployment": "sage2.openrouter",
+ "model_version": "sage2@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "levanto/sage2",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/mixed-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:900aba60ecb6c914ca0a04f86a4ac7e8f5c9e828799196ee02ad3b38c32cc711",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "0f223fad2211ba9e537de66dac3f77141fe3247b"
+ },
+ "started_at": "2026-12-21T15:33:09.741Z",
+ "finished_at": "2026-12-21T15:33:39.557Z",
+ "totals": {
+  "items": 48,
+  "correct": 41,
+  "cost_usd": 0.0004900999999999996,
+  "p50_ms": 550,
+  "p95_ms": 1413,
+  "errors": 5
+ },
+ "source": "bench"
+}

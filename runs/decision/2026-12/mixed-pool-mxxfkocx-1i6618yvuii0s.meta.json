@@ -1,0 +1,34 @@
+{
+ "run_id": "mixed-pool-mxxfkocx-1i6618yvuii0s",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "nemotron-3.5-decision-8b.openrouter",
+ "model_version": "nemotron-3.5-decision-8b@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "nvidia/nemotron-3.5-decision-8b",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/mixed-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:900aba60ecb6c914ca0a04f86a4ac7e8f5c9e828799196ee02ad3b38c32cc711",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "0f223fad2211ba9e537de66dac3f77141fe3247b"
+ },
+ "started_at": "2026-12-21T15:29:29.937Z",
+ "finished_at": "2026-12-21T15:29:46.597Z",
+ "totals": {
+  "items": 48,
+  "correct": 47,
+  "cost_usd": 0.00030571800000000007,
+  "p50_ms": 328,
+  "p95_ms": 432,
+  "errors": 0
+ },
+ "source": "bench"
+}
