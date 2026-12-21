@@ -40,9 +40,9 @@ training. A model can belong to more than one group.
 
 | Group | What it does | How it's benched | Families |
 |---|---|---|---|
-| **Decision models** (`decision`, `score`) | LMs trained to answer one structured question (pick an option, yes/no, or score on a rubric) and return a probability for every allowed answer instead of free text | Choice questions (mixed pool, multilingual pool); accuracy + Brier/ECE calibration | Decider, D1, Solar Decide, Laya, Lumma, Decision 2.0 / D3, TypeLLM, Clef, Gemini Decision, Mammoth, Joey… |
+| **Decision models** (`decision`, `score`) | LMs trained to answer one structured question (pick an option, yes/no, or score on a rubric) and return a probability for every allowed answer instead of free text | Choice questions (mixed pool, multilingual pool); accuracy + Brier/ECE calibration | Decider, D1, Solar Decide, Laya, Lumma, Decision 2.0 / D3, TypeLLM, Clef, Gemini Decision, Mammoth, Joey, Bison, Groundhog, Nemotron Decision, HeyGen Decision, Sage, Celeris, ScaleDown, LingDT, raven-1, Parallel… |
 | **Zero-shot classifiers** (`classify`) | Small encoders that score text against each candidate label (NLI entailment or GLiClass-style one-pass) | Same choice questions; the top label is the answer | NLI DeBERTa-v3 / ModernBERT, GLiClass, GLiNER2.5, GLiFormer |
-| **Rerankers** (`rerank`) | Search cross-encoders that score how relevant each document is to a query (the second stage in retrieval/RAG) | Used as classifiers: query = question, documents = labels; argmax + softmax | Cohere, Voyage, BGE, mxbai, GTE rerankers |
+| **Rerankers** (`rerank`) | Search cross-encoders that score how relevant each document is to a query (the second stage in retrieval/RAG) | Used as classifiers: query = question, documents = labels; argmax + softmax | Cohere Rerank, Voyage Rerank, BGE reranker, mxbai-rerank, GTE reranker, Amazon Rerank, Nemotron Rerank, Qwen3 Reranker |
 | **NER & relation extractors** (`ner`, `relation`) | Named-entity recognition: find and label exact text spans for any entity types named at run time; relations link entity pairs | Graded NER pool; strict + partial span micro-F1 | GLiNER2.5, GLiNER-relex, GLiFormer, GLiREL, ReLiK |
 
 **Modalities.** Every catalog model reads text, and the suites are text-only

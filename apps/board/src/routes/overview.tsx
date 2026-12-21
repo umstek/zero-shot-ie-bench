@@ -22,7 +22,7 @@ const SYSTEM_TYPES: SystemType[] = [
       "“Is this review positive, negative, or mixed?” returns positive 0.91, mixed 0.07, negative 0.02.",
     how: "Choice questions from the mixed pool (sentiment and topic) and the 9-language multilingual pool. We score accuracy and, where a model reports probabilities, Brier and ECE for whether they are trustworthy.",
     families:
-      "Decider, D1, Solar Decide, Laya, Lumma, Decision 2.0 / D3, TypeLLM, Clef, Gemini Decision, Mammoth, Joey…",
+      "Decider, D1, Solar Decide, Laya, Lumma, Decision 2.0 / D3, TypeLLM, Clef, Gemini Decision, Mammoth, Joey, Bison, Groundhog, Nemotron Decision, HeyGen Decision, Sage, Celeris, ScaleDown, LingDT, raven-1, Parallel…",
   },
   {
     key: "classify",
@@ -42,7 +42,8 @@ const SYSTEM_TYPES: SystemType[] = [
     example:
       "Query: “refund policy”. They rank the FAQ entry on returns above the one on shipping times.",
     how: "Used as classifiers: the question is the query and each label is a document. The top-ranked label is the answer, and a softmax over the scores gives probabilities.",
-    families: "Cohere Rerank, Voyage Rerank, BGE reranker, mxbai-rerank, GTE reranker",
+    families:
+      "Cohere Rerank, Voyage Rerank, BGE reranker, mxbai-rerank, GTE reranker, Amazon Rerank, Nemotron Rerank, Qwen3 Reranker",
   },
   {
     key: "ner",
