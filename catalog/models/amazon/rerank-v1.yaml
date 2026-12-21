@@ -1,0 +1,46 @@
+id: amazon/rerank-v1
+family: rerank-hosted
+org: Amazon
+license: proprietary
+open_weights: false
+params_b: null
+claims:
+  tracks:
+  - rerank
+  modalities:
+  - text
+  languages: null
+  capabilities:
+    ner_spans: false
+    text_classification: true
+    one_pass: false
+    relations: false
+    span_attributes: false
+    structured_records: false
+    ordinal_rubrics: false
+    yes_no: false
+    text_embeddings: false
+    runs_offline: true
+    image_input: false
+status: active
+links:
+  card: https://openrouter.ai/amazon/rerank-v1
+  paper: null
+versions:
+- id: rerank-v1@2026-12
+  hf_revision: null
+  api_slug: amazon/rerank-v1
+  released: '2026-12-03'
+deployments:
+- id: rerank-v1.openrouter-rerank
+  kind: hosted
+  version: rerank-v1@2026-12
+  provider: openrouter
+  endpoint: amazon/rerank-v1
+  adapter: openrouter.rerank
+  used_as: classify
+  notes: 'Cohere-style /api/v1/rerank contract, used as a decision engine: (instruction, label) pair scores,
+    argmax. 512 ctx; $0.001/request (billed per request, not per token). ZDR on OpenRouter, so no †.'
+  display: amazon-rerank-v1 (OpenRouter)
+  zdr_safe: true
+notes: Size closed - params_b null. claims.languages is null until measured.

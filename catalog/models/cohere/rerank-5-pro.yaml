@@ -1,0 +1,46 @@
+id: cohere/rerank-5-pro
+family: rerank-hosted
+org: Cohere
+license: proprietary
+open_weights: false
+params_b: null
+claims:
+  tracks:
+  - rerank
+  modalities:
+  - text
+  languages: null
+  capabilities:
+    ner_spans: false
+    text_classification: true
+    one_pass: false
+    relations: false
+    span_attributes: false
+    structured_records: false
+    ordinal_rubrics: false
+    yes_no: false
+    text_embeddings: false
+    runs_offline: true
+    image_input: false
+status: active
+links:
+  card: https://openrouter.ai/cohere/rerank-5-pro
+  paper: null
+versions:
+- id: rerank-5-pro@2026-12
+  hf_revision: null
+  api_slug: cohere/rerank-5-pro
+  released: '2026-11-03'
+deployments:
+- id: rerank-5-pro.openrouter-rerank
+  kind: hosted
+  version: rerank-5-pro@2026-12
+  provider: openrouter
+  endpoint: cohere/rerank-5-pro
+  adapter: openrouter.rerank
+  used_as: classify
+  notes: 'Cohere-style /api/v1/rerank contract, used as a decision engine: (instruction, label) pair scores,
+    argmax. 32k ctx; $0.05/M input. ZDR on OpenRouter, so no †.'
+  display: cohere-rerank-5-pro (OpenRouter)
+  zdr_safe: true
+notes: Size closed - params_b null. claims.languages is null until measured.
