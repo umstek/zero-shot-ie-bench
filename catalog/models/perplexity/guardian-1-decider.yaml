@@ -1,0 +1,37 @@
+id: perplexity/guardian-1-decider
+family: pplx-decider
+org: Perplexity
+license: proprietary
+open_weights: false
+params_b: null
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  - image
+  languages: null
+status: active
+links:
+  card: https://openrouter.ai/perplexity/guardian-1-decider
+  paper: null
+versions:
+- id: guardian-1-decider@2026-12
+  hf_revision: null
+  api_slug: perplexity/guardian-1-decider
+  released: '2026-12-16'
+deployments:
+- id: guardian-1-decider.openrouter
+  kind: hosted
+  version: guardian-1-decider@2026-12
+  provider: openrouter
+  endpoint: perplexity/guardian-1-decider
+  adapter: openrouter.systemone
+  notes: 'Perplexity''s Guardian 1 Decider on the System One contract via OpenRouter - a cybersecurity
+    decision model. 262k ctx; $0.02/M input, output free. ZDR on OpenRouter, so no †.'
+  display: Guardian 1 Decider (OpenRouter)
+  zdr_safe: true
+notes: 'Hosted only: the size is undisclosed, so open_weights false and params_b null. claims.modalities
+  follows the listing (text+image); the suites are text-only. claims.languages is null - the listing
+  states none.'

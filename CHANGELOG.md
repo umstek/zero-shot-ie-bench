@@ -4,6 +4,11 @@ One entry per release or arrival round. The run history itself lives in
 `runs/` (append-only); every table below is generated from the lake by
 `bun run render` — nothing here is a hand-edited number.
 
+## v1.3.0 (2026-12-21)
+
+- **December 2026 cloud-only catalog additions & OpenRouter benchmark round:** added new OpenRouter & Workers AI decision/typed-extraction models (Clef 2, Clairic, Gemini Decision 2, Bison 1, Groundhog 1, Drex Max v2, Nemotron 3.5 Decision 8B, Liquid D1.2/D1.3, Guardian 1 Decider, HeyGen Decision 1/Turbo, Celeris 1.1 Decision, Sage2, Classify-1, LingDT Decision Fast 1.0, raven-1, Prism, Decisions Fast), new OpenRouter rerankers (Amazon Rerank 1.0, Cohere Rerank 5 Fast/Pro, VoyageAI by MongoDB Rerank 3/3-lite, Nemotron 3.5 Rerank 8B, Qwen3 Reranker 0.6B), and OpenRouter deployments for Clef/Clef-flash/Clef-omni, Jev 1.16, and Span-01 Lite free. Benched the newly added OpenRouter decision and rerank deployments on `decision/mixed-pool` and `decision/multilingual-pool` (Clairic is `typed-extract`, Morph Prism only accepts AI-detection options, LangChain raven-1 returned global HTTP 429, and Parallel Decisions Fast / ScaleDown Classify-1 reject `null` System One option descriptions). Scores, calibration, latencies, and costs are in the generated README tables and on each model's board page.
+- **Workspace maintenance:** upgraded workspace JS/TS dependencies and bumped the Python runner pytest floor.
+
 ## v1.2.0 (2026-12-10)
 
 - **2026-12-07 — Colab L4 GPU self-hosted benchmark round** ([PR #72](https://github.com/umstek/zero-shot-ie-bench/pull/72)): benched previously unbenchmarked local deployments (`decider-2b.local`, `laya-multilingual.local`, `gliner-relex-multi-v1.0.local`, `relik-relation-extraction-small.local`) and added + benched larger GPU-only open-weight siblings on Google Colab NVIDIA L4 (`colab-l4`, `gpu-l4-s-ass1b0-v5tpojmu9esj`, `2.73 CU/hr`): `vllm-sr/d3-mini`, `vllm-sr/d3-flash`, `vllm-sr/decision-2.0-nox`, `vllm-sr/decision-2.0-lux`, and `frontiersmind/lumma-fev-9b`. Added CUDA device env-var support to `small-decisions` and `gliner`, added the `lumma` module to `small-decisions`, and added `ZSIB_MACHINE` / `ZSIB_GIT_SHA` overrides to `bench`. Scores and latencies are in the generated README tables and on each model's board page.

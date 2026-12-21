@@ -1,0 +1,36 @@
+id: nace-ai/drex-max-v2
+family: drex
+org: Nace AI
+license: proprietary
+open_weights: false
+params_b: 27
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  - image
+  languages: null
+status: active
+links:
+  card: https://openrouter.ai/nace-ai/drex-max-v2
+  paper: null
+versions:
+- id: drex-max-v2@2026-12
+  hf_revision: null
+  api_slug: nace-ai/drex-max-v2
+  released: '2026-12-14'
+deployments:
+- id: drex-max-v2.openrouter
+  kind: hosted
+  version: drex-max-v2@2026-12
+  provider: openrouter
+  endpoint: nace-ai/drex-max-v2
+  adapter: openrouter.systemone
+  notes: 'Nace AI''s Drex Max v2 on the System One contract via OpenRouter. 262k ctx; $0.06/M input,
+    output free. ZDR on OpenRouter, so no †.'
+  display: Drex Max v2 (OpenRouter)
+  zdr_safe: true
+notes: 'params_b is 27 as listed. claims.modalities follows the listing (text+image); the suites are
+  text-only. claims.languages is null - the listing states none.'

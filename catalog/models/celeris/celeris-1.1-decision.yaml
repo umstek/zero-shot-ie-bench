@@ -1,0 +1,35 @@
+id: celeris/celeris-1.1-decision
+family: celeris
+org: Celeris
+license: proprietary
+open_weights: false
+params_b: null
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  languages: null
+status: active
+links:
+  card: https://openrouter.ai/celeris/celeris-1.1-decision
+  paper: null
+versions:
+- id: celeris-1.1-decision@2026-12
+  hf_revision: null
+  api_slug: celeris/celeris-1.1-decision
+  released: '2026-12-03'
+deployments:
+- id: celeris-1.1-decision.openrouter
+  kind: hosted
+  version: celeris-1.1-decision@2026-12
+  provider: openrouter
+  endpoint: celeris/celeris-1.1-decision
+  adapter: openrouter.systemone
+  notes: 'Celeris 1.1 Decision on the System One contract via OpenRouter. 131k ctx; $0.004/M input,
+    output free.'
+  display: Celeris 1.1 Decision (OpenRouter)
+  zdr_safe: false
+notes: 'Hosted only: the size is undisclosed, so open_weights false and params_b null. claims.languages
+  is null - the listing states none; the suites are text-only.'

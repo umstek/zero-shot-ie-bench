@@ -1,0 +1,37 @@
+id: antdigital/lingdt-decision-fast-1.0
+family: lingdt
+org: Ant Digital
+license: null
+open_weights: true
+params_b: 7.7
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  languages:
+  - en
+  - zh
+status: active
+links:
+  card: https://openrouter.ai/antdigital/lingdt-decision-fast-1.0:free
+  paper: null
+versions:
+- id: lingdt-decision-fast-1.0@2026-12
+  hf_revision: null
+  api_slug: antdigital/lingdt-decision-fast-1.0:free
+  released: '2026-11-26'
+deployments:
+- id: lingdt-decision-fast-1.0.openrouter-free
+  kind: hosted
+  version: lingdt-decision-fast-1.0@2026-12
+  provider: openrouter
+  endpoint: antdigital/lingdt-decision-fast-1.0:free
+  adapter: openrouter.systemone
+  notes: 'Ant Digital''s LingDT Decision Fast 1.0 on the System One contract served over OpenRouter''s free
+    tier. 32k ctx; free tier. Not on the OpenRouter ZDR list, so the row carries †.'
+  display: LingDT Decision Fast 1.0 (OpenRouter)
+  zdr_safe: false
+notes: 'params_b is 7.7 (HF antdigital-ai/LingDT-Decision-Fast-1.0, 7.65B safetensors). claims.languages
+  is en, zh; the suites are text-only.'

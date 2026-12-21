@@ -1,0 +1,37 @@
+id: base-labs/groundhog-1
+family: groundhog
+org: Base Labs
+license: other (weights on HF baselabs/groundhog-1)
+open_weights: true
+params_b: 26
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  - image
+  languages: en
+status: active
+links:
+  card: https://openrouter.ai/baseten/groundhog-1
+  paper: null
+versions:
+- id: groundhog-1@2026-12
+  hf_revision: null
+  api_slug: baseten/groundhog-1
+  released: '2026-11-20'
+deployments:
+- id: groundhog-1.openrouter
+  kind: hosted
+  version: groundhog-1@2026-12
+  provider: openrouter
+  endpoint: baseten/groundhog-1
+  adapter: openrouter.systemone
+  notes: 'Base Labs'' Groundhog 1 on the System One contract served by Baseten via OpenRouter (Gemma 4
+    26B A4B MoE). 131k ctx; $0.035/M input, output free. ZDR on OpenRouter, so no †.'
+  display: Groundhog 1 26B-A4B (OpenRouter)
+  zdr_safe: true
+notes: 'params_b is 26 (Gemma 4 26B A4B MoE, 4B active, 25.8B safetensors; weights on HF
+  baselabs/groundhog-1 under an other license). claims.modalities follows the listing (text+image);
+  the suites are text-only. claims.languages is en.'

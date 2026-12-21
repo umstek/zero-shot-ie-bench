@@ -1,0 +1,45 @@
+id: cloudflare/clairic
+family: clairic
+org: Cloudflare
+license: Apache-2.0 (weights on HF; metered API)
+open_weights: true
+params_b: 27.8
+claims:
+  tracks:
+  - typed-extract
+  modalities:
+  - text
+  - image
+  languages: null
+status: active
+links:
+  card: https://developers.cloudflare.com/workers-ai/models/clairic/
+  paper: null
+versions:
+- id: clairic@2026-12
+  hf_revision: null
+  api_slug: '@cf/cloudflare/clairic'
+  released: '2026-11-03'
+deployments:
+- id: clairic.workers-ai
+  kind: hosted
+  version: clairic@2026-12
+  provider: cloudflare-workers-ai
+  endpoint: '@cf/cloudflare/clairic'
+  adapter: workers-ai.clef
+  notes: 'System One-style typed extraction behind Cloudflare''s REST v4 envelope. 64k ctx. ZDR.'
+  display: Clairic (Workers AI)
+  zdr_safe: true
+- id: clairic.openrouter
+  kind: hosted
+  version: clairic@2026-12
+  provider: openrouter
+  endpoint: cloudflare/clairic
+  adapter: openrouter.systemone
+  notes: 'Clairic on the System One contract via OpenRouter. 64k ctx; $0.10/M input, output free. ZDR
+    on OpenRouter, so no †.'
+  display: Clairic (OpenRouter)
+  zdr_safe: true
+notes: 'params_b is 27.8 (HF Cloudflare/clairic, 27.8B safetensors; weights Apache-2.0 on HF, metered
+  API). claims.modalities follows the listing (text+image); the suites are text-only. claims.languages
+  is null - the listing states none.'

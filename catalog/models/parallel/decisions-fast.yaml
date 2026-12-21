@@ -1,0 +1,35 @@
+id: parallel/decisions-fast
+family: parallel-decisions
+org: Parallel
+license: proprietary
+open_weights: false
+params_b: null
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  languages: null
+status: active
+links:
+  card: https://openrouter.ai/parallel/decisions-fast
+  paper: null
+versions:
+- id: decisions-fast@2026-12
+  hf_revision: null
+  api_slug: parallel/decisions-fast
+  released: '2026-11-06'
+deployments:
+- id: decisions-fast.openrouter
+  kind: hosted
+  version: decisions-fast@2026-12
+  provider: openrouter
+  endpoint: parallel/decisions-fast
+  adapter: openrouter.systemone
+  notes: 'Parallel''s Decisions Fast on the System One contract via OpenRouter - a web-grounded
+    Decisions model. 32k ctx; $0.001/request.'
+  display: Decisions Fast (OpenRouter)
+  zdr_safe: false
+notes: 'Hosted only: the size is undisclosed, so open_weights false and params_b null. claims.languages
+  is null - the listing states none; the suites are text-only.'

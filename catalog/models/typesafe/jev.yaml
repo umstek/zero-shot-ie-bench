@@ -37,6 +37,10 @@ versions:
   hf_revision: null
   api_slug: jev-1.14.0
   released: '2026-10-14'
+- id: jev-1.16.0
+  hf_revision: null
+  api_slug: typesafe/jev-1.16
+  released: '2026-12-16'
 deployments:
 - id: jev.typesafe-systemone
   kind: hosted
@@ -50,6 +54,16 @@ deployments:
     header; image assets + 1.14 box questions behind TypeSafe-Danger-Zone-Images (benched text-only).
     Provider reports tokens but no $ - v0 cost derived: $5.3e-6/q at $0.042/M input.'
   display: Jev (cloud, jev-1.14.0)
+  zdr_safe: true
+- id: jev-1.16.openrouter
+  kind: hosted
+  version: jev-1.16.0
+  provider: openrouter
+  endpoint: typesafe/jev-1.16
+  adapter: openrouter.systemone
+  notes: 'Jev 1.16 on the System One contract via OpenRouter. 262k ctx; $0.021/M input, output free.
+    ZDR on OpenRouter, so no †.'
+  display: Jev 1.16 (OpenRouter)
   zdr_safe: true
 notes: 1.13 and 1.14 both record 45/48 on the mixed pool (they trade exactly one question each way); 1.13
   is kept as a version for the recorded history. claims.languages is the v0-measured baseline only - Jev

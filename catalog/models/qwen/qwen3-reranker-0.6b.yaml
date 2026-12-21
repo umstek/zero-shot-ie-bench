@@ -1,0 +1,47 @@
+id: qwen/qwen3-reranker-0.6b
+family: rerank-hosted
+org: Qwen
+license: apache-2.0
+open_weights: true
+params_b: 0.6
+claims:
+  tracks:
+  - rerank
+  modalities:
+  - text
+  languages: null
+  capabilities:
+    ner_spans: false
+    text_classification: true
+    one_pass: false
+    relations: false
+    span_attributes: false
+    structured_records: false
+    ordinal_rubrics: false
+    yes_no: false
+    text_embeddings: false
+    runs_offline: true
+    image_input: false
+status: active
+links:
+  card: https://openrouter.ai/qwen/qwen3-reranker-0.6b
+  paper: null
+versions:
+- id: qwen3-reranker-0.6b@2026-12
+  hf_revision: null
+  api_slug: qwen/qwen3-reranker-0.6b
+  released: '2026-08-26'
+deployments:
+- id: qwen3-reranker-0.6b.openrouter-rerank
+  kind: hosted
+  version: qwen3-reranker-0.6b@2026-12
+  provider: openrouter
+  endpoint: qwen/qwen3-reranker-0.6b
+  adapter: openrouter.rerank
+  used_as: classify
+  notes: 'Cohere-style /api/v1/rerank contract, used as a decision engine: (instruction, label) pair scores,
+    argmax. 32k ctx; $0.20/M input. ZDR on OpenRouter, so no †.'
+  display: qwen3-reranker-0.6b (OpenRouter)
+  zdr_safe: true
+notes: 'params_b is 0.6 (HF Qwen/Qwen3-Reranker-0.6B, 0.60B safetensors). claims.languages is null until
+  measured.'

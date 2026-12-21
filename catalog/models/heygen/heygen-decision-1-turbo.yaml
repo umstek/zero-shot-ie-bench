@@ -1,0 +1,39 @@
+id: heygen/heygen-decision-1-turbo
+family: heygen-decision
+org: HeyGen
+license: proprietary
+open_weights: false
+params_b: null
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  - image
+  - audio
+  - video
+  languages: null
+status: active
+links:
+  card: https://openrouter.ai/heygen/heygen-decision-1-turbo
+  paper: null
+versions:
+- id: heygen-decision-1-turbo@2026-12
+  hf_revision: null
+  api_slug: heygen/heygen-decision-1-turbo
+  released: '2026-11-13'
+deployments:
+- id: heygen-decision-1-turbo.openrouter
+  kind: hosted
+  version: heygen-decision-1-turbo@2026-12
+  provider: openrouter
+  endpoint: heygen/heygen-decision-1-turbo
+  adapter: openrouter.systemone
+  notes: 'HeyGen Decision 1 Turbo on the System One contract via OpenRouter. 262k ctx; $0.09/M input,
+    output free.'
+  display: HeyGen Decision 1 Turbo (OpenRouter)
+  zdr_safe: false
+notes: 'Hosted only: the size is undisclosed, so open_weights false and params_b null. claims.modalities
+  is the listing''s own input set; the suites are text-only. claims.languages is null - the listing
+  states none.'

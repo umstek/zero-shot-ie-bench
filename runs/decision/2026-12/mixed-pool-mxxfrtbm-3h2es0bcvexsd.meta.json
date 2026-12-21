@@ -1,0 +1,34 @@
+{
+ "run_id": "mixed-pool-mxxfrtbm-3h2es0bcvexsd",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "clef-omni.openrouter",
+ "model_version": "clef-omni@2026-10",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "cloudflare/clef-omni",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/mixed-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:900aba60ecb6c914ca0a04f86a4ac7e8f5c9e828799196ee02ad3b38c32cc711",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "0f223fad2211ba9e537de66dac3f77141fe3247b"
+ },
+ "started_at": "2026-12-21T15:35:02.962Z",
+ "finished_at": "2026-12-21T15:35:16.382Z",
+ "totals": {
+  "items": 48,
+  "correct": 43,
+  "cost_usd": 0.0010645500000000003,
+  "p50_ms": 251,
+  "p95_ms": 497,
+  "errors": 0
+ },
+ "source": "bench"
+}

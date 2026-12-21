@@ -1,0 +1,34 @@
+{
+ "run_id": "mixed-pool-mxxfo6ao-mtfv2mlnpgou",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "heygen-decision-1-turbo.openrouter",
+ "model_version": "heygen-decision-1-turbo@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "heygen/heygen-decision-1-turbo",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/mixed-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:900aba60ecb6c914ca0a04f86a4ac7e8f5c9e828799196ee02ad3b38c32cc711",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "0f223fad2211ba9e537de66dac3f77141fe3247b"
+ },
+ "started_at": "2026-12-21T15:32:13.152Z",
+ "finished_at": "2026-12-21T15:32:37.728Z",
+ "totals": {
+  "items": 48,
+  "correct": 43,
+  "cost_usd": 0.0006619500000000002,
+  "p50_ms": 461,
+  "p95_ms": 862,
+  "errors": 0
+ },
+ "source": "bench"
+}

@@ -31,6 +31,16 @@ deployments:
     ZDR. Derived $8.6e-6/q at $0.09/M input.
   display: Clef-flash (Workers AI)
   zdr_safe: true
+- id: clef-flash.openrouter
+  kind: hosted
+  version: clef-flash@2026-10
+  provider: openrouter
+  endpoint: cloudflare/clef-flash
+  adapter: openrouter.systemone
+  notes: 'Clef-flash on the System One contract via OpenRouter. 24k ctx; $0.038/M input, output free.
+    ZDR on OpenRouter, so no †.'
+  display: Clef-flash (OpenRouter)
+  zdr_safe: true
 notes: Weights are Apache 2.0 on HF; no local engine or runner island exists in v0.
 v0:
   benched: true

@@ -1,0 +1,47 @@
+id: nvidia/nemotron-3.5-decision-8b
+family: nemotron-decision
+org: NVIDIA
+license: openmdw-1.1
+open_weights: true
+params_b: 8.5
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  languages:
+  - en
+  - multilingual
+status: active
+links:
+  card: https://openrouter.ai/nvidia/nemotron-3.5-decision-8b
+  paper: null
+versions:
+- id: nemotron-3.5-decision-8b@2026-12
+  hf_revision: null
+  api_slug: nvidia/nemotron-3.5-decision-8b
+  released: '2026-12-16'
+deployments:
+- id: nemotron-3.5-decision-8b.openrouter
+  kind: hosted
+  version: nemotron-3.5-decision-8b@2026-12
+  provider: openrouter
+  endpoint: nvidia/nemotron-3.5-decision-8b
+  adapter: openrouter.systemone
+  notes: 'NVIDIA''s Nemotron 3.5 Decision 8B on the System One contract via OpenRouter. 131k ctx;
+    $0.042/M input, output free. ZDR on OpenRouter, so no †.'
+  display: Nemotron 3.5 Decision 8B (OpenRouter)
+  zdr_safe: true
+- id: nemotron-3.5-decision-8b.openrouter-free
+  kind: hosted
+  version: nemotron-3.5-decision-8b@2026-12
+  provider: openrouter
+  endpoint: nvidia/nemotron-3.5-decision-8b:free
+  adapter: openrouter.systemone
+  notes: 'Nemotron 3.5 Decision 8B on the System One contract over OpenRouter''s free tier. 131k ctx;
+    free tier.'
+  display: Nemotron 3.5 Decision 8B (OpenRouter, free)
+  zdr_safe: false
+notes: 'params_b is 8.5 (HF nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16, 8.49B safetensors).
+  claims.languages is en, multilingual; the suites are text-only.'

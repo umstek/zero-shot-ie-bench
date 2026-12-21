@@ -1,0 +1,58 @@
+id: nvidia/nemotron-3.5-rerank-8b
+family: rerank-hosted
+org: NVIDIA
+license: proprietary
+open_weights: false
+params_b: 8
+claims:
+  tracks:
+  - rerank
+  modalities:
+  - text
+  - image
+  languages: null
+  capabilities:
+    ner_spans: false
+    text_classification: true
+    one_pass: false
+    relations: false
+    span_attributes: false
+    structured_records: false
+    ordinal_rubrics: false
+    yes_no: false
+    text_embeddings: false
+    runs_offline: true
+    image_input: true
+status: active
+links:
+  card: https://openrouter.ai/nvidia/nemotron-3.5-rerank-8b
+  paper: null
+versions:
+- id: nemotron-3.5-rerank-8b@2026-12
+  hf_revision: null
+  api_slug: nvidia/nemotron-3.5-rerank-8b
+  released: '2026-10-21'
+deployments:
+- id: nemotron-3.5-rerank-8b.openrouter-rerank
+  kind: hosted
+  version: nemotron-3.5-rerank-8b@2026-12
+  provider: openrouter
+  endpoint: nvidia/nemotron-3.5-rerank-8b
+  adapter: openrouter.rerank
+  used_as: classify
+  notes: 'Cohere-style /api/v1/rerank contract, used as a decision engine: (instruction, label) pair scores,
+    argmax. 32k ctx; $0.05/M input. ZDR on OpenRouter, so no †.'
+  display: nemotron-3.5-rerank-8b (OpenRouter)
+  zdr_safe: true
+- id: nemotron-3.5-rerank-8b.openrouter-rerank-free
+  kind: hosted
+  version: nemotron-3.5-rerank-8b@2026-12
+  provider: openrouter
+  endpoint: nvidia/nemotron-3.5-rerank-8b:free
+  adapter: openrouter.rerank
+  used_as: classify
+  notes: 'Cohere-style /api/v1/rerank contract over OpenRouter''s free tier, used as a decision engine:
+    (instruction, label) pair scores, argmax. 32k ctx; free tier.'
+  display: nemotron-3.5-rerank-8b (OpenRouter, free)
+  zdr_safe: false
+notes: Size closed - params_b 8. claims.languages is null until measured; the suites are text-only.

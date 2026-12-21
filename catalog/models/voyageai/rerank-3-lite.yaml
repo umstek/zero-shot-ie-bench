@@ -1,0 +1,47 @@
+id: voyageai/rerank-3-lite
+family: rerank-hosted
+org: Voyage AI
+license: proprietary
+open_weights: false
+params_b: null
+claims:
+  tracks:
+  - rerank
+  modalities:
+  - text
+  languages: null
+  capabilities:
+    ner_spans: false
+    text_classification: true
+    one_pass: false
+    relations: false
+    span_attributes: false
+    structured_records: false
+    ordinal_rubrics: false
+    yes_no: false
+    text_embeddings: false
+    runs_offline: true
+    image_input: false
+status: active
+links:
+  card: https://openrouter.ai/mongodb/rerank-3-lite
+  paper: null
+versions:
+- id: rerank-3-lite@2026-12
+  hf_revision: null
+  api_slug: mongodb/rerank-3-lite
+  released: '2026-09-30'
+deployments:
+- id: rerank-3-lite.openrouter-rerank
+  kind: hosted
+  version: rerank-3-lite@2026-12
+  provider: openrouter
+  endpoint: mongodb/rerank-3-lite
+  adapter: openrouter.rerank
+  used_as: classify
+  notes: 'Cohere-style /api/v1/rerank contract, used as a decision engine: (instruction, label) pair scores,
+    argmax. 32k ctx; $0.02/M input. Listed under the mongodb/ namespace as VoyageAI by MongoDB; not on
+    the OpenRouter ZDR list, so non-ZDR (†).'
+  display: voyage-rerank-3-lite (OpenRouter)
+  zdr_safe: false
+notes: Size closed - params_b null. claims.languages is null until measured.

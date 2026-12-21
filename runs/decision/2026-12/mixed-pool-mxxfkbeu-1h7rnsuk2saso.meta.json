@@ -1,0 +1,34 @@
+{
+ "run_id": "mixed-pool-mxxfkbeu-1h7rnsuk2saso",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "rerank-5-fast.openrouter-rerank",
+ "model_version": "rerank-5-fast@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "cohere/rerank-5-fast",
+  "adapter": "openrouter.rerank"
+ },
+ "suite": "decision/mixed-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:900aba60ecb6c914ca0a04f86a4ac7e8f5c9e828799196ee02ad3b38c32cc711",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "0f223fad2211ba9e537de66dac3f77141fe3247b"
+ },
+ "started_at": "2026-12-21T15:29:13.158Z",
+ "finished_at": "2026-12-21T15:29:43.852Z",
+ "totals": {
+  "items": 48,
+  "correct": 34,
+  "cost_usd": 0.00004561999999999998,
+  "p50_ms": 591,
+  "p95_ms": 962,
+  "errors": 0
+ },
+ "source": "bench"
+}
