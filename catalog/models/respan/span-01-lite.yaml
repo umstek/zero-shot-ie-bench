@@ -30,6 +30,16 @@ deployments:
     (the plain id is priced $0.0, same as a :free twin). Non-ZDR (†).
   display: Span-01 Lite
   zdr_safe: false
+- id: span-01-lite.openrouter-free
+  kind: hosted
+  version: span-01-lite@2026-09
+  provider: openrouter
+  endpoint: respan/span-01-lite:free
+  adapter: openrouter.systemone
+  notes: 'Span-01 Lite via the explicit :free slug on OpenRouter, same noul-per-label behavior scoring.
+    Free tier, non-ZDR (†).'
+  display: Span-01 Lite (OpenRouter, free)
+  zdr_safe: false
 notes: Size closed, params_b null.
 v0:
   benched: true
