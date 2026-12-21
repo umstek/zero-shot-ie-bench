@@ -1,0 +1,34 @@
+id: morph/prism
+family: morph
+org: Morph
+license: proprietary
+open_weights: false
+params_b: null
+claims:
+  tracks:
+  - decision
+  modalities:
+  - text
+  languages: null
+status: active
+links:
+  card: https://openrouter.ai/morph/prism
+  paper: null
+versions:
+- id: prism@2026-12
+  hf_revision: null
+  api_slug: morph/prism
+  released: '2026-12-08'
+deployments:
+- id: prism.openrouter
+  kind: hosted
+  version: prism@2026-12
+  provider: openrouter
+  endpoint: morph/prism
+  adapter: openrouter.systemone
+  notes: 'Morph''s Prism on the System One contract via OpenRouter - an AI text detection decision
+    model. 16k ctx; $0.042/M input, output free. ZDR on OpenRouter, so no †.'
+  display: Prism (OpenRouter)
+  zdr_safe: true
+notes: 'Hosted only: the size is undisclosed, so open_weights false and params_b null. claims.languages
+  is null - the listing states none; the suites are text-only.'

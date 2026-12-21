@@ -1,0 +1,38 @@
+id: scaledown/classify-1
+family: scaledown
+org: ScaleDown
+license: proprietary
+open_weights: false
+params_b: null
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  - image
+  languages: null
+status: active
+links:
+  card: https://openrouter.ai/scaledown/classify-1
+  paper: null
+versions:
+- id: classify-1@2026-12
+  hf_revision: null
+  api_slug: scaledown/classify-1
+  released: '2026-10-13'
+deployments:
+- id: classify-1.openrouter
+  kind: hosted
+  version: classify-1@2026-12
+  provider: openrouter
+  endpoint: scaledown/classify-1
+  adapter: openrouter.systemone
+  notes: 'ScaleDown''s Classify-1 on the System One contract via OpenRouter. 1M ctx; $0.04/M input,
+    output free. The listing also notes generic file input. ZDR on OpenRouter, so no †.'
+  display: Classify-1 (OpenRouter)
+  zdr_safe: true
+notes: 'Hosted only: the size is undisclosed, so open_weights false and params_b null. claims.modalities
+  is the listing''s own input set (it also lists generic ''file'' input, which the schema has no
+  modality for, so ''file'' is omitted); the suites are text-only. claims.languages is null - the
+  listing states none.'

@@ -1,0 +1,47 @@
+id: cloudflare/clef-2
+family: clef
+org: Cloudflare
+license: Apache-2.0 (weights on HF; metered API)
+open_weights: true
+params_b: 56.8
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  - image
+  languages: null
+status: active
+links:
+  card: https://developers.cloudflare.com/workers-ai/models/clef-2/
+  paper: null
+versions:
+- id: clef-2@2026-12
+  hf_revision: null
+  api_slug: '@cf/cloudflare/clef-2'
+  released: '2026-12-11'
+deployments:
+- id: clef-2.workers-ai
+  kind: hosted
+  version: clef-2@2026-12
+  provider: cloudflare-workers-ai
+  endpoint: '@cf/cloudflare/clef-2'
+  adapter: workers-ai.clef
+  notes: 'The System One wire format behind Cloudflare''s REST v4 envelope. 64k ctx, up to 32 images.
+    ZDR.'
+  display: Clef 2 (Workers AI)
+  zdr_safe: true
+- id: clef-2.openrouter
+  kind: hosted
+  version: clef-2@2026-12
+  provider: openrouter
+  endpoint: cloudflare/clef-2
+  adapter: openrouter.systemone
+  notes: 'Clef 2 on the System One contract via OpenRouter. 64k ctx; $0.24/M input, output free. ZDR on
+    OpenRouter, so no †.'
+  display: Clef 2 (OpenRouter)
+  zdr_safe: true
+notes: 'params_b is 56.8 (HF Cloudflare/clef-2, 56.8B safetensors; weights Apache-2.0 on HF, metered
+  API). claims.modalities follows the listing (text+image); the suites are text-only. claims.languages
+  is null - the listing states none.'

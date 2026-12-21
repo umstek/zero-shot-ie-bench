@@ -1,0 +1,37 @@
+id: liquid/d1.2
+family: d1
+org: Liquid AI
+license: proprietary
+open_weights: false
+params_b: null
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  - image
+  languages: null
+status: active
+links:
+  card: https://openrouter.ai/liquid/d1.2
+  paper: null
+versions:
+- id: d1.2@2026-12
+  hf_revision: null
+  api_slug: liquid/d1.2
+  released: '2026-11-16'
+deployments:
+- id: d1.2.openrouter
+  kind: hosted
+  version: d1.2@2026-12
+  provider: openrouter
+  endpoint: liquid/d1.2
+  adapter: openrouter.systemone
+  notes: 'Liquid AI''s D1.2 on the System One contract via OpenRouter. 64k ctx; $0.02/M input, output
+    free. ZDR on OpenRouter, so no †.'
+  display: D1.2 (OpenRouter)
+  zdr_safe: true
+notes: 'Hosted only: the size is undisclosed, so open_weights false and params_b null. claims.modalities
+  follows the listing (text+image); the suites are text-only. claims.languages is null - the listing
+  states none.'

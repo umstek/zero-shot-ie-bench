@@ -1,0 +1,36 @@
+id: levanto/sage2
+family: sage
+org: Levanto
+license: proprietary
+open_weights: false
+params_b: null
+claims:
+  tracks:
+  - decision
+  - score
+  - typed-extract
+  modalities:
+  - text
+  languages: null
+status: active
+links:
+  card: https://openrouter.ai/levanto/sage2
+  paper: null
+versions:
+- id: sage2@2026-12
+  hf_revision: null
+  api_slug: levanto/sage2
+  released: '2026-12-17'
+deployments:
+- id: sage2.openrouter
+  kind: hosted
+  version: sage2@2026-12
+  provider: openrouter
+  endpoint: levanto/sage2
+  adapter: openrouter.systemone
+  notes: 'Levanto''s Sage2 on the System One contract via OpenRouter. 32k ctx; $0.10/M input, $1.00/M
+    output. ZDR on OpenRouter, so no †.'
+  display: Sage2 (OpenRouter)
+  zdr_safe: true
+notes: 'Hosted only: the size is undisclosed, so open_weights false and params_b null. claims.languages
+  is null - the listing states none; the suites are text-only.'

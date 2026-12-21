@@ -1,0 +1,37 @@
+id: base-labs/bison-1
+family: bison
+org: Base Labs
+license: other (weights on HF baselabs/bison-1)
+open_weights: true
+params_b: 31
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  - image
+  languages: en
+status: active
+links:
+  card: https://openrouter.ai/baseten/bison-1
+  paper: null
+versions:
+- id: bison-1@2026-12
+  hf_revision: null
+  api_slug: baseten/bison-1
+  released: '2026-11-20'
+deployments:
+- id: bison-1.openrouter
+  kind: hosted
+  version: bison-1@2026-12
+  provider: openrouter
+  endpoint: baseten/bison-1
+  adapter: openrouter.systemone
+  notes: 'Base Labs'' Bison 1 on the System One contract served by Baseten via OpenRouter (Gemma 4 31B
+    backbone). 135k ctx; $0.10/M input, output free. ZDR on OpenRouter, so no †.'
+  display: Bison 1 31B (OpenRouter)
+  zdr_safe: true
+notes: 'params_b is 31 (Gemma 4 31B backbone, 31.3B safetensors; weights on HF baselabs/bison-1 under
+  an other license). claims.modalities follows the listing (text+image); the suites are text-only.
+  claims.languages is en.'

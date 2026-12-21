@@ -1,0 +1,35 @@
+id: langchain/raven-1
+family: raven
+org: LangChain
+license: proprietary
+open_weights: false
+params_b: null
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  languages: null
+status: active
+links:
+  card: https://openrouter.ai/langchain/raven-1:free
+  paper: null
+versions:
+- id: raven-1@2026-12
+  hf_revision: null
+  api_slug: langchain/raven-1:free
+  released: '2026-12-16'
+deployments:
+- id: raven-1.openrouter-free
+  kind: hosted
+  version: raven-1@2026-12
+  provider: openrouter
+  endpoint: langchain/raven-1:free
+  adapter: openrouter.systemone
+  notes: 'LangChain''s raven-1 on the System One contract over OpenRouter''s free tier - an agent
+    trajectory scoring and labeling model. 5M ctx; free tier.'
+  display: raven-1 (OpenRouter)
+  zdr_safe: false
+notes: 'Hosted only: the size is undisclosed, so open_weights false and params_b null. claims.languages
+  is null - the listing states none; the suites are text-only.'
