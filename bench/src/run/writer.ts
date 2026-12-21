@@ -104,7 +104,7 @@ export class RunWriter {
       encoding: "utf-8",
       flag: "wx",
     });
-    writeFileSync(itemsPath, this.items.map((i) => JSON.stringify(i)).join("\n") + "\n", {
+    writeFileSync(itemsPath, `${this.items.map((i) => JSON.stringify(i)).join("\n")}\n`, {
       encoding: "utf-8",
       flag: "wx",
     });
