@@ -45,6 +45,13 @@ latency is the runner's server-measured `compute_ms`; hosted latency is
 client-side around the adapter call, with the provider's own usage block
 recorded per item.
 
+## Proposed v2
+
+The [v2 design](plan/06-benchmark-v2.md) includes draft questionnaires,
+offline review and historical reuse checks. Current v1 NER board values
+are whole-document exact matches even where labeled micro-F1. Strict
+span micro-F1 requires aggregating predicted and gold spans separately.
+
 ## Suites
 
 Suites are versioned pools of parallel items (`same item_id in every
