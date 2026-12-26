@@ -3,9 +3,9 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { acceptsChoice, deploymentStatus } from "@zsib/schema/availability";
-import { aggregateRun } from "./aggregate.ts";
+import { aggregateRun, NER_SUITES } from "./aggregate.ts";
 import { BROWSER_CORS } from "./browser.ts";
-import { loadCatalog, loadRuns } from "./load.ts";
+import { loadCatalog, loadNerSuite, loadRuns } from "./load.ts";
 
 const repoRoot = join(import.meta.dir, "..", "..", "..");
 const buildDir = join(repoRoot, "build");
@@ -26,8 +26,14 @@ for (const run of runs) {
   byTrack.set(track, group);
 }
 
+const nerSuites = new Map<string, ReturnType<typeof loadNerSuite>>(
+  NER_SUITES.map((id) => [id, loadNerSuite(id)]),
+);
+
 for (const [track, trackRuns] of byTrack) {
-  const aggregates = trackRuns.map(({ meta, items }) => aggregateRun(meta, items));
+  const aggregates = trackRuns.map(({ meta, items }) =>
+    aggregateRun(meta, items, nerSuites.get(meta.suite)),
+  );
   aggregates.sort((a, b) => a.started_at.localeCompare(b.started_at));
   writeFileSync(join(buildDir, `${track}.runs.json`), `${JSON.stringify(aggregates, null, 2)}\n`);
 

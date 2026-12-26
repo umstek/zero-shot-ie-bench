@@ -7,6 +7,9 @@ import {
   expectedCalibrationError,
   optionDistribution,
 } from "./calibration.ts";
+import { NER_SUITES, type NerMetrics, type NerSuite, nerMetrics } from "./ner-metrics.ts";
+
+export * from "./ner-metrics.ts";
 
 export type LangMetrics = {
   lang: string;
@@ -38,6 +41,9 @@ export type RunAggregate = {
   // from before probabilities were captured, not 0.
   brier: number | null;
   ece: number | null;
+  /** span metrics, only on `NER_SUITES` runs; `accuracy` stays document exact
+   *  match */
+  ner?: NerMetrics;
   per_language: LangMetrics[];
   // legacy-v0 bookkeeping: row order in the v0 README table (arrival order),
   // the sort tiebreak where v0 used the repo's arrival history
@@ -71,7 +77,7 @@ export function percentile(sortedValues: number[], p: 50 | 95): number | null {
   return sortedValues[idx] ?? null;
 }
 
-export function aggregateRun(meta: RunMeta, items: RunItem[]): RunAggregate {
+export function aggregateRun(meta: RunMeta, items: RunItem[], suite?: NerSuite): RunAggregate {
   // local runs: the runner's server-measured compute_ms is the latency of
   // record (docs/plan/02) — HTTP round-trip stays on the item but never
   // pollutes the percentiles
@@ -179,6 +185,9 @@ export function aggregateRun(meta: RunMeta, items: RunItem[]): RunAggregate {
         ? brierScores.reduce((sum, b) => sum + b, 0) / brierScores.length
         : null,
     ece: expectedCalibrationError(calibration),
+    ...((NER_SUITES as readonly string[]).includes(meta.suite)
+      ? { ner: nerMetrics(meta, items, suite) }
+      : {}),
     v0_rank:
       typeof (meta as { v0_rank?: unknown }).v0_rank === "number"
         ? ((meta as { v0_rank?: number }).v0_rank ?? null)
