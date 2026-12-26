@@ -1,0 +1,38 @@
+# Production briefs only. Send identical instructions and ordered options for A and B.
+# Never send these briefs, ground truth, transcripts, filenames or pair IDs to the model.
+# [ID, prompt, options, A brief, A answer, B brief, B answer]
+image:
+  - [im-01, "Which desk is assigned to Lina?", [East, West], "Roster rows Lina East, Dana West.", East, "Roster rows Lina West, Dana East.", West]
+  - [im-02, "Which month has the taller bar?", [May, June], "Same axis. May 4, June 8.", June, "Same axis. May 8, June 4.", May]
+  - [im-03, "Where is the triangle relative to the circle?", [left, right], "Triangle at x=240, circle at x=720.", left, "Triangle at x=720, circle at x=240.", right]
+  - [im-04, "Which box is checked?", [pickup, delivery], "Check delivery only, pickup above.", delivery, "Check pickup only, delivery below.", pickup]
+  - [im-05, "How many squares are fully inside the frame?", [two, three], "Two inside, one crossing the border.", two, "Move the crossing square fully inside.", three]
+  - [im-06, "Is a star visible?", [present, absent], "Grid of circles and triangles.", absent, "Replace one circle with a star.", present]
+speech:
+  - [sp-01, "What is the final destination?", [Leeds, York], "York, sorry, I mean Leeds.", Leeds, "Leeds, sorry, I mean York.", York]
+  - [sp-02, "Which day was ruled out?", [Tuesday, Friday], "Tuesday works, but Friday is out.", Friday, "Friday works, but Tuesday is out.", Tuesday]
+  - [sp-03, "How many bags did the caller request?", [fifteen, fifty], "Please send fifteen bags.", fifteen, "Please send fifty bags.", fifty]
+  - [sp-04, "Which item does the second speaker want?", [tea, juice], "Voice X wants tea. Voice Y says 'Juice for me.'", juice, "Voice X wants juice. Voice Y says 'Tea for me.'", tea]
+  - [sp-05, "What is the new gate?", [B6, D6], "Gate D six has changed to B six.", B6, "Gate B six has changed to D six.", D6]
+  - [sp-06, "Is a pickup time stated?", [stated, missing], "Your parcel is ready at desk four.", missing, "Pick up your parcel at four o'clock.", stated]
+sound:
+  - [au-01, "Which sound occurs first?", [knock, whistle], "Two knocks then a whistle.", knock, "The same whistle then two knocks.", whistle]
+  - [au-02, "How many separate claps are audible?", [two, three], "Three claps at equal intervals.", three, "Two claps over the same duration.", two]
+  - [au-03, "Does the continuous tone rise or fall?", [rise, fall], "Sweep from 350 Hz to 850 Hz.", rise, "Reverse the sweep.", fall]
+  - [au-04, "Do the two sounds overlap?", [overlap, separate], "Running water stops before a bell rings.", separate, "Ring the bell during the water sound.", overlap]
+  - [au-05, "Is a bell audible over the rain?", [present, absent], "Short bell over constant rain.", present, "Same rain with no bell.", absent]
+  - [au-06, "Which sound repeats?", [zipper, keys], "Keys rattle, zipper closes, keys rattle.", keys, "Zipper closes, keys rattle, zipper closes.", zipper]
+video:
+  - [vi-01, "Which shape flashes first?", [circle, square], "Blank, square, blank, circle, blank.", square, "Blank, circle, blank, square, blank.", circle]
+  - [vi-02, "Which way does the pointer rotate?", [clockwise, counterclockwise], "One full clockwise turn.", clockwise, "Reverse the rotation.", counterclockwise]
+  - [vi-03, "Which object moves first?", [cube, ball], "Ball rolls out and back, then cube slides out and back.", ball, "Swap the two movements.", cube]
+  - [vi-04, "Which color stays visible longer?", [red, blue], "Red for three seconds, blue for one.", red, "Red for one second, blue for three.", blue]
+  - [vi-05, "How many times does the door close?", [once, twice], "Two open-close cycles.", twice, "One open-close cycle at half speed.", once]
+  - [vi-06, "Does the dot move faster in the second half?", [faster, slower], "One left-to-right pass accelerating.", faster, "Same pass decelerating.", slower]
+# Four combinations within each block. Same isolated input must support both answers.
+# [ID, prompt, options, visual alternatives, audio alternatives, answers in 00 01 10 11 order]
+fusion:
+  - [av-01, "Which counter is called?", [left, right], ["Left 7, right 9", "Left 9, right 7"], ["Number seven", "Number nine"], [left, right, right, left]]
+  - [av-02, "Which shape is visible when the bell rings?", [circle, square], ["Circle then square", "Square then circle"], ["Bell at 1 s", "Bell at 3 s"], [circle, square, square, circle]]
+  - [av-03, "Does the announced gate match the board?", [match, mismatch], ["Gate C", "Gate D"], ["Gate C", "Gate D"], [match, mismatch, mismatch, match]]
+  - [av-04, "Does the knock coincide with the flash?", [together, apart], ["Flash at 1 s", "Flash at 3 s"], ["Knock at 1 s", "Knock at 3 s"], [together, apart, apart, together]]
