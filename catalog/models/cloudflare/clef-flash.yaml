@@ -10,6 +10,8 @@ claims:
   - score
   modalities:
   - text
+  - image
+  - video
   languages: en
 status: active
 links:

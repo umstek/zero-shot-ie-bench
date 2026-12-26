@@ -1,0 +1,13 @@
+id: knowledgator
+name: Knowledgator
+kind: api
+base_url: https://api.platform.knowledgator.com/inference/extract/
+auth:
+- KNOWLEDGATOR_API_KEY
+docs: https://docs.knowledgator.com/docs/api/extract-it/general-entity-extraction/index.html
+zdr: null
+zdr_safe: null
+cli_only: true
+contracts:
+- name: extract
+  kind: ner

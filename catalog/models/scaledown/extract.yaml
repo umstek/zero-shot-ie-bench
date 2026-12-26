@@ -1,0 +1,32 @@
+id: scaledown/extract
+family: scaledown
+org: ScaleDown
+license: proprietary
+open_weights: false
+params_b: null
+claims:
+  tracks:
+  - typed-extract
+  modalities:
+  - text
+  languages: null
+  capabilities:
+    structured_records: true
+status: active
+links:
+  card: https://openrouter.ai/scaledown/extract
+  paper: null
+versions:
+- id: extract@2026-12
+  hf_revision: null
+  api_slug: scaledown/extract
+  released: null
+deployments:
+- id: extract.openrouter
+  kind: hosted
+  version: extract@2026-12
+  provider: openrouter
+  endpoint: scaledown/extract
+  adapter: openrouter.extractions
+  display: 'ScaleDown: Extract (OpenRouter)'
+  zdr_safe: null

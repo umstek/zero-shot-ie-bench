@@ -1,0 +1,32 @@
+id: inference-net/schematron-v2-turbo
+family: schematron
+org: Inference.net
+license: proprietary
+open_weights: false
+params_b: null
+claims:
+  tracks:
+  - typed-extract
+  modalities:
+  - text
+  languages: null
+  capabilities:
+    structured_records: true
+status: active
+links:
+  card: https://openrouter.ai/inference-net/schematron-v2-turbo
+  paper: null
+versions:
+- id: schematron-v2-turbo@2026-12
+  hf_revision: null
+  api_slug: inference-net/schematron-v2-turbo
+  released: null
+deployments:
+- id: schematron-v2-turbo.openrouter
+  kind: hosted
+  version: schematron-v2-turbo@2026-12
+  provider: openrouter
+  endpoint: inference-net/schematron-v2-turbo
+  adapter: openrouter.extractions
+  display: 'Inference.net: Schematron V2 Turbo (OpenRouter)'
+  zdr_safe: null
