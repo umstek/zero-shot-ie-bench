@@ -22,6 +22,7 @@ versions:
 deployments:
 - id: tev1-4b.openrouter
   kind: hosted
+  status: unavailable  # OpenRouter metadata returned 404 on 2026-12-26
   version: tev1-4b@2026-10
   provider: openrouter
   endpoint: togethercomputer/tev1-4b-experimental

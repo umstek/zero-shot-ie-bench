@@ -27,6 +27,7 @@ versions:
 deployments:
 - id: d1.openrouter
   kind: hosted
+  status: unavailable  # OpenRouter metadata returned 404 on 2026-12-26
   version: d1@2026-10
   provider: openrouter
   endpoint: liquid/d1
@@ -38,6 +39,7 @@ deployments:
   zdr_safe: false
 - id: d1.1.openrouter
   kind: hosted
+  status: unavailable  # OpenRouter metadata returned 404 on 2026-12-26
   version: d1.1@2026-11
   provider: openrouter
   endpoint: liquid/d1.1

@@ -35,6 +35,7 @@ deployments:
   zdr_safe: true
 - id: nemotron-3.5-decision-8b.openrouter-free
   kind: hosted
+  status: unavailable  # OpenRouter metadata returned 404 on 2026-12-26
   version: nemotron-3.5-decision-8b@2026-12
   provider: openrouter
   endpoint: nvidia/nemotron-3.5-decision-8b:free

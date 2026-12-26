@@ -23,6 +23,7 @@ versions:
 deployments:
 - id: elephant-1.openrouter-free
   kind: hosted
+  status: unavailable  # OpenRouter metadata returned 404 on 2026-12-26
   version: elephant-1@2026-10
   provider: openrouter
   endpoint: baseten/elephant-1:free
