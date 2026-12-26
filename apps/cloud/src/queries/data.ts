@@ -1,4 +1,5 @@
 import { use } from "react";
+import { canTry } from "../ask";
 import type { HostedDeployment, ProviderRow } from "../types";
 
 // Promise cache keyed by URL — survives re-renders; re-created on HMR, which is fine.
@@ -26,7 +27,12 @@ async function loadCloudData(): Promise<CloudData> {
     fetchJson<ProviderRow[]>("./data/providers.json"),
   ]);
   const deployments = allDeployments
-    .filter((d) => d.kind === "hosted")
+    .filter((d) =>
+      canTry(
+        d,
+        providers.find((p) => p.id === d.provider),
+      ),
+    )
     .sort((a, b) => (a.display ?? a.deployment_id).localeCompare(b.display ?? b.deployment_id));
   return { deployments, providers };
 }

@@ -8,6 +8,9 @@ export type HostedDeployment = {
   model_id: string;
   display?: string;
   zdr_safe: boolean | null;
+  expires_on?: string;
+  params?: import("@zsib/bench/providers").HostedParams;
+  claims: { tracks: string[]; capabilities?: { custom_labels?: boolean } };
   family: string;
   org: string;
   status: string;
@@ -35,6 +38,8 @@ export type BrowserCors = {
 export type ProviderRow = {
   id: string;
   name: string;
+  cli_only?: boolean;
+  zdr?: string | null;
   base_url: string | null;
   /** env var NAMES the adapter reads — names only, never values */
   auth: Array<string> | null;

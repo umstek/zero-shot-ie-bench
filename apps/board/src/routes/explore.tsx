@@ -16,6 +16,7 @@ import {
   tableFeatures,
   useTable,
 } from "@tanstack/react-table";
+import { deploymentStatus } from "@zsib/schema/availability";
 import { useState } from "react";
 import { measuredPerItem } from "../lib/cost";
 import { fmtDate, fmtMs, fmtPct, fmtUsdCompact, platformOf, zdrLabel } from "../lib/format";
@@ -69,7 +70,11 @@ const columns = helper.columns([
     header: "Provider / runner",
     filterFn: multiSelect,
   }),
-  helper.accessor("status", { header: "Status", filterFn: multiSelect }),
+  helper.accessor((d) => deploymentStatus(d), {
+    id: "status",
+    header: "Status",
+    filterFn: multiSelect,
+  }),
   helper.accessor((d) => zdrLabel(d.zdr_safe), {
     id: "zdr",
     header: "ZDR",
@@ -205,7 +210,8 @@ export function ExplorerPage() {
           the run date all come from one run per system — its latest scored decision/mixed-pool run
           (measured spend only — free tiers show —) — the same selection the picks and charts pages
           use. Multilingual-pool results live on each model's page. Facets count only the rows that
-          survive the other active filters.
+          survive the other active filters. Unavailable and retired deployments retain their history
+          and are excluded from Picks.
         </p>
       </header>
 

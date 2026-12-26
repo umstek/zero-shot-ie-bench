@@ -126,3 +126,7 @@ code {
   font-family: ui-monospace, "Cascadia Code", Menlo, monospace;
   overflow-wrap: anywhere;
 }
+.result pre {
+  margin: 0;
+  white-space: pre-wrap;
+}

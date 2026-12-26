@@ -1,3 +1,4 @@
+import { deploymentStatus } from "@zsib/schema/availability";
 import { measuredPerItem } from "./lib/cost";
 import { fmtCostPer1k, fmtDate, fmtMs, fmtPct, platformOf } from "./lib/format";
 import { langLabel, RARE_LANGS } from "./lib/languages";
@@ -59,7 +60,7 @@ function candidates(
     if (suite && run.suite !== suite) continue;
     const depId = key.split("\u0000")[0] ?? "";
     const deployment = byId.get(depId);
-    if (deployment) rows.push({ deployment, run });
+    if (deployment && deploymentStatus(deployment) === "active") rows.push({ deployment, run });
   }
   return rows;
 }

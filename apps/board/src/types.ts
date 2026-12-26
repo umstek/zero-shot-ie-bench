@@ -96,7 +96,10 @@ export interface Deployment {
   model_id: string;
   display: string;
   /** Absent on a few catalog entries — treat as "unknown". */
-  zdr_safe?: boolean;
+  zdr_safe?: boolean | null;
+  expires_on?: string;
+  provider_docs?: string;
+  tryable?: boolean;
   family: string;
   org: string;
   license: string;
