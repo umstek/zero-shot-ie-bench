@@ -1,0 +1,36 @@
+{
+ "run_id": "multilingual-pool-my4rpi8u-6z6idy26y3z",
+ "status": "partial",
+ "deferred_reason": null,
+ "deployment": "classify-1.openrouter",
+ "model_version": "classify-1@2026-12",
+ "served_version": "scaledown/classify-1-20260928",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "scaledown/classify-1",
+  "adapter": "openrouter.decisions"
+ },
+ "suite": "decision/multilingual-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:ec4631c6905b8114c066431a83d75ab8e5644b94428ac86d383d7a4dd5d112ae",
+ "params": {
+  "label_descriptions": true
+ },
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "686640444ef16cb1505fb887a93d6b3ab41788bc"
+ },
+ "started_at": "2026-12-26T18:43:33.918Z",
+ "finished_at": "2026-12-26T18:59:16.134Z",
+ "totals": {
+  "items": 54,
+  "correct": 6,
+  "cost_usd": 0.0000624,
+  "p50_ms": 17482,
+  "p95_ms": 27799,
+  "errors": 48
+ },
+ "source": "bench"
+}

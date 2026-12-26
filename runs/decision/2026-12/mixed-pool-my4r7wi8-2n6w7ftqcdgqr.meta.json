@@ -1,0 +1,34 @@
+{
+ "run_id": "mixed-pool-my4r7wi8-2n6w7ftqcdgqr",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "subq-snap-1.3.openrouter",
+ "model_version": "subq-snap-1.3",
+ "served_version": "subquadratic/subq-snap-1.3-20261216",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "subquadratic/subq-snap-1.3",
+  "adapter": "openrouter.decisions"
+ },
+ "suite": "decision/mixed-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:900aba60ecb6c914ca0a04f86a4ac7e8f5c9e828799196ee02ad3b38c32cc711",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "387b1119a1b01c4428634d640bf97059d8376839"
+ },
+ "started_at": "2026-12-26T18:29:52.591Z",
+ "finished_at": "2026-12-26T18:30:12.627Z",
+ "totals": {
+  "items": 48,
+  "correct": 44,
+  "cost_usd": 0.00009153999999999997,
+  "p50_ms": 410,
+  "p95_ms": 479,
+  "errors": 0
+ },
+ "source": "bench"
+}

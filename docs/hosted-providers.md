@@ -104,7 +104,8 @@ settings.
   Parallel Decisions Fast, raven-1 and ScaleDown Classify-1. Parallel and
   ScaleDown receive the label itself as each option description. Raven
   receives a user message as state. These settings are recorded per run.
-  Inspect partial runs for upstream timeouts before comparing scores.
+  ScaleDown returned HTTP 502 and 504 errors on most multilingual
+  requests. Treat its multilingual result as an availability observation.
 - OpenRouter returned the expected synthetic invoice number from Clairic,
   Schematron v2 Small and Turbo, and ScaleDown Extract. This was a field
   extraction smoke test. It contributes no leaderboard scores.
