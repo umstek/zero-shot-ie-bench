@@ -44,4 +44,13 @@ deployments:
     the OpenRouter ZDR list, so non-ZDR (†).'
   display: voyage-rerank-3-lite (OpenRouter)
   zdr_safe: false
+- id: rerank-3-lite.voyageai
+  kind: hosted
+  version: rerank-3-lite@2026-12
+  provider: voyageai
+  endpoint: rerank-3-lite
+  adapter: voyageai.rerank
+  display: Voyage Rerank 3-lite (Voyage AI)
+  zdr_safe: null
+  used_as: classify
 notes: Size closed - params_b null. claims.languages is null until measured.

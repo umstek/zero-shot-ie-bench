@@ -1,0 +1,13 @@
+id: voyageai
+name: Voyage AI
+kind: api
+base_url: https://api.voyageai.com/v1
+auth:
+- VOYAGE_API_KEY
+docs: https://docs.voyageai.com/reference/reranker-api
+zdr: null
+zdr_safe: null
+cli_only: true
+contracts:
+- name: rerank
+  kind: rerank

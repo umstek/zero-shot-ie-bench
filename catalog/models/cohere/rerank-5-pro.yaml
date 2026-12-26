@@ -43,4 +43,13 @@ deployments:
     argmax. 32k ctx; $0.05/M input. ZDR on OpenRouter, so no †.'
   display: cohere-rerank-5-pro (OpenRouter)
   zdr_safe: true
+- id: rerank-5-pro.cohere
+  kind: hosted
+  version: rerank-5-pro@2026-12
+  provider: cohere
+  endpoint: rerank-v5.0-pro
+  adapter: cohere.rerank
+  display: Rerank 5 pro (Cohere)
+  zdr_safe: null
+  used_as: classify
 notes: Size closed - params_b null. claims.languages is null until measured.
