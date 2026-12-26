@@ -1,7 +1,9 @@
 // bench CLI — run | canary | doctor (docs/plan/05 phase 4).
 // `bun src/cli.ts <command>` (or `bun run dev`).
+
 import { loadCatalog } from "@zsib/lake";
 import type { RunItemOut, TrackResponseOut } from "@zsib/schema";
+import { acceptsChoice, deploymentStatus } from "@zsib/schema/availability";
 import {
   fetchInfo,
   matchMachine,
@@ -16,25 +18,6 @@ import { getScorer } from "./tracks/index.ts";
 import { loadSuite } from "./tracks/suite.ts";
 
 const ENV_URL_PREFIX = "ZSIB_RUNNER_"; // ZSIB_RUNNER_GLINER=http://127.0.0.1:8000
-
-function authFor(
-  provider: string,
-  env: Record<string, string | undefined>,
-): Record<string, string> {
-  const names: Record<string, string[]> = {
-    openrouter: ["OPENROUTER_API_KEY"],
-    typesafe: ["TYPESAFE_API_KEY"],
-    fastino: ["FASTINO_API_KEY"],
-    typellm: ["TYPELLM_API_KEY"],
-    "cloudflare-workers-ai": ["CLOUDFLARE_AUTH_TOKEN", "CLOUDFLARE_ACCOUNT_ID"],
-  };
-  const out: Record<string, string> = {};
-  for (const name of names[provider] ?? []) {
-    const value = env[name];
-    if (value) out[name] = value;
-  }
-  return out;
-}
 
 type Totals = {
   items: number;
@@ -138,11 +121,27 @@ async function runDeployment(
   };
 
   if (deployment.kind === "hosted") {
+    const status = deploymentStatus({ ...deployment, status: deployment.status ?? model.status });
+    if (status !== "active") throw new Error(`${deploymentId} is ${status}`);
+    if (
+      !(suite.meta.track === "decision"
+        ? acceptsChoice(model.claims.tracks)
+        : model.claims.tracks.includes(suite.meta.track))
+    )
+      throw new Error(`${deploymentId} does not support ${suite.meta.track}`);
     const provider = catalog.providers.find((p) => p.id === deployment.provider);
     if (!provider) throw new Error(`unknown provider ${deployment.provider}`);
+    const auth: Record<string, string> = {};
+    for (const name of provider.auth ?? []) {
+      const value = process.env[name]?.trim();
+      if (!value) throw new Error(`Missing ${name} for ${provider.name}`);
+      auth[name] = value;
+    }
+    identity.params = deployment.params ?? {};
     const ctx: AdapterContext = {
       baseUrl: provider.base_url ?? "",
-      auth: authFor(provider.id, process.env as Record<string, string | undefined>),
+      auth,
+      params: deployment.params,
       endpoint: deployment.endpoint,
       // the pinned api_slug is the wire model only where the endpoint is a
       // URL (typesafe); slug endpoints ARE the wire model (a :free variant
@@ -184,11 +183,13 @@ async function runDeployment(
       endpoint: deployment.endpoint,
       adapter: deployment.adapter,
     });
+    const revisions = new Set<string>();
     for (const item of suite.items) {
       try {
         const t0 = performance.now();
         const response = await sendWithRetry(item.item_id, item.input, item.question);
         const latencyMs = performance.now() - t0;
+        if (typeof response.served_version === "string") revisions.add(response.served_version);
         const result = response.results.find((r) => r.item_id === item.item_id);
         const prediction = result?.prediction ?? null;
         const scored = scorer.scoreItem(item, prediction);
@@ -234,6 +235,7 @@ async function runDeployment(
       }
     }
     const written = await writer.write({
+      served_version: revisions.size === 1 ? [...revisions][0] : null,
       status: statusOf(writer.snapshot()),
       totals: totalsOf(writer.snapshot()),
     });

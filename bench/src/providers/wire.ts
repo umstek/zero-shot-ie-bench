@@ -34,9 +34,10 @@ export async function postJson(
   ctx: AdapterContext,
   provider: string,
   bearer?: string,
+  extraHeaders?: Record<string, string>,
 ): Promise<unknown> {
   const doFetch = ctx.fetchImpl ?? fetch;
-  const headers: Record<string, string> = { "content-type": "application/json" };
+  const headers: Record<string, string> = { "content-type": "application/json", ...extraHeaders };
   if (bearer) headers.authorization = `Bearer ${bearer}`;
   let res: Response;
   try {

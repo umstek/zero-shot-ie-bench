@@ -54,6 +54,9 @@ export const generate: Adapter = {
       for (const item of items) {
         questions[item.item_id] = {
           type: "object",
+          ...(ctx.params?.thinking
+            ? { thinking: true, thinking_budget: ctx.params.thinking_budget }
+            : {}),
           properties: {
             answer: {
               type: "string",

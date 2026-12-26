@@ -21,6 +21,7 @@ export const systemone: Adapter = {
       url: `${ctx.baseUrl}/systemone`,
       bearer: ctx.auth.FASTINO_API_KEY,
       provider: "fastino",
+      store: false,
     }),
 };
 
@@ -147,6 +148,7 @@ export const chat: Adapter = {
         `${ctx.baseUrl}/chat/completions`,
         {
           model: bodyModel(req, ctx),
+          store: false,
           messages: [{ role: "user", content: inputText(item) }],
           schema,
           threshold: thresholdOf(item),

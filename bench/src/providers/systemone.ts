@@ -34,7 +34,7 @@ type MappedAnswer = Pick<ResultRow, "prediction" | "prob" | "error"> & {
  *  criteria: {option: description|null}} — bare suite options carry null
  *  descriptions. Anything else forwards untouched so noul/score questions
  *  keep their native shape. */
-export function systemoneQuestion(item: TrackItem): unknown {
+export function systemoneQuestion(item: TrackItem, describe = false): unknown {
   const q = item.question as
     | { type?: string; options?: string[]; instructions?: string }
     | undefined;
@@ -42,7 +42,7 @@ export function systemoneQuestion(item: TrackItem): unknown {
     return {
       type: "choice",
       instructions: q.instructions ?? "Choose the best option.",
-      criteria: Object.fromEntries(q.options.map((option) => [option, null])),
+      criteria: Object.fromEntries(q.options.map((option) => [option, describe ? option : null])),
     };
   }
   return item.question;
@@ -73,7 +73,7 @@ function finite(n: unknown): number | null {
  *  a partial or unnormalized one yields neither — and prob is read from the
  *  picked label's entry in it, never from a maximum or a separate confidence.
  *  An unlabelled list (the TypeSafe wire) only tells the maximum. */
-function choiceProbabilities(
+export function choiceProbabilities(
   pick: string | null,
   row: Pick<AnswerRow, "probabilities">,
   options: readonly string[] | null,
@@ -90,7 +90,7 @@ function choiceProbabilities(
   return { prob: null };
 }
 
-function mapAnswerRow(answer: unknown, options: readonly string[] | null): MappedAnswer {
+export function mapAnswerRow(answer: unknown, options: readonly string[] | null): MappedAnswer {
   const row = answer as AnswerRow | undefined;
   if (typeof row?.choice === "string") {
     // the v0 readers (jev_client/bench) read answers[name].choice directly
@@ -160,7 +160,13 @@ function unwrapSystemone(payload: unknown, provider: string): Record<string, unk
 export async function sendSystemone(
   req: TrackRequestOut,
   ctx: AdapterContext,
-  opts: { url: string; bearer: string | undefined; provider: string },
+  opts: {
+    url: string;
+    bearer: string | undefined;
+    provider: string;
+    store?: false;
+    headers?: Record<string, string>;
+  },
 ): Promise<TrackResponseOut> {
   if (req.items.length === 0) throw new AdapterError("empty request", 400, null);
   const groups = new Map<string, TrackRequestOut["items"]>();
@@ -172,17 +178,26 @@ export async function sendSystemone(
   }
   const answers = new Map<string, unknown>();
   const usageRows: unknown[] = [];
+  const served = new Set<string>();
   for (const [state, items] of groups) {
     const questions: Record<string, unknown> = {};
-    for (const item of items) questions[item.item_id] = systemoneQuestion(item);
+    for (const item of items)
+      questions[item.item_id] = systemoneQuestion(item, ctx.params?.label_descriptions);
     const payload = await postJson(
       opts.url,
-      { model: ctx.model ?? bodyModel(req, ctx), state, questions },
+      {
+        model: ctx.model ?? bodyModel(req, ctx),
+        state: ctx.params?.conversation ? [{ role: "user", content: state }] : state,
+        questions,
+        store: opts.store,
+      },
       ctx,
       opts.provider,
       opts.bearer,
+      opts.headers,
     );
     const body = unwrapSystemone(payload, opts.provider);
+    if (typeof body.model === "string") served.add(body.model);
     const rows = body.answers;
     if (typeof rows !== "object" || rows === null) {
       throw new AdapterError(
@@ -196,6 +211,7 @@ export async function sendSystemone(
   }
   return {
     model_id: req.model_id,
+    ...(served.size === 1 ? { served_version: [...served][0] } : {}),
     compute_ms: 0, // hosted: measured client-side by the bench, not here
     usage: usageRows.length === 1 ? (usageRows[0] ?? null) : mergeUsage(usageRows),
     results: req.items.map((item) => {

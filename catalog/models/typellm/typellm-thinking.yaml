@@ -28,6 +28,7 @@ deployments:
   provider: typellm
   endpoint: typellm-latest
   adapter: typellm.generate
+  params: { thinking: true, thinking_budget: 4096 }
   notes: 'Same model, endpoint and adapter as typellm/typellm-latest with per-question thinking enabled
     (thinking: true, thinking_budget capped 4096): reasoning tokens bill at their own $0.50/M on top of
     input''s $0.05/M, answers free; measured $6.1e-5/q after the 2026-10-17 retune (reasoning shrank 9,376

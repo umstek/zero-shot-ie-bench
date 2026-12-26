@@ -61,9 +61,9 @@ deployments:
   notes: 'Hosted twin of the local base checkpoint: POST https://api.fastino.ai/v1/chat/completions with
     a top-level schema body (entities/classifications), one request per question. $0.03/M input, output
     $0; measured $3.9e-7/q - the cheapest metered row in v0. Classification answers bit-identical to the
-    local run; NER differs on one question (serving-stack wobble, not a weight change). ZDR catalog.'
+    local run; NER differs on one question (serving-stack wobble, not a weight change). ZDR is configurable.'
   display: GLiNER2.5-base (Fastino)
-  zdr_safe: true
+  zdr_safe: null
 notes: 'Two v0 systems, one model: the Fastino row is the hosted twin of the same open-weight checkpoint.
   ram_gb is estimated from the 194M size.'
 v0:
