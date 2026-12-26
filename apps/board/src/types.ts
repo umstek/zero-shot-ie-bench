@@ -18,6 +18,30 @@ export interface RunWhere {
   machine?: string;
 }
 
+/** A ratio with a zero denominator is null (unscored). */
+export interface NerCorpusPrf {
+  tp: number;
+  fp: number;
+  fn: number;
+  precision: number | null;
+  recall: number | null;
+  f1: number | null;
+}
+
+/** Span metrics of a NER run. `summary`: recorded totals only; `invalid`: some
+ *  answers are not typed spans; `unavailable`: not comparable with the suite. */
+export type NerMetrics =
+  | {
+      status: "scored";
+      documents: number;
+      strict: NerCorpusPrf;
+      overlap: NerCorpusPrf;
+      per_label: Record<string, { tp: number; fp: number; fn: number }>;
+    }
+  | { status: "summary" }
+  | { status: "invalid"; documents: number; invalid_documents: number }
+  | { status: "unavailable"; reason: string };
+
 export interface Run {
   run_id: string;
   deployment: string;
@@ -39,6 +63,8 @@ export interface Run {
    *  run stored none (every run from before the capture) */
   brier: number | null;
   ece: number | null;
+  /** NER suites only; `accuracy` there is document exact match */
+  ner?: NerMetrics;
   per_language: PerLanguageStat[] | null;
   /** legacy-v0 bookkeeping: per-question cost figure (list-price derived when
    *  the provider reported tokens but no $); present on all lake rows */

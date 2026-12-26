@@ -317,8 +317,8 @@ export function OverviewPage() {
           <Link to="/ner" className="guide-card">
             <strong>NER</strong>
             <span className="muted">
-              Span-extraction leaderboard ranked by strict and partial micro-F1 on the graded NER
-              pool.
+              Strict span micro-F1 rankings, overlap scores and document exact match on the graded
+              NER pool.
             </span>
           </Link>
           <a href="/try/" className="guide-card">

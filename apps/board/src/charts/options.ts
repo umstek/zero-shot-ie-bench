@@ -3,7 +3,7 @@ import { measuredPerItem } from "../lib/cost";
 import { fmtCostPer1k, fmtDate, fmtMs, fmtPct, platformOf } from "../lib/format";
 import { langLabel, orderLangs } from "../lib/languages";
 import { latestMixedPoolRun } from "../lib/latest";
-import type { Deployment, DeploymentKind, RunWithTrack, SpectrumItem } from "../types";
+import type { Deployment, DeploymentKind, NerMetrics, RunWithTrack, SpectrumItem } from "../types";
 
 // Pure option builders — no echarts imports beyond types, so the chart modules
 // stay in echart.tsx and tree-shaking has a single registration point.
@@ -283,21 +283,35 @@ export function languageSupportOption(
 
 // NER: strict micro-F1 ranked bar over the canonical ner/graded-pool run.
 
-/** One plotted deployment on the NER view. */
+/** One deployment on the NER view. */
 export interface NerEntry {
   display: string;
   platform: string;
   kind: DeploymentKind;
-  /** strict micro-F1, 0–1 */
-  f1: number;
+  /** document exact match, 0–1 — never plotted as span F1 */
+  exact: number | null;
+  /** absent when the lake emitted no span block */
+  ner?: NerMetrics;
+  documents: number;
   p50Ms: number | null;
   suite: string;
   startedAt: string;
 }
 
-/** Strict micro-F1 horizontal bar, highest first, with tooltip provenance. */
+/** Strict span micro-F1, 0–1; null when the run has no eligible score. */
+export function nerSpanF1(entry: NerEntry): number | null {
+  return entry.ner?.status === "scored" ? entry.ner.strict.f1 : null;
+}
+
+/** Highest strict span F1 first, then the entries without one by name. */
+export function compareNerEntries(a: NerEntry, b: NerEntry): number {
+  return (nerSpanF1(b) ?? -1) - (nerSpanF1(a) ?? -1) || a.display.localeCompare(b.display);
+}
+
+/** Strict micro-F1 horizontal bar over the eligible entries, highest first,
+ *  with tooltip provenance. */
 export function nerF1BarOption(entries: NerEntry[]): EChartsCoreOption {
-  const sorted = [...entries].sort((a, b) => b.f1 - a.f1 || a.display.localeCompare(b.display));
+  const sorted = entries.filter((e) => nerSpanF1(e) != null).sort(compareNerEntries);
   return {
     tooltip: {
       trigger: "item",
@@ -307,7 +321,7 @@ export function nerF1BarOption(entries: NerEntry[]): EChartsCoreOption {
         if (!e) return "";
         return [
           `${e.display} · ${e.platform}`,
-          `micro-F1 ${fmtPct(e.f1)} · p50 ${fmtMs(e.p50Ms)}`,
+          `strict span micro-F1 ${fmtPct(nerSpanF1(e))} · p50 ${fmtMs(e.p50Ms)}`,
           `${e.suite} · ${fmtDate(e.startedAt)}`,
         ].join("<br/>");
       },
@@ -323,7 +337,7 @@ export function nerF1BarOption(entries: NerEntry[]): EChartsCoreOption {
     series: [
       {
         type: "bar" as const,
-        data: sorted.map((e) => Math.round(e.f1 * 1000) / 10),
+        data: sorted.map((e) => Math.round((nerSpanF1(e) ?? 0) * 1000) / 10),
         label: { show: true, position: "right" as const, formatter: "{c}%" },
         itemStyle: { color: "#3b82f6" },
         barMaxWidth: 22,

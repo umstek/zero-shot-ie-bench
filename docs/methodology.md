@@ -45,12 +45,21 @@ latency is the runner's server-measured `compute_ms`; hosted latency is
 client-side around the adapter call, with the provider's own usage block
 recorded per item.
 
+## NER scores
+
+The board reports strict span micro-F1 as `2TP / (2TP + FP + FN)` across
+the corpus. Each label and both half-open Unicode code point offsets must
+match. Overlap F1 uses one-to-one matches with the same label, highest
+IoU first. Undefined ratios are blank. Only complete, valid span outputs
+for the recorded suite hash enter the ranking. The historical document
+exact rate counts whole span sets that match. Summary imports retain this
+rate without a span score. Relation outputs cannot establish a span score.
+
 ## Proposed v2
 
 The [v2 design](plan/06-benchmark-v2.md) includes draft questionnaires,
-offline review and historical reuse checks. Current v1 NER board values
-are whole-document exact matches even where labeled micro-F1. Strict
-span micro-F1 requires aggregating predicted and gold spans separately.
+offline review and historical reuse checks. Retained-subset scores remain
+separate from the live board.
 
 ## Suites
 
