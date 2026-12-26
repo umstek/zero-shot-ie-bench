@@ -8,6 +8,26 @@
 | Retrospective | Re-score the fixed retained subset with a locked key | Compare identical item sets only. Report overlap and gaps. Never label this a full v2 run. |
 | V2 | Complete manifest for a single task, modality, condition and language slice | Separate fresh, verified reuse plus fresh, and incomplete coverage. No combined multimodal or cross-track winner. |
 
+### Current offline report
+
+`bun scripts/replay-v2.ts` emits one JSONL row per compatible v1 source
+deployment and core. It selects the latest scored run for the pinned hash.
+The metric is null unless all retained items have usable predictions.
+`--details` adds item lineage, answers and target gold. The report records
+a draft digest and, after staging, a suite hash.
+
+- `budget.gap_items` counts additions and unusable retained answers.
+  Use this list to plan a **separate** follow-up on missing items.
+- `budget.full_v2_inference_items` counts requests needed for a fresh complete
+  cohort before retries. Historical candidates are unverified. The CLI has
+  no automatic cache reads or gap dispatch yet.
+- New successful items may record `observed_revision` and a
+  `zsib-request-v1` fingerprint for text requests. It hashes the bench
+  implementation, route, model, settings and ordered request, excluding
+  gold. Unknown revisions, account-dependent routes and media can leave the
+  fingerprint absent. A version-shaped string alone cannot prove an
+  immutable release. Runner code and media bytes still need separate evidence.
+
 ### Reuse contract
 
 1. Resolve the source suite by hash, then join by language and ID. Verify

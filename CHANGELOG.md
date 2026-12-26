@@ -6,6 +6,12 @@ One entry per release or arrival round. The run history itself lives in
 
 ## Unreleased
 
+- Corrected the NER chart to rank strict corpus span F1. The board now
+  shows overlap F1 and document exact match separately.
+- Added [v2 questionnaires and offline tools](docs/plan/06-benchmark-v2.md)
+  for blind review, staged gold labels, historical rescoring and gap reports.
+  The bench records revision and request evidence for future reuse.
+
 - Added hosted decisions from Subquadratic, Modaic, Vercel AI Gateway,
   Model Studio, Foundry, DigitalOcean, Upstage, meraGPT, Bespoke, Hanzo,
   Djev, OpenAI and Snowflake. Added direct Jev 1.16 and OpenRouter

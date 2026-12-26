@@ -1,43 +1,61 @@
 # Benchmark v2 · run plan
 
-**Design PR.** Start offline. Draft questionnaires are under `suites/<track>/<name>/draft.yaml`.
+**Offline pilot.** Draft questionnaires are under `suites/<track>/<name>/draft.yaml`.
 They have no `suite.yaml`, so the CLI cannot accidentally spend money on them.
-The public pilot is development data. No v1 answers, suites or standings change.
+The public pilot is development data. The v1 data stays intact. The NER board now ranks eligible span scores.
 
 [Question decisions](07-questionnaires.md) · [Media production](08-media.md) ·
 [Results and reuse](09-results.md) · [Research](../research/2026-12-27-benchmark-v2.md)
 
-## Next session
+## Offline workflow
 
-Run from the repo root with Bun. No key, runner or second laptop is needed.
+Run from the repo root. No provider key, runner or second laptop is needed.
 
 ```sh
 bun install --frozen-lockfile
-NODE_ENV=test bun test scripts/plan-v2.test.ts
+NODE_ENV=test bun test scripts/{plan,freeze,replay}-v2.test.ts
 bun scripts/plan-v2.ts
-mkdir -p _trials/v2-review
-bun scripts/plan-v2.ts --review > _trials/v2-review/blind.jsonl
-bun scripts/plan-v2.ts --key > _trials/v2-review/key.jsonl
-bun scripts/plan-v2.ts --inventory > _trials/v2-review/history.jsonl
+review=_trials/v2-review
+mkdir -p "$review"
+bun scripts/plan-v2.ts --review --pool mixed > "$review/mixed-blind.jsonl"
+bun scripts/plan-v2.ts --review --pool spans > "$review/spans-blind.jsonl"
+bun scripts/replay-v2.ts > "$review/replay.jsonl"
 ```
 
-Share only the blind file and labeling rules with reviewers. Keep the key separate.
-The inventory screens the latest scored v1 source per deployment for stored answers on
-**kept** items. It also recomputes v1 NER metrics where possible. It cannot authorize
-a cache hit, price a future call or run v2. The summary lists media briefs separately.
+Share only the blind files and [rules](07-questionnaires.md) with reviewers.
+Omit `--pool` for all text tasks. Keep `--key` and any detailed replay private.
+Use `--inventory` with the planner to inspect v1 predictions and NER metrics.
 
-## Build and release in order
+After independent review, combine votes per pool in JSONL. Each line needs
+`code`, a lowercase pseudonymous `reviewer` token, `answer` (exact option or
+span triples), numeric `confidence` from 0 to 1, boolean `ambiguous` and a
+`reason` string. Supply two votes per code. Any ambiguity, disagreement or
+change to proposed gold requires a third reviewer with `"role":"adjudicator"`,
+a resolved answer and written reason. Resolve balance failures before staging.
 
-| Step | Work and exit test |
+```sh
+bun scripts/freeze-v2.ts --pool mixed --votes "$review/mixed-votes.jsonl" --out "$review/mixed-stage"
+bun scripts/replay-v2.ts --staged "$review/mixed-stage" --details > "$review/mixed-replay.jsonl"
+```
+
+Repeat with `spans` in place of `mixed`. Staging requires a new directory under
+an existing parent. It writes a candidate suite, source map and private signoff.
+Replay verifies the staged files against the votes and current draft. Without
+`--staged`, it uses proposed gold for both cores. Add `--deployment <id>` to
+inspect one deployment. Neither command promotes a suite or sends requests.
+
+## Release checklist
+
+| Step | Status and next check |
 |---|---|
-| 1. Lock questions | Resolve independent reviews, rights and language checks. Export approved rows as new immutable suite IDs, e.g. `decision/mixed-v2` and `ner/spans-v2`. Set metadata version 2. Pin hashes, include a source map and update suite discovery tests. Verify round-trip text, ordered options and spans against the signed-off key. |
-| 2. Fix NER first | Wire corpus counts from the existing span scorer into lake and board. Test document exact vs micro-F1, unknown labels, non-BMP offsets, empty answers and relation payload rejection. Keep summary-only imports in history. |
-| 3. Implement offline replay | Add request fingerprints, source references, coverage and missing-item export to schema, CLI and lake. Run twice with network disabled. Same report, zero dispatches, no source writes. Test that changing only gold hits and changing options, adapter, thresholds or bytes misses. |
+| 1. Lock questions | Core staging works. Collect blind votes, measure agreement, verify rights and languages, then promote approved suites and update discovery tests. |
+| 2. Fix NER | The lake and board separate strict span F1, overlap F1 and document exact match. Summary imports remain visible. Verify the same metrics on signed v2 data before release. |
+| 3. Replay | Offline rescoring, gap reports and new text request fingerprints are available. Implement immutable evaluation manifests and verified reuse before mixing in fresh answers. |
 | 4. Fill text gaps | Start with free choice routes and a compatible GLiNER runner when available. Probe one positive and one empty NER document. Stop on wrong output shape. Then request only approved missing items. Run native-language and contrast diagnostics separately. |
 | 5. Add new contracts | Implement typed field scoring, then image, speech, sound, silent video and audiovisual adapters in that order. Make each pass its own positive and counterfactual controls. Add protocol fixtures before enabling any route. |
 | 6. Publish | Regenerate schemas and protocol bindings where affected. Run the [repository gates](../../AGENTS.md), check v1 tables unchanged, inspect staged v2 filters and compare export totals to manifests. Commit fresh runs with generated README tables. |
 
-Steps 1–6 describe future work. Keep v1 as default until the first comparable v2 cohort passes.
+Keep v1 as default until the first comparable v2 cohort passes.
 Use a separate fixed canary per task for drift checks. Do not substitute it for the full pool.
 
 ## Spend and availability
