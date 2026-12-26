@@ -1,0 +1,337 @@
+// Offline design checks only. No provider imports, request dispatch or run writes.
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { parse } from "yaml";
+import { aggregateNer, scoreNer } from "../bench/src/tracks/ner/scorer.ts";
+import { loadSuite, suitesRoot } from "../bench/src/tracks/suite.ts";
+import { type LoadedRun, loadRuns } from "../packages/lake/src/load.ts";
+import type { SuiteItemOut } from "../packages/schema/src/suite.ts";
+
+function draft<T>(id: string): T {
+  return parse(readFileSync(join(suitesRoot, id, "draft.yaml"), "utf8"));
+}
+type Revision = {
+  source: string;
+  hash: string;
+  keep: string[];
+  diagnostic: Record<string, string | string[]>;
+  drop: Record<string, string>;
+};
+type Row = {
+  pool: string;
+  id: string;
+  lang: string;
+  input: string;
+  options: string[];
+  gold: unknown;
+};
+type Task = "sentiment" | "topic";
+type Pair = [string, Task, string, string, string, string];
+type MediaPair = [string, string, string[], string, string, string, string];
+
+// Count Unicode code points in the unmarked text, including combining marks.
+export function unmark(marked: string, options: string[]) {
+  let input = "";
+  let last = 0;
+  const gold: [number, number, string][] = [];
+  for (const m of marked.matchAll(/\[([^|[\]]+)\|([^|[\]]+)\]/gu)) {
+    const [, label, mention] = m;
+    assert(label && options.includes(label) && mention && mention.trim() === mention, marked);
+    input += marked.slice(last, m.index);
+    const start = Array.from(input).length;
+    input += mention;
+    gold.push([start, Array.from(input).length, label]);
+    last = m.index + m[0].length;
+  }
+  input += marked.slice(last);
+  assert(!/[[\]|]/.test(input), marked);
+  return { input, gold };
+}
+
+function balanced(answers: unknown[], options: string[]) {
+  const counts = options.map((o) => answers.filter((g) => o === g).length);
+  assert(
+    counts.every((n) => n > 0 && n === counts[0]) &&
+      counts.reduce((a, b) => a + b, 0) === answers.length,
+    `Unbalanced answers for ${options.join(", ")}: ${counts.join(", ")}`,
+  );
+}
+
+export function checkDrafts() {
+  const mixed = draft<
+    Revision & { options: Record<Task, string[]>; add: [string, Task, string, string][] }
+  >("decision/mixed-v2");
+  const ner = draft<Revision & { options: string[]; add: [string, string, string][] }>(
+    "ner/spans-v2",
+  );
+  const rows: Row[] = [];
+  for (const plan of [mixed, ner]) {
+    const source = loadSuite(plan.source);
+    assert.equal(source.hash, plan.hash);
+    const ids = [...plan.keep, ...Object.keys(plan.diagnostic), ...Object.keys(plan.drop)];
+    assert.deepEqual(ids.sort(), source.items.map((i) => i.item_id).sort(), plan.source);
+    for (const item of source.items) {
+      const {
+        item_id: id,
+        lang,
+        input: { text },
+        question: { options },
+        gold,
+      } = item;
+      assert(text && options);
+      const alternatives = plan.diagnostic[id];
+      if (Array.isArray(alternatives))
+        assert(
+          alternatives.includes(String(gold)) && alternatives.every((a) => options.includes(a)),
+          id,
+        );
+      if (id in plan.drop) continue;
+      const pool = plan === mixed ? "mixed" : "spans";
+      rows.push({ pool: alternatives ? "diagnostic" : pool, id, lang, input: text, options, gold });
+    }
+  }
+  for (const [id, task, gold, input] of mixed.add)
+    rows.push({ pool: "mixed", id, lang: "en", input, options: mixed.options[task], gold });
+  for (const [id, task, g1, a, g2, b] of draft<{ pairs: Pair[] }>("decision/contrast-v2").pairs) {
+    assert.notEqual(a, b);
+    for (const [suffix, input, gold] of [
+      ["a", a, g1],
+      ["b", b, g2],
+    ] as const)
+      rows.push({
+        pool: "contrast",
+        id: id + suffix,
+        lang: "en",
+        input,
+        options: mixed.options[task],
+        gold,
+      });
+  }
+  for (const pool of ["mixed", "contrast"]) {
+    for (const options of Object.values(mixed.options)) {
+      const answers = rows.filter((r) => r.pool === pool && options.includes(String(r.gold)));
+      for (const row of answers) assert.deepEqual(row.options, options);
+      balanced(
+        answers.map((r) => r.gold),
+        options,
+      );
+    }
+  }
+  const ml = draft<{ options: string[]; local: Record<string, Record<string, string>> }>(
+    "decision/multilingual-v2",
+  );
+  assert.deepEqual(ml.options, mixed.options.sentiment);
+  assert.deepEqual(
+    Object.keys(ml.local).sort(),
+    loadSuite("decision/multilingual-pool").meta.languages.sort(),
+  );
+  for (const [lang, examples] of Object.entries(ml.local)) {
+    assert.deepEqual(Object.keys(examples).sort(), [...ml.options].sort());
+    for (const [index, [gold, input]] of Object.entries(examples).entries())
+      rows.push({
+        pool: "local",
+        id: `local-${lang}-${index}`,
+        lang,
+        input,
+        options: ml.options,
+        gold,
+      });
+  }
+  for (const [id, , marked] of ner.add)
+    rows.push({
+      pool: "spans",
+      id,
+      lang: "en",
+      options: ner.options,
+      ...unmark(marked, ner.options),
+    });
+  type Block = { options: string[]; add: [string, string, string][] };
+  for (const [pool, { options, add }] of Object.entries(
+    draft<{ blocks: Record<string, Block> }>("ner/domains-v2").blocks,
+  )) {
+    for (const [id, lang, marked] of add)
+      rows.push({ pool, id, lang, options, ...unmark(marked, options) });
+  }
+  type Fields = { fields: Record<string, string>; documents: [string, string, unknown[]][] };
+  const { fields, documents } = draft<Fields>("typed-extract/fields-v2");
+  for (const [id, input, gold] of documents) {
+    assert.equal(gold.length, Object.keys(fields).length);
+    for (const [i, kind] of Object.values(fields).entries()) {
+      const v = gold[i];
+      if (v === null) continue;
+      if (kind === "number") assert(Number.isFinite(v), id);
+      else if (kind === "date")
+        assert(typeof v === "string" && new Date(v).toISOString().slice(0, 10) === v, id);
+      else assert(kind === "text" && typeof v === "string", id);
+    }
+    rows.push({
+      pool: "fields",
+      id,
+      lang: "en",
+      input,
+      options: Object.entries(fields).map(([k, v]) => `${k} ${v}`),
+      gold,
+    });
+  }
+  const ids = new Set<string>();
+  const claim = (id: string) => {
+    assert(id && !ids.has(id), id);
+    ids.add(id);
+  };
+  for (const row of rows) {
+    claim(row.id);
+    assert(row.input.trim() && new Set(row.options).size === row.options.length);
+    if (typeof row.gold === "string") assert(row.options.includes(row.gold), row.id);
+  }
+  const media = draft<
+    Record<"image" | "speech" | "sound" | "video", MediaPair[]> & {
+      fusion: [string, string, string[], string[], string[], string[]][];
+    }
+  >("decision/media-v2");
+  for (const kind of ["image", "speech", "sound", "video"] as const) {
+    const positions = [];
+    for (const [id, prompt, options, a, x, b, y] of media[kind]) {
+      claim(id);
+      assert(
+        prompt &&
+          a &&
+          b &&
+          a !== b &&
+          x !== y &&
+          options.length === 2 &&
+          options.includes(x) &&
+          options.includes(y),
+        id,
+      );
+      positions.push(String(options.indexOf(x)));
+    }
+    balanced(positions, ["0", "1"]);
+  }
+  for (const [id, prompt, options, visual, audio, gold] of media.fusion) {
+    claim(id);
+    assert(
+      prompt &&
+        gold.length === 4 &&
+        [options, visual, audio].every((a) => a.length === 2 && a[0] !== a[1]),
+      id,
+    );
+    balanced(gold, options);
+    assert(gold[0] === gold[3] && gold[1] === gold[2], id);
+  }
+  return { rows, media, mixed, ner };
+}
+
+// A screening inventory, never permission to transfer a prediction to a different request.
+export function usable(item: SuiteItemOut, pred: unknown): boolean {
+  const opts = item.question.options ?? [];
+  if (item.question.type === "choice") return typeof pred === "string" && opts.includes(pred);
+  if (item.question.type !== "ner-labels" || !Array.isArray(pred)) return false;
+  const length = Array.from(item.input.text ?? "").length;
+  return pred.every(
+    (span) =>
+      Array.isArray(span) &&
+      span.length === 3 &&
+      Number.isInteger(span[0]) &&
+      Number.isInteger(span[1]) &&
+      span[0] >= 0 &&
+      span[0] < span[1] &&
+      span[1] <= length &&
+      opts.includes(span[2]),
+  );
+}
+
+export function inventory(plan: Revision, runs: LoadedRun[]) {
+  const suite = loadSuite(plan.source);
+  assert.equal(plan.hash, suite.hash);
+  const latest = new Map<string, LoadedRun>();
+  for (const run of runs) {
+    const m = run.meta;
+    if (
+      m.suite !== plan.source ||
+      m.suite_hash !== plan.hash ||
+      !["ok", "partial"].includes(m.status)
+    )
+      continue;
+    const old = latest.get(m.deployment)?.meta;
+    if (
+      !old ||
+      Date.parse(m.started_at) > Date.parse(old.started_at) ||
+      (Date.parse(m.started_at) === Date.parse(old.started_at) && m.run_id > old.run_id)
+    )
+      latest.set(m.deployment, run);
+  }
+  return Array.from(latest.values(), ({ meta, items }) => {
+    const keys = new Map(items.map((i) => [`${i.lang}/${i.item_id}`, i]));
+    assert.equal(keys.size, items.length, meta.run_id);
+    const candidates: string[] = [];
+    const missing: string[] = [];
+    const scores = [];
+    const wrongContract =
+      suite.meta.track === "ner" &&
+      items.some(
+        (i) =>
+          Array.isArray(i.prediction) &&
+          i.prediction.some((s) => s && typeof s === "object" && "relation" in s),
+      );
+    for (const item of suite.items) {
+      const key = `${item.lang}/${item.item_id}`;
+      const r = keys.get(key);
+      const ok =
+        !wrongContract &&
+        r &&
+        !r.error &&
+        usable(item, r.prediction) &&
+        (!r.choice_options ||
+          JSON.stringify(r.choice_options) === JSON.stringify(item.question.options));
+      if (plan.keep.includes(item.item_id)) (ok ? candidates : missing).push(key);
+      if (ok && suite.meta.track === "ner") scores.push(scoreNer(r.prediction, item.gold));
+    }
+    const complete = scores.length > 0 && scores.length === suite.items.length;
+    return {
+      suite: plan.source,
+      deployment: meta.deployment,
+      run_id: meta.run_id,
+      source: meta.source,
+      candidates,
+      missing,
+      wrongContract,
+      v1_span_f1: complete ? aggregateNer(scores).strict.f1 : null,
+      v1_document_exact: complete ? scores.filter((s) => s.correct).length / scores.length : null,
+    };
+  }).sort((a, b) => a.deployment.localeCompare(b.deployment));
+}
+
+export function review(rows: Row[], key: boolean) {
+  return rows
+    .map(({ id, lang, input, options, gold, pool }) => {
+      const code = createHash("sha256")
+        .update(JSON.stringify([lang, id, input, options]))
+        .digest("hex")
+        .slice(0, 16);
+      const task = pool === "fields" ? "fields" : Array.isArray(gold) ? "ner-labels" : "choice";
+      return { code, task, lang, input, options, ...(key ? { id, pool, gold } : {}) };
+    })
+    .sort((a, b) => a.code.localeCompare(b.code));
+}
+
+if (import.meta.main) {
+  const { rows, mixed, ner, media } = checkDrafts();
+  const mode = process.argv[2];
+  if (mode === "--review" || mode === "--key") {
+    for (const row of review(rows, mode === "--key")) console.log(JSON.stringify(row));
+  } else if (mode === "--inventory") {
+    const runs = loadRuns();
+    for (const plan of [mixed, ner]) {
+      for (const row of inventory(plan, runs)) console.log(JSON.stringify(row));
+    }
+  } else {
+    assert(!mode, "Use --review, --key or --inventory");
+    for (const pool of new Set(rows.map((r) => r.pool)))
+      console.log(pool, rows.filter((r) => r.pool === pool).length);
+    for (const [pool, groups] of Object.entries(media))
+      console.log(pool, groups.length * (pool === "fusion" ? 4 : 2), "asset briefs");
+    console.log("Drafts only. No model calls or run writes.");
+  }
+}

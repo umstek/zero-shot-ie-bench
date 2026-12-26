@@ -1,0 +1,61 @@
+import { expect, test } from "bun:test";
+import { listSuites, loadSuite } from "../bench/src/tracks/suite";
+import { loadRuns } from "../packages/lake/src/load";
+import { checkDrafts, inventory, review, unmark, usable } from "./plan-v2";
+
+test("v2 keeps v1 immutable, balances core labels and separates answers from review", () => {
+  const { rows, mixed, ner } = checkDrafts();
+  for (const track of ["decision", "ner", "typed-extract"])
+    expect(listSuites(track).some((id) => id.endsWith("-v2"))).toBe(false);
+  for (const [plan, pool] of [
+    [mixed, "mixed"],
+    [ner, "spans"],
+  ] as const) {
+    const core = rows.filter((r) => r.pool === pool);
+    expect(core.length).toBe(plan.keep.length + plan.add.length);
+    expect(new Set(core.map((r) => r.input)).size).toBe(core.length);
+  }
+  const blank = review(rows, false);
+  const key = review(rows, true);
+  expect(new Set(blank.map((r) => r.code)).size).toBe(rows.length);
+  expect(blank.map((r) => r.code)).toEqual(key.map((r) => r.code));
+  for (const r of blank) {
+    expect(Object.keys(r).sort()).toEqual(["code", "input", "lang", "options", "task"]);
+    if (r.task === "ner-labels") expect(r.input).not.toContain("|");
+  }
+});
+
+test("spans use half-open Unicode code points and retain repeated mentions", () => {
+  expect(unmark("📦 [product|Tea] [product|Tea]", ["product"])).toEqual({
+    input: "📦 Tea Tea",
+    gold: [
+      [2, 5, "product"],
+      [6, 9, "product"],
+    ],
+  });
+  expect(() => unmark("[company|Foo]", ["person"])).toThrow();
+  expect(() => unmark("[person|Ada", ["person"])).toThrow();
+  const item = loadSuite("ner/graded-pool").items[0];
+  if (!item) throw Error("empty parent");
+  expect(usable(item, [])).toBe(true);
+  for (const bad of [null, [{ relation: "owns" }], [[-1, 2, "person"]], [[0, 1, "untyped"]]])
+    expect(usable(item, bad)).toBe(false);
+});
+
+test("inventory checks source hashes, error status and output shape before reuse", () => {
+  const { ner, mixed } = checkDrafts();
+  const runs = loadRuns();
+  const source = runs.find((r) => r.meta.suite === mixed.source && r.meta.status === "ok");
+  if (!source) throw Error("missing mixed run");
+  const mismatch = { ...source, meta: { ...source.meta, suite_hash: "other" } };
+  expect(inventory(mixed, [mismatch])).toEqual([]);
+  const errors = source.items.map((i) => ({ ...i, error: "failed" }));
+  expect(inventory(mixed, [{ ...source, items: errors }])[0]?.candidates).toEqual([]);
+  for (const row of inventory(ner, runs)) {
+    if (row.wrongContract) {
+      expect(row.candidates).toEqual([]);
+      expect(row.v1_span_f1).toBeNull();
+    }
+    expect(row.candidates.length + row.missing.length).toBe(ner.keep.length);
+  }
+});
