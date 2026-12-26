@@ -1,0 +1,77 @@
+# Planning input only. Inherit the exact question and input for every keep ID.
+source: decision/mixed-pool
+hash: sha256:900aba60ecb6c914ca0a04f86a4ac7e8f5c9e828799196ee02ad3b38c32cc711
+keep:
+  - mp-001
+  - mp-002
+  - mp-003
+  - mp-004
+  - mp-005
+  - mp-006
+  - mp-007
+  - mp-008
+  - mp-009
+  - mp-011
+  - mp-012
+  - mp-014
+  - mp-015
+  - mp-016
+  - mp-017
+  - mp-019
+  - mp-023
+  - mp-024
+  - mp-025
+  - mp-026
+  - mp-027
+  - mp-028
+  - mp-029
+  - mp-030
+  - mp-031
+  - mp-032
+  - mp-033
+  - mp-040
+  - mp-042
+  - mp-043
+  - mp-047
+  - mp-048
+# Retain for analysis only. Alternatives are hypotheses for blinded review.
+diagnostic:
+  mp-010: [negative, neutral] # dessert vs experience
+  mp-013: [neutral, positive] # awards vs speaker's opinion
+  mp-018: [negative] # sarcasm
+  mp-020: [negative]
+  mp-021: [negative]
+  mp-022: [negative]
+  mp-035: [politics, technology] # oversight vs breach
+  mp-036: [technology, business] # product vs stock
+  mp-037: [business, politics] # monetary policy
+  mp-038: [technology, business] # AI vs pitch
+  mp-041: [politics, technology] # national policy vs chips
+  mp-044: [sports, business] # competition vs sponsorship
+  mp-045: [politics, technology] # speech vs channel
+  mp-046: [technology, business] # device vs sales
+# Remove from the new pool. Keep the old suite and scores.
+drop:
+  mp-034: "Unexplained switch from a midfielder to a striker and a contract cue."
+  mp-039: "The donation is the event. No charity or community choice."
+options:
+  sentiment: [positive, negative, neutral]
+  topic: [technology, business, sports, politics]
+# ID, task, proposed gold, input. Label order matches the original contract.
+add:
+  - [mx-101, sentiment, positive, "I expected another failure. Instead the repair worked perfectly."]
+  - [mx-102, sentiment, neutral, "The form has separate boxes for praise and complaints."]
+  - [mx-103, sentiment, neutral, "The survey records satisfaction on a scale from one to five."]
+  - [mx-104, sentiment, neutral, "The film premiered on Tuesday and runs for ninety minutes."]
+  - [mx-105, sentiment, neutral, "The report lists the dates of both outages and repairs."]
+  - [mx-106, sentiment, neutral, "The warning light is beside the power switch."]
+  - [mx-107, topic, technology, "The graphics driver now renders reflections without flicker."]
+  - [mx-108, topic, technology, "Engineers fitted the chip with a second memory controller."]
+  - [mx-109, topic, technology, "The compiler splits each loop across multiple cores."]
+  - [mx-110, topic, technology, "The console now decodes video using a dedicated circuit."]
+  - [mx-111, topic, sports, "The striker equalized with a header in stoppage time."]
+  - [mx-112, topic, sports, "The relay team advanced after the fastest qualifying heat."]
+  - [mx-113, topic, sports, "A missed penalty decided the Olympic final."]
+  - [mx-114, topic, politics, "Parliament rejected the coalition's motion by a single vote."]
+  - [mx-115, topic, politics, "The city council voted to amend the zoning ordinance."]
+  - [mx-116, topic, politics, "The opposition won enough seats to form a government."]

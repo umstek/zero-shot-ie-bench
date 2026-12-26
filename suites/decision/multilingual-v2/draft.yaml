@@ -1,0 +1,41 @@
+# Keep multilingual-pool intact as the v1 parallel anchor.
+# Fresh language-specific sentiment probes. Within each row assign independent local IDs.
+# These are not translations of one another. Native review pending.
+options: [positive, negative, neutral]
+local:
+  es:
+    positive: "Pensé que iba a salir mal, pero quedó de maravilla."
+    negative: "Menuda ayuda, me dejaron esperando dos horas."
+    neutral: "El aviso de retraso aparece en la segunda pantalla."
+  fr:
+    positive: "Je n’y croyais plus, mais le résultat est superbe."
+    negative: "Bravo, ma commande est encore arrivée en miettes."
+    neutral: "Le guichet des réclamations se trouve au premier étage."
+  zh:
+    positive: "本来没抱多大希望，结果特别满意。"
+    negative: "真省心，又得从头填一遍。"
+    neutral: "退票窗口在大厅左侧。"
+  vi:
+    positive: "Tưởng phải bỏ đi, ai ngờ sửa xong lại dùng rất tốt."
+    negative: "Đúng là phí thời gian, tôi phải xếp hàng cả buổi."
+    neutral: "Phiếu bảo hành ghi ngày mua và số máy."
+  tr:
+    positive: "Bu kadar iyi olacağını hiç beklemiyordum, bayıldım."
+    negative: "Ne güzel, yine bütün dosyalarım silinmiş."
+    neutral: "İade formu kutunun içinde."
+  uk:
+    positive: "Попри сумніви, я в захваті від результату."
+    negative: "Чудово, знову доведеться все вводити вручну."
+    neutral: "Відділ скарг працює до п’ятниці включно."
+  si:
+    positive: "මම හිතුවටත් වඩා කෑම රසයි."
+    negative: "පැය දෙකක් බලාගෙන හිටියත් වැඩේ කෙරුණේ නැහැ. හරිම කලකිරීමක්."
+    neutral: "පැමිණිලි පෙට්ටිය දොර ළඟ තියෙනවා."
+  is:
+    positive: "Ég var efins en útkoman er frábær."
+    negative: "Frábært, nú þarf ég að byrja upp á nýtt."
+    neutral: "Kvartanir eru skráðar í móttökunni."
+  cy:
+    positive: "Roedd gen i amheuon ond dw i wrth fy modd â'r canlyniad."
+    negative: "Am wastraff amser, roedd rhaid i mi ddechrau eto."
+    neutral: "Mae'r ffurflen gwyno ar y ddesg."
