@@ -15,6 +15,10 @@ export type DeploymentInfo = {
   latest_run?: { run_id: string; suite: string };
 };
 
+function markPartial(text: string, run: RunAggregate | null): string {
+  return run?.status === "partial" ? `${text} (partial, ${run.errors}/${run.items} errors)` : text;
+}
+
 const pct = (accuracy: number | null): string => {
   if (accuracy === null) return "n/a";
   // v0 printed percentages via Python's .1% (round-half-even): 81.25→81.2,
@@ -67,7 +71,7 @@ export function mixedPoolTable(
     const name = cls.v0_cells?.name ?? (dep.dagger ? `${fallbackName} †` : fallbackName);
     rows.push({
       cells: [
-        name,
+        markPartial(name, cls),
         cls.accuracy === null ? "n/a" : pct(cls.accuracy),
         cls.v0_cells?.cls_s || secs(cls.p50_ms),
         ner ? intPct(ner.accuracy) : "n/a",
@@ -130,7 +134,7 @@ export function calibrationTable(
     const name = cls.v0_cells?.name ?? (dep.dagger ? `${fallbackName} †` : fallbackName);
     rows.push({
       cells: [
-        name,
+        markPartial(name, cls),
         cls.accuracy === null ? "n/a" : pct(cls.accuracy),
         cls.brier === null ? "n/a" : cls.brier.toFixed(3),
         cls.ece === null ? "n/a" : cls.ece.toFixed(3),
@@ -197,7 +201,7 @@ export function multilingualTable(
     const name = dep.display ?? dep.deployment_id;
     rows.push({
       cells: [
-        dep.dagger ? `${name} †` : name,
+        markPartial(dep.dagger ? `${name} †` : name, run),
         cell("popular"),
         cell("medium"),
         cell("rare"),
@@ -274,8 +278,8 @@ export function costTable(decisionRuns: RunAggregate[], deployments: DeploymentI
     fresh.push({
       cells: [
         dep.dagger ? `${name} †` : name,
-        runCost(mixed),
-        runCost(ml),
+        markPartial(runCost(mixed), mixed),
+        markPartial(runCost(ml), ml),
         freeTier ? "$0 (free tier)" : perQuestion == null ? "n/a" : dollars(perQuestion, 8),
       ],
       perQ: freeTier ? 0 : (perQuestion ?? Infinity),
