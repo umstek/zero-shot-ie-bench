@@ -15,6 +15,7 @@ const dateish = z.string(); // ISO date or date-time; free enough for hand edits
 // pre-matrix YAMLs stay valid; an absent field means "unknown",
 // not false.
 export const Capabilities = z.looseObject({
+  custom_labels: z.boolean().optional(), // choice labels can be supplied at inference
   ner_spans: z.boolean().optional(), // zero-shot NER spans
   text_classification: z.boolean().optional(),
   one_pass: z.boolean().optional(), // all labels scored in one pass

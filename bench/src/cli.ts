@@ -125,7 +125,7 @@ async function runDeployment(
     if (status !== "active") throw new Error(`${deploymentId} is ${status}`);
     if (
       !(suite.meta.track === "decision"
-        ? acceptsChoice(model.claims.tracks)
+        ? acceptsChoice(model.claims)
         : model.claims.tracks.includes(suite.meta.track))
     )
       throw new Error(`${deploymentId} does not support ${suite.meta.track}`);

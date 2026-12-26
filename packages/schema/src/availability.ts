@@ -8,6 +8,12 @@ export function deploymentStatus(
   return route.status ?? "active";
 }
 
-export function acceptsChoice(tracks: readonly string[]): boolean {
-  return tracks.some((t) => t === "decision" || t === "classify" || t === "rerank");
+export function acceptsChoice(claims: {
+  tracks: readonly string[];
+  capabilities?: { custom_labels?: boolean };
+}): boolean {
+  return (
+    claims.capabilities?.custom_labels !== false &&
+    claims.tracks.some((t) => t === "decision" || t === "classify" || t === "rerank")
+  );
 }

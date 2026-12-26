@@ -74,6 +74,9 @@
         "capabilities": {
           "type": "object",
           "properties": {
+            "custom_labels": {
+              "type": "boolean"
+            },
             "ner_spans": {
               "type": "boolean"
             },

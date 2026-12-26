@@ -5,6 +5,8 @@ license: proprietary
 open_weights: false
 params_b: null
 claims:
+  capabilities:
+    custom_labels: false
   tracks:
   - decision
   modalities:
