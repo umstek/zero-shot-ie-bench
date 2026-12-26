@@ -1,0 +1,15 @@
+id: foundry
+name: Microsoft Foundry
+kind: api
+base_url: null
+auth:
+- AZURE_FOUNDRY_API_KEY
+- AZURE_FOUNDRY_RESOURCE
+- AZURE_DECISION_DEPLOYMENT
+docs: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision
+zdr: null
+zdr_safe: null
+cli_only: true
+contracts:
+- name: systemone
+  kind: systemone

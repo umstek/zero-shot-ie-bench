@@ -1,0 +1,13 @@
+id: bespoke
+name: Bespoke Labs
+kind: api
+base_url: https://api.bespokelabs.ai/v1/systemone
+auth:
+- BESPOKE_API_KEY
+docs: https://console.bespokelabs.ai/
+zdr: null
+zdr_safe: null
+cli_only: true
+contracts:
+- name: systemone
+  kind: systemone

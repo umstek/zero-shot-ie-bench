@@ -1,0 +1,13 @@
+id: djev
+name: Maisa
+kind: api
+base_url: https://api.djev.dev/v1/request
+auth:
+- DJEV_API_KEY
+docs: https://api.djev.dev/docs
+zdr: null
+zdr_safe: null
+cli_only: true
+contracts:
+- name: request
+  kind: systemone

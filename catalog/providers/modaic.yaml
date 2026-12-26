@@ -1,0 +1,12 @@
+id: modaic
+name: Modaic
+kind: api
+base_url: https://api.modaic.dev/v1/systemone
+auth:
+- MODAIC_API_KEY
+docs: https://docs.modaic.dev/docs/model-apis/overview
+zdr: null
+zdr_safe: null
+contracts:
+- name: systemone
+  kind: systemone

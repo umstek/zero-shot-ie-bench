@@ -1,0 +1,36 @@
+id: modaic/mo
+family: mo
+org: Modaic
+license: proprietary
+open_weights: false
+params_b: null
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  - image
+  languages: null
+  capabilities:
+    text_classification: true
+    ordinal_rubrics: true
+    image_input: true
+status: active
+links:
+  card: https://vercel.com/ai-gateway/models/modaic/mo
+  paper: null
+versions:
+- id: mo@2026-12
+  hf_revision: null
+  api_slug: modaic/mo
+  released: null
+deployments:
+- id: mo.vercel
+  kind: hosted
+  version: mo@2026-12
+  provider: vercel
+  endpoint: modaic/mo
+  adapter: vercel.systemone
+  display: Mo (Vercel AI Gateway)
+  zdr_safe: false

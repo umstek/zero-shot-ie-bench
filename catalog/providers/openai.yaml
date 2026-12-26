@@ -1,0 +1,13 @@
+id: openai
+name: OpenAI
+kind: api
+base_url: https://api.openai.com/v1/decisions
+auth:
+- OPENAI_API_KEY
+docs: https://developers.openai.com/api/docs/guides/decisions
+zdr: null
+zdr_safe: null
+cli_only: true
+contracts:
+- name: decisions
+  kind: decisions

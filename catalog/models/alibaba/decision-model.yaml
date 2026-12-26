@@ -1,0 +1,36 @@
+id: alibaba/decision-model
+family: bailian
+org: Alibaba Cloud
+license: proprietary
+open_weights: false
+params_b: null
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  languages: null
+  capabilities:
+    text_classification: true
+    ordinal_rubrics: true
+status: active
+links:
+  card: https://www.alibabacloud.com/help/en/model-studio/decision-model-api
+  paper: null
+versions:
+- id: decision-model@2026-12
+  hf_revision: null
+  api_slug: decision-model
+  released: null
+deployments:
+- id: decision-model.bailian
+  kind: hosted
+  version: decision-model@2026-12
+  provider: bailian
+  endpoint: decision-model
+  adapter: bailian.systemone
+  display: Bailian Decision (Alibaba Cloud Model Studio)
+  zdr_safe: null
+  params:
+    label_descriptions: true

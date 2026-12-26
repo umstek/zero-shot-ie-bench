@@ -1,0 +1,36 @@
+id: meragpt/decider-1.1
+family: meragpt-decider
+org: meraGPT
+license: proprietary
+open_weights: false
+params_b: null
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  languages: null
+  capabilities:
+    text_classification: true
+    ordinal_rubrics: true
+status: active
+links:
+  card: https://meragpt.com/docs/decider
+  paper: null
+versions:
+- id: decider-1.1@2026-12
+  hf_revision: null
+  api_slug: decider-1.1
+  released: null
+deployments:
+- id: decider-1.1.meragpt
+  kind: hosted
+  version: decider-1.1@2026-12
+  provider: meragpt
+  endpoint: decider-1.1
+  adapter: meragpt.systemone
+  display: Decider 1.1 (meraGPT)
+  zdr_safe: null
+  params:
+    label_descriptions: true

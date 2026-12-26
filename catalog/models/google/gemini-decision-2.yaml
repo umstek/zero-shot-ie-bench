@@ -31,9 +31,9 @@ deployments:
   endpoint: google/gemini-decision-2
   adapter: openrouter.systemone
   notes: 'Google''s Gemini Decision 2 on the System One contract via OpenRouter. 262k ctx; $0.10/M
-    input, output free. A ZDR endpoint is available on OpenRouter, so no †.'
+    input, output free. ZDR depends on the selected endpoint.'
   display: Gemini Decision 2 (OpenRouter)
-  zdr_safe: true
+  zdr_safe: null
 notes: 'Hosted only: the size is undisclosed, so open_weights false and params_b null. claims.modalities
   is the listing''s own input set; the suites are text-only. claims.languages is null - the listing
   states none.'

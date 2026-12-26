@@ -1,0 +1,47 @@
+id: subquadratic/subq-snap-1.3
+family: subq-snap
+org: Subquadratic
+license: proprietary
+open_weights: false
+params_b: null
+claims:
+  tracks: [decision, score]
+  modalities: [text, image]
+  languages: null
+  capabilities: {text_classification: true, yes_no: true, ordinal_rubrics: true, image_input: true}
+status: active
+links:
+  card: https://docs.subq.ai/using-the-api/models/
+  paper: null
+versions:
+- id: subq-snap-1.3
+  hf_revision: null
+  api_slug: subq-snap-1.3
+  released: null
+deployments:
+- id: subq-snap-1.3.openrouter
+  kind: hosted
+  version: subq-snap-1.3
+  provider: openrouter
+  endpoint: subquadratic/subq-snap-1.3
+  adapter: openrouter.decisions
+  display: SubQ Snap 1.3 (OpenRouter)
+  zdr_safe: false
+- id: subq-snap-1.3.subquadratic
+  kind: hosted
+  version: subq-snap-1.3
+  provider: subquadratic
+  endpoint: subq-snap-1.3
+  adapter: subquadratic.systemone
+  display: SubQ Snap 1.3 (Subquadratic)
+  zdr_safe: null
+  params:
+    label_descriptions: true
+- id: subq-snap-1.3.vercel
+  kind: hosted
+  version: subq-snap-1.3
+  provider: vercel
+  endpoint: subquadratic/subq-snap-1.3
+  adapter: vercel.systemone
+  display: SubQ Snap 1.3 (Vercel AI Gateway)
+  zdr_safe: false

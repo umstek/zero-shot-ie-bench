@@ -1,0 +1,12 @@
+id: upstage
+name: Upstage
+kind: api
+base_url: https://api.upstage.ai/v1/systemone
+auth:
+- UPSTAGE_API_KEY
+docs: https://console.upstage.ai/api/systemone
+zdr: null
+zdr_safe: null
+contracts:
+- name: systemone
+  kind: systemone

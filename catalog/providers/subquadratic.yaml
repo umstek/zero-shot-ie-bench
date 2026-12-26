@@ -1,0 +1,12 @@
+id: subquadratic
+name: Subquadratic
+kind: api
+base_url: https://api.subq.ai/v1/systemone
+auth:
+- SUBQ_API_KEY
+docs: https://docs.subq.ai/using-the-api/make-a-decision/
+zdr: Enable zero data retention in organization settings before sending sensitive data.
+zdr_safe: null
+contracts:
+- name: systemone
+  kind: systemone

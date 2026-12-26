@@ -26,7 +26,8 @@ deployments:
   version: decisions-fast@2026-12
   provider: openrouter
   endpoint: parallel/decisions-fast
-  adapter: openrouter.systemone
+  adapter: openrouter.decisions
+  params: { label_descriptions: true }
   notes: 'Parallel''s Decisions Fast on the System One contract via OpenRouter - a web-grounded
     Decisions model. 32k ctx; $0.001/request.'
   display: Decisions Fast (OpenRouter)

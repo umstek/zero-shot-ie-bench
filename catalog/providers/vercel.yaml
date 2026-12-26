@@ -1,0 +1,12 @@
+id: vercel
+name: Vercel AI Gateway
+kind: api
+base_url: https://ai-gateway.vercel.sh/typesafe/v1/systemone
+auth:
+- AI_GATEWAY_API_KEY
+docs: https://vercel.com/docs/ai-gateway/sdks-and-apis/typesafe
+zdr: null
+zdr_safe: null
+contracts:
+- name: systemone
+  kind: systemone

@@ -1,0 +1,15 @@
+id: bailian
+name: Alibaba Cloud Model Studio
+kind: api
+base_url: null
+auth:
+- DASHSCOPE_API_KEY
+- DASHSCOPE_WORKSPACE_ID
+- DASHSCOPE_REGION
+docs: https://www.alibabacloud.com/help/en/model-studio/decision-model-api
+zdr: null
+zdr_safe: null
+cli_only: true
+contracts:
+- name: systemone
+  kind: systemone

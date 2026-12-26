@@ -36,6 +36,16 @@ deployments:
     runs long on English (~8.7k tokens per batched request), landing at $1.8e-5/q measured.'
   display: Solar Decide (OpenRouter)
   zdr_safe: false
+- id: solar-decide.upstage
+  kind: hosted
+  version: solar-decide@2026-09
+  provider: upstage
+  endpoint: solar-decide
+  adapter: upstage.systemone
+  display: Solar Decide (Upstage)
+  zdr_safe: null
+  params:
+    label_descriptions: true
 notes: 'params_b is the Solar Mini 4 MoE total (3B active). claims.languages: the Solar Mini 4 backbone
   is built Korean/English/Japanese-first (README).'
 v0:

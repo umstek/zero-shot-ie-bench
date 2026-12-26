@@ -27,7 +27,8 @@ deployments:
   version: classify-1@2026-12
   provider: openrouter
   endpoint: scaledown/classify-1
-  adapter: openrouter.systemone
+  adapter: openrouter.decisions
+  params: { label_descriptions: true }
   notes: 'ScaleDown''s Classify-1 on the System One contract via OpenRouter. 1M ctx; $0.04/M input,
     output free. The listing also notes generic file input. ZDR on OpenRouter, so no †.'
   display: Classify-1 (OpenRouter)

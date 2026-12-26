@@ -1,0 +1,36 @@
+id: maisa/djev
+family: djev
+org: Maisa
+license: proprietary
+open_weights: false
+params_b: null
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  - image
+  languages: null
+  capabilities:
+    text_classification: true
+    ordinal_rubrics: true
+    image_input: true
+status: active
+links:
+  card: https://api.djev.dev/docs
+  paper: null
+versions:
+- id: djev@2026-12
+  hf_revision: null
+  api_slug: djev
+  released: null
+deployments:
+- id: djev.djev
+  kind: hosted
+  version: djev@2026-12
+  provider: djev
+  endpoint: djev
+  adapter: djev.request
+  display: Djev (Maisa)
+  zdr_safe: null

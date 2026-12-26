@@ -1,0 +1,12 @@
+id: hanzo
+name: Hanzo
+kind: api
+base_url: https://api.hanzo.ai/v1/decisions
+auth:
+- HANZO_API_KEY
+docs: https://blog.hanzo.ai/2026-10-07-introducing-kai/
+zdr: null
+zdr_safe: null
+contracts:
+- name: decisions
+  kind: decisions

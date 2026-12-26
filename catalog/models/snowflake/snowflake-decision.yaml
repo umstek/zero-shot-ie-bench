@@ -1,0 +1,36 @@
+id: snowflake/snowflake-decision
+family: snowflake-decision
+org: Snowflake
+license: proprietary
+open_weights: false
+params_b: null
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  languages: null
+  capabilities:
+    text_classification: true
+    ordinal_rubrics: true
+status: active
+links:
+  card: https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-decision
+  paper: null
+versions:
+- id: snowflake-decision@2026-12
+  hf_revision: null
+  api_slug: snowflake-decision
+  released: null
+deployments:
+- id: snowflake-decision.snowflake
+  kind: hosted
+  version: snowflake-decision@2026-12
+  provider: snowflake
+  endpoint: snowflake-decision
+  adapter: snowflake.decision
+  display: Snowflake Decision (Snowflake)
+  zdr_safe: null
+  params:
+    label_descriptions: true
