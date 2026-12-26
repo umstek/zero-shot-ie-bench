@@ -40,12 +40,14 @@ error (root `errorComponent`) when a file is missing.
 
 ## Views
 
-| Route                                                                                                                                          | Status |
-| ---------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| `/` Picks — cheapest ≥90%, fastest local on CPU, best rare-language (mean over si/is/cy from `per_language`), best open-weights, ZDR-safe only | real   |
-| `/explore` — TanStack Table with faceted filters (kind, family, provider/runner, status, ZDR) + sortable columns                               | real   |
-| `/model/$` — every deployment of one model, accuracy-over-time line (version markers), per-language heatmap, run history table                 | real   |
-| `/compare` Charts — speed vs accuracy (p50 log scale, hosted/local) and price vs accuracy ($ per 1k items, measured spend only) scatters       | real   |
+| Route                                                                                                                                               | Status |
+| --------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| `/` Overview of system types, modalities and coverage                                                                                               | real   |
+| `/ner` Graded span extraction results                                                                                                               | real   |
+| `/picks` Picks — cheapest ≥90%, fastest local on CPU, best rare-language (mean over si/is/cy from `per_language`), best open-weights, ZDR-safe only | real   |
+| `/explore` — TanStack Table with faceted filters (kind, family, provider/runner, status, ZDR) + sortable columns                                    | real   |
+| `/model/$` — deployment status, provider docs, playground links, calibration, accuracy history, language heatmap and runs                           | real   |
+| `/compare` Charts — speed vs accuracy (p50 log scale, hosted/local) and price vs accuracy ($ per 1k items, measured spend only) scatters            | real   |
 
 Planned but not built: self-host vs API, provider picker, GPU planner — intent
 tracked in `docs/board-roadmap.md`; add the route when implemented.
@@ -58,7 +60,9 @@ Model ids contain a slash (`fastino/gliner2.5-base`), so the model page is a spl
 - ECharts is imported through `src/charts/echart.tsx` only (`echarts/core` + the chart
   types/components the board uses), so bundles stay tree-shaken; option builders in
   `src/charts/options.ts` are pure functions.
-- Picks rank on the **decision** track only, latest `status: ok` run per deployment.
+- Picks consider active deployments and the latest scored decision run per suite.
+  The explorer retains unavailable routes and their history. Model pages link
+  to `/try/?deployment=…` for compatible routes with a passing preflight.
   The cheapest-≥90% pick ranks measured spend only; free-tier and unpriced qualifiers
   are listed below the ranking, not ranked.
 - Language order/tiers mirror `catalog/languages.yaml` (duplicated in

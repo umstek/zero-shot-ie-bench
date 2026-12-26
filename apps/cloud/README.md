@@ -39,24 +39,27 @@ Same mechanism as `apps/board`: the app fetches `./data/*.json` at runtime.
 | `build/deployments.json` | the deployment picker (hosted rows: adapter, endpoint, pinned slug) |
 | `build/providers.json`   | per-provider `base_url` + the env var **names** the adapter reads   |
 
-`providers.json` and the hosted fields carry **names only** — the user's keys
-are typed into the browser at ask time and never leave it.
+The static files contain credential names only. At request time the browser
+sends your key directly to the provider. See the [hosted provider guide](../../docs/hosted-providers.md)
+for deployment IDs, retention settings and CLI examples.
 
-## CORS reality
+## Selecting a route
 
-The adapter call is a plain `fetch` from the browser. OpenRouter allows direct
-browser calls; other providers may not send CORS headers. When the call fails
-as a network error (`fetch` `TypeError`), the UI shows a hint that the
-provider may not allow direct browser calls and may work through the local
-app or CLI instead. No provider is pre-excluded.
+Use `/try/?deployment=clairic.openrouter` to open the typed field editor.
+It takes one field and type per line, such as `invoice_number text`.
+Choice and ranking requests take one label per line.
+
+The picker excludes CLI-only providers, fixed-label detectors, incompatible
+tracks, unavailable listings and retired deployments. A known failed
+preflight replaces the key form with a CLI example. Check the dated
+measurements in [browser.ts](../../packages/lake/src/browser.ts) before
+enabling another host. Passing OPTIONS does not verify an API key or model.
 
 ## Notes
 
-- `bench` imports ride **relative paths** (`../../../bench/src/providers/…`,
-  the same trick the old playground's server used) because
-  `bench/package.json` declares no `exports` field yet. Both modules are
-  browser-safe: plain `fetch`, no `node:`/`fs`/`process`/`Bun` imports; their
-  `@zsib/schema` imports are type-only and erased at build.
+- Both the CLI and this app use the same adapters via
+  `@zsib/bench/providers`. Keep that public entry point browser-safe.
+  Run `bun scripts/smoke-tryer.ts` after `bun run build:site`.
 - Wire-model rule (same as `bench/src/cli.ts`): a URL endpoint selects by the
   pinned `api_slug` from the catalog; a slug endpoint **is** the wire model.
 - Deploy target: any static host / Cloudflare Pages (`base: "./"`, relative —

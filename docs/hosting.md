@@ -1,6 +1,6 @@
 # Static Hosting (Cloudflare)
 
-The benchmark board (`apps/board`) and browser BYOK tryer (`apps/cloud`) are built and served together as a single static site via Cloudflare Workers Static Assets and the `cf` CLI ([`cloudflare.config.ts`](../cloudflare.config.ts)).
+The benchmark board (`apps/board`) and browser BYOK tryer (`apps/cloud`) are built and served together as a single static site via Cloudflare Workers Static Assets and [Alchemy](../alchemy.run.ts).
 
 ## Domains and Routing
 
@@ -18,18 +18,21 @@ The benchmark board (`apps/board`) and browser BYOK tryer (`apps/cloud`) are bui
 
 - **Build command:** `bun install && bun run build:site`
 - **Output directory:** `dist-site`
-- **Cloudflare config:** [`cloudflare.config.ts`](../cloudflare.config.ts) (`worker.assets.htmlHandling: "auto-trailing-slash"`, `worker.assets.notFoundHandling: "single-page-application"`, mode-switched Worker name and custom domain).
+- **Cloudflare config:** [`alchemy.run.ts`](../alchemy.run.ts) (`assets.htmlHandling: "auto-trailing-slash"`, `assets.notFoundHandling: "single-page-application"`, stage-specific Worker name and custom domain).
 
 `bun run build:site` builds the data lake (`bun run lake`), builds and prerenders `apps/board`, builds `apps/cloud`, and runs `scripts/build-site.ts` to assemble `dist-site/` along with `_headers`, `robots.txt`, and `sitemap.xml` (using `SITE_ORIGIN`, defaulting to `https://zsib.umstek.com`).
 
 When `SITE_ORIGIN` is anything other than `https://zsib.umstek.com` (such as staging), `scripts/build-site.ts` automatically emits `Disallow: /` in `robots.txt` and `X-Robots-Tag: noindex, nofollow` in `_headers`.
 
-> **Runtime note:** `cf` requires Node.js (`^22.23.0 || ^24.22.0 || ^26.12.0`) to load `cloudflare.config.ts` — always invoke it via `npx cf ...` (not `bunx cf`, since loading `cloudflare.config.ts` is not supported on Bun).
+The board links to the playground under `/try/?deployment=<id>`. Serve
+both apps from the same build so deployment IDs and provider metadata
+match. API credentials for hosted models are supplied by the visitor
+and do not belong in the static build or deployment environment.
 
-## Deployment (GitHub Actions + cf CLI)
+## Deployment with GitHub Actions and Alchemy
 
-- **Staging (`zsib-staging`, `https://zsib.staging.umstek.com`):** deployed automatically on every push to `main` (or manual `workflow_dispatch`) by [`.github/workflows/deploy-staging.yml`](../.github/workflows/deploy-staging.yml) (`SITE_ORIGIN=https://zsib.staging.umstek.com`, `npx cf deploy ./dist-site --mode staging`, auto `Disallow: /` + `X-Robots-Tag: noindex, nofollow`).
-- **Production (`zsib`, `https://zsib.umstek.com`):** deployed automatically when a GitHub Release is published (or manual `workflow_dispatch`) by [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) (`npx cf deploy ./dist-site`).
+- **Staging (`zsib-staging`, `https://zsib.staging.umstek.com`):** deployed automatically on every push to `main` (or manual `workflow_dispatch`) by [`.github/workflows/deploy-staging.yml`](../.github/workflows/deploy-staging.yml) (`SITE_ORIGIN=https://zsib.staging.umstek.com`, `bunx alchemy deploy --stage staging --yes --adopt --no-input`, auto `Disallow: /` + `X-Robots-Tag: noindex, nofollow`).
+- **Production (`zsib`, `https://zsib.umstek.com`):** deployed automatically when a GitHub Release is published (or manual `workflow_dispatch`) by [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) (`bunx alchemy deploy --stage production --yes --adopt --no-input`).
 - **Required GitHub repository secrets:**
   - `CLOUDFLARE_API_TOKEN` (Workers Scripts Edit + Zone/DNS/Workers Routes permissions on `umstek.com` for custom domain attachment)
   - `CLOUDFLARE_ACCOUNT_ID`
