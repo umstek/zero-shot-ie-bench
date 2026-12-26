@@ -165,7 +165,7 @@ export async function sendSystemone(
     bearer: string | undefined;
     provider: string;
     store?: false;
-    headers?: Record<string, string>;
+    headers?: () => Record<string, string>;
   },
 ): Promise<TrackResponseOut> {
   if (req.items.length === 0) throw new AdapterError("empty request", 400, null);
@@ -194,7 +194,7 @@ export async function sendSystemone(
       ctx,
       opts.provider,
       opts.bearer,
-      opts.headers,
+      opts.headers?.(),
     );
     const body = unwrapSystemone(payload, opts.provider);
     if (typeof body.model === "string") served.add(body.model);

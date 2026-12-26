@@ -72,7 +72,13 @@ test("direct providers use their own keys and validate regional hosts", async ()
   expect(ms.headers.get("api-key")).toBe("key");
   expect(ms.headers.has("authorization")).toBe(false);
   expect(ms.body.model).toBe("prod");
-  expect((await send("djev.request", data)).headers.get("prefer")).toBe("low-latency");
+  const operationId = crypto.randomUUID();
+  const direct = await send("djev.request", data, { operationId });
+  const retry = await send("djev.request", data, { operationId });
+  expect(direct.headers.get("prefer")).toBe("low-latency");
+  expect(direct.headers.get("x-djev-operation-id")).toBe(`${operationId}_0`);
+  expect(retry.headers.get("x-djev-operation-id")).toBe(direct.headers.get("x-djev-operation-id"));
+  expect(direct.headers.has("idempotency-key")).toBe(false);
 });
 
 test("Snowflake binds the document outside the statement", async () => {
@@ -86,6 +92,15 @@ test("Snowflake binds the document outside the statement", async () => {
   expect(body.statement).not.toContain(input.text);
   expect(JSON.stringify(body.bindings)).toContain(input.text);
   expect(row?.prob).toBe(0.65);
+  await expect(
+    send(
+      "snowflake.decision",
+      { data: [["malformed"]] },
+      {
+        auth: { SNOWFLAKE_ACCOUNT: "org-account" },
+      },
+    ),
+  ).rejects.toThrow("invalid JSON");
 });
 
 test("OpenAI choice and HF single-label probabilities stay keyed by label", async () => {
@@ -105,6 +120,9 @@ test("OpenAI choice and HF single-label probabilities stay keyed by label", asyn
   const hf = await send(
     "huggingface.classify",
     pairs.map((p) => ({ label: p.value, score: p.probability })),
+  );
+  await expect(send("huggingface.classify", [{ label: "yes", score: 1 }])).rejects.toThrow(
+    "invalid classification",
   );
   expect(hf.body.parameters).toEqual({ candidate_labels: options, multi_label: false });
   expect(hf.row).toMatchObject({ prediction: "yes", prob: 0.65 });

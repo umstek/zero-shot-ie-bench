@@ -16,6 +16,8 @@ export type AdapterContext = {
    *  pinned typesafe api_slug jev-1.14.0 while the endpoint is a URL) */
   model?: string;
   params?: HostedParams;
+  /** Stable across attempts of one metered request, never shared across items. */
+  operationId?: string;
   fetchImpl?: typeof fetch;
 };
 

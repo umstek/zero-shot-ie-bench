@@ -27,6 +27,9 @@ function direct(provider: string, key: string, contract = "systemone"): Adapter 
         url = `https://${resource}.services.ai.azure.com/providers/microsoft/v1/systemone`;
         model = ctx.auth.AZURE_DECISION_DEPLOYMENT;
       }
+      // Direct Djev requests use a billing operation id. An Idempotency-Key
+      // would select the asynchronous durable contract instead.
+      let group = 0;
       return sendSystemone(
         req,
         { ...ctx, model },
@@ -36,9 +39,14 @@ function direct(provider: string, key: string, contract = "systemone"): Adapter 
           bearer: provider === "foundry" ? undefined : ctx.auth[key],
           headers:
             provider === "foundry"
-              ? { "api-key": ctx.auth[key] ?? "" }
+              ? () => ({ "api-key": ctx.auth[key] ?? "" })
               : provider === "djev"
-                ? { Prefer: "low-latency" }
+                ? () => ({
+                    Prefer: "low-latency",
+                    "X-Djev-Operation-Id": ctx.operationId
+                      ? `${ctx.operationId}_${group++}`
+                      : crypto.randomUUID(),
+                  })
                 : undefined,
         },
       );

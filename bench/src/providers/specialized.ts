@@ -111,8 +111,14 @@ const hf = perItem("huggingface.classify", "choice", (ctx) => ({
   parse(payload, options) {
     if (
       !Array.isArray(payload) ||
-      !payload.length ||
-      !payload.every((row) => typeof row?.label === "string" && Number.isFinite(row.score))
+      payload.length !== options.length ||
+      !payload.every(
+        (row) =>
+          options.includes(row?.label) &&
+          Number.isFinite(row.score) &&
+          row.score >= 0 &&
+          row.score <= 1,
+      )
     )
       throw new AdapterError("invalid classification response", null, null);
     const best = payload.reduce((a, b) => (a.score >= b.score ? a : b));

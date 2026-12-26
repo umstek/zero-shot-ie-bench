@@ -35,21 +35,30 @@ export const snowflake: Adapter = {
         bindings: { "1": { type: "TEXT", value: JSON.stringify(prompt) } },
       });
       const call = ctx.fetchImpl ?? fetch;
-      let res = await call(url, { method: "POST", headers, body });
-      for (let i = 0; res.status === 202 && i < 60; i++) {
-        const { statementHandle } = (await res.json()) as { statementHandle: string };
-        if (!statementHandle)
-          throw new AdapterError("Missing Snowflake statement handle", null, null);
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-        res = await call(`${url}/${encodeURIComponent(statementHandle)}`, { headers });
+      try {
+        let res = await call(url, { method: "POST", headers, body });
+        for (let i = 0; res.status === 202 && i < 60; i++) {
+          const { statementHandle } = (await res.json()) as { statementHandle: string };
+          if (!statementHandle)
+            throw new AdapterError("Missing Snowflake statement handle", null, null);
+          await new Promise((resolve) => setTimeout(resolve, 1000));
+          res = await call(`${url}/${encodeURIComponent(statementHandle)}`, { headers });
+        }
+        if (res.status !== 200)
+          throw new AdapterError(`Snowflake statement HTTP ${res.status}`, null, null);
+        const json = (await res.json()) as { data?: string[][] };
+        const cell = json.data?.[0]?.[0];
+        if (!cell) throw new AdapterError("Missing Snowflake result", null, null);
+        const parsed = JSON.parse(cell);
+        results.push({
+          item_id: item.item_id,
+          ...mapAnswerRow(parsed?.answers?.answer, q.options),
+        });
+      } catch (err) {
+        if (err instanceof AdapterError) throw err;
+        // Let the CLI record this item and continue without retrying the SQL.
+        throw new AdapterError("Snowflake request failed or returned invalid JSON", null, null);
       }
-      if (res.status !== 200)
-        throw new AdapterError(`Snowflake statement HTTP ${res.status}`, null, null);
-      const json = (await res.json()) as { data?: string[][] };
-      const cell = json.data?.[0]?.[0];
-      if (!cell) throw new AdapterError("Missing Snowflake result", null, null);
-      const parsed = JSON.parse(cell);
-      results.push({ item_id: item.item_id, ...mapAnswerRow(parsed?.answers?.answer, q.options) });
     }
     return { model_id: req.model_id, results, compute_ms: 0, usage: null };
   },

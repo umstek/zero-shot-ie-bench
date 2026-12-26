@@ -157,11 +157,13 @@ async function runDeployment(
     // status + retry-after): retry the rate-limit/transport class a few
     // times, pacing to the server's retry-after when given
     const sendWithRetry = async (itemId: string, input: unknown, question: unknown) => {
+      const requestCtx =
+        provider.id === "djev" ? { ...ctx, operationId: crypto.randomUUID() } : ctx;
       for (let attempt = 0; ; attempt++) {
         try {
           return await adapter.send(
             { model_id: deployment.endpoint, items: [{ item_id: itemId, input, question }] },
-            ctx,
+            requestCtx,
           );
         } catch (err) {
           if (
