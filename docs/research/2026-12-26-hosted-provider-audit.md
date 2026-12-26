@@ -1,5 +1,8 @@
 # Hosted provider audit · 26 December 2026
 
+This is the pre-integration snapshot. The [provider guide](../hosted-providers.md)
+tracks the resulting adapters and verification status.
+
 Compared the hosted catalog and adapters at `387b111` (v1.3.0, December 21)
 with public model lists, endpoint metadata, schemas and vendor documentation.
 “Missing” means absent from this checkout. Some opportunities predate the
