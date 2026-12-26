@@ -97,7 +97,17 @@ const columns = helper.columns([
   helper.accessor((d) => d.mixed?.accuracy ?? -1, {
     id: "mixed_accuracy",
     header: "Mixed acc",
-    cell: (info) => fmtPct(info.row.original.mixed?.accuracy),
+    cell: (info) => {
+      const run = info.row.original.mixed;
+      return (
+        <>
+          {fmtPct(run?.accuracy)}
+          {run?.status === "partial" && (
+            <span className="badge">partial · {run.errors} errors</span>
+          )}
+        </>
+      );
+    },
   }),
   // measured figures from the same mixed-pool run; Infinity keeps unpriced /
   // untimed rows at the bottom of an ascending sort instead of faking zero

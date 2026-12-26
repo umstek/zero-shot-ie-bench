@@ -4,7 +4,7 @@ import { fmtCostPer1k, fmtDate, fmtMs, fmtPct, platformOf } from "./lib/format";
 import { langLabel, RARE_LANGS } from "./lib/languages";
 import type { Deployment, RunWithTrack } from "./types";
 
-// Picks answer concrete questions from the latest OK decision-track run per
+// Picks answer concrete questions from the latest scored decision-track run per suite and
 // deployment. All ranking is in-memory over the built JSON — no backend.
 
 export interface PickRow {
