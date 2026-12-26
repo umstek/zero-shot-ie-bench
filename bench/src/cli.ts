@@ -13,6 +13,11 @@ import {
 } from "./local/runner-client.ts";
 import type { AdapterContext } from "./providers/index.ts";
 import { AdapterError, getAdapter } from "./providers/index.ts";
+import {
+  implementationDigest,
+  type RequestIdentity,
+  requestFingerprint,
+} from "./run/fingerprint.ts";
 import { type RunIdentity, RunWriter } from "./run/writer.ts";
 import { getScorer } from "./tracks/index.ts";
 import { loadSuite } from "./tracks/suite.ts";
@@ -102,6 +107,19 @@ function probsOf(
   return typeof p === "object" && p !== null ? (p as Record<string, number>) : null;
 }
 
+/** optional run-item identity fields; empty for errors and unknown revisions */
+function identityOf(
+  error: string | null,
+  id: RequestIdentity,
+): Pick<RunItemOut, "observed_revision" | "request_fingerprint"> {
+  if (error !== null || !id.observed_revision) return {};
+  const fingerprint = requestFingerprint(id);
+  return {
+    observed_revision: id.observed_revision,
+    ...(fingerprint ? { request_fingerprint: fingerprint } : {}),
+  };
+}
+
 async function runDeployment(
   deploymentId: string,
   suiteId: string,
@@ -121,6 +139,7 @@ async function runDeployment(
     suite_hash: suite.hash,
     params: {},
   };
+  const implementation = implementationDigest();
 
   if (deployment.kind === "hosted") {
     const status = deploymentStatus({ ...deployment, status: deployment.status ?? model.status });
@@ -200,7 +219,31 @@ async function runDeployment(
         // the provider's own accounting is the measured cost — never $0 for
         // metered endpoints (usage.cost when present; tokens always recorded)
         const usage = usageOf(response.usage);
+        // a success needs a result row; a missing one carries no identity
+        const failure = result ? result.error : "missing result";
         writer.push({
+          ...identityOf(failure, {
+            deployment: deployment.id,
+            model_version: deployment.version,
+            observed_revision:
+              typeof response.served_version === "string" ? response.served_version : null,
+            implementation,
+            route: {
+              kind: "hosted",
+              provider: provider.id,
+              adapter: deployment.adapter,
+              endpoint: deployment.endpoint,
+              base_url: ctx.baseUrl,
+              // the pinned slug, else the endpoint (also the request model_id)
+              wire_model: ctx.model ?? deployment.endpoint,
+              params: deployment.params ?? null,
+            },
+            track: suite.meta.track,
+            item_id: item.item_id,
+            lang: item.lang,
+            input: item.input,
+            question: item.question,
+          }),
           item_id: item.item_id,
           lang: item.lang,
           prediction,
@@ -320,7 +363,28 @@ async function runDeployment(
       const result = response.results.find((r) => r.item_id === item.item_id);
       const prediction = result?.prediction ?? null;
       const scored = scorer.scoreItem(item, prediction);
+      const failure = result ? result.error : "missing result";
       writer.push({
+        ...identityOf(failure, {
+          deployment: deployment.id,
+          model_version: deployment.version,
+          observed_revision: served?.version ?? null,
+          implementation,
+          route: {
+            kind: "local",
+            runner: deployment.runner,
+            protocol: info.protocol,
+            machine,
+            wire_model: wireId,
+            runtime: deployment.runtime,
+            served_runtime: served?.runtime,
+          },
+          track: suite.meta.track,
+          item_id: item.item_id,
+          lang: item.lang,
+          input: item.input,
+          question: item.question,
+        }),
         item_id: item.item_id,
         lang: item.lang,
         prediction,

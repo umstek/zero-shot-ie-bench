@@ -74,6 +74,13 @@ export const RunItem = z.looseObject({
     })
     .nullable(),
   error: z.string().nullable(),
+  // Revision that answered this item, and the versioned hash of the request
+  // identity. Absent = unknown, which never authorizes reuse.
+  observed_revision: z.string().min(1).optional(),
+  request_fingerprint: z
+    .string()
+    .regex(/^zsib-request-v\d+:[0-9a-f]{64}$/)
+    .optional(),
 });
 export type RunMetaOut = z.output<typeof RunMeta>;
 export type RunItemOut = z.output<typeof RunItem>;
