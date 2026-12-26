@@ -1,0 +1,26 @@
+source: ner/graded-pool
+hash: sha256:35af2f255ac13427a43c7d44aca9eed9b5b10f8e3b9ee714238df497ab9f1fd2
+options: [person, company, product, location]
+keep: [np-001, np-002, np-003, np-004, np-005, np-006, np-009, np-010, np-011, np-012, np-013, np-014, np-015, np-016, np-017]
+diagnostic:
+  np-007: "Company vs service metonymy in the subscription. Replace with ns-101."
+  np-008: "Unclear whether 'series' belongs inside the name. Replace with ns-102."
+drop:
+  np-018: "A football club does not fit the company definition. Replace with ns-103."
+# [ID, capability, marked text]. Remove markup to obtain input. Every mention is explicit.
+add:
+  - [ns-101, service, "[company|Nera Labs] launched [product|Nera Pay] in [location|Lisbon]."]
+  - [ns-102, boundary, "The [product|Orbit Note 4] handset replaced the [product|Orbit Note 3]."]
+  - [ns-103, organization, "[company|Vale Shoes] hired [person|Nora Khan] to design the [product|Arc Runner] shoe."]
+  - [ns-104, repeat, "[person|Imani Okafor] left [location|Lagos] and returned to [location|Lagos] in May."]
+  - [ns-105, punctuation, "[person|Zoë O’Neill]’s team moved to [location|São Paulo]."]
+  - [ns-106, casing, "[company|bramble works] sells [product|twig mini] in [location|oslo]."]
+  - [ns-107, homonym, "[person|Jordan Lee] flew to [location|Jordan] with [person|Maya Ali]."]
+  - [ns-108, homonym, "[company|Apple] opened a store near an apple orchard in [location|Bath]."]
+  - [ns-109, unicode, "📦 [product|Pico Pro] ships from [location|Zürich] via [company|Cedar Freight]."]
+  - [ns-110, adjacent, "[company|Cobalt Systems] CEO [person|Sam Wu] unveiled [product|Cobalt One]."]
+  - [ns-111, alias, "[person|Rina Shah] said [company|Tern] would hire [person|Shah] again."]
+  - [ns-112, coordination, "[location|New York] and [location|New Delhi] hosted [company|Lotus Motors] events."]
+  - [ns-113, empty, "The battery lasts all day and the screen is bright."]
+  - [ns-114, empty, "The invoice was paid on 8 July for 47 euros."]
+  - [ns-115, empty, "A robin landed on a branch beside the apple tree."]

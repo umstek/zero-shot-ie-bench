@@ -1,0 +1,29 @@
+# Request only the block's options. Preserve spelling, separators and repeats.
+# [ID, language, marked text]
+blocks:
+  shipping:
+    options: [tracking_code, destination_city, carrier]
+    add:
+      - [ship-01, en, "Send parcel [tracking_code|XY-1048] to [destination_city|Leeds] with [carrier|Swift Cart]."]
+      - [ship-02, en, "From Quito to [destination_city|Lima] via [carrier|Dawn Post]. Reference AB-19, tracking [tracking_code|BX-24]."]
+      - [ship-03, en, "[carrier|Jet Box] will deliver to [destination_city|Port Louis]. [carrier|Jet Box] confirmed it."]
+      - [ship-04, en, "The origin is Rome. The destination and tracking number are pending."]
+  calendar:
+    options: [meeting_date, start_time, room]
+    add:
+      - [cal-01, en, "Meet in [room|Hall B] on [meeting_date|4 May] from [start_time|09:15] until 10:00."]
+      - [cal-02, en, "The meeting moved from Monday to [meeting_date|Tuesday] at [start_time|2 pm]."]
+      - [cal-03, en, "[room|Studio 7] is reserved for the meeting starting at [start_time|noon]."]
+      - [cal-04, en, "The clock was fixed at 14:30 on Wednesday. No meeting is scheduled."]
+  multilingual:
+    options: [person, company, product, location]
+    add:
+      - [loc-01, es, "[person|Ana Ruiz] abrió una oficina de [company|Sol Norte] en [location|Bogotá]."]
+      - [loc-02, fr, "[person|Léa Morel] présente le casque [product|Onde Pro] à [location|Lyon]."]
+      - [loc-03, zh, "[person|林敏]在[location|上海]创办了[company|青禾科技]。"]
+      - [loc-04, vi, "[person|Mai Anh] giới thiệu điện thoại [product|Sao Mini] tại [location|Hà Nội]."]
+      - [loc-05, tr, "[person|Ece Yılmaz], [location|İzmir]'de [company|Ada Yazılım] şirketini kurdu."]
+      - [loc-06, uk, "[person|Олена Коваль] представила планшет [product|Світло] у [location|Львові]."]
+      - [loc-07, si, "[person|නිමාලි පෙරේරා] [location|මහනුවර] දී [product|තාරා] දුරකථනය හඳුන්වා දුන්නා."]
+      - [loc-08, is, "[person|Anna Jónsdóttir] kynnti símann [product|Eldur] í [location|Reykjavík]."]
+      - [loc-09, cy, "Lansiodd [person|Carys Jones] y ffôn [product|Seren] yng [location|Nghaerdydd]."]
