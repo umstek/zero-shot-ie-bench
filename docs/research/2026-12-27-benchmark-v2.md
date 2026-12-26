@@ -30,3 +30,19 @@ All new prompts are original drafts. No source dataset, recording or test answer
 - [Clairic](https://developers.cloudflare.com/workers-ai/models/clairic/) can return a guess when the field value is null. Score `value`, preserve the guess for diagnosis, and test missing fields explicitly.
 
 Recheck these contracts per route and revision at execution. Catalog claims alone establish no end-to-end support.
+
+## Development pilot · 27 December
+
+With the [draft key](../../suites/decision/mixed-v2/draft.yaml) fixed in advance,
+send one bare choice at a time using the catalog adapters and `pilot` as the
+question key. The following records exposure for review. No leaderboard runs.
+
+| OpenRouter route and served revision | Observations |
+|---|---|
+| raven-1:free · 20261208 | Matched mx-101, 102, 107, 115, both members of ct-07 and ct-08 and local-si-0 through 2. For ct-04a/b it followed the quoted adjectives (positive, negative) instead of the proposed neutral reporting stance. |
+| pplx-decider-v1.3:free · 20261112 | Matched the same mx subset, ct-07b and ct-08a. Chose sports for the club’s profit in ct-07a. HTTP 429 on ct-08b persisted on a delayed retry. Stopped before Sinhala and ct-04. |
+
+Completed responses reported zero spend. No votes changed the key. Keep these
+cases in public development data, outside a sealed confirmation set. No media
+or NER inference was attempted. The NER inventory also found relation objects
+in a ReLiK run, making non-null prediction counts an overestimate of usable spans.
