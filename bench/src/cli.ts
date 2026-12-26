@@ -44,11 +44,13 @@ function usageOf(usage: unknown): {
       : typeof u.cost_usd === "number"
         ? (u.cost_usd as number)
         : 0;
+  const input = u.input_tokens ?? u.prompt_tokens;
+  const output = u.output_tokens ?? u.completion_tokens;
   const tokens =
-    typeof u.input_tokens === "number" || typeof u.output_tokens === "number"
+    typeof input === "number" || typeof output === "number"
       ? {
-          in: typeof u.input_tokens === "number" ? (u.input_tokens as number) : null,
-          out: typeof u.output_tokens === "number" ? (u.output_tokens as number) : null,
+          in: typeof input === "number" ? input : null,
+          out: typeof output === "number" ? output : null,
         }
       : null;
   return { cost_usd: cost, tokens };

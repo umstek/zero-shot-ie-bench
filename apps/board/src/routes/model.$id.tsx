@@ -217,7 +217,11 @@ export function ModelPage() {
                   </td>
                   <td>{fmtPct(r.accuracy)}</td>
                   <td>{r.items}</td>
-                  <td>{fmtCostPer1k(r.cost_usd / Math.max(r.items, 1))}</td>
+                  <td>
+                    {r.cost_usd > 0 || r.where.endpoint?.endsWith(":free")
+                      ? fmtCostPer1k(r.cost_usd / Math.max(r.items, 1))
+                      : "—"}
+                  </td>
                   <td>{fmtMs(r.p50_ms)}</td>
                 </tr>
               ))}

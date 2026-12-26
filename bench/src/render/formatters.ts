@@ -8,6 +8,7 @@ export type DeploymentInfo = {
   model_id: string;
   display?: string;
   provider?: string;
+  endpoint?: string;
   dagger?: boolean;
   zdr_safe?: boolean | null;
   kind: string;
@@ -258,25 +259,26 @@ export function costTable(decisionRuns: RunAggregate[], deployments: DeploymentI
       continue;
     }
     if (v0cost?.suppressed) continue; // member of a grouped v0 row
-    const freeTier =
-      (mixed?.cost_usd ?? 0) === 0 &&
-      (ml?.cost_usd ?? 0) === 0 &&
-      (mixed?.where.kind === "hosted" || ml?.where.kind === "hosted");
+    // Older records and token-only APIs use 0 for unreported spend.
+    // Only an explicit free route supports a free-tier claim.
+    const isFree = (r: RunAggregate) => (r.where.endpoint ?? dep.endpoint)?.endsWith(":free");
+    const dollars = (amount: number, digits: number) =>
+      `$${amount.toFixed(digits).replace(/0+$/, "").replace(/\.$/, "")}`;
+    const runCost = (r: RunAggregate | null) =>
+      r && (r.cost_usd > 0 || isFree(r)) ? dollars(r.cost_usd, 6) : "n/a";
+    const freeTier = [mixed, ml].every((r) => !r || (r.cost_usd === 0 && isFree(r)));
     const perQuestion =
-      mixed?.v0_per_question ?? (mixed && mixed.cost_usd > 0 ? mixed.cost_usd / mixed.items : 0);
+      mixed?.v0_per_question ??
+      (mixed && mixed.cost_usd > 0 && mixed.items ? mixed.cost_usd / mixed.items : null);
     const name = dep.display ?? dep.deployment_id;
     fresh.push({
       cells: [
         dep.dagger ? `${name} †` : name,
-        mixed
-          ? `$${(mixed.cost_usd ?? 0).toFixed(6).replace(/0+$/, "").replace(/\.$/, "")}`
-          : "n/a",
-        ml ? `$${(ml.cost_usd ?? 0).toFixed(6).replace(/0+$/, "").replace(/\.$/, "")}` : "n/a",
-        freeTier
-          ? "$0 (free tier)"
-          : `$${perQuestion.toFixed(8).replace(/0+$/, "").replace(/\.$/, "")}`,
+        runCost(mixed),
+        runCost(ml),
+        freeTier ? "$0 (free tier)" : perQuestion == null ? "n/a" : dollars(perQuestion, 8),
       ],
-      perQ: perQuestion,
+      perQ: freeTier ? 0 : (perQuestion ?? Infinity),
     });
   }
   legacy.sort((a, b) => a.row - b.row);

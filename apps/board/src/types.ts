@@ -14,6 +14,7 @@ export interface PerLanguageStat {
 export interface RunWhere {
   kind: DeploymentKind;
   provider?: string;
+  endpoint?: string;
   machine?: string;
 }
 
