@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
-import { aggregateNer, scoreNer } from "../bench/src/tracks/ner/scorer.ts";
+import { aggregateNer, parseSpans, scoreNer } from "../bench/src/tracks/ner/scorer.ts";
 import { loadSuite, suitesRoot } from "../bench/src/tracks/suite.ts";
 import { type LoadedRun, loadRuns } from "../packages/lake/src/load.ts";
 import type { SuiteItemOut } from "../packages/schema/src/suite.ts";
@@ -227,18 +227,10 @@ export function checkDrafts() {
 export function usable(item: SuiteItemOut, pred: unknown): boolean {
   const opts = item.question.options ?? [];
   if (item.question.type === "choice") return typeof pred === "string" && opts.includes(pred);
-  if (item.question.type !== "ner-labels" || !Array.isArray(pred)) return false;
-  const length = Array.from(item.input.text ?? "").length;
-  return pred.every(
-    (span) =>
-      Array.isArray(span) &&
-      span.length === 3 &&
-      Number.isInteger(span[0]) &&
-      Number.isInteger(span[1]) &&
-      span[0] >= 0 &&
-      span[0] < span[1] &&
-      span[1] <= length &&
-      opts.includes(span[2]),
+  return (
+    item.question.type === "ner-labels" &&
+    item.input.text !== null &&
+    parseSpans(pred, item.input.text, new Set(opts)) !== null
   );
 }
 
@@ -281,7 +273,7 @@ export function inventory(plan: Revision, runs: LoadedRun[]) {
       const ok =
         !wrongContract &&
         r &&
-        !r.error &&
+        r.error === null &&
         usable(item, r.prediction) &&
         (!r.choice_options ||
           JSON.stringify(r.choice_options) === JSON.stringify(item.question.options));
@@ -320,7 +312,14 @@ if (import.meta.main) {
   const { rows, mixed, ner, media } = checkDrafts();
   const mode = process.argv[2];
   if (mode === "--review" || mode === "--key") {
-    for (const row of review(rows, mode === "--key")) console.log(JSON.stringify(row));
+    const [, , , flag, pool] = process.argv;
+    assert(
+      process.argv.length === 3 ||
+        (process.argv.length === 5 && flag === "--pool" && (pool === "mixed" || pool === "spans")),
+      "Optional filter: --pool mixed|spans",
+    );
+    const selected = pool ? rows.filter((r) => r.pool === pool) : rows;
+    for (const row of review(selected, mode === "--key")) console.log(JSON.stringify(row));
   } else if (mode === "--inventory") {
     const runs = loadRuns();
     for (const plan of [mixed, ner]) {
