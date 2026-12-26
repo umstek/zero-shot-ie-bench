@@ -23,7 +23,7 @@ claims:
     yes_no: true
     text_embeddings: false
     runs_offline: false
-    image_input: false
+    image_input: true
 status: active
 links:
   card: https://www.typesafe.ai/
@@ -54,7 +54,23 @@ deployments:
     header; image assets + 1.14 box questions behind TypeSafe-Danger-Zone-Images (benched text-only).
     Provider reports tokens but no $ - v0 cost derived: $5.3e-6/q at $0.042/M input.'
   display: Jev (cloud, jev-1.14.0)
-  zdr_safe: true
+  zdr_safe: null
+- id: jev-1.13.openrouter
+  kind: hosted
+  version: jev-1.13.0
+  provider: openrouter
+  endpoint: typesafe/jev-1.13
+  adapter: openrouter.decisions
+  display: Jev 1.13 (OpenRouter)
+  zdr_safe: null
+- id: jev-1.14.openrouter
+  kind: hosted
+  version: jev-1.14.0
+  provider: openrouter
+  endpoint: typesafe/jev-1.14
+  adapter: openrouter.decisions
+  display: Jev 1.14 (OpenRouter)
+  zdr_safe: null
 - id: jev-1.16.openrouter
   kind: hosted
   version: jev-1.16.0
@@ -62,9 +78,33 @@ deployments:
   endpoint: typesafe/jev-1.16
   adapter: openrouter.systemone
   notes: 'Jev 1.16 on the System One contract via OpenRouter. 262k ctx; $0.021/M input, output free.
-    ZDR on OpenRouter, so no †.'
+    Routing can include non-ZDR endpoints.'
   display: Jev 1.16 (OpenRouter)
-  zdr_safe: true
+  zdr_safe: null
+- id: jev.typesafe
+  kind: hosted
+  version: jev-1.16.0
+  provider: typesafe
+  endpoint: jev-1.16.0
+  adapter: typesafe.systemone
+  display: Jev 1.16 (TypeSafe)
+  zdr_safe: null
+- id: jev.digitalocean
+  kind: hosted
+  version: jev-1.13.0
+  provider: digitalocean
+  endpoint: typesafe-jev-1.13.0
+  adapter: digitalocean.systemone
+  display: Jev 1.13 (DigitalOcean)
+  zdr_safe: null
+- id: jev.vercel
+  kind: hosted
+  version: jev-1.16.0
+  provider: vercel
+  endpoint: typesafe-ai/jev-1.16.0
+  adapter: vercel.systemone
+  display: Jev 1.16 (Vercel AI Gateway)
+  zdr_safe: null
 notes: 1.13 and 1.14 both record 45/48 on the mixed pool (they trade exactly one question each way); 1.13
   is kept as a version for the recorded history. claims.languages is the v0-measured baseline only - Jev
   measured 100% on the 9-language suite.

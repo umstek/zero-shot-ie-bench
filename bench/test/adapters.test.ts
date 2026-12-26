@@ -250,6 +250,7 @@ describe("fastino.systemone", () => {
     );
     expect(calls[0]?.url).toBe("https://api.fastino.ai/v1/systemone");
     expect(calls[0]?.headers.authorization).toBe("Bearer fn-key");
+    expect(calls[0]?.body.store).toBe(false);
     expect(calls[0]?.body.model).toBe("fastino/GLiDE");
     expect(calls[0]?.body.state).toBe("Slow service.");
     expect(res.results[0]?.prediction).toBe("negative");
@@ -302,6 +303,7 @@ describe("fastino.chat", () => {
     );
     expect(calls[0]?.url).toBe("https://api.fastino.ai/v1/chat/completions");
     expect(calls[0]?.headers.authorization).toBe("Bearer fn-key");
+    expect(calls[0]?.body.store).toBe(false);
     expect(calls[0]?.body.model).toBe("fastino/gliner2.5-base-v1");
     expect(calls[0]?.body.messages).toEqual([{ role: "user", content: "Broken on arrival." }]);
     expect(calls[0]?.body.schema).toEqual({
@@ -617,4 +619,40 @@ describe("adapter registry", () => {
     }
     expect(() => getAdapter("nope.nothing")).toThrow();
   });
+});
+
+test("TypeLLM thinking is opt-in on each question", async () => {
+  const { fetchImpl, calls } = mockFetch(() => Response.json({ result: { a: "negative" } }));
+  for (const thinking of [false, true]) {
+    await typellmGenerate.send(req("typellm-latest", [choiceItem("a", "x")]), {
+      baseUrl: "https://api.typellm.ai",
+      endpoint: "typellm-latest",
+      auth: {},
+      fetchImpl,
+      params: { thinking, thinking_budget: 4096 },
+    });
+  }
+  const questions = calls.map((c) => (c.body.questions as Record<string, unknown>).a);
+  expect(questions[0]).not.toHaveProperty("thinking");
+  expect(questions[1]).toMatchObject({ thinking: true, thinking_budget: 4096 });
+});
+
+test("System One scopes request transformations and records served versions", async () => {
+  const { fetchImpl, calls } = mockFetch(() =>
+    Response.json({ model: "revision-1", answers: { a: CHOICE_ANSWER } }),
+  );
+  for (const params of [undefined, { label_descriptions: true }, { conversation: true }]) {
+    const result = await openrouterSystemone.send(req("test", [choiceItem("a", "x")]), {
+      baseUrl: "https://example.test",
+      auth: {},
+      endpoint: "test",
+      params,
+      fetchImpl,
+    });
+    expect(result.served_version).toBe("revision-1");
+  }
+  expect(calls[0]?.body).not.toHaveProperty("store");
+  expect(calls[0]?.body.questions).toMatchObject({ a: { criteria: { negative: null } } });
+  expect(calls[1]?.body.questions).toMatchObject({ a: { criteria: { negative: "negative" } } });
+  expect(calls[2]?.body.state).toEqual([{ role: "user", content: "x" }]);
 });

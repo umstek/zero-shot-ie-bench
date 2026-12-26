@@ -18,6 +18,15 @@ are never averaged across tracks.
 | typed-extract / schema-extract | field-value accuracy | p_null honesty, offset grounding |
 | rerank | nDCG@k, MRR | — |
 
+The table includes planned metrics. In the current decision pools,
+rerankers receive the input text as the query and each label as a document.
+The maximum score selects the label. Hosted reranker confidence is the
+winner's softmax share of the returned relevance scores. This is a
+derived confidence, so interpret ECE separately from native choice
+probabilities. New direct reranker adapters require complete rankings.
+Typed extraction has no scored suite yet. Its field responses remain
+separate from NER span scores.
+
 The decision track's calibration metrics are computed per run by the
 lake (`packages/lake/src/calibration.ts`) from the `prob` / `probs`
 stored on each item: Brier is the mean per-item multiclass Brier and
@@ -53,6 +62,13 @@ bench version · git sha · started_at` — rebenching adds history points,
 never overwrites. Aggregates are build outputs (`bun run lake`), not
 data.
 
+### Hosted availability
+
+[Hosted routes](hosted-providers.md) retain their run history after a
+delisting or sunset. The benchmark records deployment-specific request
+settings in `params`. A partial run keeps its error rows. Failed and
+deferred runs cannot displace a scored result for the same suite.
+
 ### Deferred
 
 A deployment declares `requires: {vram_gb, ram_gb, accel}`. When the
@@ -62,9 +78,11 @@ the GPU box exists" is a query over deferred runs, not a rework.
 
 ## Cost
 
-Hosted: the provider's own usage accounting from the run, never
-reconstructed from list prices (the one exception, four providers that
-report tokens but no $, is recorded in the run meta as
-`v0_cost_derived` legacy bookkeeping). Local: `machine.$/h × wall-time
+Hosted cost uses provider-reported spend. Legacy estimates are flagged
+as `v0_cost_derived`. The run format also uses zero for missing spend.
+For new rows the README labels a zero total as free only for an explicit
+`:free` route. Unpriced and zero-spend runs are excluded from price picks.
+
+Local cost uses `machine.$/h × wall-time
 ÷ items`, with owned machines carrying an amortised rate (hardware ÷
 expected life + power) — local cost is never shown as $0.

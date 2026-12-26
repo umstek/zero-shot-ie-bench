@@ -37,6 +37,10 @@ versions:
   notes: 421M English root; benched as 'Laya (local)' (the multilingual pool's 'Laya Router' mode routes
     between this and the typed-decisions checkpoint); the repo's 322M multilingual subfolder is not separately
     benched
+- id: laya-vercel@2026-12
+  hf_revision: null
+  api_slug: convaiinnovations/laya
+  released: null
 deployments:
 - id: laya.local
   kind: local
@@ -73,5 +77,13 @@ deployments:
     root vs typed-decisions); a v0 row of its own
   display: Laya Router (mmBERT)
   zdr_safe: true
+- id: laya.vercel
+  kind: hosted
+  version: laya-vercel@2026-12
+  provider: vercel
+  endpoint: convaiinnovations/laya
+  adapter: vercel.systemone
+  display: Laya (Vercel AI Gateway)
+  zdr_safe: false
 v0:
   benched: true

@@ -3,7 +3,9 @@
 // *contract*, not per model (docs/plan/03). Each adapter exposes:
 //   export const adapter: Adapter  — with the contract's request builders
 // Adapters never touch the catalog or runs; the bench CLI drives them.
-import type { TrackRequestOut, TrackResponseOut } from "@zsib/schema";
+import type { ModelOut, TrackRequestOut, TrackResponseOut } from "@zsib/schema";
+
+export type HostedParams = Extract<ModelOut["deployments"][number], { kind: "hosted" }>["params"];
 
 export type AdapterContext = {
   baseUrl: string;
@@ -13,6 +15,9 @@ export type AdapterContext = {
   /** the wire `model` slug when it differs from the endpoint (e.g. the
    *  pinned typesafe api_slug jev-1.14.0 while the endpoint is a URL) */
   model?: string;
+  params?: HostedParams;
+  /** Stable across attempts of one metered request, never shared across items. */
+  operationId?: string;
   fetchImpl?: typeof fetch;
 };
 

@@ -1,0 +1,36 @@
+{
+ "run_id": "mixed-pool-my4r7wh9-zdld1eafnuzm",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "decisions-fast.openrouter",
+ "model_version": "decisions-fast@2026-12",
+ "served_version": "parallel/decisions-fast-20261106",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "parallel/decisions-fast",
+  "adapter": "openrouter.decisions"
+ },
+ "suite": "decision/mixed-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:900aba60ecb6c914ca0a04f86a4ac7e8f5c9e828799196ee02ad3b38c32cc711",
+ "params": {
+  "label_descriptions": true
+ },
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "387b1119a1b01c4428634d640bf97059d8376839"
+ },
+ "started_at": "2026-12-26T18:29:52.557Z",
+ "finished_at": "2026-12-26T18:30:33.644Z",
+ "totals": {
+  "items": 48,
+  "correct": 43,
+  "cost_usd": 0.048000000000000036,
+  "p50_ms": 835,
+  "p95_ms": 1101,
+  "errors": 0
+ },
+ "source": "bench"
+}

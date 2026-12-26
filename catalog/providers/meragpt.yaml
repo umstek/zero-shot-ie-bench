@@ -1,0 +1,12 @@
+id: meragpt
+name: meraGPT
+kind: api
+base_url: https://meragpt.com/v1/systemone
+auth:
+- MERAGPT_API_KEY
+docs: https://meragpt.com/docs/decider
+zdr: null
+zdr_safe: null
+contracts:
+- name: systemone
+  kind: systemone

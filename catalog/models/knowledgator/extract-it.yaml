@@ -1,0 +1,34 @@
+id: knowledgator/extract-it
+family: extract-it
+org: Knowledgator
+license: proprietary
+open_weights: false
+params_b: null
+claims:
+  tracks:
+  - ner
+  - relation
+  modalities:
+  - text
+  languages: null
+  capabilities:
+    ner_spans: true
+    relations: true
+status: active
+links:
+  card: https://docs.knowledgator.com/docs/api/extract-it/general-entity-extraction/index.html
+  paper: null
+versions:
+- id: extract-it@2026-12
+  hf_revision: null
+  api_slug: extract-it
+  released: null
+deployments:
+- id: extract-it.knowledgator
+  kind: hosted
+  version: extract-it@2026-12
+  provider: knowledgator
+  endpoint: extract-it
+  adapter: knowledgator.extract
+  display: Extract-it (Knowledgator)
+  zdr_safe: null

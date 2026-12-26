@@ -1,0 +1,34 @@
+id: cloudflare/clairic-flash
+family: clairic
+org: Cloudflare
+license: null
+open_weights: false
+params_b: null
+claims:
+  tracks:
+  - typed-extract
+  modalities:
+  - text
+  - image
+  languages: null
+  capabilities:
+    structured_records: true
+    image_input: true
+status: active
+links:
+  card: https://developers.cloudflare.com/workers-ai/models/clairic-flash/
+  paper: null
+versions:
+- id: clairic-flash@2026-12
+  hf_revision: null
+  api_slug: '@cf/cloudflare/clairic-flash'
+  released: null
+deployments:
+- id: clairic-flash.cloudflare-workers-ai
+  kind: hosted
+  version: clairic-flash@2026-12
+  provider: cloudflare-workers-ai
+  endpoint: '@cf/cloudflare/clairic-flash'
+  adapter: workers-ai.extract
+  display: Clairic Flash (Cloudflare Workers AI)
+  zdr_safe: true

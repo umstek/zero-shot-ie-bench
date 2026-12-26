@@ -15,6 +15,7 @@ const dateish = z.string(); // ISO date or date-time; free enough for hand edits
 // pre-matrix YAMLs stay valid; an absent field means "unknown",
 // not false.
 export const Capabilities = z.looseObject({
+  custom_labels: z.boolean().optional(), // choice labels can be supplied at inference
   ner_spans: z.boolean().optional(), // zero-shot NER spans
   text_classification: z.boolean().optional(),
   one_pass: z.boolean().optional(), // all labels scored in one pass
@@ -63,6 +64,16 @@ export const HostedDeployment = z.looseObject({
   version: z.string(), // ModelVersion.id
   provider: z.string(), // catalog/providers/<slug>.yaml
   endpoint: z.string(), // exact endpoint/model id the adapter calls
+  status: z.enum(["unavailable", "retired"]).optional(),
+  expires_on: z.iso.date().optional(),
+  params: z
+    .strictObject({
+      label_descriptions: z.boolean().optional(),
+      conversation: z.boolean().optional(),
+      thinking: z.boolean().optional(),
+      thinking_budget: z.number().int().min(1).max(4096).optional(),
+    })
+    .optional(),
   adapter: z.string(), // bench/src/providers module, e.g. "openrouter.systemone"
   display: z.string().optional(), // v0 README/result row name
   zdr_safe: z.boolean().nullable().optional(), // false renders the v0 dagger marker
@@ -125,6 +136,7 @@ export const Provider = z.looseObject({
   docs: z.string().nullable(),
   zdr: z.string().nullable(), // what we know about zero-data-retention
   zdr_safe: z.boolean().nullable(), // machine-readable: false renders the v0 † marker
+  cli_only: z.boolean().optional(),
   contracts: z.array(ProviderContract).default([]),
   notes: z.string().optional(),
 });

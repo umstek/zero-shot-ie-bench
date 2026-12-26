@@ -24,7 +24,7 @@ export type RunAggregate = {
   status: string;
   source: string;
   started_at: string;
-  where: { kind: string; provider?: string; machine?: string };
+  where: { kind: string; provider?: string; endpoint?: string; machine?: string };
   items: number;
   correct: number | null;
   accuracy: number | null;
@@ -164,6 +164,7 @@ export function aggregateRun(meta: RunMeta, items: RunItem[]): RunAggregate {
     where: {
       kind: meta.where.kind,
       provider: meta.where.kind === "hosted" ? meta.where.provider : undefined,
+      endpoint: meta.where.kind === "hosted" ? meta.where.endpoint : undefined,
       machine: meta.where.kind === "local" ? meta.where.machine : undefined,
     },
     items: items.length,

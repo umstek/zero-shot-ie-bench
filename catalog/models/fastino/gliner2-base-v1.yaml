@@ -1,0 +1,36 @@
+id: fastino/gliner2-base-v1
+family: gliner
+org: Fastino
+license: Apache-2.0
+open_weights: true
+params_b: null
+claims:
+  tracks:
+  - ner
+  - classify
+  - relation
+  modalities:
+  - text
+  languages: null
+  capabilities:
+    text_classification: true
+    ner_spans: true
+    relations: true
+status: active
+links:
+  card: https://api.fastino.ai/v1/base-models
+  paper: null
+versions:
+- id: gliner2-base-v1@2026-12
+  hf_revision: null
+  api_slug: fastino/gliner2-base-v1
+  released: null
+deployments:
+- id: gliner2-base-v1.fastino
+  kind: hosted
+  version: gliner2-base-v1@2026-12
+  provider: fastino
+  endpoint: fastino/gliner2-base-v1
+  adapter: fastino.chat
+  display: GLiNER2 Base (Fastino)
+  zdr_safe: null

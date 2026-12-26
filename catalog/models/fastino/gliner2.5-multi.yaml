@@ -61,9 +61,9 @@ deployments:
   adapter: fastino.chat
   notes: Hosted twin of the local multi checkpoint over the chat-completions schema endpoint; $0.03/M
     input, output $0; measured $3.9e-7/q. Repeats the local run's answers exactly on classification and
-    across all nine languages. ZDR catalog.
+    across all nine languages. ZDR is configurable.
   display: GLiNER2.5-multi (Fastino)
-  zdr_safe: true
+  zdr_safe: null
 notes: Two v0 systems, one model (hosted twin of the same checkpoint). ram_gb is estimated from the 287M
   size.
 v0:

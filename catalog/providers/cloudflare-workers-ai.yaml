@@ -12,4 +12,9 @@ contracts:
     endpoint: /accounts/<account>/ai/run/@cf/cloudflare/<model>
     notes: Jev-API-compatible decision models (clef, clef-flash, clef-omni);
       omni extends images[] state with audio[] and videos[]
-notes: models also have Apache-2.0 weights on HF; clef is vision-capable.
+  - name: extract
+    kind: typed-extract
+    endpoint: /accounts/<account>/ai/run/@cf/cloudflare/<model>
+  - name: rerank
+    kind: rerank
+    endpoint: /accounts/<account>/ai/run/@cf/baai/<model>

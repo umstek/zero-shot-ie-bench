@@ -22,7 +22,7 @@ const SYSTEM_TYPES: SystemType[] = [
       "“Is this review positive, negative, or mixed?” returns positive 0.91, mixed 0.07, negative 0.02.",
     how: "Choice questions from the mixed pool (sentiment and topic) and the 9-language multilingual pool. We score accuracy and, where a model reports probabilities, Brier and ECE for whether they are trustworthy.",
     families:
-      "Decider, D1, Solar Decide, Laya, Lumma, Decision 2.0 / D3, TypeLLM, Clef, Gemini Decision, Mammoth, Joey, Bison, Groundhog, Nemotron Decision, HeyGen Decision, Sage, Celeris, ScaleDown, LingDT, raven-1, Parallel…",
+      "Jev, SubQ Snap, Mo, Bailian, Nimble, meraGPT Decider, Kai, Djev, Snowflake Decision, Decider, D1, Solar Decide, Laya, Lumma, Decision 2.0 / D3, TypeLLM, Clef, Gemini Decision, Mammoth, Joey, Bison, Groundhog, Nemotron Decision, HeyGen Decision, Sage, Celeris, ScaleDown, LingDT, raven-1, Parallel…",
   },
   {
     key: "classify",
@@ -32,7 +32,7 @@ const SYSTEM_TYPES: SystemType[] = [
     example:
       "Text: “My card was charged twice.” Labels: billing, shipping, login. Answer: billing.",
     how: "The same choice questions as the decision models. The highest-scoring label is the answer, so accuracy can be compared directly.",
-    families: "NLI DeBERTa-v3 / ModernBERT, GLiClass, GLiNER2.5, GLiFormer",
+    families: "BART MNLI, NLI DeBERTa-v3 / ModernBERT, GLiClass, GLiNER2, GLiNER2.5, GLiFormer",
   },
   {
     key: "rerank",
@@ -43,7 +43,7 @@ const SYSTEM_TYPES: SystemType[] = [
       "Query: “refund policy”. They rank the FAQ entry on returns above the one on shipping times.",
     how: "Used as classifiers: the question is the query and each label is a document. The top-ranked label is the answer, and a softmax over the scores gives probabilities.",
     families:
-      "Cohere Rerank, Voyage Rerank, BGE reranker, mxbai-rerank, GTE reranker, Amazon Rerank, Nemotron Rerank, Qwen3 Reranker",
+      "Jina Reranker, Cohere Rerank, Voyage Rerank, BGE reranker, mxbai-rerank, GTE reranker, Amazon Rerank, Nemotron Rerank, Qwen3 Reranker",
   },
   {
     key: "ner",
@@ -53,7 +53,16 @@ const SYSTEM_TYPES: SystemType[] = [
     example:
       "“Dr. Silva prescribed 20 mg atorvastatin in Kandy” gives person: Dr. Silva, dosage: 20 mg, drug: atorvastatin, location: Kandy.",
     how: "The graded NER pool. Strict micro-F1 needs exact span boundaries and labels, while partial F1 also credits overlapping spans. Results are on the NER tab.",
-    families: "GLiNER2.5, GLiNER-relex, GLiFormer, GLiREL, ReLiK",
+    families: "Extract-it, GLiNER2, GLiNER2.5, GLiNER-relex, GLiFormer, GLiREL, ReLiK",
+  },
+  {
+    key: "typed-extract",
+    title: "Typed extraction",
+    tracks: ["typed-extract"],
+    what: "These models read named fields from a document and can return supporting spans or a probability that a value is absent.",
+    example: "From “Invoice INV-594, total 20 USD”, return INV-594 as text and 20 as a number.",
+    how: "Try text, number and date fields in the browser. Scoring awaits a versioned suite.",
+    families: "Clairic, Clairic Flash, Schematron, ScaleDown Extract",
   },
 ];
 
@@ -95,7 +104,7 @@ const GLOSSARY: [string, string][] = [
   ],
   [
     "ZDR",
-    "Zero Data Retention: the provider promises not to store prompts or outputs. Hosted endpoints without ZDR are marked †.",
+    "Zero data retention means prompts and outputs are discarded after processing. Unknown includes routes that depend on account settings.",
   ],
 ];
 
@@ -105,6 +114,7 @@ export function OverviewPage() {
   const modelCount = new Set(deployments.map((d) => d.model_id)).size;
   const familyCount = new Set(deployments.map((d) => d.family)).size;
   const hostedCount = deployments.filter((d) => d.kind === "hosted").length;
+  const providerCount = new Set(deployments.flatMap((d) => (d.provider ? [d.provider] : []))).size;
   const localCount = deployments.length - hostedCount;
 
   // unique models per claimed track / modality (deployments share a model's claims)
@@ -133,7 +143,8 @@ export function OverviewPage() {
           <div className="stat-box">
             <span className="stat-value">{deployments.length}</span>
             <span className="stat-label muted">
-              Deployments ({hostedCount} hosted · {localCount} local)
+              Deployments ({hostedCount} hosted across {providerCount} providers · {localCount}{" "}
+              local)
             </span>
           </div>
           <div className="stat-box">
@@ -340,8 +351,8 @@ export function OverviewPage() {
             report client-side latency and provider-reported usage.
           </li>
           <li>
-            <strong>Zero Data Retention (ZDR):</strong> Flags non-ZDR hosted endpoints so
-            privacy-sensitive deployments are clearly marked.
+            <strong>Zero Data Retention (ZDR):</strong> The Explorer shows the catalog assessment
+            for each route. Check your account settings before sending sensitive data.
           </li>
         </ul>
         <p className="muted overview-doc-links">

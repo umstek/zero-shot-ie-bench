@@ -23,6 +23,7 @@ versions:
 deployments:
 - id: drex-v1.5.openrouter
   kind: hosted
+  status: unavailable  # OpenRouter metadata returned 404 on 2026-12-26
   version: drex-v1.5@2026-10
   provider: openrouter
   endpoint: nace-ai/drex-v1.5

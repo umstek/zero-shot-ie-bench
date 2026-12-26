@@ -1,0 +1,32 @@
+id: mixedbread-ai/mxbai-rerank-v3.1-listwise
+family: rerank-hosted
+org: Mixedbread
+license: proprietary
+open_weights: false
+params_b: null
+claims:
+  tracks:
+  - rerank
+  modalities:
+  - text
+  languages: null
+  capabilities: {text_classification: true}
+status: active
+links:
+  card: https://www.mixedbread.com/docs/production/model-lifecycle
+  paper: null
+versions:
+- id: mxbai-rerank-v3.1-listwise@2026-12
+  hf_revision: null
+  api_slug: mixedbread-ai/mxbai-rerank-v3.1-listwise
+  released: null
+deployments:
+- id: mxbai-rerank-v3.1-listwise.mixedbread
+  kind: hosted
+  version: mxbai-rerank-v3.1-listwise@2026-12
+  provider: mixedbread
+  endpoint: mixedbread-ai/mxbai-rerank-v3.1-listwise
+  adapter: mixedbread.rerank
+  display: mxbai-rerank-v3.1-listwise (Mixedbread)
+  zdr_safe: null
+  used_as: classify

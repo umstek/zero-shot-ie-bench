@@ -1,24 +1,22 @@
-# Pending access & follow-ups (2026-11-11 round)
+# Pending access and follow-ups
 
-Systems found in the 2026-11-11 fan-out but not yet integrated, split by
-what unblocks them. Everything under "Needs a key" is otherwise ready to
-wire once the credential arrives; each one is then benched straight on the full pools.
+## A. Hosted access · December 2026
 
-## A. Needs a key / access (get these)
+The [hosted provider guide](hosted-providers.md) lists integrated
+deployments, credentials and live verification status. New direct routes
+still need account-backed runs. In particular, Djev access is invite-gated,
+Foundry requires a model deployment and Snowflake requires Cortex access.
+Mixedbread v3.1-listwise and v4 are wired for inline candidates.
 
-| System | Vendor | What to get | Notes when it arrives |
-|---|---|---|---|
-| meraGPT Decider 1 (sd-1) | meraGPT | `MERAGPT_API_KEY` (meragpt.com) | Speaks TypeSafe's `/v1/systemone` wire per its docs — likely reuses the `typesafe.systemone` adapter against its base URL; verify wire-compat first |
-| Cohere Rerank 5 / 5 Fast | Cohere | `COHERE_API_KEY` (native API) | Rerank 4 tiers left OpenRouter; Rerank 5 is Cohere-native `/v2/rerank` — near-identical to the `openrouter.rerank` contract, needs a small `cohere.rerank` adapter |
-| Voyage rerank-3 / rerank-3-lite | Voyage AI | `VOYAGE_API_KEY` (native API) | Same story as Cohere: rerank-2.5 left OpenRouter; native `/v1/rerank` needs a small adapter |
-| Bespoke Nimble (9B) | Bespoke Labs | `BESPOKE_API_KEY` (docs.bespokelabs.ai) | Hosted REST classification with per-answer probabilities; custom contract → new adapter |
-| Parallel Decisions Fast | Parallel | nothing new — free `:free` route on OpenRouter | Custom contract (state seed + ≤100 mixed questions + citations); needs a new adapter, no key blocker |
-| Hanzo Kai (Kai 1 / 1.9) | Hanzo | `HANZO_API_KEY` (hanzo.ai) — or confirm an OpenRouter slug | Hanzo's blog documents `/v1/decisions` (OpenRouter Decisions wire); no OR listing found as of 2026-11-11 (`hanzo/kai` 404) |
-| Snowflake Decision / Decision Fast | Snowflake | Private-preview access + `SNOWFLAKE_API_KEY` | Cortex AI_COMPLETE decision primitive (SQL/REST); custom contract, in-warehouse governance |
-| djev | Maisa | invite / recovery key (djev.dev) | Custom yes/no/choice/score API over text/JSON/images; invite-gated |
-| Hume Audio Decision API | Hume | `HUME_API_KEY` (waitlist) | Audio-native decisions — likely out of scope for the text/image suites; listed for completeness |
-| Tazo | Tazo Labs | request API access | Audio-native (voice agents) — likely out of scope |
-| Jev Router | TypeSafe | nothing to get — retry the endpoint later | Web listing (openrouter.ai/typesafe/jev-router) resolves, but the API 400s "Model typesafe/jev-router does not exist" (2026-11-11). Stub listing; catalog yaml + failed run were removed. Re-add one yaml when the route serves |
+- **Jev Router** had no serving endpoints in the
+  [OpenRouter audit](research/2026-12-26-hosted-provider-audit.md).
+  Recheck before adding a deployment.
+- **Hume Audio Decision and Tazo** require provider access and an audio
+  evaluation suite. The current pools use text.
+- **Morph Prism** accepts fixed AI-detection options. Evaluate it only
+  with a compatible suite.
+
+The remaining local candidates below are from the November 2026 review.
 
 ## B. Engineering deferrals (no key needed; unblock condition stated)
 
@@ -44,7 +42,6 @@ wire once the credential arrives; each one is then benched straight on the full 
   metadata; needs re-validation against the gliner island's
   `transformers==4.57.6` override before wiring.
 - **gliformer-multi-base-v1**: same — validate against `gliformer==0.1.2`.
-- **mxbai-rerank-v3.1-listwise**: serving route unclear (API vs weights).
 
 ## C. Too big for the CPU laptop (noted, not benched locally)
 

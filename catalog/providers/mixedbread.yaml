@@ -1,0 +1,12 @@
+id: mixedbread
+name: Mixedbread
+kind: api
+base_url: https://api.mixedbread.com/v1
+auth:
+- MXBAI_API_KEY
+docs: https://api.mixedbread.com/openapi.json
+zdr: null
+zdr_safe: null
+contracts:
+- name: rerank
+  kind: rerank

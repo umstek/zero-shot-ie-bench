@@ -1,0 +1,36 @@
+id: hanzo/kai
+family: kai
+org: Hanzo
+license: proprietary
+open_weights: false
+params_b: null
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  languages: null
+  capabilities:
+    text_classification: true
+    ordinal_rubrics: true
+status: active
+links:
+  card: https://blog.hanzo.ai/2026-10-07-introducing-kai/
+  paper: null
+versions:
+- id: kai@2026-12
+  hf_revision: null
+  api_slug: kai
+  released: null
+deployments:
+- id: kai.hanzo
+  kind: hosted
+  version: kai@2026-12
+  provider: hanzo
+  endpoint: kai
+  adapter: hanzo.decisions
+  display: Kai (Hanzo)
+  zdr_safe: null
+  params:
+    label_descriptions: true

@@ -4,6 +4,26 @@ One entry per release or arrival round. The run history itself lives in
 `runs/` (append-only); every table below is generated from the lake by
 `bun run render` — nothing here is a hand-edited number.
 
+## Unreleased
+
+- Added hosted decisions from Subquadratic, Modaic, Vercel AI Gateway,
+  Model Studio, Foundry, DigitalOcean, Upstage, meraGPT, Bespoke, Hanzo,
+  Djev, OpenAI and Snowflake. Added direct Jev 1.16 and OpenRouter
+  Decisions v1 deployments. See the [provider guide](docs/hosted-providers.md).
+- Added Fastino GLiNER2 variants, Knowledgator NER, Hugging Face
+  classification and native reranking via Cohere, Voyage AI, Mixedbread,
+  Jina AI and Workers AI.
+- Added typed extraction adapters for OpenRouter and Workers AI. The
+  playground can try OpenRouter fields with a personal key. The board
+  shows deployment status, provider documentation and playground links.
+- Disabled Fastino storage in requests, corrected TypeLLM thinking
+  requests and distinguished unknown retention and unreported spend.
+  Kept historical scores for delisted routes and scheduled the
+  Perplexity Decider Flash v1.2 sunset.
+- Benchmarked OpenRouter Snap 1.3, Jev 1.13 and 1.14, Parallel Decisions
+  Fast, raven-1 and ScaleDown Classify-1. ScaleDown encountered upstream
+  timeouts. See the generated README tables and board run history.
+
 ## v1.3.0 (2026-12-21)
 
 - **December 2026 cloud-only catalog additions & OpenRouter benchmark round:** added new OpenRouter & Workers AI decision/typed-extraction models (Clef 2, Clairic, Gemini Decision 2, Bison 1, Groundhog 1, Drex Max v2, Nemotron 3.5 Decision 8B, Liquid D1.2/D1.3, Guardian 1 Decider, HeyGen Decision 1/Turbo, Celeris 1.1 Decision, Sage2, Classify-1, LingDT Decision Fast 1.0, raven-1, Prism, Decisions Fast), new OpenRouter rerankers (Amazon Rerank 1.0, Cohere Rerank 5 Fast/Pro, VoyageAI by MongoDB Rerank 3/3-lite, Nemotron 3.5 Rerank 8B, Qwen3 Reranker 0.6B), and OpenRouter deployments for Clef/Clef-flash/Clef-omni, Jev 1.16, and Span-01 Lite free. Benched the newly added OpenRouter decision and rerank deployments on `decision/mixed-pool` and `decision/multilingual-pool` (Clairic is `typed-extract`, Morph Prism only accepts AI-detection options, LangChain raven-1 returned global HTTP 429, and Parallel Decisions Fast / ScaleDown Classify-1 reject `null` System One option descriptions). Scores, calibration, latencies, and costs are in the generated README tables and on each model's board page.

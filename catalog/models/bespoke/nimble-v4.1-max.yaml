@@ -1,0 +1,34 @@
+id: bespoke/nimble-v4.1-max
+family: nimble
+org: Bespoke Labs
+license: proprietary
+open_weights: false
+params_b: null
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  languages: null
+  capabilities:
+    text_classification: true
+    ordinal_rubrics: true
+status: active
+links:
+  card: https://console.bespokelabs.ai/
+  paper: null
+versions:
+- id: nimble-v4.1-max@2026-12
+  hf_revision: null
+  api_slug: nimble-v4.1-max
+  released: null
+deployments:
+- id: nimble-v4.1-max.bespoke
+  kind: hosted
+  version: nimble-v4.1-max@2026-12
+  provider: bespoke
+  endpoint: nimble-v4.1-max
+  adapter: bespoke.systemone
+  display: Nimble v4.1 Max (Bespoke Labs)
+  zdr_safe: null

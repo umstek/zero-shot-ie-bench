@@ -35,6 +35,16 @@ deployments:
     $0.05/M input ($0.00087 per 48-question run). Non-ZDR (†) - default routing.'
   display: Solar Decide Flash (OpenRouter)
   zdr_safe: false
+- id: solar-decide-flash.upstage
+  kind: hosted
+  version: solar-decide-flash@2026-10
+  provider: upstage
+  endpoint: solar-decide-flash
+  adapter: upstage.systemone
+  display: Solar Decide Flash (Upstage)
+  zdr_safe: null
+  params:
+    label_descriptions: true
 notes: 'Size undisclosed on the card (Solar Mini 4 base) - params_b null. claims.languages: Solar Mini
   4 backbone, built Korean/English/Japanese-first (README).'
 v0:

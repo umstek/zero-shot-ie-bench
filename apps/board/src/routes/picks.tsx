@@ -11,9 +11,8 @@ export function PicksPage() {
       <header className="page-head">
         <h1>Picks</h1>
         <p>
-          Generated answers to concrete questions, computed in memory from the latest{" "}
-          <code>status: ok</code> decision-track run per deployment. Every row links to the model's
-          full history.
+          Picks use the latest scored decision run per suite for each active deployment. Partial
+          runs include failed requests. Follow a model link for its full history.
         </p>
       </header>
 
@@ -34,6 +33,7 @@ export function PicksPage() {
                     </Link>
                     <span className="muted pick-detail">
                       {row.deployment.org} · {row.deployment.kind} · {row.detail}
+                      {row.run.status === "partial" && ` · partial · ${row.run.errors} errors`}
                     </span>
                   </li>
                 ))}

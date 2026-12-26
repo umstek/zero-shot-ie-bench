@@ -32,7 +32,7 @@ export function platformOf(d: Deployment): string {
   return d.provider ?? d.runner ?? "—";
 }
 
-export function zdrLabel(v: boolean | undefined): string {
+export function zdrLabel(v: boolean | null | undefined): string {
   if (v === true) return "ZDR safe";
   if (v === false) return "not ZDR";
   return "unknown";

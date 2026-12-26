@@ -4,12 +4,10 @@ kind: api
 base_url: https://api.typesafe.ai/v1/systemone
 auth: [TYPESAFE_API_KEY]
 docs: https://www.typesafe.ai/
-zdr: null  # not stated in the v0 sources; record in observations when known
-zdr_safe: true  # no retention flag on the v0 runs - no † marker
+zdr: Zero data retention requires enabling the organization setting.
+zdr_safe: null
 contracts:
   - name: systemone
     kind: systemone
     endpoint: /v1/systemone
-notes: serves Jev (jev-1.14.0 pinned; jev-latest moves with releases).
-  Danger-zone headers opt into image assets, 262k long-context mode and
-  box detection (legacy/engines/jev_client.py).
+notes: Use explicit Jev version IDs. The US-only host is separate from default routing.

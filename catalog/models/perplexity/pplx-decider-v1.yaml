@@ -23,6 +23,7 @@ versions:
 deployments:
 - id: pplx-decider-v1.openrouter
   kind: hosted
+  status: unavailable  # OpenRouter metadata returned 404 on 2026-12-26
   version: pplx-decider-v1@2026-10
   provider: openrouter
   endpoint: perplexity/pplx-decider-v1-27b

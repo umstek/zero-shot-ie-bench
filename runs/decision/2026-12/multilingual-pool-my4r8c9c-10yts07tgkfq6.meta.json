@@ -1,0 +1,34 @@
+{
+ "run_id": "multilingual-pool-my4r8c9c-10yts07tgkfq6",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "subq-snap-1.3.openrouter",
+ "model_version": "subq-snap-1.3",
+ "served_version": "subquadratic/subq-snap-1.3-20261216",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "subquadratic/subq-snap-1.3",
+  "adapter": "openrouter.decisions"
+ },
+ "suite": "decision/multilingual-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:ec4631c6905b8114c066431a83d75ab8e5644b94428ac86d383d7a4dd5d112ae",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "387b1119a1b01c4428634d640bf97059d8376839"
+ },
+ "started_at": "2026-12-26T18:30:13.008Z",
+ "finished_at": "2026-12-26T18:30:38.824Z",
+ "totals": {
+  "items": 54,
+  "correct": 54,
+  "cost_usd": 0.00011089999999999996,
+  "p50_ms": 418,
+  "p95_ms": 800,
+  "errors": 0
+ },
+ "source": "bench"
+}

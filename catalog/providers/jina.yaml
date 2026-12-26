@@ -1,0 +1,12 @@
+id: jina
+name: Jina AI
+kind: api
+base_url: https://api.jina.ai/v1
+auth:
+- JINA_API_KEY
+docs: https://jina.ai/reranker/
+zdr: null
+zdr_safe: null
+contracts:
+- name: rerank
+  kind: rerank

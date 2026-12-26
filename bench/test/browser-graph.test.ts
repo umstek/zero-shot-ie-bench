@@ -39,7 +39,8 @@ function resolveImport(from: string, specifier: string): string | null {
   }
   const match = /^@zsib\/([^/]+)(?:\/(.*))?$/.exec(specifier);
   if (!match) return null;
-  const packageDir = join(repoRoot, "packages", match[1] ?? "");
+  const packageDir =
+    match[1] === "bench" ? join(repoRoot, "bench") : join(repoRoot, "packages", match[1] ?? "");
   const packageJson = join(packageDir, "package.json");
   if (!existsSync(packageJson)) return null;
   const { exports } = JSON.parse(readFileSync(packageJson, "utf8")) as {

@@ -24,6 +24,7 @@ versions:
 deployments:
 - id: drex-max-finance.openrouter
   kind: hosted
+  status: unavailable  # OpenRouter metadata returned 404 on 2026-12-26
   version: drex-max-finance@2026-11
   provider: openrouter
   endpoint: nace-ai/drex-max-finance

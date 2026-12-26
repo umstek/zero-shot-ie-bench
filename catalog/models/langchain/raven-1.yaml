@@ -26,7 +26,8 @@ deployments:
   version: raven-1@2026-12
   provider: openrouter
   endpoint: langchain/raven-1:free
-  adapter: openrouter.systemone
+  adapter: openrouter.decisions
+  params: { conversation: true }
   notes: 'LangChain''s raven-1 on the System One contract over OpenRouter''s free tier - an agent
     trajectory scoring and labeling model. 5M ctx; free tier.'
   display: raven-1 (OpenRouter)

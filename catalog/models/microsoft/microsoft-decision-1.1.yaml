@@ -33,6 +33,16 @@ deployments:
     input, output free. Benched 2026-12-03 straight on the full pools.'
   display: Microsoft Decision-1.1 (OpenRouter)
   zdr_safe: true
+- id: microsoft-decision-1.1.foundry
+  kind: hosted
+  version: microsoft-decision-1.1@2026-12
+  provider: foundry
+  endpoint: Microsoft-Decision-1.1
+  adapter: foundry.systemone
+  display: Microsoft Decision 1.1 (Microsoft Foundry)
+  zdr_safe: null
+  params:
+    label_descriptions: true
 notes: 'A separate entry rather than a version of microsoft-decision-1: the claims are per model, and
   1.1 declares image input where 1.0 is text-only. Hosted only: no HF repo exists and the 1.1 listing
   states no size, so open_weights false and params_b null. claims.modalities is the listing''s own input

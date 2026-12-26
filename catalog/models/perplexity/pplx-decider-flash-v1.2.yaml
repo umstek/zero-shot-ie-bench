@@ -23,6 +23,7 @@ versions:
 deployments:
 - id: pplx-decider-flash-v1.2.openrouter
   kind: hosted
+  expires_on: "2026-12-28"
   version: pplx-decider-flash-v1.2@2026-10
   provider: openrouter
   endpoint: perplexity/pplx-decider-flash-v1.2

@@ -35,7 +35,10 @@ const { createAppRouter, ROUTE_META } = await import("../src/router");
 type Deployment = { model_id: string; display: string };
 const deployments: Deployment[] = await Bun.file(join(distDir, "data/deployments.json")).json();
 const modelIds = [...new Set(deployments.map((d) => d.model_id))].sort();
-const displayOf = new Map(deployments.map((d): [string, string] => [d.model_id, d.display]));
+const displayOf = new Map<string, string>();
+for (const d of deployments) {
+  displayOf.set(d.model_id, displayOf.has(d.model_id) ? d.model_id : (d.display ?? d.model_id));
+}
 
 const shell = await Bun.file(join(distDir, "index.html")).text();
 const fallbackDescription =

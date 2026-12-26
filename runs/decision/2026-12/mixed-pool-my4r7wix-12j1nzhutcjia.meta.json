@@ -1,0 +1,36 @@
+{
+ "run_id": "mixed-pool-my4r7wix-12j1nzhutcjia",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "raven-1.openrouter-free",
+ "model_version": "raven-1@2026-12",
+ "served_version": "langchain/raven-1-20261208",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "langchain/raven-1:free",
+  "adapter": "openrouter.decisions"
+ },
+ "suite": "decision/mixed-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:900aba60ecb6c914ca0a04f86a4ac7e8f5c9e828799196ee02ad3b38c32cc711",
+ "params": {
+  "conversation": true
+ },
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "387b1119a1b01c4428634d640bf97059d8376839"
+ },
+ "started_at": "2026-12-26T18:29:52.617Z",
+ "finished_at": "2026-12-26T18:30:24.209Z",
+ "totals": {
+  "items": 48,
+  "correct": 44,
+  "cost_usd": 0,
+  "p50_ms": 649,
+  "p95_ms": 835,
+  "errors": 0
+ },
+ "source": "bench"
+}

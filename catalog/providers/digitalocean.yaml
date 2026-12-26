@@ -1,0 +1,12 @@
+id: digitalocean
+name: DigitalOcean
+kind: api
+base_url: https://inference.do-ai.run/v1/systemone
+auth:
+- DIGITALOCEAN_MODEL_ACCESS_KEY
+docs: https://docs.digitalocean.com/products/inference/how-to/use-system-one-api/
+zdr: null
+zdr_safe: null
+contracts:
+- name: systemone
+  kind: systemone

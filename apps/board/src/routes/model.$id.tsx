@@ -1,4 +1,5 @@
 import { Link, useParams } from "@tanstack/react-router";
+import { deploymentStatus } from "@zsib/schema/availability";
 import { useEffect, useMemo } from "react";
 import { EChart } from "../charts/echart";
 import { historyLineOption, languageHeatmapOption } from "../charts/options";
@@ -48,7 +49,8 @@ export function ModelPage() {
 
   // Refine the tab title once the display name resolves (SEO title comes from
   // the prerenderer, which knows the name at build time).
-  const displayName = modelDeployments[0]?.display ?? modelId;
+  const displayName =
+    modelDeployments.length === 1 ? (modelDeployments[0]?.display ?? modelId) : modelId;
   useEffect(() => {
     document.title = `${displayName} — zsib board`;
   }, [displayName]);
@@ -70,8 +72,8 @@ export function ModelPage() {
   return (
     <section>
       <header className="page-head">
-        <p className="muted mono">{modelId}</p>
-        <h1>{first?.display ?? modelId}</h1>
+        {displayName !== modelId && <p className="muted mono">{modelId}</p>}
+        <h1>{displayName}</h1>
         <p>
           {first && `${first.org} · `}
           {modelDeployments.length} deployment{modelDeployments.length === 1 ? "" : "s"} ·{" "}
@@ -89,6 +91,7 @@ export function ModelPage() {
                 <th>Kind</th>
                 <th>Provider / runner</th>
                 <th>Version</th>
+                <th>Status</th>
                 <th>ZDR</th>
                 <th>License</th>
                 <th>Latest acc</th>
@@ -97,10 +100,27 @@ export function ModelPage() {
             <tbody>
               {modelDeployments.map((d) => (
                 <tr key={d.deployment_id}>
-                  <td className="mono">{d.deployment_id}</td>
+                  <td className="mono">
+                    {d.deployment_id}{" "}
+                    {d.tryable && deploymentStatus(d) === "active" && (
+                      <a href={`/try/?deployment=${encodeURIComponent(d.deployment_id)}`}>Try</a>
+                    )}
+                  </td>
                   <td>{d.kind}</td>
-                  <td>{d.provider ?? d.runner ?? "—"}</td>
+                  <td>
+                    {d.provider_docs ? (
+                      <a href={d.provider_docs} target="_blank" rel="noreferrer">
+                        {d.provider}
+                      </a>
+                    ) : (
+                      (d.provider ?? d.runner ?? "—")
+                    )}
+                  </td>
                   <td className="mono">{d.version}</td>
+                  <td>
+                    {deploymentStatus(d)}
+                    {d.expires_on && ` · ends ${d.expires_on}`}
+                  </td>
                   <td>{d.zdr_safe == null ? "unknown" : d.zdr_safe ? "safe" : "no"}</td>
                   <td>{d.license}</td>
                   <td>{fmtPct(d.latest_run?.accuracy)}</td>
@@ -191,10 +211,17 @@ export function ModelPage() {
                   <td>{r.track}</td>
                   <td>{r.suite}</td>
                   <td>{fmtDate(r.started_at)}</td>
-                  <td>{r.status}</td>
+                  <td>
+                    {r.status}
+                    {r.errors > 0 && ` · ${r.errors} errors`}
+                  </td>
                   <td>{fmtPct(r.accuracy)}</td>
                   <td>{r.items}</td>
-                  <td>{fmtCostPer1k(r.cost_usd / Math.max(r.items, 1))}</td>
+                  <td>
+                    {r.cost_usd > 0 || r.where.endpoint?.endsWith(":free")
+                      ? fmtCostPer1k(r.cost_usd / Math.max(r.items, 1))
+                      : "—"}
+                  </td>
                   <td>{fmtMs(r.p50_ms)}</td>
                 </tr>
               ))}

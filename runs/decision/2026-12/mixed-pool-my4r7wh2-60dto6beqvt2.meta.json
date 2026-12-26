@@ -1,0 +1,34 @@
+{
+ "run_id": "mixed-pool-my4r7wh2-60dto6beqvt2",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "jev-1.14.openrouter",
+ "model_version": "jev-1.14.0",
+ "served_version": "typesafe/jev-1.14-20261014",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "typesafe/jev-1.14",
+  "adapter": "openrouter.decisions"
+ },
+ "suite": "decision/mixed-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:900aba60ecb6c914ca0a04f86a4ac7e8f5c9e828799196ee02ad3b38c32cc711",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "387b1119a1b01c4428634d640bf97059d8376839"
+ },
+ "started_at": "2026-12-26T18:29:52.550Z",
+ "finished_at": "2026-12-26T18:30:05.487Z",
+ "totals": {
+  "items": 48,
+  "correct": 46,
+  "cost_usd": 0.0006237840000000001,
+  "p50_ms": 259,
+  "p95_ms": 326,
+  "errors": 0
+ },
+ "source": "bench"
+}

@@ -2,6 +2,9 @@
   "name": "@zsib/bench",
   "version": "1.1.1",
   "type": "module",
+  "exports": {
+    "./providers": "./src/providers/index.ts"
+  },
   "bin": {
     "zsib-bench": "./src/cli.ts"
   },

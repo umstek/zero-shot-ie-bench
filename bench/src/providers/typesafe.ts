@@ -3,12 +3,7 @@
 // request goes to ctx.baseUrl verbatim with Bearer TYPESAFE_API_KEY;
 // engines/jev_client.py is the wire contract.
 //
-// Body-model gap (flagged): the deployment pins jev-1.14.0, but its
-// endpoint is the full URL, so the pinned api_slug never reaches the
-// adapter — the body `model` falls back to the catalog model id
-// (typesafe/jev), which TypeSafe's API may not recognize. The deployment
-// yaml needs a base_url + slug split (or AdapterContext a model field)
-// to restore the jev-latest pin.
+// The CLI and tryer pass the pinned api_slug for URL endpoints.
 import type { TrackRequestOut, TrackResponseOut } from "@zsib/schema";
 import { sendSystemone } from "./systemone.ts";
 import type { Adapter, AdapterContext } from "./types.ts";

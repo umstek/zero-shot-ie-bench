@@ -34,6 +34,14 @@ deployments:
     fodder.
   display: GPT-6 Luna Decisions (OpenRouter)
   zdr_safe: false
+- id: gpt-6-luna-decisions.openai
+  kind: hosted
+  version: gpt-6-luna-decisions@2026-10
+  provider: openai
+  endpoint: gpt-6-luna
+  adapter: openai.decisions
+  display: GPT-6 Luna Decisions (OpenAI)
+  zdr_safe: null
 notes: Size undisclosed - params_b null. claims.languages is the v0-measured baseline (perfect 54/54 multilingual
   run).
 v0:

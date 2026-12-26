@@ -1,0 +1,12 @@
+id: huggingface
+name: Hugging Face Inference
+kind: api
+base_url: https://router.huggingface.co/hf-inference/models
+auth:
+- HF_TOKEN
+docs: https://huggingface.co/docs/inference-providers/en/tasks/zero-shot-classification
+zdr: null
+zdr_safe: null
+contracts:
+- name: classify
+  kind: classify

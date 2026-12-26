@@ -1,0 +1,15 @@
+id: snowflake
+name: Snowflake
+kind: api
+base_url: null
+auth:
+- SNOWFLAKE_ACCOUNT
+- SNOWFLAKE_PAT
+- SNOWFLAKE_WAREHOUSE
+docs: https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-decision
+zdr: null
+zdr_safe: null
+cli_only: true
+contracts:
+- name: decision
+  kind: decision

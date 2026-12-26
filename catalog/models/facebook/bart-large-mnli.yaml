@@ -1,0 +1,32 @@
+id: facebook/bart-large-mnli
+family: bart-mnli
+org: Meta
+license: MIT
+open_weights: true
+params_b: null
+claims:
+  tracks:
+  - classify
+  modalities:
+  - text
+  languages: null
+  capabilities:
+    text_classification: true
+status: active
+links:
+  card: https://huggingface.co/facebook/bart-large-mnli
+  paper: null
+versions:
+- id: bart-large-mnli@2026-12
+  hf_revision: null
+  api_slug: facebook/bart-large-mnli
+  released: null
+deployments:
+- id: bart-large-mnli.huggingface
+  kind: hosted
+  version: bart-large-mnli@2026-12
+  provider: huggingface
+  endpoint: facebook/bart-large-mnli
+  adapter: huggingface.classify
+  display: BART Large MNLI (Hugging Face Inference)
+  zdr_safe: null

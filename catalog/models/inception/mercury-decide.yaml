@@ -23,6 +23,7 @@ versions:
 deployments:
 - id: mercury-decide.openrouter-free
   kind: hosted
+  status: unavailable  # OpenRouter metadata returned 404 on 2026-12-26
   version: mercury-decide@2026-10
   provider: openrouter
   endpoint: inception/mercury-decide:free

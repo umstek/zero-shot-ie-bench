@@ -1,0 +1,38 @@
+id: modaic/mo-2.1
+family: mo
+org: Modaic
+license: proprietary
+open_weights: false
+params_b: null
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  - image
+  languages: null
+  capabilities:
+    text_classification: true
+    ordinal_rubrics: true
+    image_input: true
+status: active
+links:
+  card: https://docs.modaic.dev/docs/model-apis/overview
+  paper: null
+versions:
+- id: mo-2.1@2026-12
+  hf_revision: null
+  api_slug: mo-2.1
+  released: null
+deployments:
+- id: mo-2.1.modaic
+  kind: hosted
+  version: mo-2.1@2026-12
+  provider: modaic
+  endpoint: mo-2.1
+  adapter: modaic.systemone
+  display: Mo 2.1 (Modaic)
+  zdr_safe: null
+  params:
+    label_descriptions: true

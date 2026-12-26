@@ -3,19 +3,15 @@
 // instead of server env vars. Keys live in React state only — they ride the
 // adapter call straight to the provider and are never stored, logged, or put
 // in a URL. The page is static, so there is no server to receive anything.
-//
-// bench has no package "exports" field yet, so the adapter imports ride
-// relative paths into bench/src (same trick the old playground used); switch
-// to "@zsib/bench/..." once bench declares subpath exports. Both modules are
-// browser-safe: plain fetch, no node:/fs/process/Bun imports, and their
-// @zsib/schema imports are type-only (erased at build).
-import type { TrackRequestOut, TrackResponseOut } from "@zsib/schema";
+
 import {
   type AdapterContext,
   AdapterError,
+  endpointIsUrl,
   getAdapter,
-} from "../../../bench/src/providers/index.ts";
-import { endpointIsUrl } from "../../../bench/src/providers/wire.ts";
+} from "@zsib/bench/providers";
+import type { TrackRequestOut, TrackResponseOut } from "@zsib/schema";
+import { acceptsChoice, deploymentStatus } from "@zsib/schema/availability";
 import type { HostedDeployment, ProviderRow } from "./types";
 
 export type AskOutcome = {
@@ -39,18 +35,67 @@ export class AskError extends Error {
   }
 }
 
+export type HostedQuestion =
+  | { type: "choice"; options: string[] }
+  | { type: "typed-extract"; fields: Record<string, { type: "text" | "number" | "date" }> };
+
+export function makeQuestion(extract: boolean, text: string): HostedQuestion {
+  const rows = text
+    .split("\n")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (!extract) {
+    if (rows.length < 2) throw new AskError("Enter at least two options, one per line.");
+    if (new Set(rows).size !== rows.length) throw new AskError("Enter each option only once.");
+    return { type: "choice", options: rows };
+  }
+  if (!rows.length) throw new AskError("Enter a field name and type, e.g. invoice_number text.");
+  const fields: Record<string, { type: "text" | "number" | "date" }> = Object.create(null);
+  for (const row of rows) {
+    const [key, kind, ...rest] = row.split(/\s+/);
+    if (
+      !key ||
+      !/^[A-Za-z][A-Za-z0-9_-]*$/.test(key) ||
+      rest.length ||
+      (kind !== "text" && kind !== "number" && kind !== "date")
+    )
+      throw new AskError("Each line needs a field name followed by text, number or date.");
+    if (Object.hasOwn(fields, key)) throw new AskError("Enter each field only once.");
+    fields[key] = { type: kind };
+  }
+  return { type: "typed-extract", fields };
+}
+
+export function canTry(d: HostedDeployment, p?: ProviderRow): boolean {
+  return (
+    d.kind === "hosted" &&
+    !!p &&
+    !p.cli_only &&
+    deploymentStatus(d) === "active" &&
+    (acceptsChoice(d.claims) ||
+      (d.adapter === "openrouter.extractions" && d.claims.tracks.includes("typed-extract")))
+  );
+}
+
 export async function askHosted(args: {
   deployment: HostedDeployment;
   providers: Array<ProviderRow>;
   /** user keys keyed by the provider's env var NAMES (from provider.auth) */
   keys: Record<string, string>;
   state: string;
-  question: { type: "choice"; options: Array<string> };
+  question: HostedQuestion;
 }): Promise<AskOutcome> {
   const { deployment, providers, keys, state, question } = args;
   const provider = providers.find((p) => p.id === deployment.provider);
   if (!provider) throw new AskError(`unknown provider "${deployment.provider}"`);
 
+  if (
+    !canTry(deployment, provider) ||
+    (question.type === "typed-extract") !== (deployment.adapter === "openrouter.extractions")
+  )
+    throw new AskError("This deployment is unavailable for this browser request.");
+  if (provider.browser?.ok === false)
+    throw new AskError("Browser calls blocked. Use the benchmark CLI.");
   const missing = (provider.auth ?? []).filter((name) => !(keys[name] ?? "").trim());
   if (missing.length > 0) throw new AskError(`missing key(s): ${missing.join(", ")}`);
 
@@ -62,6 +107,7 @@ export async function askHosted(args: {
       (provider.auth ?? []).map((name) => [name, (keys[name] ?? "").trim()]),
     ),
     endpoint: deployment.endpoint,
+    params: deployment.params,
     // same rule as bench/src/cli.ts: a URL endpoint selects by the pinned
     // api_slug, a slug endpoint IS the wire model
     model: endpointIsUrl(deployment.endpoint) ? (deployment.api_slug ?? undefined) : undefined,

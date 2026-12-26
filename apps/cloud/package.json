@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@zsib/bench": "workspace:*",
     "@zsib/schema": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

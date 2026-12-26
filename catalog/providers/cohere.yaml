@@ -1,0 +1,13 @@
+id: cohere
+name: Cohere
+kind: api
+base_url: https://api.cohere.com/v2
+auth:
+- COHERE_API_KEY
+docs: https://docs.cohere.com/v2/changelog/rerank-v5
+zdr: null
+zdr_safe: null
+cli_only: true
+contracts:
+- name: rerank
+  kind: rerank
