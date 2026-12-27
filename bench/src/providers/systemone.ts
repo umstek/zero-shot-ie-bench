@@ -156,7 +156,7 @@ export function noulQuestions(
         type: "noul",
         instructions: described.criteria?.[option]
           ? `${described.instructions ?? ""} Is it "${option}" (${described.criteria[option]})?`.trim()
-          : `Is the best label for this text "${option}"?`,
+          : `${described.instructions ?? ""} Is the best label for this text "${option}"?`.trim(),
       },
     ]),
   );
@@ -165,6 +165,8 @@ export function noulQuestions(
 /** The highest yes-probability wins. The scores are independent, not a
  *  distribution over the options, so no prob is recorded. */
 export function pickNoul(rows: readonly unknown[], options: readonly string[]): MappedAnswer {
+  if (rows.some((row) => (row as AnswerRow | undefined)?.type === "refusal"))
+    return { prediction: null, prob: null, error: "model refused" };
   const scores = rows.map((row) => finite((row as AnswerRow | undefined)?.noul));
   let best = 0;
   for (const [i, score] of scores.entries()) {
@@ -231,9 +233,15 @@ export async function sendSystemone(
     const questions: Record<string, unknown> = {};
     for (const item of items) {
       const options = ctx.params?.choice_as_noul ? choiceOptions(item) : null;
-      if (options)
-        Object.assign(questions, noulQuestions(item.item_id, options, item.question as object));
-      else questions[item.item_id] = systemoneQuestion(item, ctx.params?.label_descriptions);
+      const asked = options
+        ? noulQuestions(item.item_id, options, item.question as object)
+        : { [item.item_id]: systemoneQuestion(item, ctx.params?.label_descriptions) };
+      for (const [name, question] of Object.entries(asked)) {
+        // An item called "a__0" would take the answer meant for option 0 of "a".
+        if (Object.hasOwn(questions, name))
+          throw new AdapterError(`question name ${name} is used twice`, 400, null);
+        questions[name] = question;
+      }
     }
     const payload = await postJson(
       opts.url,

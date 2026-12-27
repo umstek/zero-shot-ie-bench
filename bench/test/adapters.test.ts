@@ -263,6 +263,35 @@ describe("choice_as_noul", () => {
       fetchImpl: refusal.fetchImpl,
     });
     expect(two.results[0]).toMatchObject({ prediction: null, error: "model refused" });
+    const perOption = mockFetch(() =>
+      Response.json({ answers: { a__0: { type: "refusal" }, a__1: { type: "refusal" } } }),
+    );
+    const three = await openrouterSystemone.send(req, { ...ctx, fetchImpl: perOption.fetchImpl });
+    expect(three.results[0]).toMatchObject({ prediction: null, error: "model refused" });
+  });
+
+  test("keeps the task when only instructions are given", async () => {
+    const { fetchImpl, calls } = mockFetch(() =>
+      Response.json({ answers: { a__0: { noul: 0.2 }, a__1: { noul: 0.7 } } }),
+    );
+    const question = { ...item.question, instructions: "Is this a refund request?" };
+    await openrouterSystemone.send(
+      { ...req, items: [{ item_id: "a", input: item.input, question }] },
+      { ...ctx, fetchImpl },
+    );
+    for (const q of Object.values(calls[0]?.body.questions as Record<string, object>))
+      expect(JSON.stringify(q)).toContain("Is this a refund request?");
+  });
+
+  test("rejects an item named like another item's option", async () => {
+    const { fetchImpl, calls } = mockFetch(() => Response.json({ answers: {} }));
+    const clash = { item_id: "a__0", input: item.input, question: { type: "noul" } };
+    const items = [{ item_id: "a", ...item }, clash];
+    for (const order of [items, items.toReversed()])
+      await expect(
+        openrouterSystemone.send({ ...req, items: order }, { ...ctx, fetchImpl }),
+      ).rejects.toThrow("used twice");
+    expect(calls).toHaveLength(0);
   });
 });
 
