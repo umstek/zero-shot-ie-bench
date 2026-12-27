@@ -405,7 +405,7 @@ describe("track registry", () => {
       "multilingual-pool",
       "video-v2",
     ]);
-    expect(tracks.ner?.suites.list()).toEqual(["canary", "graded-pool", "spans-v2"]);
+    expect(tracks.ner?.suites.list()).toEqual(["canary", "graded-pool", "records-v2", "spans-v2"]);
     const loaded = tracks.ner?.suites.load("graded-pool");
     expect(loaded?.items).toHaveLength(18);
   });

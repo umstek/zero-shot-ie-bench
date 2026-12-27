@@ -11,7 +11,12 @@ import {
   scoreNer,
 } from "./ner.ts";
 
-export const NER_SUITES = ["ner/graded-pool", "ner/canary", "ner/spans-v2"] as const;
+export const NER_SUITES = [
+  "ner/graded-pool",
+  "ner/canary",
+  "ner/spans-v2",
+  "ner/records-v2",
+] as const;
 
 /** What a run is validated against; see `loadNerSuite`. */
 export type NerSuite = {

@@ -1,0 +1,8 @@
+id: ner/records-v2
+version: 2
+track: ner
+languages:
+  - en
+scorer: span-micro-f1
+items_license: null
+reviewers: one person, see review.json

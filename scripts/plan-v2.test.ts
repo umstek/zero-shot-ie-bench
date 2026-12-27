@@ -17,6 +17,7 @@ test("v2 keeps v1 immutable, balances core labels and separates answers from rev
     "image-v2",
     "mixed-v2",
     "video-v2",
+    "records-v2",
     "spans-v2",
     "fields-v2",
   ]);
@@ -32,6 +33,25 @@ test("v2 keeps v1 immutable, balances core labels and separates answers from rev
     expect(facts.sort()).toEqual(core.map((r) => [r.id, r.input, r.options, r.gold]).sort());
     expect(new Set(core.map((r) => r.input)).size).toBe(core.length);
   }
+  const facts = (r: { id: string; input: string; options: string[]; gold: unknown }) =>
+    JSON.stringify([r.id, r.input, r.options, r.gold]);
+  expect(
+    loadSuite("ner/records-v2")
+      .items.map((i) =>
+        facts({
+          id: i.item_id,
+          input: i.input.text ?? "",
+          options: i.question.options ?? [],
+          gold: i.gold,
+        }),
+      )
+      .sort(),
+  ).toEqual(
+    rows
+      .filter((r) => r.pool === "shipping" || r.pool === "calendar")
+      .map(facts)
+      .sort(),
+  );
   for (const pool of ["hard", "contrast"]) {
     const core = rows.filter((r) => r.pool === pool);
     const signed = loadSuite(`decision/${pool}-v2`).items;
