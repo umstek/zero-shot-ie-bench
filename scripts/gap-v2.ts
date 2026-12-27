@@ -35,6 +35,9 @@ const codes = new Map(review(rows, true).map((r) => [r.id, r.code]));
 const wanted = rows.filter((r) => pools.includes(r.pool));
 assert(wanted.length && wanted.every((r) => typeof r.gold === "string"), "choice pools only");
 
+// Without its rules the hard pool is a different, unfair question.
+assert(args.described || !pools.some((p) => p.startsWith("hard")), "hard pools need --described");
+
 const catalog = loadCatalog();
 const provider = catalog.providers.find((p) => p.id === args.provider);
 assert(provider, `unknown provider ${args.provider}`);
@@ -131,7 +134,7 @@ async function work({ model, d, items, known, hold }: (typeof todo)[number]) {
       let retry: number | null = null;
       try {
         const question = args.described
-          ? describedQuestion(row.options)
+          ? describedQuestion(row.options, row.pool.startsWith("hard"))
           : { type: "choice" as const, options: row.options };
         const input = { text: row.input, images: [] };
         const response = await adapter.send(
