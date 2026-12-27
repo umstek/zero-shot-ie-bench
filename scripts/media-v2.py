@@ -406,5 +406,260 @@ for k, (flash, at) in enumerate([(0.7, 0.7), (0.7, 2.7), (2.7, 0.7), (2.7, 2.7)]
     clip(f"av-02{'abcd'[k]}", F, Q, ["yes", "no"], "yes" if flash == at else "no",
          lambda p, s, f=flash: p.box(0, 0, W, H, fill="#fde047" if f <= s < f + 0.7 else "#1e293b", line=None, width=0), audio=place(4, (at, knocks())))
 
+# --- harder pictures: each needs a second step after reading the picture
+def hard(id, prompt, options, answer, draw):
+    p = Page()
+    draw(p)
+    p.small().save(OUT / f"{id}.png")
+    item(id, "picture-hard", prompt, options, answer, f"{id}.png")
+
+
+GREEN, AMBER, PURPLE = "#16a34a", "#f59e0b", "#7c3aed"
+
+
+def tangle(ends):
+    """Three lines of one color that swap places; ends[i] is where line i arrives."""
+    rows = (140, 320, 500)
+
+    def draw(p):
+        middle = [(ends[i] + 1) % 3 for i in range(3)]
+        for i in range(3):
+            stops = [rows[i], rows[middle[i]], rows[ends[i]]]
+            pts = []
+            for leg in range(2):
+                for k in range(41):
+                    t = k / 40
+                    ease = (1 - math.cos(math.pi * t)) / 2
+                    pts.append((180 + (leg + t) * 300, stops[leg] + (stops[leg + 1] - stops[leg]) * ease))
+            p.line(*pts, width=5)
+            p.text(130, rows[i], "ABC"[i], 40, bold=True, anchor="mm")
+            p.text(830, rows[i], "123"[i], 40, bold=True, anchor="mm")
+    return draw
+
+
+Q = "Follow the line that starts at A. Which number does it reach?"
+hard("hi-01a", Q, ["1", "2", "3"], "3", tangle((2, 0, 1)))
+hard("hi-01b", Q, ["1", "2", "3"], "2", tangle((1, 2, 0)))
+
+
+def clock(hour, minute):
+    def draw(p):
+        p.dot(480, 320, 262, INK)
+        p.dot(480, 320, 254, "white")
+        for k in range(12):
+            a = k * math.pi / 6
+            p.line(*[(480 + r * math.sin(a), 320 - r * math.cos(a)) for r in (220, 244)], width=6)
+        for a, r, w in (((hour + minute / 60) * math.pi / 6, 130, 14), (minute * math.pi / 30, 205, 8)):
+            p.line((480, 320), (480 + r * math.sin(a), 320 - r * math.cos(a)), width=w)
+        p.dot(480, 320, 14, INK)
+    return draw
+
+
+Q = "What time does the clock show?"
+O = ["1:50", "2:10", "10:10", "9:50"]
+hard("hi-02a", Q, O, "1:50", clock(1, 50))
+hard("hi-02b", Q, O, "9:50", clock(9, 50))
+
+
+def crowd(red_dots):
+    def draw(p):
+        kinds = ["rd"] * red_dots + ["rt"] * 7 + ["bd"] * (18 - red_dots) + ["bt"] * 3
+        order = np.random.default_rng(100 + red_dots).permutation(len(kinds))
+        for i, k in enumerate(order):
+            x, y = 130 + (i % 7) * 117, 110 + (i // 7) * 140
+            color = RED if kinds[k][0] == "r" else BLUE
+            p.dot(x, y, 34, color) if kinds[k][1] == "d" else triangle(p, x, y, 34, color)
+    return draw
+
+
+Q = "How many red circles are there? Do not count triangles."
+O = ["7", "8", "9", "10"]
+hard("hi-03a", Q, O, "8", crowd(8))
+hard("hi-03b", Q, O, "9", crowd(9))
+
+
+def two_lines(sales, returns):
+    def draw(p):
+        p.line((120, 60), (120, 520), (880, 520))
+        for i, m in enumerate(("Jan", "Feb", "Mar", "Apr", "May", "Jun")):
+            p.text(180 + i * 130, 555, m, 26, anchor="mm")
+        for values, color in ((sales, BLUE), (returns, AMBER)):
+            pts = [(180 + i * 130, 520 - v * 44) for i, v in enumerate(values)]
+            p.line(*pts, fill=color, width=6)
+            for x, y in pts:
+                p.dot(x, y, 10, color)
+        for x, name, color in ((300, "Sales", BLUE), (560, "Returns", AMBER)):
+            p.box(x, 605, x + 30, 627, fill=color, line=color)
+            p.text(x + 42, 616, name, 24)
+    return draw
+
+
+Q = "In which month are sales above returns for the first time?"
+O = ["Feb", "Mar", "Apr", "May"]
+hard("hi-04a", Q, O, "Apr", two_lines((1, 3, 4, 7, 6, 9), (5, 6, 7, 5, 4, 3)))
+hard("hi-04b", Q, O, "Mar", two_lines((1, 3, 7, 6, 8, 9), (5, 6, 5, 4, 5, 3)))
+
+
+def ruler(start, end):
+    def draw(p):
+        p.box(90, 340, 870, 460, fill="#fef3c7")
+        for mm in range(0, 25):
+            x = 120 + mm * 30
+            p.line((x, 340), (x, 385 if mm % 2 == 0 else 362), width=3)
+            if mm % 2 == 0:
+                p.text(x, 415, str(mm // 2), 26, anchor="mm")
+        p.box(120 + start * 60, 260, 120 + end * 60, 330, fill=BLUE, line=BLUE)
+        p.text(480, 510, "centimeters", 26, anchor="mm")
+    return draw
+
+
+Q = "How long is the blue bar?"
+O = ["5 cm", "6 cm", "8 cm", "9 cm"]
+hard("hi-05a", Q, O, "5 cm", ruler(3, 8))
+hard("hi-05b", Q, O, "6 cm", ruler(3, 9))
+
+Q = "Which order costs the most in total?"
+O = ["Order 1", "Order 2", "Order 3"]
+hard("hi-06a", Q, O, "Order 2", table([("Order", "Pieces", "Price each"), ("Order 1", "2", "$30"),
+                                       ("Order 2", "9", "$8"), ("Order 3", "12", "$5")], "Orders"))
+hard("hi-06b", Q, O, "Order 3", table([("Order", "Pieces", "Price each"), ("Order 1", "2", "$30"),
+                                       ("Order 2", "9", "$6"), ("Order 3", "13", "$5")], "Orders"))
+
+
+def town(places):
+    def draw(p):
+        for i in range(5):
+            p.line((240 + i * 120, 60), (240 + i * 120, 540), fill=GRAY, width=8)
+            p.line((240, 60 + i * 120), (720, 60 + i * 120), fill=GRAY, width=8)
+        star(p, 360, 420, 30, RED)
+        for name, x, y in places:
+            p.dot(240 + x * 120, 60 + y * 120, 16, BLUE)
+            p.text(240 + x * 120 + 22, 60 + y * 120 - 26, name, 26, bold=True)
+        p.line((850, 200), (850, 110), width=6)
+        p.poly([(850, 80), (832, 116), (868, 116)], INK)
+        p.text(850, 225, "N", 30, bold=True, anchor="mm")
+        p.text(480, 600, "The gray lines are streets. The space between two is one block.", 24, anchor="mm")
+    return draw
+
+
+Q = "Start at the red star. Walk two blocks north, then one block east. Where are you?"
+O = ["Bank", "Cafe", "School"]
+hard("hi-07a", Q, O, "Cafe", town((("Bank", 0, 1), ("Cafe", 2, 1), ("School", 3, 2))))
+hard("hi-07b", Q, O, "School", town((("Bank", 3, 2), ("Cafe", 0, 1), ("School", 2, 1))))
+
+
+def turned(same):
+    """A model shape and three choices: one is only turned, the others are mirrored too."""
+    cells = ((0, 0), (0, 1), (0, 2), (1, 2), (1, 3))
+
+    def place(p, cx, cy, quarter, mirror, color):
+        pts = [((-x if mirror else x), y) for x, y in cells]
+        for _ in range(quarter):
+            pts = [(-y, x) for x, y in pts]
+        mx = (min(x for x, _ in pts) + max(x for x, _ in pts) + 1) / 2
+        my = (min(y for _, y in pts) + max(y for _, y in pts) + 1) / 2
+        for x, y in pts:
+            x0, y0 = cx + (x - mx) * 44, cy + (y - my) * 44
+            p.box(x0, y0, x0 + 44, y0 + 44, fill=color, line="white", width=2)
+
+    def draw(p):
+        place(p, 480, 150, 0, False, BLUE)
+        p.line((120, 290), (840, 290), fill=GRAY, width=2)
+        for i, quarter in enumerate((1, 2, 3)):
+            place(p, 230 + i * 250, 420, quarter, "ABC"[i] != same, INK)
+            p.text(230 + i * 250, 570, "ABC"[i], 36, bold=True, anchor="mm")
+    return draw
+
+
+Q = "Which black shape is the blue shape turned around, and not a mirror image of it?"
+hard("hi-08a", Q, ["A", "B", "C"], "C", turned("C"))
+hard("hi-08b", Q, ["A", "B", "C"], "A", turned("A"))
+
+
+def cards(order):
+    spots = {"red": (250, 120), "blue": (360, 190), "green": (300, 260), "yellow": (420, 110)}
+    colors = {"red": RED, "blue": BLUE, "green": GREEN, "yellow": AMBER}
+
+    def draw(p):
+        for name in order:
+            x, y = spots[name]
+            p.box(x, y, x + 260, y + 270, fill=colors[name], line="white", width=5)
+    return draw
+
+
+Q = "Four cards lie in a pile. Which card is at the very bottom?"
+O = ["red", "blue", "green", "yellow"]
+hard("hi-09a", Q, O, "blue", cards(("blue", "yellow", "red", "green")))
+hard("hi-09b", Q, O, "yellow", cards(("yellow", "blue", "red", "green")))
+
+
+def pie(parts):
+    def draw(p):
+        at = -90.0
+        for i, (name, share, color) in enumerate(parts):
+            box = [(v * 2) for v in (90, 90, 550, 550)]
+            p.d.pieslice(box, at, at + share * 3.6, fill=color, outline="white", width=6)
+            at += share * 3.6
+        for i, (name, _, color) in enumerate(sorted(parts)):
+            p.box(640, 180 + i * 75, 680, 220 + i * 75, fill=color, line=color)
+            p.text(700, 200 + i * 75, name, 28)
+    return draw
+
+
+Q = "Which cost is the second largest?"
+O = ["Food", "Rent", "Travel", "Phone"]
+hard("hi-10a", Q, O, "Travel", pie((("Food", 20, GREEN), ("Rent", 40, BLUE), ("Phone", 10, PURPLE), ("Travel", 30, AMBER))))
+hard("hi-10b", Q, O, "Food", pie((("Food", 28, BLUE), ("Rent", 42, AMBER), ("Phone", 12, GREEN), ("Travel", 18, PURPLE))))
+
+
+def rooms(busy):
+    def draw(p):
+        for h in range(9, 15):
+            x = 230 + (h - 9) * 130
+            p.text(x, 90, f"{h}:00", 24, anchor="mm")
+            p.line((x, 115), (x, 520), fill=GRAY, width=2)
+        for i, (name, blocks) in enumerate(busy):
+            y = 140 + i * 130
+            p.text(40, y + 45, name, 28, bold=True)
+            for a, b in blocks:
+                p.box(230 + (a - 9) * 130, y, 230 + (b - 9) * 130, y + 90, fill=BLUE, line="white")
+        p.text(230, 570, "Blue means the room is taken.", 24)
+    return draw
+
+
+Q = "Which room is free for the whole time from 11:00 to 13:00?"
+O = ["Oak", "Pine", "Elm"]
+hard("hi-11a", Q, O, "Pine", rooms((("Oak", ((9, 10), (12, 14))), ("Pine", ((9, 11), (13, 14))), ("Elm", ((10, 12),)))))
+hard("hi-11b", Q, O, "Elm", rooms((("Oak", ((9, 11.5),)), ("Pine", ((9, 10), (12.5, 14))), ("Elm", ((9.5, 11), (13, 14))))))
+
+
+def flow(first, heavy, fragile, rest):
+    def draw(p):
+        def step(x, y, s, fill):
+            p.box(x - 130, y - 40, x + 130, y + 40, fill=fill)
+            p.text(x, y, s, 24, anchor="mm")
+
+        def arrow(x0, y0, x1, y1, word):
+            p.line((x0, y0), (x1, y1), width=4)
+            a = math.atan2(y1 - y0, x1 - x0)
+            p.poly([(x1, y1)] + [(x1 - 20 * math.cos(a + s), y1 - 20 * math.sin(a + s)) for s in (0.4, -0.4)], INK)
+            p.text((x0 + x1) / 2 + 14, (y0 + y1) / 2 - 18, word, 24, bold=True)
+
+        step(300, 90, first, "#dbeafe")
+        step(300, 300, "Is it fragile?", "#dbeafe")
+        arrow(430, 90, 620, 90, "yes")
+        arrow(300, 130, 300, 260, "no")
+        arrow(430, 300, 620, 300, "yes")
+        arrow(300, 340, 300, 470, "no")
+        for x, y, s in ((750, 90, heavy), (750, 300, fragile), (300, 510, rest)):
+            step(x, y, s, "#dcfce7")
+    return draw
+
+
+Q = "A parcel weighs 8 kg and is fragile. Which desk does it go to?"
+O = ["Desk 1", "Desk 2", "Desk 3"]
+hard("hi-12a", Q, O, "Desk 2", flow("Over 10 kg?", "Desk 1", "Desk 2", "Desk 3"))
+hard("hi-12b", Q, O, "Desk 3", flow("Over 5 kg?", "Desk 3", "Desk 1", "Desk 2"))
+
 (OUT / "items.json").write_text(json.dumps(items, indent=1))
 print(len(items), "items")

@@ -1,6 +1,6 @@
 // Build the picture, sound and video suites from the draft, the made files and a person's votes.
 // Usage: bun scripts/media-suites.ts --files <dir made by media-v2.py> --votes <votes.jsonl>
-// Refuses to touch a suite that exists: a changed question needs a new version.
+// Never touches a suite that exists: a changed question needs a new version.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -15,6 +15,7 @@ const SUITES = {
   image: ["image", "photo"],
   audio: ["sound", "music", "speech"],
   video: ["video", "audiovisual"],
+  "image-hard": ["picture-hard"],
 } as const;
 const MIME: Record<string, string> = {
   ".png": "image/png",
@@ -53,22 +54,26 @@ if (import.meta.main) {
   );
   const { media } = checkDrafts();
   assert.deepEqual(Object.keys(media).sort(), Object.values(SUITES).flat().sort());
-  for (const [modality, kinds] of Object.entries(SUITES)) {
-    const id = `decision/${modality}-v2`;
+  for (const [name, kinds] of Object.entries(SUITES)) {
+    const modality = name.split("-")[0];
+    const id = `decision/${name}-v2`;
     const dir = join(repoRoot, "suites", id);
-    assert(!existsSync(dir), `${id} exists`);
+    if (existsSync(dir)) {
+      console.log(id, "exists, left alone");
+      continue;
+    }
     const files: [string, string][] = [];
     const reviews: unknown[] = [];
     const items = kinds.flatMap((kind) =>
-      (media[kind] ?? []).map(([item_id, prompt, options, gold, name]) => {
-        const from = join(values.files as string, name);
+      (media[kind] ?? []).map(([item_id, prompt, options, gold, made]) => {
+        const from = join(values.files as string, made);
         const bytes = readFileSync(from);
         const code = mediaCode(item_id, prompt, options, bytes);
         const vote = votes.get(code);
         assert(vote, `${item_id}: nobody voted on this file`);
         const checked = CHECKED[item_id];
         assert.equal(vote.answer !== gold, !!checked, `${item_id}: vote ${vote.answer}`);
-        const ext = extname(name);
+        const ext = extname(made);
         // the name says nothing about the answer
         const file = `assets/${code}${ext}`;
         files.push([from, file]);
