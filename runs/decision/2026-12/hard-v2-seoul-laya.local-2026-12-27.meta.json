@@ -1,0 +1,47 @@
+{
+ "run_id": "hard-v2-seoul-laya.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "laya.local",
+ "model_version": "laya@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.14.0+cpu",
+   "transformers": "4.57.6",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "convaiinnovations/laya": [
+     "ed6524f5ce8961e6b8dbd25004fa9b8ac8e80ec5"
+    ]
+   }
+  }
+ },
+ "suite": "decision/hard-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:4167139fd5374c44080652b4fd017af7abda2e7890b8e8e0048c3d480f6f6bb5",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "6505fef54eb0ad8f5359726518ae325b22b5d35e"
+ },
+ "started_at": "2026-12-27T17:48:31.000Z",
+ "finished_at": "2026-12-27T17:48:31.000Z",
+ "totals": {
+  "items": 48,
+  "correct": 16,
+  "cost_usd": 0,
+  "p50_ms": 286.23569999763276,
+  "p95_ms": 347.704399995564,
+  "errors": 0
+ },
+ "source": "import:v2"
+}
