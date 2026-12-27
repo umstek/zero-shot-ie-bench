@@ -238,6 +238,16 @@ export function V2Page() {
               {choice.some((r) => namesOnly(r.deployment)) &&
                 " * These models read label names only, so they never see the descriptions."}
             </p>
+            {id === "hosted" && (
+              <p className="muted">
+                Asking several questions about one text in a single request usually costs less per
+                question and takes about as long.{" "}
+                <a href="https://github.com/umstek/zero-shot-ie-bench/blob/main/docs/research/2026-12-27-batching.md">
+                  See the test
+                </a>
+                .
+              </p>
+            )}
             <Charts rows={rows} hosted={id === "hosted"} />
             <ChoiceTable rows={choice} hosted={id === "hosted"} />
             {spans.length > 0 && (
@@ -246,6 +256,8 @@ export function V2Page() {
                 <p className="muted">
                   <code>{V2_SUITES.spans}</code>. Strict F1 needs the right label and both
                   boundaries.
+                  {spans.some((r) => r.spans?.errors) &&
+                    " A dash means the model returned names that are not in the text, so it has no score."}
                 </p>
                 <SpanTable rows={spans} />
               </>

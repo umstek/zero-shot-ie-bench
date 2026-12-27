@@ -1,5 +1,10 @@
 # Media acquisition and controls
 
+**Made, not yet voted on.** `uv run scripts/media-v2.py <dir>` draws the pictures, sounds
+and clips from code. `bun scripts/media-v2-ai.ts <dir>` makes the voices, music and photos
+with hosted models, for about $0.25. The files stay out of git until the votes are in. The rest of
+this page is the plan for testing them.
+
 [Paired briefs and proposed keys](../../suites/decision/media-v2/draft.yaml) specify
 what to produce. No media is bundled in this design PR. Store approved fixtures in
 Git LFS under each suite’s `assets/`. Generate from owned shapes, synthetic records,
