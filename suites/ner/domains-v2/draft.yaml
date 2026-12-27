@@ -26,7 +26,6 @@ blocks:
       - [cal-06, en, "We meet at [start_time|08:00] in [room|Room 12] and finish by 09:00."]
       - [cal-07, en, "Can we meet on [meeting_date|3 June 2027]? The [room|Maple Room] is free."]
       - [cal-08, en, "The team meets on [meeting_date|12/08/2027] at [start_time|half past four]."]
-      - [cal-09, en, "The meeting room needs a new lamp."]
       - [cal-10, en, "see you [meeting_date|friday] in [room|lab 3], we start at [start_time|11]"]
       - [cal-11, en, "Our meeting on [meeting_date|Monday] is in [room|Hall A]. The one on [meeting_date|Thursday] is in [room|Hall C]."]
       - [cal-12, en, "The report is due on 9 May. We have no meeting about it."]

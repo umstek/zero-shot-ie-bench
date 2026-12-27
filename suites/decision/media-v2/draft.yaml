@@ -42,7 +42,6 @@ music:
   - [in-01, "Which instrument is playing?", ["piano", "violin", "trumpet", "acoustic guitar"], "piano", in-01.wav, "A calm original melody played by one solo piano. No other instruments, no drums, no voice."]
   - [in-02, "Which instrument is playing?", ["piano", "violin", "trumpet", "acoustic guitar"], "violin", in-02.wav, "A calm original melody played by one solo violin. No other instruments, no drums, no voice."]
   - [in-03, "Which instrument is playing?", ["piano", "violin", "trumpet", "acoustic guitar"], "trumpet", in-03.wav, "A calm original melody played by one solo trumpet. No other instruments, no drums, no voice."]
-  - [in-04, "Which instrument is playing?", ["piano", "violin", "trumpet", "acoustic guitar"], "acoustic guitar", in-04.wav, "A calm original melody played by one solo acoustic guitar. No other instruments, no drums, no voice."]
 video:
   - [vi-01a, "Which shape appears first?", ["circle", "square"], "square", vi-01a.mp4]
   - [vi-01b, "Which shape appears first?", ["circle", "square"], "circle", vi-01b.mp4]
