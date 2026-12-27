@@ -1,8 +1,11 @@
 // bench CLI — run | canary | doctor (docs/plan/05 phase 4).
 // `bun src/cli.ts <command>` (or `bun run dev`).
 
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { loadCatalog } from "@zsib/lake";
-import type { RunItemOut, TrackResponseOut } from "@zsib/schema";
+import type { RunItemOut, SuiteItemOut, TrackResponseOut } from "@zsib/schema";
 import { acceptsChoice, deploymentStatus } from "@zsib/schema/availability";
 import {
   fetchInfo,
@@ -121,6 +124,16 @@ function identityOf(
   };
 }
 
+/** Add a media item's bytes, refusing a file that is not the one that was reviewed. */
+function withMedia(input: SuiteItemOut["input"], dir: string): unknown {
+  const media = input.media as { file: string; sha256: string } | undefined;
+  if (!media) return input;
+  const bytes = readFileSync(join(dir, media.file));
+  if (createHash("sha256").update(bytes).digest("hex") !== media.sha256)
+    throw new Error(`${media.file} changed since it was reviewed`);
+  return { ...input, media: { ...media, data: bytes.toString("base64") } };
+}
+
 async function runDeployment(
   deploymentId: string,
   suiteId: string,
@@ -141,6 +154,11 @@ async function runDeployment(
     params: {},
   };
   const implementation = implementationDigest();
+  const { modality } = suite.meta;
+  if (modality && !model.claims.modalities.includes(modality))
+    throw new Error(`${model.id} does not take ${modality} input`);
+  if (modality && deployment.kind !== "hosted")
+    throw new Error(`${suiteId}: local runners do not take ${modality} files yet`);
 
   if (deployment.kind === "hosted") {
     const status = deploymentStatus({ ...deployment, status: deployment.status ?? model.status });
@@ -213,7 +231,7 @@ async function runDeployment(
         const t0 = performance.now();
         const response = await sendWithRetry(
           item.item_id,
-          item.input,
+          withMedia(item.input, suite.dir),
           askedQuestion(suite.meta.id, item.question),
         );
         const latencyMs = performance.now() - t0;

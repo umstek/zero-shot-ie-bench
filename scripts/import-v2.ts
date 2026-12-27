@@ -38,7 +38,10 @@ export function workerRequest(suite: string, item: SuiteItemOut) {
   const { type, options, instructions, criteria } = askedQuestion(suite, item.question);
   const id = item.item_id + mark;
   const question = { type, options, ...(instructions ? { instructions, criteria } : {}) };
-  return { id, hash: sha({ id, input: { text: item.input.text, images: [] }, question }) };
+  // a media file is named by its digest; the worker adds the bytes after hashing
+  const { text, media } = item.input;
+  const body = { id, input: { text, images: [], ...(media ? { media } : {}) }, question };
+  return { id, hash: sha(body), body };
 }
 
 /** Score one answer. An error, a refusal, no label or an unknown one is wrong, not skipped. */

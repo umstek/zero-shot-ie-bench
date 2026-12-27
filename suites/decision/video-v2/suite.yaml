@@ -1,0 +1,9 @@
+id: decision/video-v2
+version: 2
+track: decision
+languages:
+  - en
+scorer: exact-choice
+items_license: null
+modality: video
+reviewers: one person, see review.json

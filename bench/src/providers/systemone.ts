@@ -18,7 +18,7 @@
 import { optionDistribution } from "@zsib/lake/calibration";
 import type { TrackRequestOut, TrackResponseOut } from "@zsib/schema";
 import { type AdapterContext, AdapterError } from "./types.ts";
-import { bodyModel, inputText, mergeUsage, postJson, safeJson } from "./wire.ts";
+import { bodyModel, inputState, mergeUsage, postJson, safeJson } from "./wire.ts";
 
 type TrackItem = TrackRequestOut["items"][number];
 
@@ -219,17 +219,18 @@ export async function sendSystemone(
   },
 ): Promise<TrackResponseOut> {
   if (req.items.length === 0) throw new AdapterError("empty request", 400, null);
-  const groups = new Map<string, TrackRequestOut["items"]>();
+  const groups = new Map<string, { state: string | unknown[]; items: TrackRequestOut["items"] }>();
   for (const item of req.items) {
-    const state = inputText(item);
-    const group = groups.get(state);
-    if (group) group.push(item);
-    else groups.set(state, [item]);
+    const state = inputState(item);
+    const key = JSON.stringify(state);
+    const group = groups.get(key);
+    if (group) group.items.push(item);
+    else groups.set(key, { state, items: [item] });
   }
   const answers = new Map<string, unknown>();
   const usageRows: unknown[] = [];
   const served = new Set<string>();
-  for (const [state, items] of groups) {
+  for (const { state, items } of groups.values()) {
     const questions: Record<string, unknown> = {};
     for (const item of items) {
       const options = ctx.params?.choice_as_noul ? choiceOptions(item) : null;

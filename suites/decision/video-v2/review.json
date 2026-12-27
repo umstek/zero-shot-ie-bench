@@ -1,0 +1,123 @@
+[
+  {
+    "item_id": "vi-01a",
+    "gold": "square",
+    "vote": "square",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "vi-01b",
+    "gold": "circle",
+    "vote": "circle",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "vi-02a",
+    "gold": "clockwise",
+    "vote": "clockwise",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "vi-02b",
+    "gold": "counterclockwise",
+    "vote": "counterclockwise",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "vi-03a",
+    "gold": "ball",
+    "vote": "ball",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "vi-03b",
+    "gold": "box",
+    "vote": "box",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "vi-04a",
+    "gold": "red",
+    "vote": "red",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "vi-04b",
+    "gold": "blue",
+    "vote": "red",
+    "confidence": 0.95,
+    "checked": "By frame count, blue is on screen for 72 of 96 frames."
+  },
+  {
+    "item_id": "vi-05a",
+    "gold": "twice",
+    "vote": "twice",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "vi-05b",
+    "gold": "once",
+    "vote": "once",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "vi-06a",
+    "gold": "speeds up",
+    "vote": "speeds up",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "vi-06b",
+    "gold": "slows down",
+    "vote": "slows down",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "av-01a",
+    "gold": "circle",
+    "vote": "circle",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "av-01b",
+    "gold": "square",
+    "vote": "square",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "av-01c",
+    "gold": "square",
+    "vote": "square",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "av-01d",
+    "gold": "circle",
+    "vote": "circle",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "av-02a",
+    "gold": "yes",
+    "vote": "yes",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "av-02b",
+    "gold": "no",
+    "vote": "no",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "av-02c",
+    "gold": "no",
+    "vote": "no",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "av-02d",
+    "gold": "yes",
+    "vote": "yes",
+    "confidence": 0.95
+  }
+]

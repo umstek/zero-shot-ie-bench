@@ -9,6 +9,8 @@ export const SuiteMeta = z.looseObject({
   languages: z.array(z.string()).min(1),
   scorer: z.string().min(1), // module in bench/src/tracks/<track>/
   items_license: z.string().nullable(),
+  /** what every item carries besides text; a model must claim it to run the suite */
+  modality: z.enum(["image", "audio", "video"]).optional(),
 });
 
 // Parallel items: the same item_id appears in every language file.

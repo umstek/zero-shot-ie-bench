@@ -1,0 +1,146 @@
+[
+  {
+    "item_id": "im-01a",
+    "gold": "East",
+    "vote": "East",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "im-01b",
+    "gold": "West",
+    "vote": "West",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "im-02a",
+    "gold": "June",
+    "vote": "June",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "im-02b",
+    "gold": "May",
+    "vote": "May",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "im-03a",
+    "gold": "left",
+    "vote": "left",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "im-03b",
+    "gold": "right",
+    "vote": "right",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "im-04a",
+    "gold": "delivery",
+    "vote": "delivery",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "im-04b",
+    "gold": "pickup",
+    "vote": "pickup",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "im-05a",
+    "gold": "two",
+    "vote": "two",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "im-05b",
+    "gold": "three",
+    "vote": "three",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "im-06a",
+    "gold": "no",
+    "vote": "no",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "im-06b",
+    "gold": "yes",
+    "vote": "yes",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "im-07a",
+    "gold": "honey",
+    "vote": "honey",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "im-07b",
+    "gold": "coffee",
+    "vote": "coffee",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "im-08a",
+    "gold": "Fort",
+    "vote": "Fort",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "im-08b",
+    "gold": "Park",
+    "vote": "Park",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "ph-01",
+    "gold": "windowsill",
+    "vote": "windowsill",
+    "confidence": 0.75
+  },
+  {
+    "item_id": "ph-02",
+    "gold": "raining",
+    "vote": "raining",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "ph-03",
+    "gold": "three",
+    "vote": "three",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "ph-04",
+    "gold": "no",
+    "vote": "no",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "ph-05",
+    "gold": "fried eggs",
+    "vote": "fried eggs",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "ph-06",
+    "gold": "closed",
+    "vote": "closed",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "ph-07",
+    "gold": "ladder",
+    "vote": "ladder",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "ph-08",
+    "gold": "dog",
+    "vote": "dog",
+    "confidence": 0.95
+  }
+]

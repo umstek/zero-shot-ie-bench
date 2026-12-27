@@ -11,9 +11,12 @@ test("v2 keeps v1 immutable, balances core labels and separates answers from rev
     listSuites(track).filter((id) => id.endsWith("-v2")),
   );
   expect(live.map((id) => id.split("/").at(-1))).toEqual([
+    "audio-v2",
     "contrast-v2",
     "hard-v2",
+    "image-v2",
     "mixed-v2",
+    "video-v2",
     "spans-v2",
     "fields-v2",
   ]);

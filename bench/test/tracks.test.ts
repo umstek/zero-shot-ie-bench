@@ -395,12 +395,15 @@ describe("track registry", () => {
     expect(tracks.decision?.id).toBe("decision");
     expect(tracks.ner?.id).toBe("ner");
     expect(tracks.decision?.suites.list()).toEqual([
+      "audio-v2",
       "canary",
       "contrast-v2",
       "hard-v2",
+      "image-v2",
       "mixed-pool",
       "mixed-v2",
       "multilingual-pool",
+      "video-v2",
     ]);
     expect(tracks.ner?.suites.list()).toEqual(["canary", "graded-pool", "spans-v2"]);
     const loaded = tracks.ner?.suites.load("graded-pool");

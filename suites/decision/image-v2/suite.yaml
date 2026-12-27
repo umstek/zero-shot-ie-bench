@@ -1,0 +1,9 @@
+id: decision/image-v2
+version: 2
+track: decision
+languages:
+  - en
+scorer: exact-choice
+items_license: null
+modality: image
+reviewers: one person, see review.json

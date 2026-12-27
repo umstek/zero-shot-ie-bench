@@ -69,6 +69,27 @@ export function inputText(item: TrackItem): string {
   return (item.input as { text?: string } | undefined)?.text ?? "";
 }
 
+/** A media item's file as the content part OpenRouter documents. The bench puts the
+ *  base64 bytes in `data`; an item whose bytes are missing must never be sent. */
+function mediaPart(item: TrackItem): unknown {
+  const media = (item.input as { media?: { type: string; mime: string; data?: string } })?.media;
+  if (!media) return null;
+  const { type, mime, data } = media;
+  if (!data) throw new AdapterError("media item without its bytes", 400, null);
+  if (type === "audio")
+    return { type: "input_audio", input_audio: { data, format: mime.split("/")[1] } };
+  const url = `data:${mime};base64,${data}`;
+  if (type === "video") return { type: "video_url", video_url: { url } };
+  return { type: "image_url", image_url: { url } };
+}
+
+/** What the model reads: the text, or a list holding the media file. */
+export function inputState(item: TrackItem): string | unknown[] {
+  const part = mediaPart(item);
+  const text = inputText(item);
+  return part ? [...(text ? [{ type: "text", text }] : []), part] : text;
+}
+
 /** Deployment endpoints carry the api_slug (fastino/GLiDE,
  *  @cf/cloudflare/clef-flash, typellm-latest — exactly what the legacy
  *  clients sent as the body `model`); when the endpoint is an absolute
