@@ -394,8 +394,13 @@ describe("track registry", () => {
   test("tracks expose scorer + suites namespace", () => {
     expect(tracks.decision?.id).toBe("decision");
     expect(tracks.ner?.id).toBe("ner");
-    expect(tracks.decision?.suites.list()).toEqual(["canary", "mixed-pool", "multilingual-pool"]);
-    expect(tracks.ner?.suites.list()).toEqual(["canary", "graded-pool"]);
+    expect(tracks.decision?.suites.list()).toEqual([
+      "canary",
+      "mixed-pool",
+      "mixed-v2",
+      "multilingual-pool",
+    ]);
+    expect(tracks.ner?.suites.list()).toEqual(["canary", "graded-pool", "spans-v2"]);
     const loaded = tracks.ner?.suites.load("graded-pool");
     expect(loaded?.items).toHaveLength(18);
   });

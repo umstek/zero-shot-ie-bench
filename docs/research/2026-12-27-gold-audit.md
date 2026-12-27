@@ -1,6 +1,6 @@
 # Gold audit · 2026-12-27
 
-This is an AI review of the public pilot. Human signoff remains open. I had
+This started as an AI review of the public pilot. Human signoff followed for both cores. I had
 seen earlier results. To check for anchoring, I compared my reading with
 separate tool-free Claude Opus 5.6 and Sonnet 5.6 sessions. Each received
 the rules and independently shuffled, unmarked inputs without IDs, keys or
@@ -37,7 +37,16 @@ The votes stay as cast. Disagreements were then discussed with the proposed answ
 | loc-07 | The Sinhala product name is also a common noun, so the sentence did not read naturally. Replace with loc-10. |
 | mp-036, mp-046, mp-047 | The reviewer also disagreed with the v1 labels. They stay outside the core. |
 
-The first replacements matched in a second blind round. Later ones, mx-118 and ns-120, still need votes.
+Every replacement matched in later blind rounds.
+
+A Google model then answered both cores blind through the Antigravity CLI. It
+matched every label and called none ambiguous. It is outside the Claude family,
+so it is less likely to share its errors.
+
+The signed votes are the human's and Opus's. The human also ruled on their own six
+differing answers after seeing the proposed ones, so those rulings are not
+independent. Only this one person has reviewed the cores. The contrast, language,
+domain, field and media drafts remain unsigned.
 
 ## Cross-check
 

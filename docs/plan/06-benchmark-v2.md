@@ -1,7 +1,8 @@
 # Benchmark v2 · run plan
 
-**Offline pilot.** Draft questionnaires are under `suites/<track>/<name>/draft.yaml`.
-They have no `suite.yaml`, so the CLI cannot accidentally spend money on them.
+**Cores signed.** `decision/mixed-v2` and `ner/spans-v2` are live suites. The other
+questionnaires are drafts under `suites/<track>/<name>/draft.yaml`. They have no
+`suite.yaml`, so the CLI cannot accidentally spend money on them.
 The public pilot is development data. The v1 data stays intact. The NER board now ranks eligible span scores.
 
 [Question decisions](07-questionnaires.md) · [Media production](08-media.md) ·
@@ -67,7 +68,7 @@ Combined with stored v1 answers, the result is a reused-plus-new cohort, not a f
 
 | Step | Status and next check |
 |---|---|
-| 1. Lock questions | Core staging works. Collect blind votes, measure agreement, verify rights and languages, then promote approved suites and update discovery tests. |
+| 1. Lock questions | `decision/mixed-v2` and `ner/spans-v2` are signed and live. The other drafts still need votes and native-language review. |
 | 2. Fix NER | The lake and board separate strict span F1, overlap F1 and document exact match. Summary imports remain visible. Verify the same metrics on signed v2 data before release. |
 | 3. Replay | Offline rescoring, gap reports and new text request fingerprints are available. Implement immutable evaluation manifests and verified reuse before mixing in fresh answers. |
 | 4. Fill text gaps | Start with free choice routes and a compatible GLiNER runner when available. Probe one positive and one empty NER document. Stop on wrong output shape. Then request only approved missing items. Run native-language and contrast diagnostics separately. |

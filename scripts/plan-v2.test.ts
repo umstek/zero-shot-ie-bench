@@ -5,14 +5,21 @@ import { checkDrafts, inventory, review, unmark, usable } from "./plan-v2";
 
 test("v2 keeps v1 immutable, balances core labels and separates answers from review", () => {
   const { rows, mixed, ner } = checkDrafts();
-  for (const track of ["decision", "ner", "typed-extract"])
-    expect(listSuites(track).some((id) => id.endsWith("-v2"))).toBe(false);
+  // only the signed cores are live; the other drafts must stay undiscoverable
+  const live = ["decision", "ner", "typed-extract"].flatMap((track) =>
+    listSuites(track).filter((id) => id.endsWith("-v2")),
+  );
+  expect(live.map((id) => id.split("/").at(-1))).toEqual(["mixed-v2", "spans-v2"]);
   for (const [plan, pool] of [
     [mixed, "mixed"],
     [ner, "spans"],
   ] as const) {
     const core = rows.filter((r) => r.pool === pool);
     expect(core.length).toBe(plan.keep.length + plan.add.length);
+    // a draft edit after signoff needs a new suite version
+    const signed = loadSuite(plan === mixed ? "decision/mixed-v2" : "ner/spans-v2").items;
+    const facts = signed.map((i) => [i.item_id, i.input.text, i.question.options, i.gold]);
+    expect(facts.sort()).toEqual(core.map((r) => [r.id, r.input, r.options, r.gold]).sort());
     expect(new Set(core.map((r) => r.input)).size).toBe(core.length);
   }
   const blank = review(rows, false);

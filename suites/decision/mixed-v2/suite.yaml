@@ -1,0 +1,10 @@
+id: decision/mixed-v2
+version: 2
+track: decision
+languages:
+  - en
+scorer: exact-choice
+items_license: null
+source_suite: decision/mixed-pool
+source_hash: sha256:900aba60ecb6c914ca0a04f86a4ac7e8f5c9e828799196ee02ad3b38c32cc711
+review_digest: sha256:d2892ce146aec3ebbbb201a19001e260823763a784daa8998f2aee32631864fa

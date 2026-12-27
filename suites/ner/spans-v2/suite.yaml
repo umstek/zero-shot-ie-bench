@@ -1,0 +1,10 @@
+id: ner/spans-v2
+version: 2
+track: ner
+languages:
+  - en
+scorer: span-micro-f1
+items_license: null
+source_suite: ner/graded-pool
+source_hash: sha256:35af2f255ac13427a43c7d44aca9eed9b5b10f8e3b9ee714238df497ab9f1fd2
+review_digest: sha256:4fe5f52c64497d666efc10baa1601fbd23b1413d7e45605890babc821ac523f4
