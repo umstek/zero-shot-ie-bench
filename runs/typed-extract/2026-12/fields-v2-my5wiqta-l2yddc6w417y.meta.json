@@ -1,0 +1,34 @@
+{
+ "run_id": "fields-v2-my5wiqta-l2yddc6w417y",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "clairic.openrouter",
+ "model_version": "clairic@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "cloudflare/clairic",
+  "adapter": "openrouter.extractions"
+ },
+ "suite": "typed-extract/fields-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:7f0ac84352c7fd128c47b66f542d56aa8007ad9235d8e966ecfc536b5b4f4d5e",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "a0ec972568fce5d12bf1b8eb401026bb499857af"
+ },
+ "started_at": "2026-12-27T13:46:02.686Z",
+ "finished_at": "2026-12-27T13:46:08.469Z",
+ "totals": {
+  "items": 8,
+  "correct": 7,
+  "cost_usd": 0.000458,
+  "p50_ms": 659,
+  "p95_ms": 1155,
+  "errors": 0
+ },
+ "source": "bench"
+}
