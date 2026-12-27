@@ -198,7 +198,8 @@ function FieldTable({ rows }: { rows: V2Row[] }) {
 }
 
 const MEDIA = [
-  ["image", "Pictures"],
+  ["imageHard", "Harder pictures"],
+  ["image", "Easy pictures"],
   ["audio", "Sound"],
   ["video", "Video"],
 ] as const;
@@ -338,8 +339,9 @@ export function V2Page() {
                   have trained on it. One person answered every question before testing. A dash
                   means the model does not take that kind of file. Each video question has two
                   options, so guessing gets about half right. Eight of the 20 clips also need the
-                  sound, which Decision 3.0 cannot hear. The pictures are easy: they show which
-                  models can read one, not which reads best.
+                  sound, which Decision 3.0 cannot hear. The easy pictures only show which models
+                  can read one. The harder ones need a second step, like following a line, reading a
+                  clock or adding up an order.
                 </p>
                 <MediaTable rows={media} />
               </>

@@ -3,7 +3,8 @@
 **Live.** `decision/image-v2`, `decision/audio-v2` and `decision/video-v2` hold the
 files one person voted on. Each suite's `review.json` lists the votes, including the few that
 differed and what the file itself showed. The pictures turned out too easy: most models got
-every one right, so a harder set is needed to rank them. `uv run scripts/media-v2.py <dir>` draws the pictures, sounds
+every one right. `decision/image-hard-v2` needs a second step after reading the picture and
+spreads the models out. `uv run scripts/media-v2.py <dir>` draws the pictures, sounds
 and clips from code. `bun scripts/media-v2-ai.ts <dir>` makes the voices, music and photos
 with hosted models, for about $0.25. `bun scripts/media-suites.ts` builds the suites. The rest of
 this page is the original plan. It has not all been done: there are no control runs yet.

@@ -11,6 +11,7 @@ export const V2_SUITES = {
   records: "ner/records-v2",
   fields: "typed-extract/fields-v2",
   image: "decision/image-v2",
+  imageHard: "decision/image-hard-v2",
   audio: "decision/audio-v2",
   video: "decision/video-v2",
 } as const;
@@ -25,6 +26,7 @@ export interface V2Row {
   records?: Run;
   fields?: Run;
   image?: Run;
+  imageHard?: Run;
   audio?: Run;
   video?: Run;
 }

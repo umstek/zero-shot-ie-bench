@@ -53,9 +53,9 @@ training. A model can belong to more than one group.
 **Modalities.** Every catalog model reads text, and most suites are text. Some
 models also claim image, audio or video input, recorded as vendor claims in
 `catalog/` (counts on the
-[board](https://zsib.umstek.com/about#what-we-cover)). Three small suites,
-`decision/image-v2`, `decision/audio-v2` and `decision/video-v2`, test those
-claims. Their files were made for this benchmark by code or AI models.
+[board](https://zsib.umstek.com/about#what-we-cover)). Four small suites,
+`decision/image-v2`, `decision/image-hard-v2`, `decision/audio-v2` and
+`decision/video-v2`, test those claims. Their files were made for this benchmark by code or AI models.
 
 Contributors and coding agents: see [AGENTS.md](AGENTS.md) for which files to
 touch when adding or updating a model.

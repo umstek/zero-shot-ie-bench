@@ -22,6 +22,7 @@ One entry per release or arrival round. The run history itself lives in
   on the cloud decision models.
 - Added `decision/image-v2`, `decision/audio-v2` and `decision/video-v2`, and ran them on
   the cloud models that take each kind of file.
+- Added `decision/image-hard-v2`, a harder set of pictures.
 - The small-decisions runner takes pictures (D1, Decision 3.0, Intern-Decision), sound
   (D1 Omni) and video (Decision 3.0).
 - Added `ner/records-v2`: tracking codes, cities, carriers, dates, times and rooms.
