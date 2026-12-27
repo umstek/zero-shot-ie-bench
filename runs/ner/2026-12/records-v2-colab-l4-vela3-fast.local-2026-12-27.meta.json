@@ -1,0 +1,47 @@
+{
+ "run_id": "records-v2-colab-l4-vela3-fast.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "vela3-fast.local",
+ "model_version": "vela3-fast@2026-10",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "fp32",
+   "quant": null,
+   "device": "cuda",
+   "torch": "2.15.0+cu132",
+   "transformers": "5.17.0",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "vllm-sr/vela3-fast": [
+     "fa60e3aa41132c60bf05a84cabfdced39cb6d4f7"
+    ]
+   }
+  }
+ },
+ "suite": "ner/records-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:d50e80752fb2e20673dbbdd7df0d6373637ace32a65e45396c8d8c016bc2cb37",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "85f74bfe45a70be64903dbb1ad7c33b4abaf86a3"
+ },
+ "started_at": "2026-12-27T17:44:12.000Z",
+ "finished_at": "2026-12-27T17:44:12.000Z",
+ "totals": {
+  "items": 22,
+  "correct": 12,
+  "cost_usd": 0,
+  "p50_ms": 45.80642799999168,
+  "p95_ms": 47.60449499997321,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

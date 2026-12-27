@@ -1,0 +1,47 @@
+{
+ "run_id": "records-v2-colab-l4-otter-cross-mmbert.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "otter-cross-mmbert.local",
+ "model_version": "otter-cross-mmbert@2026-08",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "fp32",
+   "quant": null,
+   "device": "cuda",
+   "torch": "2.14.0+cu132",
+   "transformers": "4.57.6",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "whoisjones/otter-cross-mmbert": [
+     "8729188e4f5fc7948d0e9dfd7d7e6d36c2e7270d"
+    ]
+   }
+  }
+ },
+ "suite": "ner/records-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:d50e80752fb2e20673dbbdd7df0d6373637ace32a65e45396c8d8c016bc2cb37",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "85f74bfe45a70be64903dbb1ad7c33b4abaf86a3"
+ },
+ "started_at": "2026-12-27T17:45:58.000Z",
+ "finished_at": "2026-12-27T17:45:58.000Z",
+ "totals": {
+  "items": 22,
+  "correct": 9,
+  "cost_usd": 0,
+  "p50_ms": 34.063803000094595,
+  "p95_ms": 35.7796609999923,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

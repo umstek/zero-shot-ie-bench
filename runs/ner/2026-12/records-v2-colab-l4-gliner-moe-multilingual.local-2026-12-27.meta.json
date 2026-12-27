@@ -1,0 +1,53 @@
+{
+ "run_id": "records-v2-colab-l4-gliner-moe-multilingual.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "gliner-moe-multilingual.local",
+ "model_version": "gliner-moe-multilingual@2025-02",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "fp32",
+   "quant": null,
+   "device": "cuda",
+   "torch": "2.14.0+cu132",
+   "transformers": "4.45.2",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "nomic-ai/nomic-bert-2048": [
+     "7710840340a098cfb869c4f65e87cf2b1b70caca"
+    ],
+    "nomic-ai/nomic-embed-text-v2-moe": [
+     "1066b6599d099fbb93dfcb64f9c37a7c9e503e85"
+    ],
+    "Mayank6255/GLiNER-MoE-MultiLingual": [
+     "a378b6aa6d57efc77036872176723e73a4a9aab5"
+    ]
+   }
+  }
+ },
+ "suite": "ner/records-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:d50e80752fb2e20673dbbdd7df0d6373637ace32a65e45396c8d8c016bc2cb37",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "85f74bfe45a70be64903dbb1ad7c33b4abaf86a3"
+ },
+ "started_at": "2026-12-27T17:47:03.000Z",
+ "finished_at": "2026-12-27T17:47:03.000Z",
+ "totals": {
+  "items": 22,
+  "correct": 7,
+  "cost_usd": 0,
+  "p50_ms": 77.6290159999462,
+  "p95_ms": 81.3647630000105,
+  "errors": 0
+ },
+ "source": "import:v2"
+}
