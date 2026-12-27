@@ -1,5 +1,6 @@
 // Ask hosted deployments only the v2 questions they have no stored answer for.
-// Dry run by default. --send spends money, up to --max-usd. Never writes to runs/.
+// Dry run by default. --send spends money and stops starting requests at --max-usd;
+// the few already in flight can still go slightly over. Never writes to runs/.
 import assert from "node:assert/strict";
 import { appendFileSync, existsSync, readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
@@ -56,6 +57,11 @@ let spent = 0;
 if (existsSync(out)) {
   for (const line of readFileSync(out, "utf8").split("\n").filter(Boolean)) {
     const r = JSON.parse(line);
+    // One file holds one wording: resuming across wordings would skip unasked questions.
+    assert(
+      r.described === undefined || r.described === args.described,
+      `${out} holds answers to the ${r.described ? "described" : "bare"} wording`,
+    );
     spent += r.cap_usd;
     if (r.error === null || r.error === REFUSED) done.add(`${r.deployment}/${r.code}`);
   }
@@ -184,11 +190,12 @@ async function work({ model, d, items, known, hold }: (typeof todo)[number]) {
       served_version: string | null,
       latency_ms: number | null,
     ) {
-      // An unreported charge counts at the held amount, except on routes that were always free.
-      const cap_usd = cost_reported || known === 0 ? cost_usd : hold;
+      // An unreported charge counts at the held amount, except on routes sold as free.
+      const cap_usd = cost_reported || d.endpoint.endsWith(":free") ? cost_usd : hold;
       spent += cap_usd;
       const record = {
         deployment: d.id,
+        described: args.described,
         model_version: d.version,
         code: codes.get(row.id),
         item_id: row.id,
