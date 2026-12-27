@@ -1,0 +1,174 @@
+import { Link } from "@tanstack/react-router";
+import { useMemo } from "react";
+import { measuredPerItem } from "../lib/cost";
+import { fmtDate, fmtMs, fmtPct, fmtUsdCompact, platformOf } from "../lib/format";
+import { namesOnly, V2_SUITES, type V2Row, v2Rows } from "../lib/v2";
+import { useBoardData } from "../queries/data";
+import type { Run } from "../types";
+
+// /v2: the second benchmark. Cloud, GPU and laptop results stay in separate
+// tables because their speeds are not comparable.
+
+const PLACES = [
+  {
+    id: "hosted",
+    title: "Cloud",
+    note: "Speed includes the network trip and any wait at the provider.",
+  },
+  {
+    id: "colab-l4",
+    title: "Local, on a GPU",
+    note: "Every model ran alone on the same NVIDIA L4. Speed is the model’s own time.",
+  },
+  {
+    id: "seoul",
+    title: "Local, on a laptop CPU",
+    note: "Every model ran alone on the same laptop, without a GPU.",
+  },
+] as const;
+
+const score = (run?: Run) =>
+  run
+    ? `${run.correct}/${run.items}${run.errors ? ` · ${run.errors} failed or refused` : ""}`
+    : "—";
+
+function ModelCell({ row }: { row: V2Row }) {
+  return (
+    <td>
+      <Link to="/model/$" params={{ _splat: row.deployment.model_id }}>
+        {row.deployment.display}
+      </Link>
+      {namesOnly(row.deployment) && " *"}
+    </td>
+  );
+}
+
+function ChoiceTable({ rows, hosted }: { rows: V2Row[]; hosted: boolean }) {
+  const hard = rows.some((r) => r.hard);
+  return (
+    <div className="table-wrap">
+      <table className="data-table">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Provider / runner</th>
+            <th>Main</th>
+            {hard && <th>Harder</th>}
+            <th>p50</th>
+            <th>p95</th>
+            {hosted && <th>$ / 1k</th>}
+            <th>Run date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => {
+            const run = row.main ?? row.hard;
+            const perItem = run && hosted ? measuredPerItem(run) : null;
+            return (
+              <tr key={row.key}>
+                <ModelCell row={row} />
+                <td>{platformOf(row.deployment)}</td>
+                <td>{score(row.main)}</td>
+                {hard && <td>{score(row.hard)}</td>}
+                <td>{fmtMs(run?.p50_ms ?? null)}</td>
+                <td>{fmtMs(run?.p95_ms ?? null)}</td>
+                {hosted && <td>{perItem == null ? "—" : fmtUsdCompact(perItem)}</td>}
+                <td>{run ? fmtDate(run.started_at) : "—"}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function SpanTable({ rows }: { rows: V2Row[] }) {
+  const f1 = (r: V2Row) =>
+    r.spans?.ner?.status === "scored" ? (r.spans.ner.strict.f1 ?? null) : null;
+  const sorted = [...rows].sort((a, b) => (f1(b) ?? -1) - (f1(a) ?? -1));
+  return (
+    <div className="table-wrap">
+      <table className="data-table">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Strict F1</th>
+            <th>Precision</th>
+            <th>Recall</th>
+            <th>Whole documents right</th>
+            <th>p50</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sorted.map((row) => {
+            const ner = row.spans?.ner?.status === "scored" ? row.spans.ner.strict : null;
+            return (
+              <tr key={row.key}>
+                <ModelCell row={row} />
+                <td>{fmtPct(ner?.f1)}</td>
+                <td>{fmtPct(ner?.precision)}</td>
+                <td>{fmtPct(ner?.recall)}</td>
+                <td>{score(row.spans)}</td>
+                <td>{fmtMs(row.spans?.p50_ms ?? null)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export function V2Page() {
+  const { deployments, runs } = useBoardData();
+  const places = useMemo(
+    () => PLACES.map((p) => ({ ...p, rows: v2Rows(deployments, runs, p.id) })),
+    [deployments, runs],
+  );
+  return (
+    <section>
+      <header className="page-head">
+        <h1>Benchmark v2</h1>
+        <p>
+          English questions whose answers one person and one AI model voted on blind. Every model is
+          sent the same question and the same label descriptions, and no prompt is tuned for one
+          model. The main set is <code>{V2_SUITES.main}</code>. The harder set,{" "}
+          <code>{V2_SUITES.hard}</code>, uses sarcasm, misleading topics and short policies.
+        </p>
+        <p className="muted">
+          Small gaps mean little. With this many questions, one system has to win at least six
+          questions that the other gets wrong, and lose none, before the difference passes a 5%
+          test. Rerankers score each label description against the text and never see the question
+          sentence.
+        </p>
+      </header>
+      {places.map(({ id, title, note, rows }) => {
+        const choice = rows.filter((r) => r.main || r.hard);
+        const spans = rows.filter((r) => r.spans);
+        if (rows.length === 0) return null;
+        return (
+          <div className="card" key={id}>
+            <h2>{title}</h2>
+            <p className="muted">
+              {choice.length} deployments. {note}
+              {choice.some((r) => namesOnly(r.deployment)) &&
+                " * These models read label names only, so they never see the descriptions."}
+            </p>
+            <ChoiceTable rows={choice} hosted={id === "hosted"} />
+            {spans.length > 0 && (
+              <>
+                <h3>Finding names (NER)</h3>
+                <p className="muted">
+                  <code>{V2_SUITES.spans}</code>. Strict F1 needs the right label and both
+                  boundaries.
+                </p>
+                <SpanTable rows={spans} />
+              </>
+            )}
+          </div>
+        );
+      })}
+    </section>
+  );
+}

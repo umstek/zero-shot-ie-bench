@@ -1,0 +1,48 @@
+import type { Deployment, Run, RunWithTrack } from "../types";
+
+// Benchmark v2: one row per deployment and place it ran. The same model on the
+// GPU and on the laptop gives two rows, because their speeds never mix.
+
+export const V2_SUITES = {
+  main: "decision/mixed-v2",
+  hard: "decision/hard-v2",
+  spans: "ner/spans-v2",
+} as const;
+
+export interface V2Row {
+  key: string;
+  deployment: Deployment;
+  main?: Run;
+  hard?: Run;
+  spans?: Run;
+}
+
+/** Models that take label names only, so they never see the descriptions. */
+const NAMES_ONLY = /gliclass-(?!v4)|gliformer|gliner2\.5|gliner-relex/i;
+export const namesOnly = (d: Deployment) => d.kind === "local" && NAMES_ONLY.test(d.model_id);
+
+const correct = (run?: Run) => run?.correct ?? 0;
+
+/** Rows for one place: "hosted" or a machine id. Best total first. */
+export function v2Rows(deployments: Deployment[], runs: RunWithTrack[], place: string): V2Row[] {
+  const byId = new Map(deployments.map((d) => [d.deployment_id, d]));
+  const rows = new Map<string, V2Row>();
+  for (const run of runs) {
+    const slot = (Object.keys(V2_SUITES) as (keyof typeof V2_SUITES)[]).find(
+      (k) => V2_SUITES[k] === run.suite,
+    );
+    const at = run.where.kind === "local" ? run.where.machine : "hosted";
+    const deployment = byId.get(run.deployment);
+    if (!slot || !deployment || at !== place || run.accuracy == null) continue;
+    if (run.status === "failed" || run.status === "deferred") continue;
+    const row = rows.get(run.deployment) ?? { key: `${place}/${run.deployment}`, deployment };
+    const old = row[slot];
+    if (!old || run.started_at > old.started_at) row[slot] = run;
+    rows.set(run.deployment, row);
+  }
+  return [...rows.values()].sort(
+    (a, b) =>
+      correct(b.main) + correct(b.hard) - correct(a.main) - correct(a.hard) ||
+      a.deployment.display.localeCompare(b.deployment.display),
+  );
+}

@@ -94,6 +94,7 @@ const routes = [
   "/explore",
   "/compare",
   "/ner",
+  "/v2",
   ...modelIds.map((m) => `/model/${m}`),
 ];
 

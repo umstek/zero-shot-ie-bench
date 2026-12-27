@@ -17,6 +17,7 @@ import { ModelPage } from "./routes/model.$id";
 import { NerPage } from "./routes/ner";
 import { OverviewPage } from "./routes/overview";
 import { PicksPage } from "./routes/picks";
+import { V2Page } from "./routes/v2";
 
 // Code-based route tree (no codegen step): the component files live in
 // src/routes/ with the planned names, registered here. Planned-but-unbuilt
@@ -50,6 +51,11 @@ export const ROUTE_META: Record<string, { title: string; description: string }> 
     description:
       "Span extraction on the graded pool: strict micro-F1 per system, ranked, from measured runs.",
   },
+  "/v2": {
+    title: "zsib — benchmark v2: harder questions, clearer prompts",
+    description:
+      "Second benchmark: human-checked questions with the same full prompt for every model, scored separately for cloud, GPU and laptop CPU.",
+  },
 };
 
 const NAV = [
@@ -58,6 +64,7 @@ const NAV = [
   { to: "/explore", label: "Explorer", exact: false },
   { to: "/compare", label: "Charts", exact: false },
   { to: "/ner", label: "NER", exact: false },
+  { to: "/v2", label: "V2", exact: false },
 ] as const;
 
 function Nav() {
@@ -197,12 +204,19 @@ const nerRoute = createRoute({
   component: NerPage,
 });
 
+const v2Route = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/v2",
+  component: V2Page,
+});
+
 const routeTree = rootRoute.addChildren([
   overviewRoute,
   picksRoute,
   exploreRoute,
   compareRoute,
   nerRoute,
+  v2Route,
   modelRoute,
 ]);
 
