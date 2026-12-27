@@ -22,9 +22,16 @@ bun scripts/plan-v2.ts --review --pool spans > "$review/spans-blind.jsonl"
 bun scripts/replay-v2.ts > "$review/replay.jsonl"
 ```
 
-Share only the blind files and [rules](07-questionnaires.md) with reviewers.
-Omit `--pool` for all text tasks. Keep `--key` and any detailed replay private.
-Use `--inventory` with the planner to inspect v1 predictions and NER metrics.
+Send reviewers only the blind files and a copy of the [blind rules](blind-rules.md).
+Do not send repository links or the [question decisions](07-questionnaires.md),
+which expose proposed answers. Omit `--pool` for all text tasks.
+
+| Command | Output |
+|---|---|
+| `bun scripts/plan-v2.ts --inventory` | Candidate and missing v1 item IDs per deployment, with v1 NER metrics. No predictions or gold. |
+| `bun scripts/replay-v2.ts --details` | Adds each item's stored prediction and target gold to the replay report. |
+
+Keep `--key` and `--details` output private until voting closes.
 
 After independent review, combine votes per pool in JSONL. Each line needs
 `code`, a lowercase pseudonymous `reviewer` token, `answer` (exact option or
