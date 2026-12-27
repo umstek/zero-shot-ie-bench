@@ -11,6 +11,12 @@ One entry per release or arrival round. The run history itself lives in
   GLiNER-MoE Multilingual, whose card lists Sinhala. The last has its own
   [runner](runners/gliner-moe/README.md).
 - Retired Von, which its author has archived.
+- Added benchmark v2 results on a new board page. Every model gets the same
+  described question. Cloud, GPU and laptop results have separate tables.
+- Signed `decision/hard-v2`: sarcasm, misleading topics and short policies,
+  with every rule stated in the prompt.
+- The [small-decisions runner](runners/small-decisions/README.md) now serves
+  JevK5-Lite and the local BGE, GTE, mxbai and Nemotron rerankers.
 
 - Enabled local GLiNER2.5 classification and span extraction in the
   [GLiNER runner](runners/gliner/README.md), including the Decide checkpoint.

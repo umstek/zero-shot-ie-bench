@@ -25,6 +25,9 @@ protocol from `runners/_protocol`.
 | `gliner2.5-base.local` | fastino/gliner2.5-base-v1 (194M) | gliner2 | classify, ner | ~0.8 GB† |
 | `gliner2.5-multi.local` | fastino/gliner2.5-multi-v1 (287M) | gliner2 | classify, ner | ~1.2 GB† |
 | `gliner2.5-decide.local` | fastino/GLiNER2.5-Decide (340M) | gliner2 | classify, ner | ~1.4 GB† |
+| `classify-500m.local` | minimodels-ai/classify-500m | transformers | decision | not measured |
+| `indic-gliner-base.local` | altslate/indic-gliner-base | gliner | ner | not measured |
+| `otter-cross-mmbert.local` | whoisjones/otter-cross-mmbert | transformers | ner | not measured |
 
 `model_id`s are the catalog deployment ids (`runner: gliner` in
 `catalog/models/{knowledgator,jackboyla,convaiinnovations,fastino}/*.yaml`);
