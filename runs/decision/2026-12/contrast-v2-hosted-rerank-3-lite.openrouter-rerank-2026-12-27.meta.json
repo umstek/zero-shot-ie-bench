@@ -1,0 +1,34 @@
+{
+ "run_id": "contrast-v2-hosted-rerank-3-lite.openrouter-rerank-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "rerank-3-lite.openrouter-rerank",
+ "model_version": "rerank-3-lite@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "mongodb/rerank-3-lite",
+  "adapter": "openrouter.rerank"
+ },
+ "suite": "decision/contrast-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:7b5ec00299ad711d00a07822524b60abe1f43d1d7186e65695ebd5cff3502de2",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "ba5abc26421db7a22363408536f6634520c3690c"
+ },
+ "started_at": "2026-12-27T07:57:56.520Z",
+ "finished_at": "2026-12-27T07:58:12.089Z",
+ "totals": {
+  "items": 28,
+  "correct": 23,
+  "cost_usd": 0.000031060000000000004,
+  "p50_ms": 528,
+  "p95_ms": 961,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

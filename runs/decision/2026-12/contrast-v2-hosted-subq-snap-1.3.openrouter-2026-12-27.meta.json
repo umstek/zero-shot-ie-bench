@@ -1,0 +1,34 @@
+{
+ "run_id": "contrast-v2-hosted-subq-snap-1.3.openrouter-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "subq-snap-1.3.openrouter",
+ "model_version": "subq-snap-1.3",
+ "served_version": "subquadratic/subq-snap-1.3-20261216",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "subquadratic/subq-snap-1.3",
+  "adapter": "openrouter.decisions"
+ },
+ "suite": "decision/contrast-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:7b5ec00299ad711d00a07822524b60abe1f43d1d7186e65695ebd5cff3502de2",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "ba5abc26421db7a22363408536f6634520c3690c"
+ },
+ "started_at": "2026-12-27T07:58:35.164Z",
+ "finished_at": "2026-12-27T07:58:46.535Z",
+ "totals": {
+  "items": 28,
+  "correct": 27,
+  "cost_usd": 0.00007066,
+  "p50_ms": 408,
+  "p95_ms": 465,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

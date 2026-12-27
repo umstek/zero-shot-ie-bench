@@ -1,0 +1,47 @@
+{
+ "run_id": "contrast-v2-colab-l4-d3-edge.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "d3-edge.local",
+ "model_version": "d3-edge@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "bf16",
+   "quant": null,
+   "device": "cuda",
+   "torch": "2.15.0+cu132",
+   "transformers": "5.17.0",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "vllm-sr/d3-edge": [
+     "bee5e872f75b9c5d1405767bf244a6948b95c0af"
+    ]
+   }
+  }
+ },
+ "suite": "decision/contrast-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:7b5ec00299ad711d00a07822524b60abe1f43d1d7186e65695ebd5cff3502de2",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "ba5abc26421db7a22363408536f6634520c3690c"
+ },
+ "started_at": "2026-12-27T11:24:20.000Z",
+ "finished_at": "2026-12-27T11:24:20.000Z",
+ "totals": {
+  "items": 28,
+  "correct": 24,
+  "cost_usd": 0,
+  "p50_ms": 33.610038000915665,
+  "p95_ms": 34.77304199986975,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

@@ -1,0 +1,47 @@
+{
+ "run_id": "contrast-v2-colab-l4-openthai-systemone.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "openthai-systemone.local",
+ "model_version": "openthai-systemone@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cuda",
+   "torch": "2.8.0+cu128",
+   "transformers": "5.17.0",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "iapp/OpenThai-SystemOne": [
+     "39f1067716ccd61f9981d7cb32e4bef365c7b5c5"
+    ]
+   }
+  }
+ },
+ "suite": "decision/contrast-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:7b5ec00299ad711d00a07822524b60abe1f43d1d7186e65695ebd5cff3502de2",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "ba5abc26421db7a22363408536f6634520c3690c"
+ },
+ "started_at": "2026-12-27T11:27:57.000Z",
+ "finished_at": "2026-12-27T11:27:57.000Z",
+ "totals": {
+  "items": 28,
+  "correct": 25,
+  "cost_usd": 0,
+  "p50_ms": 73.68362299894216,
+  "p95_ms": 74.41165699856356,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

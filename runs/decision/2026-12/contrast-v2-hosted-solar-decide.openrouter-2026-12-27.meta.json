@@ -1,0 +1,34 @@
+{
+ "run_id": "contrast-v2-hosted-solar-decide.openrouter-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "solar-decide.openrouter",
+ "model_version": "solar-decide@2026-09",
+ "served_version": "upstage/solar-decide-20260928",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "upstage/solar-decide",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/contrast-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:7b5ec00299ad711d00a07822524b60abe1f43d1d7186e65695ebd5cff3502de2",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "ba5abc26421db7a22363408536f6634520c3690c"
+ },
+ "started_at": "2026-12-27T08:01:56.504Z",
+ "finished_at": "2026-12-27T08:02:22.958Z",
+ "totals": {
+  "items": 28,
+  "correct": 26,
+  "cost_usd": 0.0005299499999999998,
+  "p50_ms": 412,
+  "p95_ms": 5842,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

@@ -1,0 +1,47 @@
+{
+ "run_id": "contrast-v2-seoul-d3-lite.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "d3-lite.local",
+ "model_version": "d3-lite@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "bf16",
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "transformers": "5.17.0",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "vllm-sr/d3-lite": [
+     "6c01fba14e74f63b70e1ef442b0b6d1b934339d5"
+    ]
+   }
+  }
+ },
+ "suite": "decision/contrast-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:7b5ec00299ad711d00a07822524b60abe1f43d1d7186e65695ebd5cff3502de2",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "ba5abc26421db7a22363408536f6634520c3690c"
+ },
+ "started_at": "2026-12-27T11:23:28.000Z",
+ "finished_at": "2026-12-27T11:23:28.000Z",
+ "totals": {
+  "items": 28,
+  "correct": 25,
+  "cost_usd": 0,
+  "p50_ms": 6049.773200000345,
+  "p95_ms": 6351.060400000279,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

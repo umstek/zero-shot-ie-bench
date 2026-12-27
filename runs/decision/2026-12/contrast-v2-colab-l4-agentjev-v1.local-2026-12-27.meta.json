@@ -1,0 +1,53 @@
+{
+ "run_id": "contrast-v2-colab-l4-agentjev-v1.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "agentjev-v1.local",
+ "model_version": "agentjev-v1@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "fp32",
+   "quant": null,
+   "device": "cuda",
+   "torch": "2.8.0+cu128",
+   "transformers": "5.17.0",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "aimeigaoshou/agent-jev": [
+     "0e2593e6e6c0eade0700712ac13c4389aa7654cc"
+    ],
+    "Qwen/Qwen3-0.6B": [
+     "c1899de289a04d12100db370d81485cdf75e47ca"
+    ],
+    "https://github.com/malevrigns/agent-jev": [
+     "fbe1bc97c76873d08f0820adf0dead55e95d5fc6"
+    ]
+   }
+  }
+ },
+ "suite": "decision/contrast-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:7b5ec00299ad711d00a07822524b60abe1f43d1d7186e65695ebd5cff3502de2",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "ba5abc26421db7a22363408536f6634520c3690c"
+ },
+ "started_at": "2026-12-27T12:42:18.000Z",
+ "finished_at": "2026-12-27T12:42:18.000Z",
+ "totals": {
+  "items": 28,
+  "correct": 24,
+  "cost_usd": 0,
+  "p50_ms": 43.92778599867597,
+  "p95_ms": 46.91482099951827,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

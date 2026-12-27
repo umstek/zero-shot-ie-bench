@@ -1,0 +1,34 @@
+{
+ "run_id": "contrast-v2-hosted-rerank-5-fast.openrouter-rerank-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "rerank-5-fast.openrouter-rerank",
+ "model_version": "rerank-5-fast@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "cohere/rerank-5-fast",
+  "adapter": "openrouter.rerank"
+ },
+ "suite": "decision/contrast-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:7b5ec00299ad711d00a07822524b60abe1f43d1d7186e65695ebd5cff3502de2",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "ba5abc26421db7a22363408536f6634520c3690c"
+ },
+ "started_at": "2026-12-27T07:58:41.549Z",
+ "finished_at": "2026-12-27T07:58:57.606Z",
+ "totals": {
+  "items": 28,
+  "correct": 22,
+  "cost_usd": 0.00003772,
+  "p50_ms": 582,
+  "p95_ms": 649,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

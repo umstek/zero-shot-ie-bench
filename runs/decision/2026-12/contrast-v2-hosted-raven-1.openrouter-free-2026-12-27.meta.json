@@ -1,0 +1,34 @@
+{
+ "run_id": "contrast-v2-hosted-raven-1.openrouter-free-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "raven-1.openrouter-free",
+ "model_version": "raven-1@2026-12",
+ "served_version": "langchain/raven-1-20261208",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "langchain/raven-1:free",
+  "adapter": "openrouter.decisions"
+ },
+ "suite": "decision/contrast-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:7b5ec00299ad711d00a07822524b60abe1f43d1d7186e65695ebd5cff3502de2",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "ba5abc26421db7a22363408536f6634520c3690c"
+ },
+ "started_at": "2026-12-27T07:58:07.123Z",
+ "finished_at": "2026-12-27T07:58:28.420Z",
+ "totals": {
+  "items": 28,
+  "correct": 26,
+  "cost_usd": 0,
+  "p50_ms": 768,
+  "p95_ms": 966,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

@@ -1,0 +1,34 @@
+{
+ "run_id": "contrast-v2-hosted-groundhog-1.openrouter-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "groundhog-1.openrouter",
+ "model_version": "groundhog-1@2026-12",
+ "served_version": "baseten/groundhog-1-20261120",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "baseten/groundhog-1",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/contrast-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:7b5ec00299ad711d00a07822524b60abe1f43d1d7186e65695ebd5cff3502de2",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "ba5abc26421db7a22363408536f6634520c3690c"
+ },
+ "started_at": "2026-12-27T08:03:47.821Z",
+ "finished_at": "2026-12-27T08:04:19.702Z",
+ "totals": {
+  "items": 28,
+  "correct": 26,
+  "cost_usd": 0.00013342000000000003,
+  "p50_ms": 425,
+  "p95_ms": 5416,
+  "errors": 0
+ },
+ "source": "import:v2"
+}
