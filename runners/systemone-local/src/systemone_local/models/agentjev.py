@@ -106,6 +106,14 @@ def _load() -> Any:
             )
         if str(clone) not in sys.path:
             sys.path.insert(0, str(clone))
+        # The clone targets transformers 4, where this helper lived in
+        # modeling_utils; transformers 5 moved it without changing it.
+        from transformers import modeling_utils  # noqa: PLC0415
+
+        if not hasattr(modeling_utils, "no_init_weights"):
+            from transformers import initialization  # noqa: PLC0415
+
+            setattr(modeling_utils, "no_init_weights", initialization.no_init_weights)
         from jev_service.engine import DecisionEngine  # noqa: PLC0415 # pyrefly: ignore[missing-import] — the clone, on sys.path at runtime
 
         path = model_path()
