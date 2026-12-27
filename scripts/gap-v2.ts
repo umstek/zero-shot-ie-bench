@@ -1,8 +1,10 @@
 // Ask hosted deployments only the v2 questions they have no stored answer for.
 // Dry run by default. --send spends money and stops starting requests at --max-usd;
-// the few already in flight can still go slightly over. Never writes to runs/.
+// --max-usd is a stop line, not a guarantee: a request that costs more than the
+// amount held for it, or one already in flight, can end over it. Never writes to runs/.
 import assert from "node:assert/strict";
-import { appendFileSync, existsSync, readFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
+import { dirname } from "node:path";
 import { parseArgs } from "node:util";
 import { AdapterError, getAdapter } from "../bench/src/providers/index.ts";
 import { describedQuestion } from "../bench/src/tracks/wording.ts";
@@ -52,10 +54,19 @@ for (const { meta } of runs) {
     );
 }
 
+const paramsOf = new Map(
+  catalog.models.flatMap((m) =>
+    m.deployments.flatMap((d) => (d.kind === "hosted" ? [[d.id, d.params] as const] : [])),
+  ),
+);
+
 // A refusal is the model's answer: scored wrong and never retried.
 const REFUSED = "model refused";
 // Resume: only answers and refusals count as done, but every charge counts as spent.
+// An answer to an older version or other settings is an answer to a different request.
 const done = new Set<string>();
+const requestKey = (id: string, code: unknown, version: string, params: unknown) =>
+  JSON.stringify([id, code, version, params ?? null]);
 let spent = 0;
 if (existsSync(out)) {
   for (const line of readFileSync(out, "utf8").split("\n").filter(Boolean)) {
@@ -66,7 +77,10 @@ if (existsSync(out)) {
       `${out} holds answers to the ${r.described ? "described" : "bare"} wording`,
     );
     spent += r.cap_usd;
-    if (r.error === null || r.error === REFUSED) done.add(`${r.deployment}/${r.code}`);
+    if (r.error !== null && r.error !== REFUSED) continue;
+    // Rows written before params were stored count as asked with today's settings.
+    const params = "params" in r ? r.params : paramsOf.get(r.deployment);
+    done.add(requestKey(r.deployment, r.code, r.model_version, params));
   }
 }
 
@@ -83,7 +97,7 @@ const jobs = catalog.models.flatMap((model) =>
           // stored answers came from a different question wording
           !d.params?.choice_as_noul &&
           reused.get(d.id)?.has(`${r.lang}/${r.id}`)
-        ) && !done.has(`${d.id}/${codes.get(r.id)}`),
+        ) && !done.has(requestKey(d.id, codes.get(r.id), d.version, d.params)),
     );
     const known = perItem.get(d.id);
     // Hold back well above the past average until the real charge is known.
@@ -100,7 +114,10 @@ console.log(
   "no past price:",
   todo.filter((j) => j.known === undefined).map((j) => j.d.id),
 );
-if (!args.send) process.exit(0);
+if (!args.send) {
+  for (const j of todo) console.log(`${j.d.id}: ${j.items.map((r) => r.id).join(" ")}`);
+  process.exit(0);
+}
 
 const auth: Record<string, string> = {};
 for (const name of provider.auth ?? []) {
@@ -109,8 +126,13 @@ for (const name of provider.auth ?? []) {
   auth[name] = value;
 }
 
+// Fail on an unwritable file now, not after paying for the first answer.
+mkdirSync(dirname(out), { recursive: true });
+appendFileSync(out, "");
+
 let held = 0;
 let stopped = false;
+const MAX_WAIT_MS = 120_000;
 async function work({ model, d, items, known, hold }: (typeof todo)[number]) {
   const adapter = getAdapter(d.adapter);
   const ctx = {
@@ -124,6 +146,8 @@ async function work({ model, d, items, known, hold }: (typeof todo)[number]) {
   };
   let failures = 0;
   for (const row of items) {
+    // One ID for all retries of an item: Djev bills a new ID as a new request.
+    const operationId = provider?.id === "djev" ? crypto.randomUUID() : undefined;
     for (let attempt = 0; ; attempt++) {
       if (stopped || spent + held + hold > cap) {
         stopped = true;
@@ -141,6 +165,7 @@ async function work({ model, d, items, known, hold }: (typeof todo)[number]) {
           { model_id: d.endpoint, items: [{ item_id: row.id, input, question }] },
           {
             ...ctx,
+            operationId,
             fetchImpl: ((u, i) =>
               fetch(u, { ...i, signal: AbortSignal.timeout(60_000) })) as typeof fetch,
           },
@@ -156,6 +181,7 @@ async function work({ model, d, items, known, hold }: (typeof todo)[number]) {
         save(
           prediction,
           result?.prob ?? null,
+          result?.probs ?? null,
           cost,
           typeof reported === "number",
           error,
@@ -167,9 +193,14 @@ async function work({ model, d, items, known, hold }: (typeof todo)[number]) {
         const status = err instanceof AdapterError ? err.status : null;
         const message = err instanceof Error ? err.message : String(err);
         if (err instanceof AdapterError && [425, 429, 503].includes(status ?? 0) && attempt < 3)
-          retry = Math.min(err.retryAfterMs ?? 3000 * 2 ** attempt, 30_000);
-        else {
-          save(null, null, 0, false, message.slice(0, 300), null, null);
+          retry = err.retryAfterMs ?? Math.min(3000 * 2 ** attempt, 30_000);
+        // Never ask sooner than the provider allows; a long wait is left for a resume.
+        if (retry !== null && retry > MAX_WAIT_MS) {
+          console.log(`${d.id}: asked to wait ${Math.round(retry / 1000)} s, left for later`);
+          return;
+        }
+        if (retry === null) {
+          save(null, null, null, 0, false, message.slice(0, 300), null, null);
           failures++;
           if (status === 401 || status === 402) stopped = true;
         }
@@ -187,6 +218,7 @@ async function work({ model, d, items, known, hold }: (typeof todo)[number]) {
     function save(
       prediction: unknown,
       prob: number | null,
+      probs: unknown,
       cost_usd: number,
       cost_reported: boolean,
       error: string | null,
@@ -200,11 +232,14 @@ async function work({ model, d, items, known, hold }: (typeof todo)[number]) {
         deployment: d.id,
         described: args.described,
         model_version: d.version,
+        params: d.params ?? null,
         code: codes.get(row.id),
         item_id: row.id,
         pool: row.pool,
         prediction,
         prob,
+        // the full label distribution; the scalar alone cannot give a Brier score
+        ...(probs ? { probs } : {}),
         cost_usd,
         cost_reported,
         cap_usd,

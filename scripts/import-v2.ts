@@ -20,6 +20,7 @@ export type Answer = {
   item_id: string;
   prediction: unknown;
   prob: number | null;
+  probs?: Record<string, number> | null;
   error: string | null;
   latency_ms?: number | null;
   compute_ms?: number | null;
@@ -60,6 +61,7 @@ export function scoreItem(item: SuiteItemOut, a: Answer): RunItemOut {
     correct,
     score: null,
     prob: a.prob,
+    ...(a.probs ? { probs: a.probs } : {}),
     ...(ner ? {} : { choice_options: options }),
     latency_ms: a.latency_ms ?? null,
     compute_ms: a.compute_ms ?? null,
