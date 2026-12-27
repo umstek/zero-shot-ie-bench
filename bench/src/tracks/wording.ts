@@ -35,3 +35,16 @@ export function describedQuestion(options: readonly string[]) {
     criteria: Object.fromEntries(options.map((o) => [o, criteria[o] as string])),
   };
 }
+
+/**
+ * The question a model is asked for a suite item. The signed v2 items hold only
+ * labels, so the wording is added here; every other suite is asked as written.
+ */
+export function askedQuestion<Q extends { type: string; options?: string[] | null }>(
+  suiteId: string,
+  question: Q,
+): Q {
+  if (suiteId !== "decision/mixed-v2" || question.type !== "choice" || !question.options)
+    return question;
+  return { ...question, ...describedQuestion(question.options) };
+}

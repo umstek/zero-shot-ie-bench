@@ -1,8 +1,8 @@
 import { expect, test } from "bun:test";
-import { getAdapter } from "../bench/src/providers/index.ts";
-import { noulQuestions, systemoneQuestion } from "../bench/src/providers/systemone.ts";
-import { checkDrafts } from "./plan-v2.ts";
-import { describedQuestion } from "./wording-v2.ts";
+import { checkDrafts } from "../../scripts/plan-v2.ts";
+import { getAdapter } from "../src/providers/index.ts";
+import { noulQuestions, systemoneQuestion } from "../src/providers/systemone.ts";
+import { askedQuestion, describedQuestion } from "../src/tracks/wording.ts";
 
 test("every choice item has a described wording that covers exactly its options", () => {
   const rows = checkDrafts().rows.filter((r) => typeof r.gold === "string");
@@ -48,4 +48,11 @@ test("a reranker ranks the descriptions but answers with the bare label", async 
   );
   expect(sent.documents?.[2]).toStartWith("neutral: An objective fact");
   expect(response.results[0]?.prediction).toBe("neutral");
+});
+
+test("only the v2 decision suite gets the described wording", () => {
+  const q = { type: "choice", options: ["negative", "positive", "neutral"] };
+  expect(askedQuestion("decision/mixed-v2", q)).toEqual(describedQuestion(q.options));
+  expect(askedQuestion("decision/mixed-pool", q)).toBe(q);
+  expect(askedQuestion("ner/spans-v2", q)).toBe(q);
 });

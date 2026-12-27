@@ -5,11 +5,11 @@ import assert from "node:assert/strict";
 import { appendFileSync, existsSync, readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { AdapterError, getAdapter } from "../bench/src/providers/index.ts";
+import { describedQuestion } from "../bench/src/tracks/wording.ts";
 import { loadCatalog } from "../packages/lake/src/index.ts";
 import { loadRuns } from "../packages/lake/src/load.ts";
 import { acceptsChoice, deploymentStatus } from "../packages/schema/src/availability.ts";
 import { checkDrafts, inventory, review } from "./plan-v2.ts";
-import { describedQuestion } from "./wording-v2.ts";
 
 const { values: args } = parseArgs({
   options: {

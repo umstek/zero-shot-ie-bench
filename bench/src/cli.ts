@@ -21,6 +21,7 @@ import {
 import { type RunIdentity, RunWriter } from "./run/writer.ts";
 import { getScorer } from "./tracks/index.ts";
 import { loadSuite } from "./tracks/suite.ts";
+import { askedQuestion } from "./tracks/wording.ts";
 
 const ENV_URL_PREFIX = "ZSIB_RUNNER_"; // ZSIB_RUNNER_GLINER=http://127.0.0.1:8000
 
@@ -210,7 +211,11 @@ async function runDeployment(
     for (const item of suite.items) {
       try {
         const t0 = performance.now();
-        const response = await sendWithRetry(item.item_id, item.input, item.question);
+        const response = await sendWithRetry(
+          item.item_id,
+          item.input,
+          askedQuestion(suite.meta.id, item.question),
+        );
         const latencyMs = performance.now() - t0;
         if (typeof response.served_version === "string") revisions.add(response.served_version);
         const result = response.results.find((r) => r.item_id === item.item_id);
@@ -242,7 +247,7 @@ async function runDeployment(
             item_id: item.item_id,
             lang: item.lang,
             input: item.input,
-            question: item.question,
+            question: askedQuestion(suite.meta.id, item.question),
           }),
           item_id: item.item_id,
           lang: item.lang,
@@ -359,7 +364,13 @@ async function runDeployment(
     try {
       const { response, latencyMs } = await sendTrack(end, suite.meta.track, {
         model_id: wireId,
-        items: [{ item_id: item.item_id, input: item.input, question: item.question }],
+        items: [
+          {
+            item_id: item.item_id,
+            input: item.input,
+            question: askedQuestion(suite.meta.id, item.question),
+          },
+        ],
       });
       if (response.model_id !== wireId)
         throw new RunnerUnavailableError("unexpected response model");
@@ -391,7 +402,7 @@ async function runDeployment(
           item_id: item.item_id,
           lang: item.lang,
           input: item.input,
-          question: item.question,
+          question: askedQuestion(suite.meta.id, item.question),
         }),
         item_id: item.item_id,
         lang: item.lang,
