@@ -6,6 +6,9 @@ One entry per release or arrival round. The run history itself lives in
 
 ## Unreleased
 
+- Enabled local GLiNER2.5 classification and span extraction in the
+  [GLiNER runner](runners/gliner/README.md), including the Decide checkpoint.
+
 - Corrected the NER chart to rank strict corpus span F1. The board now
   shows overlap F1 and document exact match separately.
 - Added [v2 questionnaires and offline tools](docs/plan/06-benchmark-v2.md)
