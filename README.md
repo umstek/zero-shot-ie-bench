@@ -50,11 +50,12 @@ training. A model can belong to more than one group.
 | **NER & relation extractors** (`ner`, `relation`) | Named-entity recognition: find and label exact text spans for any entity types named at run time; relations link entity pairs | Graded NER pool; strict + partial span micro-F1 | Extract-it, GLiNER2, GLiNER2.5, GLiNER-relex, Indic GLiNER, GLiNER-MoE, mGLiNERx, Otter, Vela, GLiFormer, GLiREL, ReLiK |
 | **Typed extraction** (`typed-extract`) | Read named fields and return values with evidence where available | Try text, number and date fields in the [playground](https://zsib.umstek.com/try/). Scored on a small set of short invoices; see the V2 page on the [board](https://zsib.umstek.com/v2/). | Clairic, Clairic Flash, Schematron, ScaleDown Extract |
 
-**Modalities.** Every catalog model reads text, and the suites are text-only
-for now. Some models also claim image, audio or video input. These are
-recorded as vendor claims in `catalog/` (counts on the
-[board](https://zsib.umstek.com/about#what-we-cover)) and have not been
-benchmarked yet.
+**Modalities.** Every catalog model reads text, and most suites are text. Some
+models also claim image, audio or video input, recorded as vendor claims in
+`catalog/` (counts on the
+[board](https://zsib.umstek.com/about#what-we-cover)). Three small suites,
+`decision/image-v2`, `decision/audio-v2` and `decision/video-v2`, test those
+claims. Their files were made for this benchmark by code or AI models.
 
 Contributors and coding agents: see [AGENTS.md](AGENTS.md) for which files to
 touch when adding or updating a model.

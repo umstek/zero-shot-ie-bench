@@ -1,0 +1,34 @@
+{
+ "run_id": "video-v2-my62nusm-237zpkcvgzqbn",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "gemini-decision-2.openrouter",
+ "model_version": "gemini-decision-2@2026-12",
+ "served_version": "google/gemini-decision-2-20261215",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "google/gemini-decision-2",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/video-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:01a80d958fc1369c1875e60426bd3733e813fb38e88745eb7862bc19af3f04d4",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "9189b7cbb5f4e5e7a0944d7b1706cf6834993e99"
+ },
+ "started_at": "2026-12-27T16:37:58.822Z",
+ "finished_at": "2026-12-27T16:38:33.169Z",
+ "totals": {
+  "items": 20,
+  "correct": 17,
+  "cost_usd": 0.0008078,
+  "p50_ms": 1499,
+  "p95_ms": 2376,
+  "errors": 0
+ },
+ "source": "bench"
+}
