@@ -8,7 +8,7 @@ import pytest
 from gliner_runner import models
 from gliner_runner.models import SERVED_MODELS, MODELS, ModelSpec, resolve_track
 
-# catalog/models/{knowledgator,jackboyla,convaiinnovations}/*.yaml — the
+# catalog/models/{knowledgator,jackboyla,convaiinnovations,fastino}/*.yaml — the
 # deployments with runner: gliner, id -> (version id, hf_repo).
 CATALOG = {
     "gliformer-base-v1.local": ("gliformer-base-v1@unversioned",
@@ -31,10 +31,15 @@ CATALOG = {
                                    "convaiinnovations/laya-typed-decisions"),
     "laya-multilingual.local": ("laya-multilingual@unversioned",
                                 "convaiinnovations/laya-multilingual"),
+    "gliner2.5-small.local": ("gliner2.5-small@2026-09", "fastino/gliner2.5-small-v1"),
+    "gliner2.5-base.local": ("gliner2.5-base@2026-09", "fastino/gliner2.5-base-v1"),
+    "gliner2.5-multi.local": ("gliner2.5-multi@2026-09", "fastino/gliner2.5-multi-v1"),
+    "gliner2.5-decide.local": ("gliner2.5-decide@2026-09", "fastino/GLiNER2.5-Decide"),
 }
 
 # catalog claims per deployment (claims.tracks; relex's classify row is the
-# census-row multitask mapping, see models/gliner_relex.py).
+# census-row multitask mapping, see models/gliner_relex.py; GLiNER2.5's
+# relation claim is not implemented yet).
 CAPABILITIES = {
     "gliformer-base-v1.local": {"classify", "ner"},
     "gliformer-large-v1.local": {"classify", "ner"},
@@ -47,6 +52,10 @@ CAPABILITIES = {
     "laya.router": {"decision"},
     "laya-typed-decisions.local": {"decision"},
     "laya-multilingual.local": {"decision"},
+    "gliner2.5-small.local": {"classify", "ner"},
+    "gliner2.5-base.local": {"classify", "ner"},
+    "gliner2.5-multi.local": {"classify", "ner"},
+    "gliner2.5-decide.local": {"classify", "ner"},
 }
 
 
@@ -72,6 +81,10 @@ class TestRegistry:
             "laya.router",
             "convaiinnovations/laya-typed-decisions",
             "convaiinnovations/laya-multilingual",
+            "fastino/gliner2.5-small",
+            "fastino/gliner2.5-base",
+            "fastino/gliner2.5-multi",
+            "fastino/gliner2.5-decide",
         ]
 
     def test_versions_and_hf_repos_match_the_catalog(self):

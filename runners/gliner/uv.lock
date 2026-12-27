@@ -592,6 +592,7 @@ dependencies = [
     { name = "gliclass" },
     { name = "gliformer" },
     { name = "gliner" },
+    { name = "gliner2", extra = ["local"] },
     { name = "glirel" },
     { name = "laya" },
     { name = "loguru" },
@@ -620,6 +621,7 @@ requires-dist = [
     { name = "gliclass", specifier = "==0.1.20" },
     { name = "gliformer", specifier = "==0.1.2" },
     { name = "gliner", specifier = ">=0.2.29" },
+    { name = "gliner2", extras = ["local"], specifier = "==2.2.2" },
     { name = "glirel", specifier = ">=1.2.1" },
     { name = "laya", specifier = "==0.4.14" },
     { name = "loguru", specifier = ">=0.7" },
@@ -638,6 +640,31 @@ dev = [
     { name = "httpx", specifier = ">=0.28" },
     { name = "pyrefly", specifier = ">=1" },
     { name = "pytest", specifier = ">=9.2.0" },
+]
+
+[[package]]
+name = "gliner2"
+version = "2.2.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pydantic" },
+    { name = "requests" },
+    { name = "tqdm" },
+    { name = "urllib3" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/a5/01/bbb7695a567f2affe7b609164beda1dd648c6c682260c4cc17f9a469b448/gliner2-2.2.2.tar.gz", hash = "sha256:f48cb67c3a94c1ec655e3d1737ccd97438739dbbe8ae542d34374764f451e7fc", size = 425835, upload-time = "2026-12-23T16:22:41.911Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/47/21/19953eb2243bdb85bf0f8a918642ad2a2b17708e98aab9b5cf8deb07d593/gliner2-2.2.2-py3-none-any.whl", hash = "sha256:fac4b3439b03aa46b045a84371fad2ba2b1b021063449e7e74dfdbb9828589a3", size = 376289, upload-time = "2026-12-23T16:22:40.43Z" },
+]
+
+[package.optional-dependencies]
+local = [
+    { name = "numpy" },
+    { name = "peft" },
+    { name = "safetensors" },
+    { name = "torch", version = "2.14.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
+    { name = "torch", version = "2.14.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform != 'darwin'" },
+    { name = "transformers" },
 ]
 
 [[package]]
@@ -1231,6 +1258,28 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/4b/1a/01d622913e6a65d447eb9a42d1ed71d2a50c4244de24091128aaab023875/pandas-3.1.1-cp315-cp315t-musllinux_1_2_x86_64.whl", hash = "sha256:daf86c882e376ae2a8a459b2f769258d2b6d75e09f6327440cf6eb8d425c5ceb", size = 12913291, upload-time = "2026-11-04T15:07:54.651Z" },
     { url = "https://files.pythonhosted.org/packages/69/73/76b46776b10c6ff7c2037e3748eeb713df8391a34b7768efa81a08c2a77a/pandas-3.1.1-cp315-cp315t-win_amd64.whl", hash = "sha256:f89fb8e88cc5791995cc076c526eac605adc157b6ac6cc619a33ddd0b8bf5871", size = 11273592, upload-time = "2026-11-04T15:07:57.141Z" },
     { url = "https://files.pythonhosted.org/packages/08/ab/cce173d73200410f06306a89dbbb5f2125bd64f66ca5eff393d53d813288/pandas-3.1.1-cp315-cp315t-win_arm64.whl", hash = "sha256:4e6f9a3036fc6a40c5ba00efe4092a45844212bdb6a63eda4ad5a5a4c8da45eb", size = 10604158, upload-time = "2026-11-04T15:07:59.733Z" },
+]
+
+[[package]]
+name = "peft"
+version = "0.22.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "accelerate" },
+    { name = "huggingface-hub" },
+    { name = "numpy" },
+    { name = "packaging" },
+    { name = "psutil" },
+    { name = "pyyaml" },
+    { name = "safetensors" },
+    { name = "torch", version = "2.14.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
+    { name = "torch", version = "2.14.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform != 'darwin'" },
+    { name = "tqdm" },
+    { name = "transformers" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/14/47/277ac750804eb771f8b7d3126870c01bb1270121b63e5b0a12e6e19b8fe4/peft-0.22.0.tar.gz", hash = "sha256:e7fca396b98e6c1b0b02538e45efd84875c4d0d074c29c837e372cd7c845647a", size = 1108661, upload-time = "2026-11-19T14:55:41.595Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/60/f2/107e752b64f5636ff92aed4010bad2448d9dd15d9fcf6c1c01b1075dfd76/peft-0.22.0-py3-none-any.whl", hash = "sha256:397f09710e3e1b6ad730211468839aa271732b51a50e99d4f44f2a6e8d9a9f0b", size = 886740, upload-time = "2026-11-19T14:55:39.08Z" },
 ]
 
 [[package]]
