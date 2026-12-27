@@ -12,7 +12,7 @@ speech:
   - [sp-01, "What is the final destination?", [Leeds, York], "York, sorry, I mean Leeds.", Leeds, "Leeds, sorry, I mean York.", York]
   - [sp-02, "Which day was ruled out?", [Tuesday, Friday], "Tuesday works, but Friday is out.", Friday, "Friday works, but Tuesday is out.", Tuesday]
   - [sp-03, "How many bags did the caller request?", [fifteen, fifty], "Please send fifteen bags.", fifteen, "Please send fifty bags.", fifty]
-  - [sp-04, "Which item does the second speaker want?", [tea, juice], "Voice X wants tea. Voice Y says 'Juice for me.'", juice, "Voice X wants juice. Voice Y says 'Tea for me.'", tea]
+  - [sp-04, "Which item does the second speaker want?", [tea, juice], "X: Tea for me. Y: Juice for me.", juice, "X: Juice for me. Y: Tea for me.", tea]
   - [sp-05, "What is the new gate?", [B6, D6], "Gate D six has changed to B six.", B6, "Gate B six has changed to D six.", D6]
   - [sp-06, "Is a pickup time stated?", [stated, missing], "Your parcel is ready at desk four.", missing, "Pick up your parcel at four o'clock.", stated]
 sound:
@@ -28,7 +28,7 @@ video:
   - [vi-03, "Which object moves first?", [cube, ball], "Ball rolls out and back, then cube slides out and back.", ball, "Swap the two movements.", cube]
   - [vi-04, "Which color stays visible longer?", [red, blue], "Red for three seconds, blue for one.", red, "Red for one second, blue for three.", blue]
   - [vi-05, "How many times does the door close?", [once, twice], "Two open-close cycles.", twice, "One open-close cycle at half speed.", once]
-  - [vi-06, "Does the dot move faster in the second half?", [faster, slower], "One left-to-right pass accelerating.", faster, "Same pass decelerating.", slower]
+  - [vi-06, "Compared with the first half, is the dot faster or slower in the second half?", [faster, slower], "One left-to-right pass accelerating.", faster, "Same pass decelerating.", slower]
 # Four combinations within each block. Same isolated input must support both answers.
 # [ID, prompt, options, visual alternatives, audio alternatives, answers in 00 01 10 11 order]
 fusion:
