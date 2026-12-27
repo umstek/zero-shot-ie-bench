@@ -7,7 +7,7 @@ in-process and lazily — the first predict pays the load.
 
 | model_id | catalog version | engine | weights | where the engine lives |
 |---|---|---|---|---|
-| `kev-0.8b` | `kev-0.8b@2026-09` | Qwen3.5-0.8B + LoRA + pointer head (System One contract) | HF `jaredpalmer/kev-0.8b` (run: head.pt + adapter) | the jaredpalmer/kev clone — not on PyPI |
+| `kev-0.8b` | `kev-0.8b@2026-09` | Qwen3.5-0.8B + LoRA + pointer head (System One contract) | HF `jaredpalmer/kev-0.8b` (run: head.pt + adapter) | the jaredpalmer/kev clone at `3aa96e5` (later revisions moved the loader) — not on PyPI |
 | `decider-0.8b` | `decider-0.8b@unversioned` | Qwen3.5-0.8B fine-tune, 752M (System One contract) | HF `Mapika/decider-0.8b` | PyPI `decider-ai` |
 | `decider-2b` | `decider-2b@unversioned` | Qwen3.5-2B fine-tune, ~1.9B (System One contract) | HF `Mapika/decider-2b` | PyPI `decider-ai` (same engine as decider-0.8b) |
 | `openthai-systemone` | `openthai-systemone@unversioned` | Qwen3.5 Gated DeltaNet hybrid + 256-way slot head, Thai/English | HF `iapp/OpenThai-SystemOne` (gated) | PyPI `openthai-systemone` |
