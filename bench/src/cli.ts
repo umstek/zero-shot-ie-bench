@@ -348,7 +348,8 @@ async function runDeployment(
     model.deployments.filter((d) => d.runner === deployment.runner).length > 1
       ? deployment.id
       : model.id;
-  const served = info.models.find((m: { model_id: string }) => m.model_id === wireId);
+  // /info is a startup snapshot. A restarted runner can serve a different checkpoint.
+  const revisions = new Set<string | null>();
   const writer = new RunWriter(identity, {
     kind: "local",
     machine,
@@ -360,6 +361,13 @@ async function runDeployment(
         model_id: wireId,
         items: [{ item_id: item.item_id, input: item.input, question: item.question }],
       });
+      if (response.model_id !== wireId)
+        throw new RunnerUnavailableError("unexpected response model");
+      const revision =
+        typeof response.served_version === "string" && response.served_version.trim()
+          ? response.served_version
+          : null;
+      revisions.add(revision);
       const result = response.results.find((r) => r.item_id === item.item_id);
       const prediction = result?.prediction ?? null;
       const scored = scorer.scoreItem(item, prediction);
@@ -368,7 +376,7 @@ async function runDeployment(
         ...identityOf(failure, {
           deployment: deployment.id,
           model_version: deployment.version,
-          observed_revision: served?.version ?? null,
+          observed_revision: revision,
           implementation,
           route: {
             kind: "local",
@@ -377,7 +385,7 @@ async function runDeployment(
             machine,
             wire_model: wireId,
             runtime: deployment.runtime,
-            served_runtime: served?.runtime,
+            served_runtime: response.served_runtime,
           },
           track: suite.meta.track,
           item_id: item.item_id,
@@ -424,7 +432,7 @@ async function runDeployment(
   }
   const written = await writer.write({
     status: statusOf(writer.snapshot()),
-    served_version: served?.version ?? null,
+    served_version: revisions.size === 1 ? ([...revisions][0] ?? null) : null,
     totals: totalsOf(writer.snapshot()),
   });
   console.log(`run ${writer.runId} written on ${machine} (${written.metaPath})`);
