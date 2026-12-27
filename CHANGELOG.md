@@ -13,6 +13,7 @@ One entry per release or arrival round. The run history itself lives in
 - Retired Von, which its author has archived.
 - Added benchmark v2 results on a new board page. Every model gets the same
   described question. Cloud, GPU and laptop results have separate tables.
+- Added speed and price charts to the v2 page, one set per place the models ran.
 - Signed `decision/hard-v2`: sarcasm, misleading topics and short policies,
   with every rule stated in the prompt.
 - Signed `decision/contrast-v2`: pairs of texts that differ by a few words,

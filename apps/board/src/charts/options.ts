@@ -3,7 +3,15 @@ import { measuredPerItem } from "../lib/cost";
 import { fmtCostPer1k, fmtDate, fmtMs, fmtPct, platformOf } from "../lib/format";
 import { langLabel, orderLangs } from "../lib/languages";
 import { latestMixedPoolRun } from "../lib/latest";
-import type { Deployment, DeploymentKind, NerMetrics, RunWithTrack, SpectrumItem } from "../types";
+import type { V2Row } from "../lib/v2";
+import type {
+  Deployment,
+  DeploymentKind,
+  NerMetrics,
+  Run,
+  RunWithTrack,
+  SpectrumItem,
+} from "../types";
 
 // Pure option builders — no echarts imports beyond types, so the chart modules
 // stay in echart.tsx and tree-shaking has a single registration point.
@@ -549,7 +557,7 @@ interface ScatterDatum {
   data?: Partial<ScatterPoint>;
 }
 
-function toPoint(dep: Deployment, run: RunWithTrack): ComparePoint {
+function toPoint(dep: Deployment, run: Run): ComparePoint {
   return {
     deployment: dep.deployment_id,
     display: dep.display,
@@ -709,6 +717,94 @@ export function priceScatterOption(points: ComparePoint[]): EChartsCoreOption {
     series: [
       { name: "hosted", type: "scatter" as const, symbolSize: 10, data },
       frontierSeries(usable, (p) => (p.perItem ?? 0) * 1000),
+    ],
+  };
+}
+
+/** One point per v2 row: right answers over the main and harder questions
+ *  together. Where a place ran the harder set, a row without it is left out,
+ *  because its score would come from easier questions. */
+export function v2Points(rows: V2Row[]): ComparePoint[] {
+  const both = rows.some((r) => r.hard);
+  return rows.flatMap(({ deployment, main, hard }) => {
+    if (!main || (both && !hard)) return [];
+    const correct = (main.correct ?? 0) + (hard?.correct ?? 0);
+    const items = main.items + (hard?.items ?? 0);
+    const suite = hard ? `${main.suite} + ${hard.suite}` : main.suite;
+    // Speed and price come from the main run, as in the table.
+    return [{ ...toPoint(deployment, main), accuracy: correct / items, suite }];
+  });
+}
+
+/** Speed or price (log) against v2 accuracy. The best trade-offs are named. */
+export function v2ScatterOption(points: ComparePoint[], by: "speed" | "price"): EChartsCoreOption {
+  const speed = by === "speed";
+  const x = (p: ComparePoint) => (speed ? (p.p50Ms ?? 0) : (p.perItem ?? 0) * 1000);
+  const usable = points.filter((p) => x(p) > 0);
+  const best = paretoFrontier(usable, x);
+  const lowest = Math.min(1, ...usable.map((p) => p.accuracy));
+  const axisX = (v: number) => (speed ? fmtMs(v) : `$${Number(v.toPrecision(2))}`);
+  return {
+    tooltip: {
+      trigger: "item",
+      formatter: (params: unknown) => {
+        const d = (params as ScatterDatum).data;
+        if (!d) return "";
+        return [
+          `${d.display ?? ""} · ${d.platform ?? ""}`,
+          `accuracy ${fmtPct(d.accuracy)} · p50 ${fmtMs(d.p50Ms)}`,
+          ...(d.perItem ? [fmtCostPer1k(d.perItem)] : []),
+          `${d.suite ?? ""} · ${fmtDate(d.startedAt ?? "")}`,
+        ].join("<br/>");
+      },
+    },
+    legend: { top: 0 },
+    grid: { left: 48, right: 40, top: 44, bottom: 62 },
+    xAxis: {
+      type: "log",
+      name: speed ? "p50 latency (log scale)" : "$ per 1k questions (log scale)",
+      nameLocation: "middle",
+      nameGap: 32,
+      max: Math.max(...usable.map(x)) * 1.3,
+      splitLine: { show: false },
+      axisLabel: { formatter: axisX, showMaxLabel: false },
+    },
+    yAxis: {
+      type: "value",
+      min: Math.floor(lowest * 10) * 10,
+      max: 100,
+      axisLabel: { formatter: "{value}%" },
+      splitLine: { lineStyle: { color: "#e2e8f0" } },
+    },
+    series: [
+      {
+        name: "Best trade-offs",
+        type: "line" as const,
+        step: "end" as const,
+        symbol: "none",
+        silent: true,
+        lineStyle: { type: "dashed" as const, width: 1.5, color: "#64748b" },
+        itemStyle: { color: "#64748b" },
+        data: scatterData(best, x),
+      },
+      {
+        name: "Models",
+        type: "scatter" as const,
+        symbolSize: 11,
+        itemStyle: { color: "#3b82f6", borderColor: "#ffffff", borderWidth: 1.5 },
+        labelLayout: { hideOverlap: true },
+        data: scatterData(usable, x).map((d, i) => ({
+          ...d,
+          label: {
+            show: best.includes(usable[i] as ComparePoint),
+            // Nothing faster or cheaper is as accurate, so this side is clear.
+            position: "left" as const,
+            color: "#1a2233",
+            fontSize: 11,
+            formatter: d.display.replace(/ \([^)]*\)$/, ""),
+          },
+        })),
+      },
     ],
   };
 }

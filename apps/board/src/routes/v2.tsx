@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useMemo } from "react";
+import { EChart } from "../charts/echart";
+import { v2Points, v2ScatterOption } from "../charts/options";
 import { measuredPerItem } from "../lib/cost";
 import { fmtDate, fmtMs, fmtPct, fmtUsdCompact, platformOf } from "../lib/format";
 import { namesOnly, V2_SUITES, type V2Row, v2Rows } from "../lib/v2";
@@ -87,6 +89,35 @@ function ChoiceTable({ rows, hosted }: { rows: V2Row[]; hosted: boolean }) {
         </tbody>
       </table>
     </div>
+  );
+}
+
+function Charts({ rows, hosted }: { rows: V2Row[]; hosted: boolean }) {
+  const { speed, price } = useMemo(() => {
+    const points = v2Points(rows);
+    return { speed: v2ScatterOption(points, "speed"), price: v2ScatterOption(points, "price") };
+  }, [rows]);
+  return (
+    <>
+      <h3>Speed and accuracy</h3>
+      <p className="muted">
+        Accuracy covers the{" "}
+        {rows.some((r) => r.hard) ? "main and harder questions" : "main questions"}. Up and to the
+        left is better. On the dashed line, nothing else is both faster and at least as accurate.
+        The accuracy axis does not start at zero. Hover a point for its name.
+      </p>
+      <EChart option={speed} height={380} />
+      {hosted && (
+        <>
+          <h3>Price and accuracy</h3>
+          <p className="muted">
+            Only models with a measured charge. On the dashed line, nothing else is both cheaper and
+            at least as accurate.
+          </p>
+          <EChart option={price} height={380} />
+        </>
+      )}
+    </>
   );
 }
 
@@ -201,6 +232,7 @@ export function V2Page() {
               {choice.some((r) => namesOnly(r.deployment)) &&
                 " * These models read label names only, so they never see the descriptions."}
             </p>
+            <Charts rows={rows} hosted={id === "hosted"} />
             <ChoiceTable rows={choice} hosted={id === "hosted"} />
             {spans.length > 0 && (
               <>

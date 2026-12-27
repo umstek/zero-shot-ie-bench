@@ -1,6 +1,13 @@
 import { expect, test } from "bun:test";
+import type { V2Row } from "../lib/v2";
 import type { NerMetrics } from "../types";
-import { compareNerEntries, type NerEntry, nerF1BarOption } from "./options";
+import {
+  compareNerEntries,
+  type NerEntry,
+  nerF1BarOption,
+  v2Points,
+  v2ScatterOption,
+} from "./options";
 
 const prf = (f1: number | null) => ({
   tp: 0,
@@ -60,4 +67,38 @@ test("NER rows rank by span F1, then the unscored by name", () => {
     "summary",
     "unavailable",
   ]);
+});
+
+test("v2 points add both sets up and leave out rows with only one", () => {
+  const run = (correct: number, p50_ms: number, suite: string) => ({
+    correct,
+    items: 48,
+    accuracy: correct / 48,
+    p50_ms,
+    suite,
+    started_at: "2026-12-27",
+  });
+  const row = (display: string, ms: number, main: number, hard?: number) =>
+    ({
+      deployment: { deployment_id: display, display, kind: "local", runner: "r" },
+      main: run(main, ms, "main"),
+      ...(hard === undefined ? {} : { hard: run(hard, 9999, "hard") }),
+    }) as unknown as V2Row;
+  const points = v2Points([row("fast", 10, 40, 32), row("best", 50, 48, 48), row("easy", 1, 48)]);
+  expect(points.map((p) => [p.display, p.accuracy, p.p50Ms])).toEqual([
+    ["fast", 0.75, 10],
+    ["best", 1, 50],
+  ]);
+  expect(v2Points([row("easy", 1, 48)])).toHaveLength(1);
+  const option = v2ScatterOption(
+    [...points, { ...points[0], p50Ms: 90 } as (typeof points)[0]],
+    "speed",
+  );
+  expect(option).toMatchObject({
+    yAxis: { min: 70 },
+    series: [
+      { data: [{ value: [10, 75] }, { value: [50, 100] }] },
+      { data: [{ label: { show: true } }, { label: { show: true } }, { label: { show: false } }] },
+    ],
+  });
 });
