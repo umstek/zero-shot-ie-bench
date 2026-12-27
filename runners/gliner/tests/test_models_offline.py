@@ -351,9 +351,14 @@ class TestFastinoDispatch:
         monkeypatch.setitem(sys.modules, "gliner2",
                             SimpleNamespace(AutoExtractor=FakeExtractor))
         monkeypatch.setattr(fastino, "_LOADED", {})
+        monkeypatch.delenv("GLINER_DEVICE", raising=False)
         first = fastino.load(str(tmp_path))
         assert fastino.load(str(tmp_path)) is first
         assert calls == [(str(tmp_path), "cpu")]
+        monkeypatch.setenv("GLINER_DEVICE", "cuda")
+        monkeypatch.setattr(fastino, "_LOADED", {})
+        fastino.load(str(tmp_path))
+        assert calls[-1] == (str(tmp_path), "cuda")
 
     def test_classify_suite_choice_uses_the_neutral_task(self, monkeypatch):
         seen = []
