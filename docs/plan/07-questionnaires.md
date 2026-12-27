@@ -8,8 +8,8 @@ those requests. A new instruction or definition is a separate experiment.
 
 | Pool | Decision |
 |---|---|
-| [Mixed](../../suites/decision/mixed-v2/draft.yaml) | Keep mp-001–009, 011–012, 014–017, 019, 023–033, 040, 042–043, 047–048. Add mx-101–116 to balance labels within each task. Retain mp-033 because share movement is the reported event. |
-| Disputed readings | Move mp-010, 013, 035–038, 041, 044–046 to review. The draft lists plausible readings. Preserve raw votes and report agreement. No automatic credit for matching a suggested alternative. |
+| [Mixed](../../suites/decision/mixed-v2/draft.yaml) | Keep mp-001–009, 011–012, 014–017, 019, 023–033, 040, 042–043, 048. Add mx-101–117 to balance labels within each task. Retain mp-033 because share movement is the reported event. |
+| Disputed readings | Move mp-010, 013, 035–038, 041, 044–047 to review. The draft lists plausible readings. Preserve raw votes and report agreement. No automatic credit for matching a suggested alternative. |
 | Sarcasm | Move mp-018, 020–022 to a separate challenge slice. Keep difficult negatives in core without letting sarcasm dictate the class distribution. |
 | Remove | Retire mp-034 from v2 because the agent switches players without explanation. Retire mp-039 because a donation has no matching topic. Keep both in v1. |
 | [Contrasts](../../suites/decision/contrast-v2/draft.yaml) | Change the event while keeping the subject, or change an incidental cue while preserving the answer. Report both-correct per pair, split by invariant vs flip. |
@@ -44,6 +44,13 @@ the headline differently under these rules, keep it diagnostic.
   ISO and compare decimal amounts exactly. Never infer a total from tax or subtotal.
   Absent is JSON null. A missing response key is an error. A model guess cannot
   override a null value. Reuse these layouts for an image-only document split later.
+
+## Pilot review
+
+See the [gold audit](../research/2026-12-27-gold-audit.md) for disputed labels
+and replacements. The draft key for diagnostics records the original answer
+for analysis only. Exclude these rows from rankings. Keep independent human
+review separate from the AI pilot.
 
 ## Gold lock
 
