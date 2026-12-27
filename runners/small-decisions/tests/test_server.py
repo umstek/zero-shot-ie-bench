@@ -61,6 +61,10 @@ EXPECTED_MODEL_IDS = [
     "txoka/credence",
     "liquid/d1-3b",
     "liquid/d1-omni-600m",
+    "vllm-sr/vela3.1-pico-150m",
+    "vllm-sr/vela3-fast",
+    "patronus-studio/mglinerx",
+    "knowledgator/gliclass-v4-edge",
 ]
 
 EXPECTED_VERSIONS = {
@@ -96,6 +100,10 @@ EXPECTED_VERSIONS = {
     "txoka/credence": "credence-v1@unversioned",
     "liquid/d1-3b": "d1-3b@2026-10",
     "liquid/d1-omni-600m": "d1-omni-600m@2026-10",
+    "vllm-sr/vela3.1-pico-150m": "vela3.1-pico-150m@2026-11",
+    "vllm-sr/vela3-fast": "vela3-fast@2026-10",
+    "patronus-studio/mglinerx": "mglinerx@2026-12",
+    "knowledgator/gliclass-v4-edge": "gliclass-v4-edge@2026-10",
 }
 
 
@@ -115,7 +123,7 @@ def test_healthz(client):
     assert client.get("/healthz").json() == {"ok": True}
 
 
-def test_info_lists_the_24_catalog_models(client):
+def test_info_lists_the_catalog_models(client):
     info = client.get("/info").json()
     assert info["runner"] == "small-decisions"
     assert info["protocol"] == "v1"
@@ -128,12 +136,13 @@ def test_info_lists_the_24_catalog_models(client):
     assert host["hostname"] and host["cpu"] and host["os"]
 
 
-def test_the_three_tracks_route_and_others_404(client):
+def test_the_tracks_route_and_others_404(client):
     ok = {"model_id": "vllm-sr/decision-2.0-kai", "items": [ITEM]}
     assert client.post("/v1/decision", json=ok).status_code == 200
     assert client.post("/v1/score", json=ok).status_code == 200
     assert client.post("/v1/classify", json=ok).status_code == 200
-    missing = client.post("/v1/ner", json=ok)
+    assert client.post("/v1/ner", json=ok).status_code == 200
+    missing = client.post("/v1/relation", json=ok)
     assert missing.status_code == 404
     assert "unknown track" in missing.json()["detail"]
 

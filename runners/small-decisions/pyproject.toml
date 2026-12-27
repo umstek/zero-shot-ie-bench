@@ -41,6 +41,10 @@ dependencies = [
     "pillow>=11",
     # snapshot availability checks + hub loads (certo, mojev, rlcd, julia).
     "huggingface-hub>=0.34",
+    # GLiClass v4 checkpoints need transformers 5.
+    "gliclass==0.1.22",
+    # mGLiNERx subclasses this exact release (its card pins it).
+    "gliner==0.2.30",
     # --- server + protocol (current-major floors, shared with _protocol) ---
     "fastapi>=0.141",
     "uvicorn>=0.53",

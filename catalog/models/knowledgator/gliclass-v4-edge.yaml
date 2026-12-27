@@ -1,0 +1,55 @@
+id: knowledgator/gliclass-v4-edge
+family: gliner
+org: Knowledgator
+license: Apache-2.0
+open_weights: true
+params_b: 0.44
+claims:
+  tracks:
+  - decision
+  - score
+  modalities:
+  - text
+  languages: null
+  capabilities:
+    ner_spans: false
+    text_classification: true
+    one_pass: true
+    relations: false
+    span_attributes: false
+    structured_records: false
+    ordinal_rubrics: true
+    yes_no: true
+    text_embeddings: false
+    runs_offline: true
+    image_input: false
+status: active
+links:
+  card: https://huggingface.co/knowledgator/gliclass-v4-edge
+  paper: null
+versions:
+- id: gliclass-v4-edge@2026-10
+  hf_revision: 885af1af8a07edf4ed34df83ca0d995ed8201283
+  api_slug: null
+  released: '2026-10-16'
+  params_b: 0.44
+  hf_repo: knowledgator/gliclass-v4-edge
+  notes: 440M DeBERTa-v3-large encoder; follows instructions and option descriptions; English is its best language
+deployments:
+- id: gliclass-v4-edge.local
+  kind: local
+  version: gliclass-v4-edge@2026-10
+  runner: small-decisions
+  runtime:
+    engine: torch
+    dtype: fp32
+    quant: null
+    device: cpu
+  requires:
+    vram_gb: 0
+    ram_gb: 2.5
+    accel: cpu
+    note: ram_gb estimated from params (fp32)
+  notes: gliclass package, single-label; prompt = instructions, options shown as their descriptions, as in the card's System One server; choice questions only
+  display: GLiClass v4 Edge
+  zdr_safe: true

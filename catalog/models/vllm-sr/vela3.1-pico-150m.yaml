@@ -1,0 +1,55 @@
+id: vllm-sr/vela3.1-pico-150m
+family: vela
+org: vLLM Semantic Router contributors
+license: Apache-2.0
+open_weights: true
+params_b: 0.153
+claims:
+  tracks:
+  - decision
+  - ner
+  modalities:
+  - text
+  languages: null
+  capabilities:
+    ner_spans: true
+    text_classification: true
+    one_pass: true
+    relations: true
+    span_attributes: false
+    structured_records: false
+    ordinal_rubrics: false
+    yes_no: true
+    text_embeddings: false
+    runs_offline: true
+    image_input: false
+status: active
+links:
+  card: https://huggingface.co/vllm-sr/vela3.1-pico-150m
+  paper: null
+versions:
+- id: vela3.1-pico-150m@2026-11
+  hf_revision: 8d64b784777d2cf7d5527a0edab769bc323c84c1
+  api_slug: null
+  released: '2026-11-24'
+  params_b: 0.153
+  hf_repo: vllm-sr/vela3.1-pico-150m
+  notes: 153M UltraBERT encoder; one pass answers decisions and entity spans; the card claims English and 14 other languages
+deployments:
+- id: vela3.1-pico-150m.local
+  kind: local
+  version: vela3.1-pico-150m@2026-11
+  runner: small-decisions
+  runtime:
+    engine: torch
+    dtype: fp32
+    quant: null
+    device: cpu
+  requires:
+    vram_gb: 0
+    ram_gb: 1
+    accel: cpu
+    note: ram_gb estimated from params (fp32)
+  notes: the package's Vela3Encoder at the pinned revision
+  display: Vela 3.1 Pico 150M
+  zdr_safe: true

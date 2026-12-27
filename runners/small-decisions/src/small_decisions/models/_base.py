@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+from typing import Any
 
 # runners/small-decisions <- runners <- <repo root>; this file sits in
 # models/, so parents[3] is the island and parents[1] its parent dir.
@@ -67,3 +68,26 @@ def hf_snapshot(repo_id: str) -> Path | None:
         if snapshot.is_dir() and any(snapshot.iterdir()):
             return snapshot
     return None
+
+
+def ner_labels(question: Any) -> list[str]:
+    """The entity types of an NER question ({"options" or "labels": [...]} with
+    a type other than the decision ones), or [] for any other question."""
+    if not isinstance(question, dict) or question.get("type") in ("choice", "score", "noul", "bool"):
+        return []
+    labels = question.get("labels") or question.get("options")
+    if not isinstance(labels, list) or not all(isinstance(label, str) for label in labels):
+        return []
+    return list(labels)
+
+
+def checked_spans(text: str, labels: list[str], entities: Any) -> list[tuple[int, int, str]]:
+    """Sorted, deduped (start, end, label) tuples. An entity whose label was
+    not asked for, or whose offsets do not slice out its own text, raises."""
+    spans: set[tuple[int, int, str]] = set()
+    for e in entities:
+        start, end, label = int(e["start"]), int(e["end"]), e["label"]
+        if label not in labels or not 0 <= start < end <= len(text) or text[start:end] != e["text"]:
+            raise ValueError(f"malformed entity: {e!r}")
+        spans.add((start, end, label))
+    return sorted(spans)
