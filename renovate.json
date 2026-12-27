@@ -14,7 +14,7 @@
       "enabled": false
     },
     {
-      "description": "von's Git SDK is pinned to the revision that loads the von-1.0 checkpoint; later revisions reject its weights.",
+      "description": "von is archived upstream and retired here. Its SDK stays at the revision the runner documents; never propose updates.",
       "matchPackageNames": ["https://github.com/wfzyx/von", "von-sdk"],
       "enabled": false
     }
