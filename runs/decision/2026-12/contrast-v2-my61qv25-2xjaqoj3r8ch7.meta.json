@@ -1,0 +1,34 @@
+{
+ "run_id": "contrast-v2-my61qv25-2xjaqoj3r8ch7",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "gliner2-base-v1.fastino",
+ "model_version": "gliner2-base-v1@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "fastino",
+  "endpoint": "fastino/gliner2-base-v1",
+  "adapter": "fastino.chat"
+ },
+ "suite": "decision/contrast-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:7b5ec00299ad711d00a07822524b60abe1f43d1d7186e65695ebd5cff3502de2",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "226f7949a7467ca271e1fd7aae78de7b305d9ba2"
+ },
+ "started_at": "2026-12-27T16:12:19.517Z",
+ "finished_at": "2026-12-27T16:12:41.534Z",
+ "totals": {
+  "items": 28,
+  "correct": 20,
+  "cost_usd": 0,
+  "p50_ms": 560,
+  "p95_ms": 917,
+  "errors": 0
+ },
+ "source": "bench"
+}

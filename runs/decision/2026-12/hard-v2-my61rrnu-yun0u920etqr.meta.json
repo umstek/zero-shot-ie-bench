@@ -1,0 +1,34 @@
+{
+ "run_id": "hard-v2-my61rrnu-yun0u920etqr",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "gliner2.5-decide.fastino-chat",
+ "model_version": "gliner2.5-decide@2026-09",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "fastino",
+  "endpoint": "fastino/GLiNER-2.5-Decide",
+  "adapter": "fastino.chat"
+ },
+ "suite": "decision/hard-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:4167139fd5374c44080652b4fd017af7abda2e7890b8e8e0048c3d480f6f6bb5",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "226f7949a7467ca271e1fd7aae78de7b305d9ba2"
+ },
+ "started_at": "2026-12-27T16:13:01.770Z",
+ "finished_at": "2026-12-27T16:13:27.094Z",
+ "totals": {
+  "items": 48,
+  "correct": 24,
+  "cost_usd": 0,
+  "p50_ms": 496,
+  "p95_ms": 718,
+  "errors": 0
+ },
+ "source": "bench"
+}
