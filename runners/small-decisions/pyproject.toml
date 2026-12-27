@@ -39,6 +39,8 @@ dependencies = [
     # module level (the vision tower path), and d1's image state rides PIL
     # images — both are snapshot-resolved code this island imports.
     "pillow>=11",
+    # the Decision 3.0 snapshots read video files through OpenCV.
+    "opencv-python-headless>=4.10",
     # snapshot availability checks + hub loads (certo, mojev, rlcd, julia).
     "huggingface-hub>=0.34",
     # GLiClass v4 checkpoints need transformers 5.

@@ -36,7 +36,7 @@ import os
 import threading
 from typing import Any
 
-from . import _base, _systemone
+from . import _base, _media, _systemone
 
 # benchmark/demo shorthand -> snapshot directory name under the home prefix
 MODELS = {
@@ -144,11 +144,21 @@ def predict(model_id: str, payload: dict[str, Any]) -> dict[str, Any]:
     if shorthand is None:
         raise KeyError(f"unknown model_id: {model_id!r} (known: {sorted(MODEL_IDS)})")
     question = _systemone.normalize_question(payload.get("question"))
-    state = _systemone.state_text(payload.get("input"))
+    state = _systemone.state_text(payload.get("input")) or None  # None: the media is the whole state
+    takes = ("image", "audio") if shorthand == "d1-omni-600m" else ("image",)
+    media = _media.media_of(payload.get("input"), takes)
+    ride: dict[str, Any] = {}
+    if media and media[0] == "image":
+        ride["images"] = [_media.pil_image(media[1])]
+    elif media:
+        ride["audio"] = _media.wav_samples(media[1])
+        # the card: with audio, options are read by their description
+        if question["type"] == "choice":
+            question["criteria"] = {k: v or k for k, v in question["criteria"].items()}
     with _LOCK:
         engine = _ENGINE.get(shorthand)
         if engine is None:
             engine = load_engine(shorthand, **_base.device_args("D1_DEVICE"))
             _ENGINE[shorthand] = engine
-    out = engine.predict(state, {"q": question})
+    out = engine.predict(state, {"q": question}, **ride)
     return _systemone.systemone_result(question["type"], out["answers"]["q"])

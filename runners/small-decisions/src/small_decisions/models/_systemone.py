@@ -33,8 +33,8 @@ def state_text(input_: Any) -> str:
     """The runner payload's `input` -> the state string the engines judge.
 
     suites/decision items carry {"text": ..., "images": [...]}; a bare
-    string passes through. Images are out of scope for these engines on
-    the decision track (the benches exercise the text path).
+    string passes through. A media item (see _media.py) may have no text,
+    and then the state is empty.
     """
     if isinstance(input_, str):
         return input_
@@ -42,6 +42,8 @@ def state_text(input_: Any) -> str:
         text = input_.get("text")
         if isinstance(text, str):
             return text
+        if text is None and input_.get("media"):
+            return ""
     raise ValueError(
         "decision items expect input as a string or {'text': str}, got "
         f"{type(input_).__name__}"
