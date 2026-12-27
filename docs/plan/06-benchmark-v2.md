@@ -51,6 +51,18 @@ Replay verifies the staged files against the votes and current draft. Without
 `--staged`, it uses proposed gold for both cores. Add `--deployment <id>` to
 inspect one deployment. Neither command promotes a suite or sends requests.
 
+## Fill choice gaps
+
+```sh
+bun scripts/gap-v2.ts --provider openrouter --pools mixed,contrast --out _trials/cloud/openrouter.jsonl
+```
+
+This plans only. It lists active deployments, missing questions and a cost estimate
+from past runs. Unavailable deployments are left out of v2. Add `--send --max-usd N`
+to dispatch. Answers go to the `--out` file, never to `runs/`. Rerun the same command
+to resume. A charge the provider does not report counts against the cap at the held amount.
+Combined with stored v1 answers, the result is a reused-plus-new cohort, not a fresh run.
+
 ## Release checklist
 
 | Step | Status and next check |
