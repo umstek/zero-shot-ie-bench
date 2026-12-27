@@ -46,14 +46,16 @@ for (const { meta } of runs) {
     );
 }
 
-// Resume: only successful answers count as done, but every charge counts as spent.
+// A refusal is the model's answer: scored wrong and never retried.
+const REFUSED = "model refused";
+// Resume: only answers and refusals count as done, but every charge counts as spent.
 const done = new Set<string>();
 let spent = 0;
 if (existsSync(out)) {
   for (const line of readFileSync(out, "utf8").split("\n").filter(Boolean)) {
     const r = JSON.parse(line);
     spent += r.cap_usd;
-    if (r.error === null) done.add(`${r.deployment}/${r.code}`);
+    if (r.error === null || r.error === REFUSED) done.add(`${r.deployment}/${r.code}`);
   }
 }
 
@@ -64,8 +66,12 @@ const jobs = catalog.models.flatMap((model) =>
     if (deploymentStatus({ ...d, status: d.status ?? model.status }) !== "active") return [];
     const items = wanted.filter(
       (r) =>
-        !(r.pool === "mixed" && reused.get(d.id)?.has(`${r.lang}/${r.id}`)) &&
-        !done.has(`${d.id}/${codes.get(r.id)}`),
+        !(
+          r.pool === "mixed" &&
+          // stored answers came from a different question wording
+          !d.params?.choice_as_noul &&
+          reused.get(d.id)?.has(`${r.lang}/${r.id}`)
+        ) && !done.has(`${d.id}/${codes.get(r.id)}`),
     );
     const known = perItem.get(d.id);
     // Hold back well above the past average until the real charge is known.
@@ -142,7 +148,7 @@ async function work({ model, d, items, known, hold }: (typeof todo)[number]) {
           typeof response.served_version === "string" ? response.served_version : null,
           Math.round(performance.now() - start),
         );
-        failures = error ? failures + 1 : 0;
+        failures = error && error !== REFUSED ? failures + 1 : 0;
       } catch (err) {
         const status = err instanceof AdapterError ? err.status : null;
         const message = err instanceof Error ? err.message : String(err);
