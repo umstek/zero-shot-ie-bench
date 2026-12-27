@@ -25,7 +25,7 @@ the headline differently under these rules, keep it diagnostic.
 ## Extraction
 
 - [Core spans](../../suites/ner/spans-v2/draft.yaml) retain the graded pool except
-  np-007 and np-008 (diagnostics) and np-018 (remove). Replace those cases with
+  np-007, np-008, np-013 and np-015 (diagnostics) and np-018 (remove). Replace those cases with
   ns-101–103. Add repeats, aliases, lower case, accents, punctuation, emoji,
   adjacent entities and zero-entity documents.
 - Annotate every occurrence in the original text. Use flat, non-overlapping

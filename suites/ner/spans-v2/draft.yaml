@@ -1,10 +1,12 @@
 source: ner/graded-pool
 hash: sha256:35af2f255ac13427a43c7d44aca9eed9b5b10f8e3b9ee714238df497ab9f1fd2
 options: [person, company, product, location]
-keep: [np-001, np-002, np-003, np-004, np-005, np-006, np-009, np-010, np-011, np-012, np-013, np-014, np-015, np-016, np-017]
+keep: [np-001, np-002, np-003, np-004, np-005, np-006, np-009, np-010, np-011, np-012, np-014, np-016, np-017]
 diagnostic:
   np-007: "Company vs service metonymy in the subscription. Replace with ns-101."
   np-008: "Unclear whether 'series' belongs inside the name. Replace with ns-102."
+  np-013: "Place name inside a longer description. Replace with ns-117."
+  np-015: "The person meant is an unnamed relative. Replace with ns-118."
 drop:
   np-018: "A football club does not fit the company definition. Replace with ns-103."
 # [ID, capability, marked text]. Remove markup to obtain input. Every mention is explicit.
@@ -16,7 +18,6 @@ add:
   - [ns-105, punctuation, "[person|Zoë O’Neill]’s team moved to [location|São Paulo]."]
   - [ns-106, casing, "[company|bramble works] sells [product|twig mini] in [location|oslo]."]
   - [ns-107, homonym, "[person|Jordan Lee] flew to [location|Jordan] with [person|Maya Ali]."]
-  - [ns-108, homonym, "[company|Apple] opened a store near an apple orchard in [location|Bath]."]
   - [ns-109, unicode, "📦 [product|Pico Pro] ships from [location|Zürich] via [company|Cedar Freight]."]
   - [ns-110, adjacent, "[company|Cobalt Systems] CEO [person|Sam Wu] unveiled [product|Cobalt One]."]
   - [ns-116, alias, "The software firm [company|Tern] hired [person|Rina Shah]. [person|Shah] starts on Monday."]
@@ -24,3 +25,6 @@ add:
   - [ns-113, empty, "The battery lasts all day and the screen is bright."]
   - [ns-114, empty, "The invoice was paid on 8 July for 47 euros."]
   - [ns-115, empty, "A robin landed on a branch beside the apple tree."]
+  - [ns-117, homonym, "In [location|Delhi], [company|Apple] staff handed out apples."]
+  - [ns-118, possessive, "[person|Omar Haddad]'s report reached [company|Quill Bank] in [location|Oslo]."]
+  - [ns-119, homonym, "[person|Paris Moreau] left [location|Paris] to join [company|Delta Foods]."]
