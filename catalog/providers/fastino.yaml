@@ -15,4 +15,5 @@ contracts:
     endpoint: /v1/chat/completions
     notes: GLiDE rides systemone; hosted GLiNER twins + GLiNER2.5-Decide ride
       chat-completions (legacy/engines/fastino_client.py)
-notes: research tier pricing; thinking tokens priced $0 on GLiDE.
+notes: Responses carry token counts but no cost, so runs record 0. List prices on 2026-12-27 were
+  $0.04/M input for GLiDE and $0.03/M for the GLiNER models, output $0. Research tier pricing; thinking tokens priced $0 on GLiDE.

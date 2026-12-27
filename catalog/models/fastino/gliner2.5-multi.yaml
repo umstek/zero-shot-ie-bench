@@ -59,6 +59,7 @@ deployments:
   provider: fastino
   endpoint: fastino/gliner2.5-multi-v1
   adapter: fastino.chat
+  params: { label_descriptions: true }
   notes: Hosted twin of the local multi checkpoint over the chat-completions schema endpoint; $0.03/M
     input, output $0; measured $3.9e-7/q. Repeats the local run's answers exactly on classification and
     across all nine languages. ZDR is configurable.
