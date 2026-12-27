@@ -235,9 +235,9 @@ export function OverviewPage() {
         <h3 className="overview-subhead">Input modalities</h3>
         <p className="muted">
           A modality is the kind of input a model can read. Every model reads text, and some also
-          accept images, audio, or video.{" "}
-          <strong>The benchmark suites are text-only for now</strong>, so the other modalities are
-          listed as the vendor describes them and have not been measured yet.
+          accept images, audio, or video. <strong>Most questions are text.</strong> Version 2 also
+          has small sets of pictures, sounds and clips, and the <Link to="/">results page</Link>{" "}
+          shows which models have been tested on them. The counts here are what the vendors claim.
         </p>
         <div className="overview-stats">
           {MODALITIES.map((m) => (
@@ -245,7 +245,7 @@ export function OverviewPage() {
               <span className="stat-value">{countByModality(m.key)}</span>
               <span className="stat-label muted">
                 {m.label}
-                {m.key === "text" ? " (benchmarked)" : " (claimed, not yet benchmarked)"}
+                {m.key === "text" ? " (benchmarked)" : " (claimed, partly tested)"}
               </span>
             </div>
           ))}

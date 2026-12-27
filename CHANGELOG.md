@@ -20,7 +20,11 @@ One entry per release or arrival round. The run history itself lives in
 - Ran the eight Fastino models on the v2 questions.
 - Tested [several questions in one request](docs/research/2026-12-27-batching.md)
   on the cloud decision models.
-- Drafted questions about other languages, pictures, sounds and clips.
+- Added `decision/image-v2`, `decision/audio-v2` and `decision/video-v2`, and ran them on
+  the cloud models that take each kind of file.
+- The small-decisions runner takes pictures (D1, Decision 3.0, Intern-Decision), sound
+  (D1 Omni) and video (Decision 3.0).
+- Drafted questions about other languages.
 - Signed `decision/hard-v2`: sarcasm, misleading topics and short policies,
   with every rule stated in the prompt.
 - Signed `decision/contrast-v2`: pairs of texts that differ by a few words,

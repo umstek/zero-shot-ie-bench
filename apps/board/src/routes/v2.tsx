@@ -194,6 +194,48 @@ function FieldTable({ rows }: { rows: V2Row[] }) {
   );
 }
 
+const MEDIA = [
+  ["image", "Pictures"],
+  ["audio", "Sound"],
+  ["video", "Video"],
+] as const;
+
+function MediaTable({ rows }: { rows: V2Row[] }) {
+  const right = (r: V2Row) => MEDIA.reduce((n, [k]) => n + (r[k]?.correct ?? 0), 0);
+  const kinds = MEDIA.filter(([k]) => rows.some((r) => r[k]));
+  const sorted = [...rows].sort((a, b) => right(b) - right(a));
+  return (
+    <div className="table-wrap">
+      <table className="data-table">
+        <thead>
+          <tr>
+            <th>Model</th>
+            {kinds.map(([k, title]) => (
+              <th key={k}>{title}</th>
+            ))}
+            {kinds.map(([k, title]) => (
+              <th key={k}>{title} p50</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {sorted.map((row) => (
+            <tr key={row.key}>
+              <ModelCell row={row} />
+              {kinds.map(([k]) => (
+                <td key={k}>{score(row[k])}</td>
+              ))}
+              {kinds.map(([k]) => (
+                <td key={k}>{fmtMs(row[k]?.p50_ms ?? null)}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export function V2Page() {
   const { deployments, runs } = useBoardData();
   const places = useMemo(
@@ -211,12 +253,12 @@ export function V2Page() {
           <Link to="/v1">Version 1 results</Link>
         </p>
         <p>
-          English questions whose answers one person and one AI model voted on blind. Every model is
-          sent the same question and the same label descriptions, and no prompt is tuned for one
-          model. The main set is <code>{V2_SUITES.main}</code>. The harder set,{" "}
-          <code>{V2_SUITES.hard}</code>, uses sarcasm, misleading topics and short policies. A pair
-          is two texts that differ by a few words, and it counts only when both answers are right.
-          One pair is left out, because its answer needs a rule the models were not told.
+          The text questions are in English, and one person and one AI model voted on their answers
+          blind. Every model is sent the same question and the same label descriptions, and no
+          prompt is tuned for one model. The main set is <code>{V2_SUITES.main}</code>. The harder
+          set, <code>{V2_SUITES.hard}</code>, uses sarcasm, misleading topics and short policies. A
+          pair is two texts that differ by a few words, and it counts only when both answers are
+          right. One pair is left out, because its answer needs a rule the models were not told.
         </p>
         <p className="muted">
           Small gaps mean little. With this many questions, one system has to win at least six
@@ -229,6 +271,7 @@ export function V2Page() {
         const choice = rows.filter((r) => r.main || r.hard);
         const spans = rows.filter((r) => r.spans);
         const fields = rows.filter((r) => r.fields);
+        const media = rows.filter((r) => MEDIA.some(([k]) => r[k]));
         if (rows.length === 0) return null;
         return (
           <div className="card" key={id}>
@@ -270,6 +313,19 @@ export function V2Page() {
                   number, due date and total. Some documents leave a field out on purpose.
                 </p>
                 <FieldTable rows={fields} />
+              </>
+            )}
+            {media.length > 0 && (
+              <>
+                <h3>Pictures, sound and video</h3>
+                <p className="muted">
+                  Every file was drawn by code or made by an AI model for this test, so no model can
+                  have trained on it. One person answered every question before testing. A dash
+                  means the model does not take that kind of file. Each video question has two
+                  options, so guessing gets about half right. The pictures are easy: they show which
+                  models can read one, not which reads best.
+                </p>
+                <MediaTable rows={media} />
               </>
             )}
           </div>

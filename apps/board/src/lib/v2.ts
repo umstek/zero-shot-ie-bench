@@ -9,6 +9,9 @@ export const V2_SUITES = {
   pairs: "decision/contrast-v2",
   spans: "ner/spans-v2",
   fields: "typed-extract/fields-v2",
+  image: "decision/image-v2",
+  audio: "decision/audio-v2",
+  video: "decision/video-v2",
 } as const;
 
 export interface V2Row {
@@ -19,6 +22,9 @@ export interface V2Row {
   pairs?: Run;
   spans?: Run;
   fields?: Run;
+  image?: Run;
+  audio?: Run;
+  video?: Run;
 }
 
 /** Models that take label names only, so they never see the descriptions.

@@ -1,13 +1,15 @@
 # Media acquisition and controls
 
-**Made, not yet voted on.** `uv run scripts/media-v2.py <dir>` draws the pictures, sounds
+**Live.** `decision/image-v2`, `decision/audio-v2` and `decision/video-v2` hold the
+files one person voted on. Each suite's `review.json` lists the votes, including the few that
+differed and what the file itself showed. The pictures turned out too easy: most models got
+every one right, so a harder set is needed to rank them. `uv run scripts/media-v2.py <dir>` draws the pictures, sounds
 and clips from code. `bun scripts/media-v2-ai.ts <dir>` makes the voices, music and photos
-with hosted models, for about $0.25. The files stay out of git until the votes are in. The rest of
-this page is the plan for testing them.
+with hosted models, for about $0.25. `bun scripts/media-suites.ts` builds the suites. The rest of
+this page is the original plan. It has not all been done: there are no control runs yet.
 
 [Paired briefs and proposed keys](../../suites/decision/media-v2/draft.yaml) specify
-what to produce. No media is bundled in this design PR. Store approved fixtures in
-Git LFS under each suite’s `assets/`. Generate from owned shapes, synthetic records,
+what to produce. Approved files are in each suite’s `assets/`, in plain git. Generate from owned shapes, synthetic records,
 original sounds and consented or redistribution-cleared speech. Track license, source,
 consent, generation tool, version and seed. Strip identifying metadata.
 
