@@ -23,6 +23,11 @@ engineering changes are technology, public policy and votes are politics, and at
 performance and competition rules are sports. If two editors could reasonably route
 the headline differently under these rules, keep it diagnostic.
 
+**Unscored pair.** ct-04 quotes a label that reads "Excellent" or "Terrible". The
+reviewers were told that a quoted rating alone is neutral. The v2 prompt for mixed and
+contrast questions does not say so, and nearly every model missed it. The pair stays in
+the suite but not in the pair score. The hard pool's prompt states the rule.
+
 **Vague words.** Read each text as if you had never seen the task. If a word has a
 second meaning that changes the answer, name the setting in the text. One reviewer took
 "would never return" to be about returning a product, not going back to a place. Any rule

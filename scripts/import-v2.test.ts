@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
 import { createHash } from "node:crypto";
+import { pairScore } from "../packages/lake/src/aggregate";
 import { loadRuns } from "../packages/lake/src/load";
 import { loadSuite } from "../packages/lake/src/suite";
 import { scoreItem, totals, workerRequest } from "./import-v2";
@@ -57,6 +58,20 @@ test("a request hash covers the text, options, instructions and descriptions", (
   const { options, type } = item.question;
   const bare = JSON.stringify({ id, input: item.input, question: { type, options } });
   expect(hash).not.toBe(createHash("sha256").update(bare).digest("hex"));
+});
+
+test("a pair counts only when both members are present and right", () => {
+  const row = (item_id: string, correct: boolean) => ({ item_id, correct });
+  const rows = [
+    row("ct-01a", true),
+    row("ct-01b", true),
+    row("ct-02a", true),
+    row("ct-02b", false),
+  ];
+  expect(pairScore([...rows, row("ct-03a", true), row("ct-04a", true)])).toEqual({
+    correct: 1,
+    total: 3,
+  });
 });
 
 test("imported runs cover their whole signed suite", () => {

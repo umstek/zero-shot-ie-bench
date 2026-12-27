@@ -13,8 +13,9 @@ import { checkDrafts, review } from "./plan-v2.ts";
 const pools = {
   mixed: { draft: "mixed", suite: "decision/mixed-v2" },
   spans: { draft: "ner", suite: "ner/spans-v2" },
-  // All new questions, so no source suite. Each item carries its full rules.
+  // All new questions, so no source suite. Each item carries its own prompt.
   hard: { draft: null, suite: "decision/hard-v2" },
+  contrast: { draft: null, suite: "decision/contrast-v2" },
 } as const;
 export type Pool = keyof typeof pools;
 
@@ -167,8 +168,8 @@ export function signoff(pool: Pool, drafts: Drafts, voteLines: string) {
             tier: null,
             input: { text: row.input, images: [] },
             question:
-              pool === "hard"
-                ? describedQuestion(row.options, true)
+              draft === null
+                ? describedQuestion(row.options, pool === "hard")
                 : { type: ner ? "ner-labels" : "choice", options: row.options },
             gold,
           },
@@ -275,7 +276,7 @@ if (import.meta.main) {
   });
   assert(
     values.pool && values.votes && values.out,
-    "Usage: bun scripts/freeze-v2.ts --pool mixed|spans|hard --votes <file.jsonl> --out <new dir>",
+    "Usage: bun scripts/freeze-v2.ts --pool mixed|spans|hard|contrast --votes <file.jsonl> --out <new dir>",
   );
   console.log(JSON.stringify(freeze(values.pool, values.votes, values.out)));
 }

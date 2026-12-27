@@ -10,7 +10,12 @@ test("v2 keeps v1 immutable, balances core labels and separates answers from rev
   const live = ["decision", "ner", "typed-extract"].flatMap((track) =>
     listSuites(track).filter((id) => id.endsWith("-v2")),
   );
-  expect(live.map((id) => id.split("/").at(-1))).toEqual(["hard-v2", "mixed-v2", "spans-v2"]);
+  expect(live.map((id) => id.split("/").at(-1))).toEqual([
+    "contrast-v2",
+    "hard-v2",
+    "mixed-v2",
+    "spans-v2",
+  ]);
   for (const [plan, pool] of [
     [mixed, "mixed"],
     [ner, "spans"],
@@ -23,13 +28,15 @@ test("v2 keeps v1 immutable, balances core labels and separates answers from rev
     expect(facts.sort()).toEqual(core.map((r) => [r.id, r.input, r.options, r.gold]).sort());
     expect(new Set(core.map((r) => r.input)).size).toBe(core.length);
   }
-  const hard = rows.filter((r) => r.pool === "hard");
-  const live48 = loadSuite("decision/hard-v2").items;
-  expect(live48.map((i) => [i.item_id, i.input.text, i.gold])).toEqual(
-    hard.map((r) => [r.id, r.input, r.gold]),
-  );
-  for (const i of live48)
-    expect(i.question).toEqual(describedQuestion(i.question.options ?? [], true));
+  for (const pool of ["hard", "contrast"]) {
+    const core = rows.filter((r) => r.pool === pool);
+    const signed = loadSuite(`decision/${pool}-v2`).items;
+    expect(signed.map((i) => [i.item_id, i.input.text, i.gold])).toEqual(
+      core.map((r) => [r.id, r.input, r.gold]),
+    );
+    for (const i of signed)
+      expect(i.question).toEqual(describedQuestion(i.question.options ?? [], pool === "hard"));
+  }
   const blank = review(rows, false);
   const key = review(rows, true);
   expect(new Set(blank.map((r) => r.code)).size).toBe(rows.length);

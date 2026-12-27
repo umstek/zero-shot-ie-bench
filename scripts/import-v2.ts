@@ -31,7 +31,9 @@ const sha = (value: unknown) => createHash("sha256").update(JSON.stringify(value
 
 /** What a worker was sent for a suite item, under the ID that marks its wording. */
 export function workerRequest(suite: string, item: SuiteItemOut) {
-  const mark = { "decision/mixed-v2": "#d", "decision/hard-v2": "#f" }[suite] ?? "";
+  const mark =
+    { "decision/mixed-v2": "#d", "decision/contrast-v2": "#d", "decision/hard-v2": "#f" }[suite] ??
+    "";
   const { type, options, instructions, criteria } = askedQuestion(suite, item.question);
   const id = item.item_id + mark;
   const question = { type, options, ...(instructions ? { instructions, criteria } : {}) };
@@ -103,7 +105,11 @@ function hosted(path: string, suite: string): Cohort[] {
   const deployments = new Map(
     loadCatalog().models.flatMap((m) => m.deployments.map((d) => [d.id, d] as const)),
   );
-  const pool = { "decision/mixed-v2": "mixed", "decision/hard-v2": "hard" }[suite];
+  const pool = {
+    "decision/mixed-v2": "mixed",
+    "decision/contrast-v2": "contrast",
+    "decision/hard-v2": "hard",
+  }[suite];
   assert(pool, `no hosted answers for ${suite}`);
   const groups = new Map<string, ReturnType<typeof readRows>>();
   for (const row of readRows(path)) {
