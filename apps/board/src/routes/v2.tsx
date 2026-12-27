@@ -8,7 +8,7 @@ import { namesOnly, V2_SUITES, type V2Row, v2Rows } from "../lib/v2";
 import { useBoardData } from "../queries/data";
 import type { Run } from "../types";
 
-// /v2: the second benchmark. Cloud, GPU and laptop results stay in separate
+// The front page: benchmark v2. Cloud, GPU and laptop results stay in separate
 // tables because their speeds are not comparable.
 
 const PLACES = [
@@ -203,7 +203,13 @@ export function V2Page() {
   return (
     <section>
       <header className="page-head">
-        <h1>Benchmark v2</h1>
+        <h1>Zero-Shot IE &amp; Decision Benchmark</h1>
+        <p>
+          How well models pick a label, find names and read fields when all they get is a
+          description, with no training on the task. Cloud models, a GPU and a laptop are listed
+          apart. <Link to="/about">What is tested and how</Link> · <a href="/try/">Try a model</a> ·{" "}
+          <Link to="/v1">Version 1 results</Link>
+        </p>
         <p>
           English questions whose answers one person and one AI model voted on blind. Every model is
           sent the same question and the same label descriptions, and no prompt is tuned for one

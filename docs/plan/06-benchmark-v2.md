@@ -80,7 +80,7 @@ bun scripts/import-v2.ts --suite ner/spans-v2 --local <dir> --suffix @rep --mach
 
 This previews. Add `--write` to append the runs. Local answers must carry the hash of
 the exact signed question. Existing runs are never touched. Runs written this way have
-`source: import:v2`. The board shows them at `/v2`, with cloud, GPU and laptop apart.
+`source: import:v2`. The board shows them on its front page, with cloud, GPU and laptop apart.
 
 ## Release checklist
 
@@ -93,7 +93,7 @@ the exact signed question. Existing runs are never touched. Runs written this wa
 | 5. Add new contracts | Implement typed field scoring, then image, speech, sound, silent video and audiovisual adapters in that order. Make each pass its own positive and counterfactual controls. Add protocol fixtures before enabling any route. |
 | 6. Publish | Regenerate schemas and protocol bindings where affected. Run the [repository gates](../../AGENTS.md), check v1 tables unchanged, inspect staged v2 filters and compare export totals to manifests. Commit fresh runs with generated README tables. |
 
-Keep v1 as default until the first comparable v2 cohort passes.
+V2 is the front page of the board. V1 stays complete under `/v1`.
 Use a separate fixed canary per task for drift checks. Do not substitute it for the full pool.
 
 ## Spend and availability

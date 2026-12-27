@@ -61,7 +61,7 @@ export function ModelPage() {
         <h1>Unknown model</h1>
         <p className="muted">
           No deployment in the lake for <code>{modelId}</code>.{" "}
-          <Link to="/explore">Back to the explorer.</Link>
+          <Link to="/">Back to the results.</Link>
         </p>
       </section>
     );

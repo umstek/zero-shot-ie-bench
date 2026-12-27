@@ -17,6 +17,8 @@ describe("threadForPathname", () => {
   it("maps top-level and nested model paths cleanly", () => {
     expect(threadForPathname("/picks")).toBe("picks");
     expect(threadForPathname("/picks/")).toBe("picks");
+    expect(threadForPathname("/v1/")).toBe("picks");
+    expect(threadForPathname("/v1/explore/")).toBe("explore");
     expect(threadForPathname("/model/fastino/gliner2.5-base")).toBe("model/fastino/gliner2.5-base");
   });
 

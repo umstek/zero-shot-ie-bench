@@ -90,11 +90,11 @@ function renderPage(path: string, html: string): string {
 
 const routes = [
   "/",
-  "/picks",
-  "/explore",
-  "/compare",
-  "/ner",
-  "/v2",
+  "/about",
+  "/v1",
+  "/v1/explore",
+  "/v1/compare",
+  "/v1/ner",
   ...modelIds.map((m) => `/model/${m}`),
 ];
 

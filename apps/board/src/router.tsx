@@ -29,42 +29,47 @@ export const ROUTE_META: Record<string, { title: string; description: string }> 
   "/": {
     title: "zsib — zero-shot IE & decision benchmark",
     description:
-      "Open benchmark comparing zero-shot classification, decision, reranking, and NER systems across accuracy, latency, measured cost, and 9 languages.",
+      "Open benchmark of zero-shot decision, reranking, name-finding and field-reading models: accuracy, speed and measured price in the cloud, on a GPU and on a laptop.",
   },
-  "/picks": {
-    title: "zsib — decision system picks",
+  "/about": {
+    title: "zsib — what is tested and how",
+    description:
+      "The kinds of zero-shot models zsib covers, how each kind is tested, and what the terms mean.",
+  },
+  "/v1": {
+    title: "zsib v1 — decision system picks",
     description:
       "Which decision system is cheapest at ≥90% accuracy, fastest on CPU, best on rare languages — answered from measured runs.",
   },
-  "/explore": {
-    title: "zsib — deployment explorer",
+  "/v1/explore": {
+    title: "zsib v1 — deployment explorer",
     description:
       "All benchmarked decision-system deployments with accuracy, p50 latency and measured price per 1k items, faceted in memory.",
   },
-  "/compare": {
-    title: "zsib — charts: speed, price, accuracy, languages",
+  "/v1/compare": {
+    title: "zsib v1 — charts: speed, price, accuracy, languages",
     description:
       "Cross-deployment charts: speed vs accuracy, price vs accuracy, cost vs speed with Pareto frontiers, and per-language support.",
   },
-  "/ner": {
-    title: "zsib — NER: strict micro-F1",
+  "/v1/ner": {
+    title: "zsib v1 — NER: strict micro-F1",
     description:
       "Span extraction on the graded pool: strict micro-F1 per system, ranked, from measured runs.",
-  },
-  "/v2": {
-    title: "zsib — benchmark v2: harder questions, clearer prompts",
-    description:
-      "Second benchmark: human-checked questions with the same full prompt for every model, scored separately for cloud, GPU and laptop CPU.",
   },
 };
 
 const NAV = [
-  { to: "/", label: "Overview", exact: true },
-  { to: "/picks", label: "Picks", exact: false },
-  { to: "/explore", label: "Explorer", exact: false },
-  { to: "/compare", label: "Charts", exact: false },
-  { to: "/ner", label: "NER", exact: false },
-  { to: "/v2", label: "V2", exact: false },
+  { to: "/", label: "Results", exact: true },
+  { to: "/about", label: "About", exact: false },
+  { to: "/v1", label: "Version 1", exact: false },
+] as const;
+
+/** The first benchmark, kept as it was under /v1. */
+const V1_NAV = [
+  { to: "/v1", label: "Picks", exact: true },
+  { to: "/v1/explore", label: "Explorer", exact: false },
+  { to: "/v1/compare", label: "Charts", exact: false },
+  { to: "/v1/ner", label: "NER", exact: false },
 ] as const;
 
 function Nav() {
@@ -101,6 +106,30 @@ function Nav() {
   );
 }
 
+function V1Nav() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  if (!/^\/v1(\/|$)/.test(pathname)) return null;
+  return (
+    <div className="v1-bar">
+      <span className="muted">
+        Version 1, the first set of questions. <Link to="/">See the current results.</Link>
+      </span>
+      <nav className="nav">
+        {V1_NAV.map((item) => (
+          <Link
+            key={item.to}
+            to={item.to}
+            activeOptions={{ exact: item.exact }}
+            activeProps={{ className: "active" }}
+          >
+            {item.label}
+          </Link>
+        ))}
+      </nav>
+    </div>
+  );
+}
+
 /** Keeps the tab title in sync with SPA navigation (model pages refine it
  *  themselves once their data resolves). */
 function useRouteTitle() {
@@ -129,6 +158,7 @@ function RootLayout() {
   return (
     <div className="shell">
       <Nav />
+      <V1Nav />
       <main>
         <Suspense fallback={<p className="loading">Loading lake data…</p>}>
           <Outlet />
@@ -172,22 +202,22 @@ export function createAppRouter(history?: RouterHistory) {
 
 const overviewRoute = createRoute({
   getParentRoute: () => rootRoute,
-  path: "/",
+  path: "/about",
   component: OverviewPage,
 });
 const picksRoute = createRoute({
   getParentRoute: () => rootRoute,
-  path: "/picks",
+  path: "/v1",
   component: PicksPage,
 });
 const exploreRoute = createRoute({
   getParentRoute: () => rootRoute,
-  path: "/explore",
+  path: "/v1/explore",
   component: ExplorerPage,
 });
 const compareRoute = createRoute({
   getParentRoute: () => rootRoute,
-  path: "/compare",
+  path: "/v1/compare",
   component: ComparePage,
 });
 // Splat: model ids contain "/" (fastino/gliner2.5-base), so /model/$ captures
@@ -200,13 +230,13 @@ const modelRoute = createRoute({
 
 const nerRoute = createRoute({
   getParentRoute: () => rootRoute,
-  path: "/ner",
+  path: "/v1/ner",
   component: NerPage,
 });
 
 const v2Route = createRoute({
   getParentRoute: () => rootRoute,
-  path: "/v2",
+  path: "/",
   component: V2Page,
 });
 

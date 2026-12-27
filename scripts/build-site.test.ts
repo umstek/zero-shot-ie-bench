@@ -76,6 +76,8 @@ describe("assembleSite", () => {
     }
     expect(headers).not.toContain("X-Robots-Tag");
 
+    const redirects = await readFile(join(outDir, "_redirects"), "utf8");
+    expect(redirects).toContain("/explore /v1/explore/ 301\n/explore/ /v1/explore/ 301\n");
     const robots = await readFile(join(outDir, "robots.txt"), "utf8");
     expect(robots).toBe("User-agent: *\nAllow: /\nSitemap: https://zsib.umstek.com/sitemap.xml\n");
 

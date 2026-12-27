@@ -53,7 +53,7 @@ training. A model can belong to more than one group.
 **Modalities.** Every catalog model reads text, and the suites are text-only
 for now. Some models also claim image, audio or video input. These are
 recorded as vendor claims in `catalog/` (counts on the
-[board](https://zsib.umstek.com/#what-we-cover)) and have not been
+[board](https://zsib.umstek.com/about#what-we-cover)) and have not been
 benchmarked yet.
 
 Contributors and coding agents: see [AGENTS.md](AGENTS.md) for which files to
@@ -69,7 +69,7 @@ Every system answers the same 48 mixed classification questions
 questions. A † marks hosted rows without an assured zero-retention route.
 Partial rows show the fraction of requests with errors. Failed requests
 count as incorrect, and calibration uses only reported probabilities.
-Historical results include unavailable routes. Check the [Explorer](https://zsib.umstek.com/explore)
+Historical results include unavailable routes. Check the [Explorer](https://zsib.umstek.com/v1/explore)
 for current status and confirm retention settings before submitting data.
 
 <!-- gen:mixed-pool -->

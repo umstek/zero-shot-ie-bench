@@ -90,6 +90,15 @@ code,
   border-bottom: none;
 }
 
+.v1-bar {
+  margin: -12px 0 20px;
+}
+
+.v1-bar .nav {
+  padding: 6px 0;
+  margin-bottom: 0;
+}
+
 /* layout */
 
 .page-head {

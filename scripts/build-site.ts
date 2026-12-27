@@ -15,6 +15,7 @@ const CRITICAL_OUTPUT_FILES = [
   "try/data/deployments.json",
   "data/deployments.json",
   "_headers",
+  "_redirects",
   "robots.txt",
   "sitemap.xml",
 ] as const;
@@ -45,6 +46,17 @@ const HEADERS_CONTENT = [
   "  Cache-Control: public, max-age=0, must-revalidate",
   "",
 ].join("\n");
+
+// Version 1 used to be the whole site. Keep its old addresses working.
+const REDIRECTS_CONTENT = Object.entries({
+  "/picks": "/v1/",
+  "/explore": "/v1/explore/",
+  "/compare": "/v1/compare/",
+  "/ner": "/v1/ner/",
+  "/v2": "/",
+})
+  .flatMap(([from, to]) => [`${from} ${to} 301`, `${from}/ ${to} 301`, ""])
+  .join("\n");
 
 export interface AssembleSiteOptions {
   boardDist: string;
@@ -149,6 +161,7 @@ export async function assembleSite(options: AssembleSiteOptions): Promise<Assemb
   await cp(cloudDist, join(outDir, "try"), { recursive: true });
 
   await writeFile(join(outDir, "_headers"), renderHeaders(allowIndexing), "utf8");
+  await writeFile(join(outDir, "_redirects"), REDIRECTS_CONTENT, "utf8");
   await writeFile(join(outDir, "robots.txt"), renderRobotsTxt(siteOrigin, allowIndexing), "utf8");
 
   const routes = await discoverRoutes(outDir);

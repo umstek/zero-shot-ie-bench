@@ -50,6 +50,8 @@ export function threadForPathname(pathname: string): string {
     .map((seg) => seg.trim().replace(/[^A-Za-z0-9._~-]/g, "-"))
     .filter((seg) => seg.length > 0 && seg !== "." && seg !== "..");
   if (cleaned.length === 0) return "overview";
+  // The version 1 pages moved under /v1; their comments stay where they were.
+  if (cleaned[0] === "v1") return cleaned.slice(1).join("/") || "picks";
   return cleaned.join("/");
 }
 

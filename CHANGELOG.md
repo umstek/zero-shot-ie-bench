@@ -14,6 +14,9 @@ One entry per release or arrival round. The run history itself lives in
 - Added benchmark v2 results on a new board page. Every model gets the same
   described question. Cloud, GPU and laptop results have separate tables.
 - Added speed and price charts to the v2 page, one set per place the models ran.
+- Benchmark v2 is now the front page. Version 1 moved to `/v1`, and its old
+  addresses redirect. Models, terms and methods moved to `/about`.
+- Added cloud name-finding through OpenRouter's extraction models.
 - Signed `decision/hard-v2`: sarcasm, misleading topics and short policies,
   with every rule stated in the prompt.
 - Signed `decision/contrast-v2`: pairs of texts that differ by a few words,
