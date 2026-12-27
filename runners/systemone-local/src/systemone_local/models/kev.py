@@ -107,11 +107,11 @@ def predict(payload: dict[str, Any]) -> dict[str, Any]:
     item; probabilities are taken unrounded (kev.api.to_answers rounds to
     2 decimals for the wire format).
     """
+    _load()  # first: it puts the clone on sys.path
     from kev.api import SystemOneRequest, to_record  # noqa: PLC0415 # pyrefly: ignore[missing-import] — the clone, on sys.path at runtime
 
     question = _systemone.normalize_question(payload.get("question"))
     state = _systemone.state_text(payload.get("input"))
-    _load()
     request = SystemOneRequest(state=state, model=MODEL_ID, questions={"q": question})
     record, meta = to_record(request)
     model = _STATE["model"]
