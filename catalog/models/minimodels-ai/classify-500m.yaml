@@ -1,0 +1,54 @@
+id: minimodels-ai/classify-500m
+family: nli
+org: minimodels-ai
+license: Apache-2.0
+open_weights: true
+params_b: 0.568
+claims:
+  tracks:
+  - classify
+  modalities:
+  - text
+  languages: null
+  capabilities:
+    ner_spans: false
+    text_classification: true
+    one_pass: false
+    relations: false
+    span_attributes: false
+    structured_records: false
+    ordinal_rubrics: false
+    yes_no: false
+    text_embeddings: false
+    runs_offline: true
+    image_input: false
+status: active
+links:
+  card: https://huggingface.co/minimodels-ai/classify-500m
+  paper: null
+versions:
+- id: classify-500m@2026-12
+  hf_revision: 313eceb1bd3e3068444da3b69553d48c7a700ea7
+  api_slug: null
+  released: '2026-12-08'
+  params_b: 0.568
+  hf_repo: minimodels-ai/classify-500m
+  notes: 568M XLM-RoBERTa entailment model; the card claims 26+ languages
+deployments:
+- id: classify-500m.local
+  kind: local
+  version: classify-500m@2026-12
+  runner: gliner
+  runtime:
+    engine: torch
+    dtype: fp32
+    quant: null
+    device: cpu
+  requires:
+    vram_gb: 0
+    ram_gb: 3
+    accel: cpu
+    note: ram_gb estimated from params (fp32)
+  notes: transformers zero-shot-classification pipeline, one entailment pass per option; sees option descriptions but not the question
+  display: Classify 500M
+  zdr_safe: true

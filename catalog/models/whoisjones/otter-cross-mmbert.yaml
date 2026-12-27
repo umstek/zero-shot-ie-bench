@@ -1,0 +1,54 @@
+id: whoisjones/otter-cross-mmbert
+family: otter
+org: whoisjones
+license: Apache-2.0
+open_weights: true
+params_b: 0.309
+claims:
+  tracks:
+  - ner
+  modalities:
+  - text
+  languages: null
+  capabilities:
+    ner_spans: true
+    text_classification: false
+    one_pass: true
+    relations: false
+    span_attributes: false
+    structured_records: false
+    ordinal_rubrics: false
+    yes_no: false
+    text_embeddings: false
+    runs_offline: true
+    image_input: false
+status: active
+links:
+  card: https://huggingface.co/whoisjones/otter-cross-mmbert
+  paper: null
+versions:
+- id: otter-cross-mmbert@2026-08
+  hf_revision: 8729188e4f5fc7948d0e9dfd7d7e6d36c2e7270d
+  api_slug: null
+  released: '2026-08-27'
+  params_b: 0.309
+  hf_repo: whoisjones/otter-cross-mmbert
+  notes: 309M mmBERT-base cross-encoder; the card claims 100+ languages
+deployments:
+- id: otter-cross-mmbert.local
+  kind: local
+  version: otter-cross-mmbert@2026-08
+  runner: gliner
+  runtime:
+    engine: torch
+    dtype: fp32
+    quant: null
+    device: cpu
+  requires:
+    vram_gb: 0
+    ram_gb: 2
+    accel: cpu
+    note: ram_gb estimated from params (fp32)
+  notes: transformers remote code at the pinned revision; the checkpoint's calibrated threshold of 0.5
+  display: Otter Cross
+  zdr_safe: true

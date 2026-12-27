@@ -33,6 +33,8 @@ dependencies = [
     "laya==0.4.14",
     # GLiNER2.5: AutoExtractor; the `local` extra carries the torch runtime.
     "gliner2[local]==2.2.2",
+    # Indic GLiNER's word splitter; gliner imports it only for that splitter.
+    "indic-nlp-library>=0.92",
     # gliformer's parse_pdf needs pymupdf, which gliformer itself only pulls
     # in under its pdf/all extras.
     "pymupdf>=1.23",

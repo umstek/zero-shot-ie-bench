@@ -35,6 +35,9 @@ CATALOG = {
     "gliner2.5-base.local": ("gliner2.5-base@2026-09", "fastino/gliner2.5-base-v1"),
     "gliner2.5-multi.local": ("gliner2.5-multi@2026-09", "fastino/gliner2.5-multi-v1"),
     "gliner2.5-decide.local": ("gliner2.5-decide@2026-09", "fastino/GLiNER2.5-Decide"),
+    "classify-500m.local": ("classify-500m@2026-12", "minimodels-ai/classify-500m"),
+    "indic-gliner-base.local": ("indic-gliner-base@2026-12", "altslate/indic-gliner-base"),
+    "otter-cross-mmbert.local": ("otter-cross-mmbert@2026-08", "whoisjones/otter-cross-mmbert"),
 }
 
 # catalog claims per deployment (claims.tracks; relex's classify row is the
@@ -56,6 +59,9 @@ CAPABILITIES = {
     "gliner2.5-base.local": {"classify", "ner"},
     "gliner2.5-multi.local": {"classify", "ner"},
     "gliner2.5-decide.local": {"classify", "ner"},
+    "classify-500m.local": {"decision"},
+    "indic-gliner-base.local": {"ner"},
+    "otter-cross-mmbert.local": {"ner"},
 }
 
 
@@ -85,6 +91,9 @@ class TestRegistry:
             "fastino/gliner2.5-base",
             "fastino/gliner2.5-multi",
             "fastino/gliner2.5-decide",
+            "minimodels-ai/classify-500m",
+            "altslate/indic-gliner-base",
+            "whoisjones/otter-cross-mmbert",
         ]
 
     def test_versions_and_hf_repos_match_the_catalog(self):
