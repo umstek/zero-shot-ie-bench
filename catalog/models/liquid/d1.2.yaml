@@ -8,6 +8,8 @@ claims:
   tracks:
   - decision
   - score
+  - typed-extract
+  - ner
   modalities:
   - text
   - image

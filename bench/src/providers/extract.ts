@@ -1,7 +1,63 @@
-// Raw typed fields only. These answers retain value, span, p_null and
-// confidence for a future scorer. They are not NER triples or choices.
+// Typed fields keep the raw answers (value, span, p_null, confidence). A NER
+// question asks for one list of names per label and returns span triples.
 import { type Adapter, AdapterError } from "./types.ts";
 import { inputText, mergeUsage, postJson } from "./wire.ts";
+
+type Triple = [number, number, string];
+
+/** One list field per label. The rule on repeats is part of every NER suite. */
+export function nerFields(labels: readonly string[]): Record<string, unknown> {
+  const ask = (l: string) => `Every ${l} named in the text, once for each time it appears`;
+  return Object.fromEntries(
+    labels.map((l) => [l, { type: "list", items: "text", instructions: ask(l) }]),
+  );
+}
+
+/** Span triples in code points. Some models return the name without a position;
+ *  then it takes the next free place in the text, longest names first. */
+export function nerSpans(
+  answers: Record<string, unknown>,
+  labels: readonly string[],
+  text: string,
+) {
+  const chars = [...text];
+  const word = (c?: string) => c !== undefined && /[\p{L}\p{N}]/u.test(c);
+  const triples: Triple[] = [];
+  const add = (start: number, end: number, label: string) => {
+    if (!triples.some((t) => t[0] === start && t[1] === end && t[2] === label))
+      triples.push([start, end, label]);
+  };
+  for (const label of labels) {
+    const row = (answers[label] ?? {}) as { value?: unknown; spans?: unknown };
+    const names = Array.isArray(row.value) ? row.value : [];
+    const spans = Array.isArray(row.spans) ? row.spans : [];
+    const loose: string[] = [];
+    for (const [i, name] of names.entries()) {
+      const s = spans[i];
+      if (Array.isArray(s) && Number.isInteger(s[0]) && Number.isInteger(s[1]) && s[0] < s[1])
+        add(s[0], s[1], label);
+      else if (typeof name === "string" && name) loose.push(name);
+    }
+    for (const name of loose.sort((a, b) => b.length - a.length)) {
+      const want = [...name];
+      let seen = false;
+      for (let at = 0; at + want.length <= chars.length; at++) {
+        const end = at + want.length;
+        if (!want.every((c, k) => c === chars[at + k])) continue;
+        if (word(chars[at - 1]) && word(want[0])) continue;
+        if (word(chars[end]) && word(want.at(-1))) continue;
+        seen = true;
+        if (triples.some((t) => t[2] === label && t[0] < end && at < t[1])) continue;
+        add(at, end, label);
+        break;
+      }
+      // Dropping an invented name would hide a mistake.
+      if (!seen) return { prediction: null, error: `name not in the text: ${name}` };
+    }
+  }
+  triples.sort((a, b) => a[0] - b[0] || a[1] - b[1] || (a[2] < b[2] ? -1 : 1));
+  return { prediction: triples, error: null };
+}
 
 function extractor(workers: boolean): Adapter {
   const id = workers ? "workers-ai.extract" : "openrouter.extractions";
@@ -18,15 +74,21 @@ function extractor(workers: boolean): Adapter {
       const usage = [];
       if (!req.items.length) throw new AdapterError("empty request", 400, null);
       for (const item of req.items) {
-        const q = item.question as { type: string; fields?: Record<string, unknown> };
-        if (q?.type !== "typed-extract" || !q.fields || !Object.keys(q.fields).length)
+        const q = item.question as {
+          type: string;
+          fields?: Record<string, unknown>;
+          options?: string[];
+        };
+        const labels = q?.type === "ner-labels" ? (q.options ?? []) : null;
+        const fields = labels ? nerFields(labels) : q?.type === "typed-extract" ? q.fields : null;
+        if (!fields || !Object.keys(fields).length)
           throw new AdapterError("Expected typed-extract fields", 400, null);
         const payload = (await postJson(
           url,
           {
             model: workers ? ctx.endpoint.split("/").at(-1) : ctx.endpoint,
             state: inputText(item),
-            fields: q.fields,
+            fields,
           },
           ctx,
           id,
@@ -39,14 +101,27 @@ function extractor(workers: boolean): Adapter {
         if (
           payload?.success === false ||
           !answers ||
-          !Object.keys(q.fields).every((k) => Object.hasOwn(answers, k))
+          !Object.keys(fields).every((k) => Object.hasOwn(answers, k))
         )
           throw new AdapterError("Incomplete typed extraction response", null, null);
-        results.push({ item_id: item.item_id, prediction: answers, prob: null, error: null });
+        const answer = labels
+          ? nerSpans(answers, labels, inputText(item))
+          : { prediction: answers, error: null };
+        results.push({ item_id: item.item_id, prob: null, ...answer });
         usage.push(data?.usage);
       }
       return { model_id: req.model_id, results, compute_ms: 0, usage: mergeUsage(usage) };
     },
   };
 }
-export const extractionAdapters = [extractor(true), extractor(false)];
+const openrouter = extractor(false);
+export const extractionAdapters = [extractor(true), openrouter];
+
+/** Decision models that also extract use the other route for those questions. */
+export const isExtraction = (req: Parameters<Adapter["send"]>[0]) =>
+  req.items.some((i) =>
+    ["ner-labels", "typed-extract"].includes(
+      (i.question as { type?: string } | undefined)?.type ?? "",
+    ),
+  );
+export const sendOpenrouterExtraction = openrouter.send;
