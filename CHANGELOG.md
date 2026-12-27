@@ -17,6 +17,7 @@ One entry per release or arrival round. The run history itself lives in
 - Benchmark v2 is now the front page. Version 1 moved to `/v1`, and its old
   addresses redirect. Models, terms and methods moved to `/about`.
 - Added cloud name-finding through OpenRouter's extraction models.
+- Ran the eight Fastino models on the v2 questions.
 - Tested [several questions in one request](docs/research/2026-12-27-batching.md)
   on the cloud decision models.
 - Drafted questions about other languages, pictures, sounds and clips.

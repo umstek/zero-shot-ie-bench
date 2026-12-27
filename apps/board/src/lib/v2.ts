@@ -21,9 +21,11 @@ export interface V2Row {
   fields?: Run;
 }
 
-/** Models that take label names only, so they never see the descriptions. */
-const NAMES_ONLY = /gliclass-(?!v4)|gliformer|gliner2\.5|gliner-relex/i;
-export const namesOnly = (d: Deployment) => d.kind === "local" && NAMES_ONLY.test(d.model_id);
+/** Models that take label names only, so they never see the descriptions.
+ *  Fastino's cloud accepts descriptions for GLiNER2.5-multi alone. */
+const NAMES_ONLY = /gliclass-(?!v4)|gliformer|gliner2|gliner-relex/i;
+export const namesOnly = (d: Deployment) =>
+  NAMES_ONLY.test(d.model_id) && d.deployment_id !== "gliner2.5-multi.fastino-chat";
 
 const correct = (run?: Run) => run?.correct ?? 0;
 
