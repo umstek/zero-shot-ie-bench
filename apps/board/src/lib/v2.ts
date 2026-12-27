@@ -8,6 +8,7 @@ export const V2_SUITES = {
   hard: "decision/hard-v2",
   pairs: "decision/contrast-v2",
   spans: "ner/spans-v2",
+  records: "ner/records-v2",
   fields: "typed-extract/fields-v2",
   image: "decision/image-v2",
   audio: "decision/audio-v2",
@@ -21,6 +22,7 @@ export interface V2Row {
   hard?: Run;
   pairs?: Run;
   spans?: Run;
+  records?: Run;
   fields?: Run;
   image?: Run;
   audio?: Run;

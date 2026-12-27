@@ -121,9 +121,11 @@ function Charts({ rows, hosted }: { rows: V2Row[]; hosted: boolean }) {
   );
 }
 
-function SpanTable({ rows }: { rows: V2Row[] }) {
-  const f1 = (r: V2Row) =>
-    r.spans?.ner?.status === "scored" ? (r.spans.ner.strict.f1 ?? null) : null;
+function SpanTable({ rows, set }: { rows: V2Row[]; set: "spans" | "records" }) {
+  const f1 = (r: V2Row) => {
+    const ner = r[set]?.ner;
+    return ner?.status === "scored" ? (ner.strict.f1 ?? null) : null;
+  };
   const sorted = [...rows].sort((a, b) => (f1(b) ?? -1) - (f1(a) ?? -1));
   return (
     <div className="table-wrap">
@@ -140,15 +142,16 @@ function SpanTable({ rows }: { rows: V2Row[] }) {
         </thead>
         <tbody>
           {sorted.map((row) => {
-            const ner = row.spans?.ner?.status === "scored" ? row.spans.ner.strict : null;
+            const scored = row[set]?.ner;
+            const ner = scored?.status === "scored" ? scored.strict : null;
             return (
               <tr key={row.key}>
                 <ModelCell row={row} />
                 <td>{fmtPct(ner?.f1)}</td>
                 <td>{fmtPct(ner?.precision)}</td>
                 <td>{fmtPct(ner?.recall)}</td>
-                <td>{score(row.spans)}</td>
-                <td>{fmtMs(row.spans?.p50_ms ?? null)}</td>
+                <td>{score(row[set])}</td>
+                <td>{fmtMs(row[set]?.p50_ms ?? null)}</td>
               </tr>
             );
           })}
@@ -270,6 +273,7 @@ export function V2Page() {
       {places.map(({ id, title, note, rows }) => {
         const choice = rows.filter((r) => r.main || r.hard);
         const spans = rows.filter((r) => r.spans);
+        const records = rows.filter((r) => r.records);
         const fields = rows.filter((r) => r.fields);
         const media = rows.filter((r) => MEDIA.some(([k]) => r[k]));
         if (rows.length === 0) return null;
@@ -302,7 +306,18 @@ export function V2Page() {
                   {spans.some((r) => r.spans?.errors) &&
                     " A dash means the model returned names that are not in the text, so it has no score."}
                 </p>
-                <SpanTable rows={spans} />
+                <SpanTable rows={spans} set="spans" />
+              </>
+            )}
+            {records.length > 0 && (
+              <>
+                <h3>Finding delivery and meeting details</h3>
+                <p className="muted">
+                  <code>{V2_SUITES.records}</code>. Short messages with tracking codes, cities,
+                  carriers, dates, times and rooms. Some have nothing to find. One person checked
+                  the answers.
+                </p>
+                <SpanTable rows={records} set="records" />
               </>
             )}
             {fields.length > 0 && (
@@ -322,7 +337,8 @@ export function V2Page() {
                   Every file was drawn by code or made by an AI model for this test, so no model can
                   have trained on it. One person answered every question before testing. A dash
                   means the model does not take that kind of file. Each video question has two
-                  options, so guessing gets about half right. The pictures are easy: they show which
+                  options, so guessing gets about half right. Eight of the 20 clips also need the
+                  sound, which Decision 3.0 cannot hear. The pictures are easy: they show which
                   models can read one, not which reads best.
                 </p>
                 <MediaTable rows={media} />

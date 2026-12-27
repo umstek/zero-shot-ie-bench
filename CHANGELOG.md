@@ -24,6 +24,7 @@ One entry per release or arrival round. The run history itself lives in
   the cloud models that take each kind of file.
 - The small-decisions runner takes pictures (D1, Decision 3.0, Intern-Decision), sound
   (D1 Omni) and video (Decision 3.0).
+- Added `ner/records-v2`: tracking codes, cities, carriers, dates, times and rooms.
 - Drafted questions about other languages.
 - Signed `decision/hard-v2`: sarcasm, misleading topics and short policies,
   with every rule stated in the prompt.
