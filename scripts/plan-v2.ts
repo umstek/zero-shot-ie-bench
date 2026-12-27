@@ -26,10 +26,12 @@ type Row = {
   input: string;
   options: string[];
   gold: unknown;
+  /** the question, where the pool has no fixed wording */
+  prompt?: string;
 };
 type Task = "sentiment" | "topic";
 type Pair = [string, Task, string, string, string, string];
-type MediaPair = [string, string, string[], string, string, string, string];
+type MediaItem = [string, string, string[], string, string, string?];
 
 // Count Unicode code points in the unmarked text, including combining marks.
 export function unmark(marked: string, options: string[]) {
@@ -176,6 +178,18 @@ export function checkDrafts() {
     for (const [id, lang, marked] of add)
       rows.push({ pool, id, lang, options, ...unmark(marked, options) });
   }
+  type Group = { options: string[]; items: [string, string, string, string][] };
+  const languages = draft<{
+    which: { prompt: string; groups: Group[] };
+    read: (Group & { prompt: string })[];
+  }>("decision/languages-v2");
+  const { prompt: which, groups } = languages.which;
+  for (const { prompt, options, items } of [
+    ...groups.map((g) => ({ ...g, prompt: which })),
+    ...languages.read,
+  ])
+    for (const [id, lang, gold, input] of items)
+      rows.push({ pool: "languages", id, lang, input, options, gold, prompt });
   type Fields = { fields: Record<string, string>; documents: [string, string, unknown[]][] };
   const { fields, documents } = draft<Fields>("typed-extract/fields-v2");
   for (const [id, input, gold] of documents) {
@@ -207,41 +221,13 @@ export function checkDrafts() {
     assert(row.input.trim() && new Set(row.options).size === row.options.length);
     if (typeof row.gold === "string") assert(row.options.includes(row.gold), row.id);
   }
-  const media = draft<
-    Record<"image" | "speech" | "sound" | "video", MediaPair[]> & {
-      fusion: [string, string, string[], string[], string[], string[]][];
-    }
-  >("decision/media-v2");
-  for (const kind of ["image", "speech", "sound", "video"] as const) {
-    const positions = [];
-    for (const [id, prompt, options, a, x, b, y] of media[kind]) {
+  const media = draft<Record<string, MediaItem[]>>("decision/media-v2");
+  for (const items of Object.values(media))
+    for (const [id, prompt, options, answer, file] of items) {
       claim(id);
-      assert(
-        prompt &&
-          a &&
-          b &&
-          a !== b &&
-          x !== y &&
-          options.length === 2 &&
-          options.includes(x) &&
-          options.includes(y),
-        id,
-      );
-      positions.push(String(options.indexOf(x)));
+      assert(prompt && file.startsWith(`${id}.`) && options.includes(answer), id);
+      assert(options.length > 1 && new Set(options).size === options.length, id);
     }
-    balanced(positions, ["0", "1"]);
-  }
-  for (const [id, prompt, options, visual, audio, gold] of media.fusion) {
-    claim(id);
-    assert(
-      prompt &&
-        gold.length === 4 &&
-        [options, visual, audio].every((a) => a.length === 2 && a[0] !== a[1]),
-      id,
-    );
-    balanced(gold, options);
-    assert(gold[0] === gold[3] && gold[1] === gold[2], id);
-  }
   return { rows, media, mixed, ner };
 }
 
@@ -319,13 +305,21 @@ export function inventory(plan: Revision, runs: LoadedRun[]) {
 
 export function review(rows: Row[], key: boolean) {
   return rows
-    .map(({ id, lang, input, options, gold, pool }) => {
+    .map(({ id, lang, input, options, gold, pool, prompt }) => {
       const code = createHash("sha256")
         .update(JSON.stringify([lang, id, input, options]))
         .digest("hex")
         .slice(0, 16);
       const task = pool === "fields" ? "fields" : Array.isArray(gold) ? "ner-labels" : "choice";
-      return { code, task, lang, input, options, ...(key ? { id, pool, gold } : {}) };
+      return {
+        code,
+        task,
+        lang,
+        input,
+        options,
+        ...(prompt && { prompt }),
+        ...(key ? { id, pool, gold } : {}),
+      };
     })
     .sort((a, b) => a.code.localeCompare(b.code));
 }
@@ -352,7 +346,7 @@ if (import.meta.main) {
     for (const pool of new Set(rows.map((r) => r.pool)))
       console.log(pool, rows.filter((r) => r.pool === pool).length);
     for (const [pool, groups] of Object.entries(media))
-      console.log(pool, groups.length * (pool === "fusion" ? 4 : 2), "asset briefs");
+      console.log(pool, groups.length, "media files");
     console.log("Drafts only. No model calls or run writes.");
   }
 }

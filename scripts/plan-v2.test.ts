@@ -43,7 +43,15 @@ test("v2 keeps v1 immutable, balances core labels and separates answers from rev
   expect(new Set(blank.map((r) => r.code)).size).toBe(rows.length);
   expect(blank.map((r) => r.code)).toEqual(key.map((r) => r.code));
   for (const r of blank) {
-    expect(Object.keys(r).sort()).toEqual(["code", "input", "lang", "options", "task"]);
+    const shown = [
+      "code",
+      "input",
+      "lang",
+      "options",
+      ...("prompt" in r ? ["prompt"] : []),
+      "task",
+    ];
+    expect(Object.keys(r).sort()).toEqual(shown);
     if (r.task === "ner-labels") expect(r.input).not.toContain("|");
   }
 });
