@@ -88,6 +88,22 @@ test("the hard pool carries its full rules and needs no source suite", () => {
   expect(() => run("hard", votes("hard").slice(1)).result()).toThrow(/two independent/);
 });
 
+test("the fields pool stores typed gold by name with its instructions", () => {
+  const fields = run("fields", votes("fields"));
+  const { hash } = fields.result();
+  const suite = loadSuite("typed-extract/fields-v2", { root: fields.out });
+  expect(suite.hash).toBe(hash);
+  for (const item of suite.items) {
+    expect(Object.values(item.gold as object)).toEqual(row(item.item_id).gold as unknown[]);
+    expect(Object.keys(item.question.fields as object)).toEqual(Object.keys(item.gold as object));
+  }
+  const [first, ...rest] = votes("fields");
+  if (!first) throw Error("no votes");
+  expect(() => run("fields", [{ ...first, answer: [1, null, "x"] }, ...rest]).result()).toThrow(
+    /value per field/,
+  );
+});
+
 test("adjudication changes gold while keeping the request", () => {
   const swapped = adjudicate(
     adjudicate(votes("mixed"), "mp-001", "negative"),

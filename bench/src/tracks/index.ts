@@ -5,6 +5,7 @@
 
 import type { CalibrationSample, ReliabilityBin } from "@zsib/lake/calibration";
 import { expectedCalibrationError, reliabilityBins } from "@zsib/lake/calibration";
+import { scoreFields } from "@zsib/lake/fields";
 import type { SuiteItemOut } from "@zsib/schema";
 import type { DecisionScored } from "./decision/scorer.ts";
 import { scoreDecision } from "./decision/scorer.ts";
@@ -104,9 +105,20 @@ const nerScorer: ScorerFn = (input, item) => {
   };
 };
 
+/** `correct` needs every field right; `score` is the share of fields right. */
+const fieldScorer: ScorerFn = (input, item) => {
+  const { correct, total } = scoreFields(input.prediction, item.gold);
+  return { correct: correct === total, score: correct / total, prob: null, metrics: {} };
+};
+
 export const tracks: Record<string, TrackDef> = {
   decision: { id: "decision", scorer: decisionScorer, suites: suitesFor("decision") },
   ner: { id: "ner", scorer: nerScorer, suites: suitesFor("ner") },
+  "typed-extract": {
+    id: "typed-extract",
+    scorer: fieldScorer,
+    suites: suitesFor("typed-extract"),
+  },
 };
 
 export function getTrack(id: string): TrackDef {

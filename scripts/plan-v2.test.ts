@@ -15,6 +15,7 @@ test("v2 keeps v1 immutable, balances core labels and separates answers from rev
     "hard-v2",
     "mixed-v2",
     "spans-v2",
+    "fields-v2",
   ]);
   for (const [plan, pool] of [
     [mixed, "mixed"],

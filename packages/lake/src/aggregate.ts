@@ -7,6 +7,7 @@ import {
   expectedCalibrationError,
   optionDistribution,
 } from "./calibration.ts";
+import { type FieldScore, scoreFields, sumFields } from "./fields.ts";
 import { NER_SUITES, type NerMetrics, type NerSuite, nerMetrics } from "./ner-metrics.ts";
 
 export * from "./ner-metrics.ts";
@@ -46,6 +47,8 @@ export type RunAggregate = {
   ner?: NerMetrics;
   /** contrast-v2 only: pairs with both members right, of all scored pairs */
   pairs?: { correct: number; total: number };
+  /** typed-extract only: field counts; `accuracy` needs a whole document right */
+  fields?: FieldScore;
   per_language: LangMetrics[];
   // legacy-v0 bookkeeping: row order in the v0 README table (arrival order),
   // the sort tiebreak where v0 used the repo's arrival history
@@ -205,6 +208,9 @@ export function aggregateRun(meta: RunMeta, items: RunItem[], suite?: NerSuite):
     ece: expectedCalibrationError(calibration),
     ...((NER_SUITES as readonly string[]).includes(meta.suite)
       ? { ner: nerMetrics(meta, items, suite) }
+      : {}),
+    ...(meta.suite.startsWith("typed-extract/") && items.length
+      ? { fields: sumFields(items.map((i) => scoreFields(i.prediction, i.gold))) }
       : {}),
     ...(meta.suite === "decision/contrast-v2" ? { pairs: pairScore(items) } : {}),
     v0_rank:

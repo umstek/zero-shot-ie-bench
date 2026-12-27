@@ -16,11 +16,13 @@ const pools = {
   // All new questions, so no source suite. Each item carries its own prompt.
   hard: { draft: null, suite: "decision/hard-v2" },
   contrast: { draft: null, suite: "decision/contrast-v2" },
+  fields: { draft: null, suite: "typed-extract/fields-v2" },
 } as const;
 export type Pool = keyof typeof pools;
 
 type Span = [number, number, string];
-type Answer = string | Span[];
+type Value = string | number | null;
+type Answer = string | Span[] | Value[];
 export type Vote = {
   code: string;
   reviewer: string; // pseudonymous lowercase token, never a name or address
@@ -54,6 +56,25 @@ function parseVote(line: string, at: string): Vote {
   return v as Vote;
 }
 
+// What each field means, from docs/plan/blind-rules.md, which the reviewers used.
+const FIELDS = {
+  invoice_number: {
+    type: "text",
+    instructions:
+      "The invoice ID, with any leading zeros. Other document IDs do not count. Empty if not stated.",
+  },
+  due_date: {
+    type: "date",
+    instructions: "The current payment due date. Empty if not stated.",
+  },
+  total_due: {
+    type: "number",
+    decimals: 2,
+    instructions:
+      "The explicitly stated total due. Never infer it from a subtotal, tax or estimate. Empty if not stated.",
+  },
+} as const;
+
 // An exact option label, or flat half-open code-point spans in offset order.
 function canonical(
   answer: unknown,
@@ -62,6 +83,21 @@ function canonical(
   at: string,
 ): Answer {
   const label = (x: unknown): x is string => typeof x === "string" && row.options.includes(x);
+  if (
+    row.options.join() ===
+    Object.entries(FIELDS)
+      .map(([k, f]) => `${k} ${f.type}`)
+      .join()
+  ) {
+    const kinds = Object.values(FIELDS).map((f) => (f.type === "number" ? "number" : "string"));
+    assert(
+      Array.isArray(answer) &&
+        answer.length === kinds.length &&
+        answer.every((v, i) => v === null || typeof v === kinds[i]),
+      `${at}: answer is not a value per field`,
+    );
+    return answer as Value[];
+  }
   if (!ner) {
     assert(label(answer), `${at}: answer is not an option label`);
     return answer;
@@ -168,10 +204,15 @@ export function signoff(pool: Pool, drafts: Drafts, voteLines: string) {
             tier: null,
             input: { text: row.input, images: [] },
             question:
-              draft === null
-                ? describedQuestion(row.options, pool === "hard")
-                : { type: ner ? "ner-labels" : "choice", options: row.options },
-            gold,
+              pool === "fields"
+                ? { type: "typed-extract", options: null, fields: FIELDS }
+                : draft === null
+                  ? describedQuestion(row.options, pool === "hard")
+                  : { type: ner ? "ner-labels" : "choice", options: row.options },
+            gold:
+              pool === "fields" && Array.isArray(gold)
+                ? Object.fromEntries(Object.keys(FIELDS).map((k, i) => [k, gold[i]]))
+                : gold,
           },
     );
     assert.equal(item.lang, "en");
@@ -180,7 +221,7 @@ export function signoff(pool: Pool, drafts: Drafts, voteLines: string) {
   });
   const items = signed.map((s) => s.item);
 
-  if (!ner) {
+  if (!ner && pool !== "fields") {
     const sets = new Map(items.map((i) => [String(i.question.options), i.question.options ?? []]));
     for (const options of sets.values()) {
       const counts = options.map(
@@ -211,9 +252,9 @@ export function signoff(pool: Pool, drafts: Drafts, voteLines: string) {
   const meta = SuiteMeta.parse({
     id,
     version: 2,
-    track: source?.meta.track ?? "decision",
+    track: source?.meta.track ?? id.split("/")[0],
     languages: source?.meta.languages ?? ["en"],
-    scorer: source?.meta.scorer ?? "exact-choice",
+    scorer: source?.meta.scorer ?? (pool === "fields" ? "exact-fields" : "exact-choice"),
     items_license: source?.meta.items_license ?? null,
     ...(source && { source_suite: source.id, source_hash: source.hash }),
     review_digest: digest,
@@ -276,7 +317,7 @@ if (import.meta.main) {
   });
   assert(
     values.pool && values.votes && values.out,
-    "Usage: bun scripts/freeze-v2.ts --pool mixed|spans|hard|contrast --votes <file.jsonl> --out <new dir>",
+    "Usage: bun scripts/freeze-v2.ts --pool mixed|spans|hard|contrast|fields --votes <file.jsonl> --out <new dir>",
   );
   console.log(JSON.stringify(freeze(values.pool, values.votes, values.out)));
 }
