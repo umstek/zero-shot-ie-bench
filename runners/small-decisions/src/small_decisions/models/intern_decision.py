@@ -51,7 +51,7 @@ import sys
 import threading
 from typing import Any
 
-from . import _systemone
+from . import _base, _systemone
 
 # catalog model id -> benchmark/demo shorthand (legacy SIZES keys)
 MODEL_IDS = {
@@ -167,7 +167,7 @@ def predict(model_id: str, payload: dict[str, Any]) -> dict[str, Any]:
     with _LOCK:
         engine = _ENGINE_KEYED.get(size)
         if engine is None:
-            engine = load_engine(size)
+            engine = load_engine(size, **_base.device_args("INTERN_DECISION_DEVICE"))
             _ENGINE_KEYED[size] = engine
     out = engine.predict({"state": state, "questions": {"q": question}})
     return _systemone.systemone_result(question["type"], out["answers"]["q"])

@@ -18,6 +18,7 @@ that exact release in pyproject.toml).
 
 from __future__ import annotations
 
+import os
 from typing import Any
 
 from gliner_runner.models._common import as_text, label_keys
@@ -31,7 +32,7 @@ _LOADED: dict[str, Any] = {}
 
 def load(repo: str) -> Any:
     """Build the GLiClass pipeline for one checkpoint (model + tokenizer,
-    multi-label, CPU). First use downloads the checkpoint into the HF
+    multi-label, CPU or GLINER_DEVICE). First use downloads the checkpoint into the HF
     cache — never at import, never in tests without weights."""
     if repo not in _LOADED:
         from gliclass import GLiClassModel, ZeroShotClassificationPipeline
@@ -40,7 +41,7 @@ def load(repo: str) -> Any:
         model = GLiClassModel.from_pretrained(repo)
         _LOADED[repo] = ZeroShotClassificationPipeline(
             model, AutoTokenizer.from_pretrained(repo),
-            classification_type="multi-label", device="cpu")
+            classification_type="multi-label", device=os.environ.get("GLINER_DEVICE", "cpu"))
     return _LOADED[repo]
 
 

@@ -37,6 +37,13 @@ REPO_DIR = ISLAND_DIR.parents[1]
 DEFAULT_HOME_BASE = r"C:\src"
 
 
+def device_args(name: str) -> dict[str, str]:
+    """load_engine kwargs from a <ENGINE>_DEVICE variable: fp32 on the CPU
+    (the default), the checkpoints' own bf16 on a GPU."""
+    device = os.environ.get(name, "cpu")
+    return {"device": device, "dtype": "bfloat16" if device.startswith("cuda") else "float32"}
+
+
 def env_home(name: str, default: Path | str) -> Path:
     """A snapshot location: the <NAME>_HOME env var or the given default."""
     return Path(os.environ.get(name) or default)

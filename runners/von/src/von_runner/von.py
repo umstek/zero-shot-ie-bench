@@ -16,6 +16,7 @@ stub the SDK modules exactly like legacy tests/test_von_loading.py did.
 
 from __future__ import annotations
 
+import os
 import threading
 from pathlib import Path
 from typing import Any
@@ -100,7 +101,7 @@ def load_von_backend() -> Any:
     )
     if not (checkpoint / "option_marker.pt").is_file():
         raise RuntimeError("Refusing von inference: trained option_marker.pt weights are missing.")
-    backend = OptionMarkerBackend(checkpoint_dir=str(checkpoint), device="cpu")
+    backend = OptionMarkerBackend(checkpoint_dir=str(checkpoint), device=os.environ.get("VON_DEVICE", "cpu"))
     # Pinned SDK uses weights_only=True and strict load_state_dict here.
     # Eager loading both validates the trained head and excludes setup
     # from the first predict's timing.

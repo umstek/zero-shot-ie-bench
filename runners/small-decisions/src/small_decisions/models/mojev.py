@@ -23,6 +23,7 @@ mojev@0c8695b6252f4205907433d4e196a94f032e60c3, deployment mojev.local
 
 from __future__ import annotations
 
+import os
 import json
 import threading
 from typing import Any
@@ -187,7 +188,7 @@ def predict(payload: dict[str, Any]) -> dict[str, Any]:
     with _LOCK:
         answer_typed = _ENGINE.get("answer_typed")
         if answer_typed is None:
-            answer_typed = _load_typed_engine()
+            answer_typed = _load_typed_engine(os.environ.get("MOJEV_DEVICE", "cpu"))
             _ENGINE["answer_typed"] = answer_typed
     answers, _usage = answer_typed(state, {"q": question})
     return _systemone.answer_to_result(question["type"], answers["q"])

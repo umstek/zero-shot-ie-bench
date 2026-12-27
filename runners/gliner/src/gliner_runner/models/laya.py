@@ -35,6 +35,7 @@ dict input passes through as the state (demo_laya's {"excuses": [...]}).
 
 from __future__ import annotations
 
+import os
 from typing import Any
 
 # Weights live here after the first load; tests stub entries in this dict
@@ -50,7 +51,7 @@ def load(repo: str) -> Any:
     if repo not in _LOADED:
         import laya
 
-        _LOADED[repo] = laya.load(repo)
+        _LOADED[repo] = laya.load(repo, device=os.environ.get("GLINER_DEVICE", "cpu"))
     return _LOADED[repo]
 
 
@@ -62,7 +63,7 @@ def load_router(repo: str = "") -> Any:
     if not _ROUTER:
         from laya import Router
 
-        _ROUTER.append(Router(device="cpu"))
+        _ROUTER.append(Router(device=os.environ.get("GLINER_DEVICE", "cpu")))
     return _ROUTER[0]
 
 

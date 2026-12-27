@@ -36,7 +36,7 @@ import os
 import threading
 from typing import Any
 
-from . import _systemone
+from . import _base, _systemone
 
 # benchmark/demo shorthand -> snapshot directory name under the home prefix
 MODELS = {
@@ -148,7 +148,7 @@ def predict(model_id: str, payload: dict[str, Any]) -> dict[str, Any]:
     with _LOCK:
         engine = _ENGINE.get(shorthand)
         if engine is None:
-            engine = load_engine(shorthand)
+            engine = load_engine(shorthand, **_base.device_args("D1_DEVICE"))
             _ENGINE[shorthand] = engine
     out = engine.predict(state, {"q": question})
     return _systemone.systemone_result(question["type"], out["answers"]["q"])

@@ -18,6 +18,7 @@ and becomes that item's error.
 
 from __future__ import annotations
 
+import os
 from typing import Any
 
 from gliner_runner.models._common import as_text, label_keys
@@ -32,13 +33,14 @@ _LOADED: dict[str, Any] = {}
 
 
 def load(repo: str) -> Any:
-    """Load one GLiNER2.5 checkpoint on the CPU from an HF repo id or a local
+    """Load one GLiNER2.5 checkpoint (CPU, or GLINER_DEVICE) from an HF repo id or a local
     directory. A repo id downloads into the HF cache on first use — never at
     import, never in tests without weights."""
     if repo not in _LOADED:
         from gliner2 import AutoExtractor
 
-        _LOADED[repo] = AutoExtractor.from_pretrained(repo, map_location="cpu")
+        _LOADED[repo] = AutoExtractor.from_pretrained(
+            repo, map_location=os.environ.get("GLINER_DEVICE", "cpu"))
     return _LOADED[repo]
 
 
