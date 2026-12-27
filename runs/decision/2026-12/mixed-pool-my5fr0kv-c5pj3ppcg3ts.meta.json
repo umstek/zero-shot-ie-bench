@@ -1,0 +1,34 @@
+{
+ "run_id": "mixed-pool-my5fr0kv-c5pj3ppcg3ts",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "solar-decide.openrouter",
+ "model_version": "solar-decide@2026-09",
+ "served_version": "upstage/solar-decide-20260928",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "upstage/solar-decide",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/mixed-pool",
+ "suite_version": 1,
+ "suite_hash": "sha256:900aba60ecb6c914ca0a04f86a4ac7e8f5c9e828799196ee02ad3b38c32cc711",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "28fbb7f8195c719a86e6f2180f6f7dff8449f182"
+ },
+ "started_at": "2026-12-27T05:56:35.119Z",
+ "finished_at": "2026-12-27T05:57:05.707Z",
+ "totals": {
+  "items": 48,
+  "correct": 44,
+  "cost_usd": 0.0008344000000000003,
+  "p50_ms": 412,
+  "p95_ms": 2001,
+  "errors": 0
+ },
+ "source": "bench"
+}

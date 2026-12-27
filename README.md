@@ -79,16 +79,15 @@ for current status and confirm retention settings before submitting data.
 | Gemini Decision 1 (OpenRouter) † | **97.9%** | 0.53 | n/a |  |
 | Microsoft Decision-1.1 (OpenRouter) | **97.9%** | 0.598 | n/a |  |
 | Mammoth 1 27B (OpenRouter) | **97.9%** | 0.599 | n/a |  |
-| Solar Decide (OpenRouter) † | **97.9%** | 0.654 | n/a |  |
 | Jev 1.14 (OpenRouter) † | 95.8% | 0.259 | n/a |  |
 | Jev 1.13 (OpenRouter) † | 95.8% | 0.265 | n/a |  |
 | Decider V1.3 27B (OpenRouter) | 95.8% | 0.36 | n/a |  |
-| GPT-6 Luna Decisions (OpenRouter) † | 95.8% | 0.419 | n/a |  |
 | Gemini Decision 2 (OpenRouter) † | 95.8% | 0.552 | n/a |  |
 | D1 (OpenRouter) † | 93.8% | 0.031 | n/a |  |
 | Solar Decide Flash (OpenRouter) † | 93.8% | 0.069 | n/a |  |
 | Decider V1 27B (OpenRouter) | 93.8% | 0.075 | n/a |  |
 | Decider V1.1 27B (OpenRouter) | 93.8% | 0.080 | n/a |  |
+| GPT-6 Luna Decisions (OpenRouter) † | 93.8% | 0.243 | n/a |  |
 | Reflex (OpenRouter) † | 93.8% | 0.604 | n/a |  |
 | Drex Max (OpenRouter) | 93.8% | 0.613 | n/a |  |
 | Microsoft Decision-1 (OpenRouter) | 91.7% | 0.065 | n/a |  |
@@ -96,15 +95,16 @@ for current status and confirm retention settings before submitting data.
 | Decision 3.0 Nano 2B (local) | 91.7% | 9.376 | n/a |  |
 | Decision 2.0 Lux 9B (local) | 91.7% | 0.087 | n/a |  |
 | Jev 1.16 (OpenRouter) † | 91.7% | 0.302 | n/a |  |
+| Decider V1.2 27B (OpenRouter) | 91.7% | 0.327 | n/a |  |
 | Guardian 1 Decider (OpenRouter) | 91.7% | 0.34 | n/a |  |
 | Groundhog 1 26B-A4B (OpenRouter) | 91.7% | 0.406 | n/a |  |
 | Bison 1 31B (OpenRouter) | 91.7% | 0.41 | n/a |  |
 | SubQ Snap 1.3 (OpenRouter) † | 91.7% | 0.41 | n/a |  |
+| Solar Decide (OpenRouter) † | 91.7% | 0.412 | n/a |  |
+| D1-ultra (OpenRouter) † | 91.7% | 0.415 | n/a |  |
 | Drex Max v2 (OpenRouter) | 91.7% | 0.447 | n/a |  |
 | Drex v1.5 (OpenRouter) | 91.7% | 0.537 | n/a |  |
-| Decider V1.2 27B (OpenRouter) | 91.7% | 0.539 | n/a |  |
 | D1.2-ultra (OpenRouter) | 91.7% | 0.595 | n/a |  |
-| D1-ultra (OpenRouter) † | 91.7% | 0.602 | n/a |  |
 | raven-1 (OpenRouter) † | 91.7% | 0.649 | n/a |  |
 | D1.3-ultra (OpenRouter) | 91.7% | 0.688 | n/a |  |
 | D1.1 (OpenRouter) † | 91.7% | 0.708 | n/a |  |
@@ -257,8 +257,10 @@ values are flagged in the run metadata.
 | Guardian 1 Decider (OpenRouter) | $0.000079 | $0.000097 | $0.00000165 |
 | voyage-rerank-3 (OpenRouter) † | $0.000086 | $0.000208 | $0.00000178 |
 | Drex v2.0 (OpenRouter) † | $0.00009 | $0.000125 | $0.00000188 |
+| Decider V1.2 27B (OpenRouter) | $0.000092 | $0.000124 | $0.00000191 |
 | SubQ Snap 1.3 (OpenRouter) † | $0.000092 | $0.000111 | $0.00000191 |
 | Microsoft Decision-1.1 (OpenRouter) | $0.000104 | $0.000129 | $0.00000217 |
+| D1-ultra (OpenRouter) † | $0.000105 | $0.000171 | $0.00000219 |
 | D1.2-ultra (OpenRouter) | $0.000105 | $0.000135 | $0.00000219 |
 | D1.3-ultra (OpenRouter) | $0.000105 | $0.000135 | $0.00000219 |
 | cohere-rerank-5-pro (OpenRouter) | $0.000108 | $0.000207 | $0.00000226 |
@@ -278,9 +280,11 @@ values are flagged in the run metadata.
 | Sage2 (OpenRouter) | $0.00049 (partial, 5/48 errors) | $0.00058 | $0.00001021 |
 | Mammoth 1 27B (OpenRouter) | $0.000496 | $0.000591 | $0.00001034 |
 | Bison 1 31B (OpenRouter) | $0.000502 | $0.000587 | $0.00001046 |
+| GPT-6 Luna Decisions (OpenRouter) † | $0.000596 | $0.000759 | $0.00001241 |
 | Jev 1.13 (OpenRouter) † | $0.000624 | $0.000722 | $0.000013 |
 | Jev 1.14 (OpenRouter) † | $0.000624 | $0.000722 | $0.000013 |
 | HeyGen Decision 1 Turbo (OpenRouter) † | $0.000662 | $0.000567 | $0.00001379 |
+| Solar Decide (OpenRouter) † | $0.000834 | $0.001 | $0.00001738 |
 | HeyGen Decision 1 (OpenRouter) † | $0.001054 | $0.000882 | $0.00002196 |
 | Clef-omni (OpenRouter) | $0.001065 | $0.001266 | $0.00002218 |
 | Clef (OpenRouter) | $0.00139 | $0.001593 | $0.00002896 |
@@ -289,13 +293,9 @@ values are flagged in the run metadata.
 | amazon-rerank-v1 (OpenRouter) | $0.048 | $0.054 | $0.001 |
 | Decisions Fast (OpenRouter) † | $0.048 | $0.054 | $0.001 |
 | Clef (Workers AI) | n/a | $0.0021 | n/a |
-| D1-ultra (OpenRouter) † | n/a | $0.000171 | n/a |
-| Decider V1.2 27B (OpenRouter) | n/a | $0.000124 | n/a |
 | Drex v1.5 (OpenRouter) | n/a | $0.000101 | n/a |
 | GLiDE (Fastino) | n/a | $0.00071 | n/a |
-| GPT-6 Luna Decisions (OpenRouter) † | n/a | $0.000759 | n/a |
 | Jev (cloud, jev-1.14.0) | n/a | $0.00027 | n/a |
-| Solar Decide (OpenRouter) † | n/a | $0.001 | n/a |
 | TypeLLM (hosted) † | n/a | $0.00017 | n/a |
 <!-- /gen:cost -->
 
@@ -312,6 +312,7 @@ board's model pages show the same values.
 | System | Accuracy | Brier ↓ | ECE ↓ |
 |---|---|---|---|
 | HeyGen Decision 1 (OpenRouter) † | 89.6% | 0.159 | 0.039 |
+| GPT-6 Luna Decisions (OpenRouter) † | 93.8% | 0.054 | 0.039 |
 | Jev 1.16 (OpenRouter) † | 91.7% | 0.095 | 0.040 |
 | Clef 2 (OpenRouter) | 85.4% | 0.226 | 0.040 |
 | Groundhog 1 26B-A4B (OpenRouter) | 91.7% | 0.157 | 0.050 |
@@ -321,9 +322,11 @@ board's model pages show the same values.
 | Decision 3.0 Flash 8.4B (local) | 87.5% | n/a | 0.054 |
 | raven-1 (OpenRouter) † | 91.7% | 0.102 | 0.058 |
 | Nemotron 3.5 Decision 8B (OpenRouter) | 97.9% | 0.057 | 0.059 |
+| Solar Decide (OpenRouter) † | 91.7% | 0.145 | 0.066 |
 | Drex Max v2 (OpenRouter) | 91.7% | 0.159 | 0.067 |
 | Mammoth 1 27B (OpenRouter) | 97.9% | 0.049 | 0.069 |
 | D1.2 (OpenRouter) | 87.5% | 0.167 | 0.069 |
+| D1-ultra (OpenRouter) † | 91.7% | 0.137 | 0.072 |
 | Elephant-1 9B (OpenRouter, paid) | 89.6% | 0.198 | 0.074 |
 | Decider V1.3 27B (OpenRouter) | 95.8% | 0.097 | 0.075 |
 | SubQ Snap 1.3 (OpenRouter) † | 91.7% | 0.140 | 0.075 |
@@ -332,6 +335,7 @@ board's model pages show the same values.
 | Jev 1.14 (OpenRouter) † | 95.8% | 0.082 | 0.076 |
 | Jev 1.13 (OpenRouter) † | 95.8% | 0.065 | 0.076 |
 | Celeris 1.1 Decision (OpenRouter) † | 89.6% | 0.152 | 0.077 |
+| Decider V1.2 27B (OpenRouter) | 91.7% | 0.146 | 0.079 |
 | Decisions Fast (OpenRouter) † | 89.6% | 0.163 | 0.082 |
 | Clef (OpenRouter) | 87.5% | 0.200 | 0.085 |
 | LingDT Decision Fast 1.0 (OpenRouter) † | 85.4% | 0.211 | 0.086 |
