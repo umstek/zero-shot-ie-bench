@@ -1,0 +1,47 @@
+{
+ "run_id": "spans-v2-seoul-vela3-fast.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "vela3-fast.local",
+ "model_version": "vela3-fast@2026-10",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "fp32",
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "transformers": "5.17.0",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "vllm-sr/vela3-fast": [
+     "fa60e3aa41132c60bf05a84cabfdced39cb6d4f7"
+    ]
+   }
+  }
+ },
+ "suite": "ner/spans-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:974492da0ef7a6dc4b14b03898df7bdf6975b05db7e4fe062f17bb17212816e7",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "b6c911871bf4b5ceb9dd78a2be45867b0fb4105d"
+ },
+ "started_at": "2026-12-27T12:43:57.000Z",
+ "finished_at": "2026-12-27T12:43:57.000Z",
+ "totals": {
+  "items": 30,
+  "correct": 23,
+  "cost_usd": 0,
+  "p50_ms": 102.32390000601299,
+  "p95_ms": 127.38150000222959,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

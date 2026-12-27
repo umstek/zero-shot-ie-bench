@@ -1,0 +1,47 @@
+{
+ "run_id": "mixed-v2-seoul-openthai-systemone.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "openthai-systemone.local",
+ "model_version": "openthai-systemone@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.8.0+cpu",
+   "transformers": "5.17.0",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "iapp/OpenThai-SystemOne": [
+     "39f1067716ccd61f9981d7cb32e4bef365c7b5c5"
+    ]
+   }
+  }
+ },
+ "suite": "decision/mixed-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:9e1d653fd5c074492e6ddaaabd7042701dcd15d75972ab331d980872f3a65229",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "b6c911871bf4b5ceb9dd78a2be45867b0fb4105d"
+ },
+ "started_at": "2026-12-27T09:30:58.000Z",
+ "finished_at": "2026-12-27T09:30:58.000Z",
+ "totals": {
+  "items": 48,
+  "correct": 44,
+  "cost_usd": 0,
+  "p50_ms": 571.9108999983291,
+  "p95_ms": 610.1449999987381,
+  "errors": 0
+ },
+ "source": "import:v2"
+}
