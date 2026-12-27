@@ -238,6 +238,9 @@
                   "label_descriptions": {
                     "type": "boolean"
                   },
+                  "choice_as_noul": {
+                    "type": "boolean"
+                  },
                   "conversation": {
                     "type": "boolean"
                   },

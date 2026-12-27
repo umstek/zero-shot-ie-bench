@@ -26,6 +26,8 @@ deployments:
   provider: openrouter
   endpoint: respan/span-01
   adapter: openrouter.systemone
+  params:
+    choice_as_noul: true
   notes: 'Behavior scorer addressed through OpenRouter''s /api/v1/systemone: one noul (yes-probability)
     question per label, argmax = decision. Rejects an explicit criteria: null (omit the field) and wants
     the text as a plain-string state (it scores conversation spans). Non-ZDR (†) - ZDR-enforcing account

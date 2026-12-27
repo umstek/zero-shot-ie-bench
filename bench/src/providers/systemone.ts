@@ -55,6 +55,8 @@ type AnswerRow = {
   probabilities?: number[] | Record<string, number>;
   noul?: unknown;
   score?: unknown;
+  /** "refusal" when the model declines, with no answer beside it */
+  type?: unknown;
 };
 
 /** the options a choice question asked for (null for any other question) */
@@ -123,8 +125,38 @@ export function mapAnswerRow(answer: unknown, options: readonly string[] | null)
   return {
     prediction: null,
     prob: null,
-    error: answer === undefined ? "no answer for item" : "unrecognized answer row",
+    error:
+      answer === undefined
+        ? "no answer for item"
+        : row?.type === "refusal"
+          ? "model refused"
+          : "unrecognized answer row",
   };
+}
+
+/** One yes/no question per option, for scorers that reject choice questions.
+ *  They share the state, so they ride one request. `criteria` must stay
+ *  absent: Span rejects an explicit null. */
+export function noulQuestions(name: string, options: readonly string[]): Record<string, unknown> {
+  return Object.fromEntries(
+    options.map((option, i) => [
+      `${name}__${i}`,
+      { type: "noul", instructions: `Is the best label for this text "${option}"?` },
+    ]),
+  );
+}
+
+/** The highest yes-probability wins. The scores are independent, not a
+ *  distribution over the options, so no prob is recorded. */
+export function pickNoul(rows: readonly unknown[], options: readonly string[]): MappedAnswer {
+  const scores = rows.map((row) => finite((row as AnswerRow | undefined)?.noul));
+  let best = 0;
+  for (const [i, score] of scores.entries()) {
+    if (score === null)
+      return { prediction: null, prob: null, error: `no yes/no answer for ${options[i]}` };
+    if (score > (scores[best] ?? 0)) best = i;
+  }
+  return { prediction: options[best] ?? null, prob: null, error: null };
 }
 
 /** Cloudflare's REST v4 failure envelope can ride HTTP 200
@@ -181,8 +213,11 @@ export async function sendSystemone(
   const served = new Set<string>();
   for (const [state, items] of groups) {
     const questions: Record<string, unknown> = {};
-    for (const item of items)
-      questions[item.item_id] = systemoneQuestion(item, ctx.params?.label_descriptions);
+    for (const item of items) {
+      const options = ctx.params?.choice_as_noul ? choiceOptions(item) : null;
+      if (options) Object.assign(questions, noulQuestions(item.item_id, options));
+      else questions[item.item_id] = systemoneQuestion(item, ctx.params?.label_descriptions);
+    }
     const payload = await postJson(
       opts.url,
       {
@@ -215,7 +250,14 @@ export async function sendSystemone(
     compute_ms: 0, // hosted: measured client-side by the bench, not here
     usage: usageRows.length === 1 ? (usageRows[0] ?? null) : mergeUsage(usageRows),
     results: req.items.map((item) => {
-      const mapped = mapAnswerRow(answers.get(item.item_id), choiceOptions(item));
+      const options = choiceOptions(item);
+      const mapped =
+        ctx.params?.choice_as_noul && options
+          ? pickNoul(
+              options.map((_, i) => answers.get(`${item.item_id}__${i}`)),
+              options,
+            )
+          : mapAnswerRow(answers.get(item.item_id), options);
       return { item_id: item.item_id, ...mapped };
     }),
   };

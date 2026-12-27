@@ -139,7 +139,16 @@ export function requestFingerprint(id: RequestIdentity): string | null {
     )
       return null;
     const p = route.params;
-    if (p && !onlyKeys(p, ["label_descriptions", "conversation", "thinking", "thinking_budget"]))
+    if (
+      p &&
+      !onlyKeys(p, [
+        "label_descriptions",
+        "choice_as_noul",
+        "conversation",
+        "thinking",
+        "thinking_budget",
+      ])
+    )
       return null;
     target = {
       kind: route.kind,
@@ -150,6 +159,7 @@ export function requestFingerprint(id: RequestIdentity): string | null {
       wire_model: route.wire_model,
       params: {
         label_descriptions: p?.label_descriptions,
+        choice_as_noul: p?.choice_as_noul,
         conversation: p?.conversation,
         thinking: p?.thinking,
         thinking_budget: p?.thinking_budget,
