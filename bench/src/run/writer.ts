@@ -71,6 +71,9 @@ export class RunWriter {
     served_version?: string | null;
     totals: RunMetaOut["totals"];
     source?: string;
+    /** when the requests were made, for answers collected before this writer existed */
+    started_at?: string;
+    finished_at?: string;
   }): Promise<{ metaPath: string; itemsPath: string }> {
     mkdirSync(this.dir, { recursive: true });
     const metaPath = join(this.dir, `${this.runId}.meta.json`);
@@ -78,7 +81,7 @@ export class RunWriter {
     if (existsSync(metaPath) || existsSync(itemsPath)) {
       throw new Error(`run ${this.runId} already exists — runs are append-only`);
     }
-    const finishedAt = new Date().toISOString();
+    const finishedAt = meta.finished_at ?? new Date().toISOString();
     const runMeta: RunMetaOut = {
       run_id: this.runId,
       status: meta.status,
@@ -93,7 +96,7 @@ export class RunWriter {
       params: this.identity.params,
       params_hash: null,
       bench: { version: "0.1.0", git_sha: await gitSha() },
-      started_at: this.startedAt.toISOString(),
+      started_at: meta.started_at ?? this.startedAt.toISOString(),
       finished_at: finishedAt,
       totals: meta.totals,
       source: meta.source ?? "bench",
