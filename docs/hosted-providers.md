@@ -112,6 +112,8 @@ settings.
 - The new direct routes have offline tests of request and response handling.
   Live benchmarks still need each vendor's credentials. TypeLLM thinking
   now requests its budget per question. Historical runs predate that fix.
+- The `fastino.chat`, `typellm.generate` and `huggingface.classify` adapters send
+  bare labels, without the v2 instructions or label descriptions. Mark such a result "names only" before comparing it on v2.
 - Missing provider listings are marked `unavailable` while history remains
   visible. The CLI, picks and playground honor scheduled retirements from
   the start of the recorded UTC date. Verify the endpoint before reactivating

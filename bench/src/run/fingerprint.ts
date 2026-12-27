@@ -127,7 +127,7 @@ export function requestFingerprint(id: RequestIdentity): string | null {
   if (!onlyKeys(input, ["text", "images"]) || typeof input.text !== "string") return null;
   if (input.images !== undefined && !(Array.isArray(input.images) && input.images.length === 0))
     return null;
-  if (!onlyKeys(question, ["type", "options", "instructions"])) return null;
+  if (!onlyKeys(question, ["type", "options", "instructions", "criteria"])) return null;
 
   let target: Record<string, unknown>;
   if (route.kind === "hosted") {
@@ -196,6 +196,7 @@ export function requestFingerprint(id: RequestIdentity): string | null {
       type: question.type,
       options: question.options,
       instructions: question.instructions,
+      criteria: question.criteria,
     },
   });
   return `${FORMAT}:${createHash("sha256").update(payload).digest("hex")}`;

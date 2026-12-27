@@ -51,6 +51,7 @@ describe("requestFingerprint", () => {
       { question: { type: "choice", options: ["positive", "neutral"] } },
       { question: { type: "choice", options: ["negative", "positive"] } },
       { question: { ...base.question, instructions: "Pick one." } },
+      { question: { ...base.question, criteria: { positive: "Good", negative: "Bad" } } },
       { input: { text: "awful", images: [] } },
       { item_id: "i2" },
       { lang: "cy" },

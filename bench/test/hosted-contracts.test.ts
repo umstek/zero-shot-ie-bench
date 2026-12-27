@@ -113,6 +113,21 @@ test("OpenAI choice and HF single-label probabilities stay keyed by label", asyn
   });
   expect(open.body.input).toBe(input.text);
   expect(open.row).toMatchObject({ prob: 0.65, probs: answer.probabilities });
+  const described = await send(
+    "openai.decisions",
+    { answers: [{ ...answer, name: "answer", probabilities: pairs }] },
+    {},
+    { ...question, instructions: "Is it warm?", criteria: { yes: "Above 20 °C", no: "Below" } },
+  );
+  expect(described.body.questions).toMatchObject([
+    {
+      instructions: "Is it warm?",
+      choices: [
+        { value: "yes", description: "Above 20 °C" },
+        { value: "no", description: "Below" },
+      ],
+    },
+  ]);
   const refusal = await send("openai.decisions", {
     answers: [{ name: "answer", type: "refusal" }],
   });
