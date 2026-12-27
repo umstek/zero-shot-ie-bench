@@ -63,7 +63,7 @@ const SYSTEM_TYPES: SystemType[] = [
     tracks: ["typed-extract"],
     what: "These models read named fields from a document and can return supporting spans or a probability that a value is absent.",
     example: "From “Invoice INV-594, total 20 USD”, return INV-594 as text and 20 as a number.",
-    how: "Try text, number and date fields in the browser. Scoring awaits a versioned suite.",
+    how: "Short invoices, one point per field. A field the document leaves out must come back empty. You can also try your own fields in the browser.",
     families: "Clairic, Clairic Flash, Schematron, ScaleDown Extract",
   },
 ];
