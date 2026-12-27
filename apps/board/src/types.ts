@@ -65,6 +65,8 @@ export interface Run {
   ece: number | null;
   /** NER suites only; `accuracy` there is document exact match */
   ner?: NerMetrics;
+  /** contrast-v2 only: pairs with both members right */
+  pairs?: { correct: number; total: number };
   per_language: PerLanguageStat[] | null;
   /** legacy-v0 bookkeeping: per-question cost figure (list-price derived when
    *  the provider reported tokens but no $); present on all lake rows */

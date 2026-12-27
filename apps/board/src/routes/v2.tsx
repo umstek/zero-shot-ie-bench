@@ -45,6 +45,7 @@ function ModelCell({ row }: { row: V2Row }) {
 
 function ChoiceTable({ rows, hosted }: { rows: V2Row[]; hosted: boolean }) {
   const hard = rows.some((r) => r.hard);
+  const pairs = rows.some((r) => r.pairs);
   return (
     <div className="table-wrap">
       <table className="data-table">
@@ -54,6 +55,7 @@ function ChoiceTable({ rows, hosted }: { rows: V2Row[]; hosted: boolean }) {
             <th>Provider / runner</th>
             <th>Main</th>
             {hard && <th>Harder</th>}
+            {pairs && <th>Pairs</th>}
             <th>p50</th>
             <th>p95</th>
             {hosted && <th>$ / 1k</th>}
@@ -70,6 +72,11 @@ function ChoiceTable({ rows, hosted }: { rows: V2Row[]; hosted: boolean }) {
                 <td>{platformOf(row.deployment)}</td>
                 <td>{score(row.main)}</td>
                 {hard && <td>{score(row.hard)}</td>}
+                {pairs && (
+                  <td>
+                    {row.pairs?.pairs ? `${row.pairs.pairs.correct}/${row.pairs.pairs.total}` : "—"}
+                  </td>
+                )}
                 <td>{fmtMs(run?.p50_ms ?? null)}</td>
                 <td>{fmtMs(run?.p95_ms ?? null)}</td>
                 {hosted && <td>{perItem == null ? "—" : fmtUsdCompact(perItem)}</td>}
@@ -134,7 +141,9 @@ export function V2Page() {
           English questions whose answers one person and one AI model voted on blind. Every model is
           sent the same question and the same label descriptions, and no prompt is tuned for one
           model. The main set is <code>{V2_SUITES.main}</code>. The harder set,{" "}
-          <code>{V2_SUITES.hard}</code>, uses sarcasm, misleading topics and short policies.
+          <code>{V2_SUITES.hard}</code>, uses sarcasm, misleading topics and short policies. A pair
+          is two texts that differ by a few words, and it counts only when both answers are right.
+          One pair is left out, because its answer needs a rule the models were not told.
         </p>
         <p className="muted">
           Small gaps mean little. With this many questions, one system has to win at least six

@@ -6,6 +6,7 @@ import type { Deployment, Run, RunWithTrack } from "../types";
 export const V2_SUITES = {
   main: "decision/mixed-v2",
   hard: "decision/hard-v2",
+  pairs: "decision/contrast-v2",
   spans: "ner/spans-v2",
 } as const;
 
@@ -14,6 +15,7 @@ export interface V2Row {
   deployment: Deployment;
   main?: Run;
   hard?: Run;
+  pairs?: Run;
   spans?: Run;
 }
 

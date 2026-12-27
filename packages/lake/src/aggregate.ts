@@ -44,6 +44,8 @@ export type RunAggregate = {
   /** span metrics, only on `NER_SUITES` runs; `accuracy` stays document exact
    *  match */
   ner?: NerMetrics;
+  /** contrast-v2 only: pairs with both members right, of all scored pairs */
+  pairs?: { correct: number; total: number };
   per_language: LangMetrics[];
   // legacy-v0 bookkeeping: row order in the v0 README table (arrival order),
   // the sort tiebreak where v0 used the repo's arrival history
@@ -75,6 +77,22 @@ export function percentile(sortedValues: number[], p: 50 | 95): number | null {
   const rank = Math.ceil((p / 100) * sortedValues.length);
   const idx = Math.min(Math.max(rank, 1), sortedValues.length) - 1;
   return sortedValues[idx] ?? null;
+}
+
+/** Its answer rests on a rule that only the reviewers were given (a quoted rating
+ *  alone is neutral), so the pair is asked and stored but not scored. */
+const UNSCORED_PAIRS = new Set(["ct-04"]);
+
+/** Pair members share an ID up to a final "a" or "b". A half pair counts as wrong. */
+export function pairScore(items: Pick<RunItem, "item_id" | "correct">[]) {
+  const pairs = new Map<string, boolean[]>();
+  for (const { item_id, correct } of items) {
+    const id = item_id.slice(0, -1);
+    if (UNSCORED_PAIRS.has(id)) continue;
+    pairs.set(id, [...(pairs.get(id) ?? []), correct === true]);
+  }
+  const right = [...pairs.values()].filter((p) => p.length === 2 && p.every(Boolean));
+  return { correct: right.length, total: pairs.size };
 }
 
 export function aggregateRun(meta: RunMeta, items: RunItem[], suite?: NerSuite): RunAggregate {
@@ -188,6 +206,7 @@ export function aggregateRun(meta: RunMeta, items: RunItem[], suite?: NerSuite):
     ...((NER_SUITES as readonly string[]).includes(meta.suite)
       ? { ner: nerMetrics(meta, items, suite) }
       : {}),
+    ...(meta.suite === "decision/contrast-v2" ? { pairs: pairScore(items) } : {}),
     v0_rank:
       typeof (meta as { v0_rank?: unknown }).v0_rank === "number"
         ? ((meta as { v0_rank?: number }).v0_rank ?? null)

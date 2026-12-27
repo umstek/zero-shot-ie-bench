@@ -15,6 +15,9 @@ One entry per release or arrival round. The run history itself lives in
   described question. Cloud, GPU and laptop results have separate tables.
 - Signed `decision/hard-v2`: sarcasm, misleading topics and short policies,
   with every rule stated in the prompt.
+- Signed `decision/contrast-v2`: pairs of texts that differ by a few words,
+  scored only when both answers are right. Pair ct-04 is not scored: its
+  answer needs a rule that was missing from the prompt.
 - The [small-decisions runner](runners/small-decisions/README.md) now serves
   JevK5-Lite and the local BGE, GTE, mxbai and Nemotron rerankers.
 
