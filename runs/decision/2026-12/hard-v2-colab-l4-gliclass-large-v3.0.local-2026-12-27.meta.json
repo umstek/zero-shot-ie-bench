@@ -1,0 +1,47 @@
+{
+ "run_id": "hard-v2-colab-l4-gliclass-large-v3.0.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "gliclass-large-v3.0.local",
+ "model_version": "gliclass-large-v3.0@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cuda",
+   "torch": "2.14.0+cu132",
+   "transformers": "4.57.6",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "knowledgator/gliclass-large-v3.0": [
+     "e065d1844f913a9aa611cf33623a9538b8aa8841"
+    ]
+   }
+  }
+ },
+ "suite": "decision/hard-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:4167139fd5374c44080652b4fd017af7abda2e7890b8e8e0048c3d480f6f6bb5",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "68f15e11dcd5d0168d6cc030d2d7666632c0fd40"
+ },
+ "started_at": "2026-12-27T11:29:29.000Z",
+ "finished_at": "2026-12-27T11:29:29.000Z",
+ "totals": {
+  "items": 48,
+  "correct": 23,
+  "cost_usd": 0,
+  "p50_ms": 54.809429002489196,
+  "p95_ms": 57.3154310004611,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

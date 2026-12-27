@@ -1,0 +1,34 @@
+{
+ "run_id": "mixed-v2-hosted-reflex.openrouter-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "reflex.openrouter",
+ "model_version": "reflex@2026-11",
+ "served_version": "morph/reflex-20261103",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "morph/reflex",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/mixed-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:9e1d653fd5c074492e6ddaaabd7042701dcd15d75972ab331d980872f3a65229",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "68f15e11dcd5d0168d6cc030d2d7666632c0fd40"
+ },
+ "started_at": "2026-12-27T08:01:24.402Z",
+ "finished_at": "2026-12-27T08:02:05.036Z",
+ "totals": {
+  "items": 48,
+  "correct": 48,
+  "cost_usd": 0.000274596,
+  "p50_ms": 327,
+  "p95_ms": 4754,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

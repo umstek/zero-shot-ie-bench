@@ -1,0 +1,34 @@
+{
+ "run_id": "hard-v2-hosted-heygen-decision-1.openrouter-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "heygen-decision-1.openrouter",
+ "model_version": "heygen-decision-1@2026-12",
+ "served_version": "heygen/heygen-decision-1-20261112",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "heygen/heygen-decision-1",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/hard-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:4167139fd5374c44080652b4fd017af7abda2e7890b8e8e0048c3d480f6f6bb5",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "68f15e11dcd5d0168d6cc030d2d7666632c0fd40"
+ },
+ "started_at": "2026-12-27T12:28:19.675Z",
+ "finished_at": "2026-12-27T12:28:41.862Z",
+ "totals": {
+  "items": 48,
+  "correct": 46,
+  "cost_usd": 0.0015237600000000003,
+  "p50_ms": 424,
+  "p95_ms": 688,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

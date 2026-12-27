@@ -1,0 +1,47 @@
+{
+ "run_id": "spans-v2-colab-l4-otter-cross-mmbert.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "otter-cross-mmbert.local",
+ "model_version": "otter-cross-mmbert@2026-08",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "fp32",
+   "quant": null,
+   "device": "cuda",
+   "torch": "2.14.0+cu132",
+   "transformers": "4.57.6",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "whoisjones/otter-cross-mmbert": [
+     "8729188e4f5fc7948d0e9dfd7d7e6d36c2e7270d"
+    ]
+   }
+  }
+ },
+ "suite": "ner/spans-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:974492da0ef7a6dc4b14b03898df7bdf6975b05db7e4fe062f17bb17212816e7",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "68f15e11dcd5d0168d6cc030d2d7666632c0fd40"
+ },
+ "started_at": "2026-12-27T11:48:14.000Z",
+ "finished_at": "2026-12-27T11:48:14.000Z",
+ "totals": {
+  "items": 30,
+  "correct": 21,
+  "cost_usd": 0,
+  "p50_ms": 35.778085999481846,
+  "p95_ms": 41.31655899982434,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

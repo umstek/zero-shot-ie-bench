@@ -1,0 +1,48 @@
+{
+ "run_id": "spans-v2-colab-l4-gliner2.5-small.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "gliner2.5-small.local",
+ "model_version": "gliner2.5-small@2026-09",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cuda",
+   "batch": null,
+   "torch": "2.14.0+cu132",
+   "transformers": "4.57.6",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "fastino/gliner2.5-small-v1": [
+     "b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b"
+    ]
+   }
+  }
+ },
+ "suite": "ner/spans-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:974492da0ef7a6dc4b14b03898df7bdf6975b05db7e4fe062f17bb17212816e7",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "68f15e11dcd5d0168d6cc030d2d7666632c0fd40"
+ },
+ "started_at": "2026-12-27T11:25:24.000Z",
+ "finished_at": "2026-12-27T11:25:24.000Z",
+ "totals": {
+  "items": 30,
+  "correct": 15,
+  "cost_usd": 0,
+  "p50_ms": 36.68903300058446,
+  "p95_ms": 234.09609700320289,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

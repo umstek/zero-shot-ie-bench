@@ -1,0 +1,47 @@
+{
+ "run_id": "mixed-v2-colab-l4-laya.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "laya.local",
+ "model_version": "laya@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cuda",
+   "torch": "2.14.0+cu132",
+   "transformers": "4.57.6",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "convaiinnovations/laya": [
+     "ed6524f5ce8961e6b8dbd25004fa9b8ac8e80ec5"
+    ]
+   }
+  }
+ },
+ "suite": "decision/mixed-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:9e1d653fd5c074492e6ddaaabd7042701dcd15d75972ab331d980872f3a65229",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "68f15e11dcd5d0168d6cc030d2d7666632c0fd40"
+ },
+ "started_at": "2026-12-27T11:28:38.000Z",
+ "finished_at": "2026-12-27T11:28:38.000Z",
+ "totals": {
+  "items": 48,
+  "correct": 45,
+  "cost_usd": 0,
+  "p50_ms": 46.26996599836275,
+  "p95_ms": 49.8358000004373,
+  "errors": 0
+ },
+ "source": "import:v2"
+}
