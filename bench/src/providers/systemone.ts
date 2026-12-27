@@ -36,13 +36,20 @@ type MappedAnswer = Pick<ResultRow, "prediction" | "prob" | "error"> & {
  *  keep their native shape. */
 export function systemoneQuestion(item: TrackItem, describe = false): unknown {
   const q = item.question as
-    | { type?: string; options?: string[]; instructions?: string }
+    | {
+        type?: string;
+        options?: string[];
+        instructions?: string;
+        criteria?: Record<string, string>;
+      }
     | undefined;
   if (q?.type === "choice" && q.options) {
     return {
       type: "choice",
       instructions: q.instructions ?? "Choose the best option.",
-      criteria: Object.fromEntries(q.options.map((option) => [option, describe ? option : null])),
+      criteria: Object.fromEntries(
+        q.options.map((option) => [option, q.criteria?.[option] ?? (describe ? option : null)]),
+      ),
     };
   }
   return item.question;
@@ -137,11 +144,20 @@ export function mapAnswerRow(answer: unknown, options: readonly string[] | null)
 /** One yes/no question per option, for scorers that reject choice questions.
  *  They share the state, so they ride one request. `criteria` must stay
  *  absent: Span rejects an explicit null. */
-export function noulQuestions(name: string, options: readonly string[]): Record<string, unknown> {
+export function noulQuestions(
+  name: string,
+  options: readonly string[],
+  described: { instructions?: string; criteria?: Record<string, string> } = {},
+): Record<string, unknown> {
   return Object.fromEntries(
     options.map((option, i) => [
       `${name}__${i}`,
-      { type: "noul", instructions: `Is the best label for this text "${option}"?` },
+      {
+        type: "noul",
+        instructions: described.criteria?.[option]
+          ? `${described.instructions ?? ""} Is it "${option}" (${described.criteria[option]})?`.trim()
+          : `Is the best label for this text "${option}"?`,
+      },
     ]),
   );
 }
@@ -215,7 +231,8 @@ export async function sendSystemone(
     const questions: Record<string, unknown> = {};
     for (const item of items) {
       const options = ctx.params?.choice_as_noul ? choiceOptions(item) : null;
-      if (options) Object.assign(questions, noulQuestions(item.item_id, options));
+      if (options)
+        Object.assign(questions, noulQuestions(item.item_id, options, item.question as object));
       else questions[item.item_id] = systemoneQuestion(item, ctx.params?.label_descriptions);
     }
     const payload = await postJson(

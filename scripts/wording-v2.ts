@@ -1,0 +1,37 @@
+// The described wording every v2 choice question is asked with. One text per
+// label set, fixed before any model was scored on it and never tuned per model.
+// The label descriptions restate docs/plan/blind-rules.md, which the reviewers used.
+const WORDINGS = [
+  {
+    instructions: "What is the overall sentiment of this text?",
+    criteria: {
+      positive: "The speaker's overall evaluation is positive",
+      negative: "The speaker's overall evaluation is negative",
+      neutral: "An objective fact, or balanced evidence without a clear stance",
+    },
+  },
+  {
+    instructions: "What is the main topic of this text?",
+    criteria: {
+      technology: "Engineering, software, hardware and technical changes",
+      business: "Companies, market outcomes and deals",
+      sports: "Athletic performance, competitions and their rules",
+      politics: "Government, public policy and votes",
+    },
+  },
+] as const;
+
+/** The described question for a label set, options kept in the item's own order. */
+export function describedQuestion(options: readonly string[]) {
+  const wording = WORDINGS.find(
+    (w) => Object.keys(w.criteria).sort().join() === [...options].sort().join(),
+  );
+  if (!wording) throw new Error(`no described wording for ${options.join(", ")}`);
+  const criteria: Record<string, string> = wording.criteria;
+  return {
+    type: "choice" as const,
+    options: [...options],
+    instructions: wording.instructions as string,
+    criteria: Object.fromEntries(options.map((o) => [o, criteria[o] as string])),
+  };
+}

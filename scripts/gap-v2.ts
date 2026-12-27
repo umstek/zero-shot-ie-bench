@@ -8,6 +8,7 @@ import { loadCatalog } from "../packages/lake/src/index.ts";
 import { loadRuns } from "../packages/lake/src/load.ts";
 import { acceptsChoice, deploymentStatus } from "../packages/schema/src/availability.ts";
 import { checkDrafts, inventory, review } from "./plan-v2.ts";
+import { describedQuestion } from "./wording-v2.ts";
 
 const { values: args } = parseArgs({
   options: {
@@ -15,12 +16,13 @@ const { values: args } = parseArgs({
     pools: { type: "string", default: "mixed" },
     out: { type: "string" },
     "max-usd": { type: "string" },
+    described: { type: "boolean", default: false },
     send: { type: "boolean", default: false },
   },
 });
 assert(
   args.provider && args.out,
-  "Usage: --provider <id> --out <file.jsonl> [--pools a,b] [--send --max-usd N]",
+  "Usage: --provider <id> --out <file.jsonl> [--pools a,b] [--described] [--send --max-usd N]",
 );
 const out = args.out;
 const cap = Number(args["max-usd"] ?? 0);
@@ -68,6 +70,7 @@ const jobs = catalog.models.flatMap((model) =>
       (r) =>
         !(
           r.pool === "mixed" &&
+          !args.described &&
           // stored answers came from a different question wording
           !d.params?.choice_as_noul &&
           reused.get(d.id)?.has(`${r.lang}/${r.id}`)
@@ -121,7 +124,9 @@ async function work({ model, d, items, known, hold }: (typeof todo)[number]) {
       const start = performance.now();
       let retry: number | null = null;
       try {
-        const question = { type: "choice" as const, options: row.options };
+        const question = args.described
+          ? describedQuestion(row.options)
+          : { type: "choice" as const, options: row.options };
         const input = { text: row.input, images: [] };
         const response = await adapter.send(
           { model_id: d.endpoint, items: [{ item_id: row.id, input, question }] },
