@@ -13,6 +13,7 @@ those requests. A new instruction or definition is a separate experiment.
 | Sarcasm | Move mp-018, 020–022 to a separate challenge slice. Keep difficult negatives in core without letting sarcasm dictate the class distribution. |
 | Remove | Retire mp-034 from v2 because the agent switches players without explanation. Retire mp-039 because a donation has no matching topic. Keep both in v1. |
 | [Contrasts](../../suites/decision/contrast-v2/draft.yaml) | Change the event while keeping the subject, or change an incidental cue while preserving the answer. Report both-correct per pair, split by invariant vs flip. |
+| [Hard](../../suites/decision/hard-v2/draft.yaml) | Misleading sentiment and topic cues, and short policies applied to a case. Scored apart from the core. Its prompt states every rule the reviewers had. |
 | [Languages](../../suites/decision/multilingual-v2/draft.yaml) | Keep the parallel multilingual suite unchanged. Add locally worded probes in each existing language. Namespaced IDs prevent accidental pairing across languages. Review idioms, negation and polarity locally. |
 
 **Sentiment.** Choose the speaker’s overall evaluation. Respect sarcasm and negation.
@@ -21,6 +22,11 @@ A quoted rating alone, an objective fact or balanced evidence without a clear st
 engineering changes are technology, public policy and votes are politics, and athletic
 performance and competition rules are sports. If two editors could reasonably route
 the headline differently under these rules, keep it diagnostic.
+
+**Vague words.** Read each text as if you had never seen the task. If a word has a
+second meaning that changes the answer, name the setting in the text. One reviewer took
+"would never return" to be about returning a product, not going back to a place. Any rule
+that decides an answer must be in the model's prompt too, not only in the review rules.
 
 ## Extraction
 

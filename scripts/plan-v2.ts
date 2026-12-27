@@ -109,7 +109,29 @@ export function checkDrafts() {
         gold,
       });
   }
-  for (const pool of ["mixed", "contrast"]) {
+  const hard = draft<{
+    options: { policy: string[] };
+    items: [string, Task, string, string][];
+    policies: { policy: string; cases: [string, string, string][] }[];
+    reworded: [string, string, string][];
+  }>("decision/hard-v2");
+  const hardRow = (id: string, options: string[], gold: string, input: string) =>
+    rows.push({ pool: "hard", id, lang: "en", input, options, gold });
+  for (const [id, task, gold, input] of hard.items) hardRow(id, mixed.options[task], gold, input);
+  for (const { policy, cases } of hard.policies) {
+    balanced(
+      cases.map(([, gold]) => gold),
+      hard.options.policy,
+    );
+    for (const [id, gold, text] of cases)
+      hardRow(id, hard.options.policy, gold, `Policy: ${policy}\nCase: ${text}`);
+  }
+  for (const [id, of, input] of hard.reworded) {
+    const row = rows.find((r) => r.id === of);
+    assert(row && row.input !== input, id);
+    rows.push({ ...row, pool: "hard-reworded", id, input });
+  }
+  for (const pool of ["mixed", "contrast", "hard"]) {
     for (const options of Object.values(mixed.options)) {
       const answers = rows.filter((r) => r.pool === pool && options.includes(String(r.gold)));
       for (const row of answers) assert.deepEqual(row.options, options);

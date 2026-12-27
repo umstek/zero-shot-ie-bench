@@ -21,9 +21,42 @@ const WORDINGS = [
   },
 ] as const;
 
+// The hard-v2 pool states every rule its reviewers were given, because a rule only
+// the reviewers know is an unfair question. Fixed before any model was scored on it.
+const FULL_WORDINGS = [
+  {
+    instructions:
+      "What is the speaker's overall evaluation? Read sarcasm and negation the way the speaker means them.",
+    criteria: {
+      positive: "The speaker's overall evaluation is positive",
+      negative: "The speaker's overall evaluation is negative",
+      neutral:
+        "Only objective facts, a quoted rating on its own, or balanced evidence without a clear stance",
+    },
+  },
+  {
+    instructions: "What is the main reported event about?",
+    criteria: {
+      technology: "Engineering changes",
+      business: "Market outcomes and deals",
+      sports: "Athletic performance and competition rules",
+      politics: "Public policy and votes",
+    },
+  },
+  {
+    instructions:
+      "What does the policy say to do in this case? Apply only the policy as written, and assume nothing the case does not say.",
+    criteria: {
+      approve: "The policy allows it",
+      deny: "The policy refuses it",
+      escalate: "The policy passes it to someone else to decide",
+    },
+  },
+] as const;
+
 /** The described question for a label set, options kept in the item's own order. */
-export function describedQuestion(options: readonly string[]) {
-  const wording = WORDINGS.find(
+export function describedQuestion(options: readonly string[], full = false) {
+  const wording = (full ? FULL_WORDINGS : WORDINGS).find(
     (w) => Object.keys(w.criteria).sort().join() === [...options].sort().join(),
   );
   if (!wording) throw new Error(`no described wording for ${options.join(", ")}`);

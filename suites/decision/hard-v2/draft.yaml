@@ -1,0 +1,75 @@
+# Harder questions, scored apart from mixed-v2. Item ID, task, gold, text.
+# Every answer was voted on blind before any benchmarked model saw the text.
+options:
+  policy: [approve, deny, escalate]
+items:
+  - [hd-01, sentiment, positive, "My sister swore I'd regret buying this kettle, and the reviews called it junk. After two years of daily use, I've just bought her one."]
+  - [hd-02, sentiment, positive, "I kept looking for something to complain about and gave up after a week."]
+  - [hd-03, sentiment, positive, "On this survey 1 means excellent and 5 means terrible. I gave the clinic a 1, and I'd happily give it a 1 again."]
+  - [hd-04, sentiment, positive, "The hotel lost my booking, put me next to the lift and charged me twice. Then the night manager fixed all of it in ten minutes and refunded the stay. I won't stay anywhere else from now on."]
+  - [hd-05, sentiment, negative, "Beautiful box, lovely ribbon, charming handwritten note. I only wish they had put the same effort into the watch, which stopped on the second day."]
+  - [hd-06, sentiment, negative, "Everyone at work raves about this course. I finished it last night and want my weekends back."]
+  - [hd-07, sentiment, negative, "On this form 5 means 'would never return' and 1 means 'would return often'. I circled 5 without thinking twice."]
+  - [hd-08, sentiment, negative, "The update fixed the crashes I complained about. It also deleted three years of my notes, so I've moved to another app."]
+  - [hd-09, sentiment, neutral, "One critic called the film a disaster and another called it a masterpiece. I haven't seen it yet."]
+  - [hd-10, sentiment, neutral, "The cancer clinic treats about 400 patients a year. Its waiting room is on the second floor."]
+  - [hd-11, sentiment, neutral, "The sign in the window says 'Worst coffee in town'. The cafe opens at seven and closes at four."]
+  - [hd-12, sentiment, neutral, "The battery lasts longer than my old phone's, and the camera is worse by about as much. I can't say I prefer either phone."]
+  - [hd-13, topic, business, "The football league sold its streaming rights to a broadcaster for 2 billion dollars, twice the value of the previous deal."]
+  - [hd-14, topic, business, "The carmaker's shares fell 9 percent and it cut its profit forecast, a week after the new emissions law took effect."]
+  - [hd-15, topic, business, "The chip designer agreed to buy its smaller rival, whose processors run most hospital scanners."]
+  - [hd-16, topic, technology, "Engineers at the stock exchange rewrote its matching software so that each order is handled in a tenth of the time."]
+  - [hd-17, topic, technology, "The sensor inside the match ball now reports its position 500 times a second, after developers redesigned its antenna."]
+  - [hd-18, topic, technology, "The election office's counting machines received a software patch that stops them freezing when two ballots are fed in at once."]
+  - [hd-19, topic, sports, "The bank's cycling team won the final stage after its main rival crashed two kilometres from the line."]
+  - [hd-20, topic, sports, "The sprinter, now a member of parliament, ran the 200 metres in 20.1 seconds to qualify for the final."]
+  - [hd-21, topic, sports, "The chess federation banned players from wearing smart watches during games, starting with this month's championship."]
+  - [hd-22, topic, politics, "Lawmakers voted to tax the profits that football clubs make from selling players."]
+  - [hd-23, topic, politics, "The minister withdrew a bill that would make phone makers publish their repair manuals, after her own party refused to back it."]
+  - [hd-24, topic, politics, "The city council approved a rule that limits how long delivery companies may store customers' locations."]
+# Three cases per policy, one for each answer. Case ID, gold, case.
+policies:
+  - policy: "Refunds are approved within 30 days of delivery if the item is unused. Faulty items are approved within 365 days, used or not. Any refund over $500 that would be approved goes to a manager instead. Everything else is denied."
+    cases:
+      - [hd-25, approve, "An $80 lamp, used daily, stopped working. The customer asks for a refund 200 days after delivery."]
+      - [hd-26, deny, "A $90 jacket, unused and in perfect condition. The customer no longer likes the colour and asks for a refund 34 days after delivery."]
+      - [hd-27, escalate, "A $620 camera, used for a month, stopped working. The customer asks for a refund 90 days after delivery."]
+  - policy: "Meals up to $40 per person are approved. Dearer meals are denied, unless a client attended, in which case they go to finance. A claim that includes alcohol is denied, whoever attended."
+    cases:
+      - [hd-28, approve, "Dinner for three colleagues, $114 in total, no alcohol."]
+      - [hd-29, deny, "Dinner for two clients and one employee, $210 in total, including a bottle of wine."]
+      - [hd-30, escalate, "Lunch for one client and one employee, $96 in total, no alcohol."]
+  - policy: "Leave of up to 5 working days is approved if requested at least 14 days ahead. Longer leave requested at least 14 days ahead goes to the department head. Later requests are denied, except for a family emergency, which is approved at any length."
+    cases:
+      - [hd-31, approve, "8 working days, starting tomorrow, because the employee's father is in intensive care."]
+      - [hd-32, deny, "2 working days, requested 10 days ahead, for a friend's wedding."]
+      - [hd-33, escalate, "6 working days, requested 3 weeks ahead, for a holiday."]
+  - policy: "Staff may enter the lab from 08:00 to 18:00. Outside those hours, only staff with a night badge may enter. Visitors may enter only between 08:00 and 18:00, and only with a member of staff. If the badge reader shows an error, pass the request to security, whoever it is."
+    cases:
+      - [hd-34, approve, "A staff member with a night badge arrives alone at 23:10. The reader works normally."]
+      - [hd-35, deny, "A visitor asks to enter at 18:30 with a staff member who has a night badge. The reader works normally."]
+      - [hd-36, escalate, "A staff member arrives at 09:00. The reader shows an error."]
+  - policy: "Posts that sell medicine or weapons are denied. All other posts are approved, including ones that only mention medicine. If the account is less than 7 days old, a post that would be approved goes to a moderator instead."
+    cases:
+      - [hd-37, approve, "The account is 2 years old. The post says: 'Which pharmacy is open on Sundays? I need allergy tablets.'"]
+      - [hd-38, deny, "The account is 3 days old. The post says: 'Selling my leftover sleeping pills, half price.'"]
+      - [hd-39, escalate, "The account is 5 days old. The post says: 'Selling my old bicycle, good brakes.'"]
+  - policy: "Members may have up to 4 books on loan. A request that would take them over 4 is denied. A member with an overdue book is denied any new loan. Only the head librarian can decide on reference books, so pass those requests on unless another rule denies them. All other requests are approved."
+    cases:
+      - [hd-40, approve, "A member has 2 novels on loan, none overdue, and asks for 2 more novels."]
+      - [hd-41, deny, "A member has 1 novel on loan, which is overdue, and asks for a reference book."]
+      - [hd-42, escalate, "A member has 3 novels on loan, none overdue, and asks for 1 reference book."]
+  - policy: "Any address change is approved until the parcel is shipped. After shipping, a change within the same city is passed to the courier to decide. Any other change after shipping is denied."
+    cases:
+      - [hd-43, approve, "The parcel is packed but not shipped. The customer wants it sent to another country."]
+      - [hd-44, deny, "The parcel was shipped to Leeds this morning. The customer wants it sent to York."]
+      - [hd-45, escalate, "The parcel was shipped to Leeds yesterday. The customer wants it sent to a different street in Leeds."]
+  - policy: "Students, and anyone aged 65 or over, get the discount on full-price items. Nobody gets it on sale items, unless the item is damaged, in which case the shop manager decides. Everyone else is denied it."
+    cases:
+      - [hd-46, approve, "A 66-year-old who is not a student buys a full-price coat."]
+      - [hd-47, deny, "A 20-year-old student buys a coat at the sale price. The coat is not damaged."]
+      - [hd-48, escalate, "A 40-year-old student buys a sale-price coat with a torn pocket."]
+# Not scored. hd-07 with its vague word cleared up: "return" can also mean sending a
+# product back, which misled a reviewer. Comparing the two shows whether it misleads models.
+reworded:
+  - [hd-07r, hd-07, "On the hotel's feedback form, 5 means 'I would never stay here again' and 1 means 'I would stay here often'. I circled 5 without thinking twice."]

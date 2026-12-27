@@ -8,6 +8,10 @@ test("every choice item has a described wording that covers exactly its options"
   const rows = checkDrafts().rows.filter((r) => typeof r.gold === "string");
   for (const r of rows.filter((r) => ["mixed", "contrast", "local"].includes(r.pool)))
     expect(Object.keys(describedQuestion(r.options).criteria)).toEqual(r.options);
+  const hard = rows.filter((r) => r.pool.startsWith("hard"));
+  expect(hard.map((r) => r.pool).filter((p) => p === "hard")).toHaveLength(48);
+  for (const r of hard)
+    expect(Object.keys(describedQuestion(r.options, true).criteria)).toEqual(r.options);
   expect(() => describedQuestion(["yes", "no"])).toThrow("no described wording");
 });
 
