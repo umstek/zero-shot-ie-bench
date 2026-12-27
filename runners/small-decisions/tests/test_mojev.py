@@ -216,3 +216,15 @@ class PredictTests:
     def test_catalog_identity(self):
         assert mojev.MODEL_ID == "molemo-lab/mojev"
         assert mojev.VERSION == "mojev@0c8695b6252f4205907433d4e196a94f032e60c3"
+
+
+def test_the_mask_takes_the_encoder_dtype_and_keeps_its_blocks():
+    torch = pytest.importorskip("torch")
+    encoder = torch.nn.Linear(2, 2, dtype=torch.bfloat16)
+    blocked = torch.finfo(torch.float32).min
+    mask = torch.tensor([[[[0.0, blocked], [0.0, 0.0]]]])
+    _, kwargs = mojev._match_mask_dtype(encoder, (), {"attention_mask": mask, "x": 1})
+    out = kwargs["attention_mask"]
+    assert out.dtype == torch.bfloat16 and kwargs["x"] == 1
+    assert torch.isfinite(out).all()
+    assert (out < 0).tolist() == (mask < 0).tolist()
