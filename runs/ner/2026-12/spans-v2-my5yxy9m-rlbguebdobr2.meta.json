@@ -1,0 +1,34 @@
+{
+ "run_id": "spans-v2-my5yxy9m-rlbguebdobr2",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "d1.2.openrouter",
+ "model_version": "d1.2@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "liquid/d1.2",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "ner/spans-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:974492da0ef7a6dc4b14b03898df7bdf6975b05db7e4fe062f17bb17212816e7",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "dbb415d201c973d236512c55d318217ddc632b85"
+ },
+ "started_at": "2026-12-27T14:53:51.418Z",
+ "finished_at": "2026-12-27T14:54:08.022Z",
+ "totals": {
+  "items": 30,
+  "correct": 26,
+  "cost_usd": 0.00063828,
+  "p50_ms": 469,
+  "p95_ms": 1186,
+  "errors": 0
+ },
+ "source": "bench"
+}
