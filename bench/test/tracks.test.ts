@@ -399,6 +399,7 @@ describe("track registry", () => {
       "canary",
       "contrast-v2",
       "hard-v2",
+      "image-hard-v2",
       "image-v2",
       "mixed-pool",
       "mixed-v2",

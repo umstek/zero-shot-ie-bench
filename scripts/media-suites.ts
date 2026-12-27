@@ -30,6 +30,7 @@ const CHECKED: Record<string, string> = {
   "sl-02": "A speech-to-text model heard Portuguese and wrote out the planned sentence.",
   "sl-03": "A speech-to-text model heard Italian and wrote out the planned sentence.",
   "sl-05": "A speech-to-text model heard Dutch and wrote out the planned sentence, bar one word.",
+  "hi-08b": "Turning the blue shape in code gives A. B and C match only its mirror image.",
   "vi-04b": "By frame count, blue is on screen for 72 of 96 frames.",
 };
 

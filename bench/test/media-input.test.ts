@@ -29,8 +29,9 @@ test("media goes out in the part its type needs, and never without its bytes", (
 });
 
 test("every media file is the reviewed one, and its name gives nothing away", async () => {
-  for (const modality of ["image", "audio", "video"]) {
-    const suite = await loadSuite(`decision/${modality}-v2`);
+  for (const name of ["image", "image-hard", "audio", "video"]) {
+    const modality = name.split("-")[0] as string;
+    const suite = await loadSuite(`decision/${name}-v2`);
     expect(suite.meta.modality).toBe(modality as "image");
     for (const i of suite.items) {
       const media = i.input.media as { type: string; file: string; sha256: string };

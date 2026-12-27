@@ -14,6 +14,7 @@ test("v2 keeps v1 immutable, balances core labels and separates answers from rev
     "audio-v2",
     "contrast-v2",
     "hard-v2",
+    "image-hard-v2",
     "image-v2",
     "mixed-v2",
     "video-v2",
