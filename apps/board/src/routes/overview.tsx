@@ -22,7 +22,7 @@ const SYSTEM_TYPES: SystemType[] = [
       "“Is this review positive, negative, or mixed?” returns positive 0.91, mixed 0.07, negative 0.02.",
     how: "Choice questions from the mixed pool (sentiment and topic) and the 9-language multilingual pool. We score accuracy and, where a model reports probabilities, Brier and ECE for whether they are trustworthy.",
     families:
-      "Jev, SubQ Snap, Mo, Bailian, Nimble, meraGPT Decider, Kai, Djev, Snowflake Decision, Decider, D1, Solar Decide, Laya, Lumma, Decision 2.0 / D3, TypeLLM, Clef, Gemini Decision, Mammoth, Joey, Bison, Groundhog, Nemotron Decision, HeyGen Decision, Sage, Celeris, ScaleDown, LingDT, raven-1, Parallel…",
+      "Jev, SubQ Snap, Mo, Bailian, Nimble, meraGPT Decider, Kai, Djev, Snowflake Decision, Decider, D1, Solar Decide, Laya, Lumma, Decision 2.0 / D3, Vela, GLiClass v4, TypeLLM, Clef, Gemini Decision, Mammoth, Joey, Bison, Groundhog, Nemotron Decision, HeyGen Decision, Sage, Celeris, ScaleDown, LingDT, raven-1, Parallel…",
   },
   {
     key: "classify",
@@ -32,7 +32,8 @@ const SYSTEM_TYPES: SystemType[] = [
     example:
       "Text: “My card was charged twice.” Labels: billing, shipping, login. Answer: billing.",
     how: "The same choice questions as the decision models. The highest-scoring label is the answer, so accuracy can be compared directly.",
-    families: "BART MNLI, NLI DeBERTa-v3 / ModernBERT, GLiClass, GLiNER2, GLiNER2.5, GLiFormer",
+    families:
+      "BART MNLI, NLI DeBERTa-v3 / ModernBERT, Classify 500M, GLiClass, GLiNER2, GLiNER2.5, GLiFormer",
   },
   {
     key: "rerank",
@@ -53,7 +54,8 @@ const SYSTEM_TYPES: SystemType[] = [
     example:
       "“Dr. Silva prescribed 20 mg atorvastatin in Kandy” gives person: Dr. Silva, dosage: 20 mg, drug: atorvastatin, location: Kandy.",
     how: "The graded NER pool. Strict micro-F1 needs exact span boundaries and labels, while partial F1 also credits overlapping spans. Results are on the NER tab.",
-    families: "Extract-it, GLiNER2, GLiNER2.5, GLiNER-relex, GLiFormer, GLiREL, ReLiK",
+    families:
+      "Extract-it, GLiNER2, GLiNER2.5, GLiNER-relex, Indic GLiNER, GLiNER-MoE, mGLiNERx, Otter, Vela, GLiFormer, GLiREL, ReLiK",
   },
   {
     key: "typed-extract",

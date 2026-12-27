@@ -6,6 +6,12 @@ One entry per release or arrival round. The run history itself lives in
 
 ## Unreleased
 
+- Added eight local models: GLiClass v4 Edge, Vela 3.1 Pico 150M, Vela 3
+  Fast, Classify 500M, Indic GLiNER Base, Otter Cross, mGLiNERx and
+  GLiNER-MoE Multilingual, whose card lists Sinhala. The last has its own
+  [runner](runners/gliner-moe/README.md).
+- Retired Von, which its author has archived.
+
 - Enabled local GLiNER2.5 classification and span extraction in the
   [GLiNER runner](runners/gliner/README.md), including the Decide checkpoint.
 
