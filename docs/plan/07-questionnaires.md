@@ -37,7 +37,7 @@ that decides an answer must be in the model's prompt too, not only in the review
 
 - [Core spans](../../suites/ner/spans-v2/draft.yaml) retain the graded pool except
   np-007, np-008, np-010, np-013 and np-015 (diagnostics) and np-018 (remove). Replace those cases with
-  ns-101–103. Add repeats, aliases, lower case, accents, punctuation, emoji,
+  ns-101–103, ns-117, ns-118 and ns-120. Add repeats, aliases, lower case, accents, punctuation, emoji,
   adjacent entities and zero-entity documents.
 - Annotate every occurrence in the original text. Use flat, non-overlapping
   `[start,end,label]` triples in Unicode code points, end exclusive. Preserve case,

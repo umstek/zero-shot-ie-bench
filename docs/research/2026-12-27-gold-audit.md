@@ -45,8 +45,12 @@ so it is less likely to share its errors.
 
 The signed votes are the human's and Opus's. The human also ruled on their own six
 differing answers after seeing the proposed ones, so those rulings are not
-independent. Only this one person has reviewed the cores. The contrast, language,
-domain, field and media drafts remain unsigned.
+independent. Only this one person has reviewed the cores.
+
+The hard, contrast and field suites were signed later the same day. The second vote
+was Codex's on the hard suite and Opus's on the other two. The person first answered
+hd-07, hd-11, ct-05a and doc-02 differently, then accepted the proposed answers once
+the texts were explained. The language, domain and media drafts remain unsigned.
 
 ## Cross-check
 

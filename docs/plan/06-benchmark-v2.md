@@ -41,6 +41,11 @@ span triples), numeric `confidence` from 0 to 1, boolean `ambiguous` and a
 change to proposed gold requires a third reviewer with `"role":"adjudicator"`,
 a resolved answer and written reason. Resolve balance failures before staging.
 
+**What the live suites have.** The two independent votes are one person and one AI
+model. The same person made every adjudication, after seeing the proposed answer, so
+those rulings are not independent. "Signed" means this much and no more. See the
+[audit](../research/2026-12-27-gold-audit.md).
+
 ```sh
 bun scripts/freeze-v2.ts --pool mixed --votes "$review/mixed-votes.jsonl" --out "$review/mixed-stage"
 bun scripts/replay-v2.ts --staged "$review/mixed-stage" --details > "$review/mixed-replay.jsonl"
@@ -59,10 +64,11 @@ inspect one deployment. Neither command promotes a suite or sends requests.
 bun scripts/gap-v2.ts --provider openrouter --pools mixed,contrast --out _trials/cloud/openrouter.jsonl
 ```
 
-This plans only. It lists active deployments, missing questions and a cost estimate
-from past runs. Unavailable deployments are left out of v2. Add `--send --max-usd N`
+This plans only. It lists each deployment with its missing question IDs, and a cost
+estimate from past runs. Name only signed pools when sending. Unavailable deployments are left out of v2. Add `--send --max-usd N`
 to dispatch. Answers go to the `--out` file, never to `runs/`. Rerun the same command
 to resume. A charge the provider does not report counts against the cap at the held amount.
+The cap stops new requests. It cannot stop one request from costing more than expected.
 Combined with stored v1 answers, the result is a reused-plus-new cohort, not a fresh run.
 
 ## Import finished answers
