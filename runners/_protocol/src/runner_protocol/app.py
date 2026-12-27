@@ -8,6 +8,7 @@ pollutes latency numbers.
 
 from __future__ import annotations
 
+import sys
 import time
 from collections.abc import Callable
 from typing import Any
@@ -25,6 +26,26 @@ PredictFn = Callable[[str, dict[str, Any]], Any]
 honouring the keys {"prediction", "prob", "error"} or a bare prediction value
 (wrapped as {"prediction": <value>, "prob": None, "error": None}).
 """
+
+
+def _used_device() -> str:
+    """Where this process actually put its models. Engines pick their own device
+    from an environment variable, so the declared runtime cannot be trusted."""
+    torch = sys.modules.get("torch")
+    if torch is None or not torch.cuda.is_available():
+        return "cpu"
+    return "cuda" if torch.cuda.memory_allocated() > 0 else "cpu"
+
+
+def _served_runtime(runtime: Any) -> dict[str, Any] | None:
+    """The declared runtime with the device in use. None for a proxy to another
+    process, whose device is unknown here."""
+    if not isinstance(runtime, dict) or runtime.get("engine") != "torch":
+        return None
+    device = _used_device()
+    # A GPU engine may pick another precision than the declared CPU one.
+    changed = {} if device == runtime.get("device") else {"dtype": None}
+    return {**runtime, **changed, "device": device}
 
 
 def create_app(
@@ -47,6 +68,8 @@ def create_app(
         gradio is imported lazily; islands without a UI never pay for it.
     """
     info = RunnerInfo(runner=runner, protocol="v1", models=models, host=host_fingerprint())
+
+    runtimes = {m["model_id"]: m.get("runtime") for m in models}
 
     app = FastAPI(title=f"runner:{runner}", version="1.0.0")
 
@@ -75,11 +98,17 @@ def create_app(
                 prediction = out.get("prediction")
                 prob = out.get("prob")
                 error = out.get("error")
+                probs = out.get("probs")
             else:
-                prediction, prob, error = out, None, None
-            results.append({"item_id": item.item_id, "prediction": prediction, "prob": prob, "error": error})
+                prediction, prob, error, probs = out, None, None, None
+            result = {"item_id": item.item_id, "prediction": prediction, "prob": prob, "error": error}
+            results.append({**result, "probs": probs} if probs else result)
         compute_ms = (time.perf_counter() - start) * 1000.0
-        return TrackResponse(model_id=request.model_id, results=results, compute_ms=compute_ms, usage=None)
+        served = _served_runtime(runtimes.get(request.model_id))
+        extra = {"served_runtime": served} if served else {}
+        return TrackResponse(
+            model_id=request.model_id, results=results, compute_ms=compute_ms, usage=None, **extra
+        )
 
     if ui is not None:
         import gradio  # type: ignore # noqa: PLC0415 — lazy, optional ([ui] extra)

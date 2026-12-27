@@ -355,11 +355,8 @@ async function runDeployment(
       : model.id;
   // /info is a startup snapshot. A restarted runner can serve a different checkpoint.
   const revisions = new Set<string | null>();
-  const writer = new RunWriter(identity, {
-    kind: "local",
-    machine,
-    runtime: deployment.runtime,
-  });
+  const where = { kind: "local" as const, machine, runtime: deployment.runtime as unknown };
+  const writer = new RunWriter(identity, where);
   for (const item of suite.items) {
     try {
       const { response, latencyMs } = await sendTrack(end, suite.meta.track, {
@@ -374,6 +371,8 @@ async function runDeployment(
       });
       if (response.model_id !== wireId)
         throw new RunnerUnavailableError("unexpected response model");
+      // The catalog declares a default device; the runner says which one it used.
+      if (response.served_runtime) where.runtime = response.served_runtime;
       const revision =
         typeof response.served_version === "string" && response.served_version.trim()
           ? response.served_version

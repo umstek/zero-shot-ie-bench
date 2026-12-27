@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import sys
 from collections.abc import Iterator
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -131,3 +133,27 @@ def test_models_are_validated_at_startup() -> None:
 
 def test_create_app_returns_fastapi() -> None:
     assert isinstance(create_app(runner="stub", models=MODELS, predict=fake_predict), FastAPI)
+
+
+@pytest.mark.parametrize(
+    ("allocated", "device", "dtype"), [(0, "cpu", "fp16"), (4096, "cuda", None)]
+)
+def test_response_reports_the_device_in_use(
+    monkeypatch: pytest.MonkeyPatch, client: TestClient, allocated: int, device: str, dtype: str | None
+) -> None:
+    cuda = SimpleNamespace(is_available=lambda: True, memory_allocated=lambda: allocated)
+    monkeypatch.setitem(sys.modules, "torch", SimpleNamespace(cuda=cuda))
+    served = client.post("/v1/decision", json=REQUEST_BODY).json()["served_runtime"]
+    assert served == {"engine": "torch", "dtype": dtype, "device": device, "batch": 1}
+
+
+def test_a_proxy_claims_no_device_and_distributions_pass_through() -> None:
+    models = [{**MODELS[0], "runtime": {"engine": "ollaya", "device": "cpu"}}]
+    probs = {"yes": 0.87, "no": 0.13}
+    app = create_app(
+        runner="stub", models=models, predict=lambda *_: {"prediction": "yes", "prob": 0.87, "probs": probs}
+    )
+    with TestClient(app) as proxy:
+        body = proxy.post("/v1/decision", json=REQUEST_BODY).json()
+    assert "served_runtime" not in body
+    assert body["results"][0]["probs"] == probs
