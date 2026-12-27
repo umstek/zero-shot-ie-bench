@@ -9,8 +9,9 @@ import type { Deployment, NerMetrics } from "../types";
 
 // /ner — the extraction track on ner/graded-pool (span-triple gold): strict
 // span micro-F1 beside document exact match. One row per deployment, its
-// canonical latest scored run — the same selection rule every other board view
-// uses.
+// latest run with a document exact score — the same selection rule every other
+// board view uses. Partial runs qualify: errored documents count as misses
+// there, while their span metrics stay unavailable.
 
 function spanStatus(ner: NerMetrics | undefined): string {
   switch (ner?.status) {
@@ -78,8 +79,9 @@ export function NerPage() {
         <p>
           Span extraction on <code>ner/graded-pool</code>. Strict micro-F1 pools spans across
           documents. A match requires the same label and both boundaries. Document exact is the
-          share of documents whose whole span set matches. Each row shows a deployment’s latest
-          scored run.
+          share of documents whose whole span set matches. Each row shows a deployment’s latest run
+          with a document exact score, including partial runs. Errored documents count as misses in
+          that score, and runs with errors get no span metrics.
         </p>
       </header>
 
