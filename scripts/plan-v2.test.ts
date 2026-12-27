@@ -59,3 +59,24 @@ test("inventory checks source hashes, error status and output shape before reuse
     expect(row.candidates.length + row.missing.length).toBe(ner.keep.length);
   }
 });
+
+test("gold audit keeps ambiguous items out of the core and preserves label balance", () => {
+  const { rows, mixed } = checkDrafts();
+  const get = (id: string) => rows.find((r) => r.id === id);
+  expect(mixed.keep).not.toContain("mp-047");
+  expect(get("mp-047")?.pool).toBe("diagnostic");
+  expect(get("mx-117")).toMatchObject({ pool: "mixed", gold: "sports" });
+  expect(get("ns-111")).toBeUndefined();
+  const alias = get("ns-116");
+  if (!alias) throw Error("missing replacement");
+  expect(
+    (alias.gold as [number, number, string][]).map(([a, b, t]) => [
+      Array.from(alias.input).slice(a, b).join(""),
+      t,
+    ]),
+  ).toEqual([
+    ["Tern", "company"],
+    ["Rina Shah", "person"],
+    ["Shah", "person"],
+  ]);
+});

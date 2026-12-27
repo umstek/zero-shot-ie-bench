@@ -19,7 +19,7 @@ add:
   - [ns-108, homonym, "[company|Apple] opened a store near an apple orchard in [location|Bath]."]
   - [ns-109, unicode, "📦 [product|Pico Pro] ships from [location|Zürich] via [company|Cedar Freight]."]
   - [ns-110, adjacent, "[company|Cobalt Systems] CEO [person|Sam Wu] unveiled [product|Cobalt One]."]
-  - [ns-111, alias, "[person|Rina Shah] said [company|Tern] would hire [person|Shah] again."]
+  - [ns-116, alias, "The software firm [company|Tern] hired [person|Rina Shah]. [person|Shah] starts on Monday."]
   - [ns-112, coordination, "[location|New York] and [location|New Delhi] hosted [company|Lotus Motors] events."]
   - [ns-113, empty, "The battery lasts all day and the screen is bright."]
   - [ns-114, empty, "The invoice was paid on 8 July for 47 euros."]

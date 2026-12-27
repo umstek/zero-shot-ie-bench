@@ -32,7 +32,6 @@ keep:
   - mp-040
   - mp-042
   - mp-043
-  - mp-047
   - mp-048
 # Retain for analysis only. Alternatives are hypotheses for blinded review.
 diagnostic:
@@ -50,6 +49,7 @@ diagnostic:
   mp-044: [sports, business] # competition vs sponsorship
   mp-045: [politics, technology] # speech vs channel
   mp-046: [technology, business] # device vs sales
+  mp-047: [sports, technology] # broadcast reach vs competition
 # Remove from the new pool. Keep the old suite and scores.
 drop:
   mp-034: "Unexplained switch from a midfielder to a striker and a contract cue."
@@ -75,3 +75,4 @@ add:
   - [mx-114, topic, politics, "Parliament rejected the coalition's motion by a single vote."]
   - [mx-115, topic, politics, "The city council voted to amend the zoning ordinance."]
   - [mx-116, topic, politics, "The opposition won enough seats to form a government."]
+  - [mx-117, topic, sports, "The defending chess champion resigned after losing her queen in the final game."]
