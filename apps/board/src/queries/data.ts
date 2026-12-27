@@ -17,22 +17,24 @@ function fetchJson<T>(path: string): Promise<T> {
 
 export interface BoardData {
   deployments: Deployment[];
-  /** decision + ner runs merged, each tagged with its track. */
+  /** decision, ner and typed-extract runs merged, each tagged with its track. */
   runs: RunWithTrack[];
   /** per-item difficulty over the canonical mixed-pool runs (spectrum.json). */
   spectrum: Spectrum;
 }
 
 async function loadBoardData(): Promise<BoardData> {
-  const [deployments, decisionRuns, nerRuns, spectrum] = await Promise.all([
+  const [deployments, decisionRuns, nerRuns, fieldRuns, spectrum] = await Promise.all([
     fetchJson<Deployment[]>("/data/deployments.json"),
     fetchJson<Run[]>("/data/decision.runs.json"),
     fetchJson<Run[]>("/data/ner.runs.json"),
+    fetchJson<Run[]>("/data/typed-extract.runs.json"),
     fetchJson<Spectrum>("/data/spectrum.json"),
   ]);
   const runs: RunWithTrack[] = [
     ...decisionRuns.map((r) => ({ ...r, track: "decision" as const })),
     ...nerRuns.map((r) => ({ ...r, track: "ner" as const })),
+    ...fieldRuns.map((r) => ({ ...r, track: "typed-extract" as const })),
   ];
   return { deployments, runs, spectrum };
 }

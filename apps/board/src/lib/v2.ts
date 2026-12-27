@@ -8,6 +8,7 @@ export const V2_SUITES = {
   hard: "decision/hard-v2",
   pairs: "decision/contrast-v2",
   spans: "ner/spans-v2",
+  fields: "typed-extract/fields-v2",
 } as const;
 
 export interface V2Row {
@@ -17,6 +18,7 @@ export interface V2Row {
   hard?: Run;
   pairs?: Run;
   spans?: Run;
+  fields?: Run;
 }
 
 /** Models that take label names only, so they never see the descriptions. */

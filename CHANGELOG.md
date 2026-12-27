@@ -18,6 +18,8 @@ One entry per release or arrival round. The run history itself lives in
 - Signed `decision/contrast-v2`: pairs of texts that differ by a few words,
   scored only when both answers are right. Pair ct-04 is not scored: its
   answer needs a rule that was missing from the prompt.
+- Signed `typed-extract/fields-v2` and scored typed extraction for the first
+  time: invoice number, due date and total, with some left out on purpose.
 - The [small-decisions runner](runners/small-decisions/README.md) now serves
   JevK5-Lite and the local BGE, GTE, mxbai and Nemotron rerankers.
 

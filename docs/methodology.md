@@ -24,8 +24,10 @@ The maximum score selects the label. Hosted reranker confidence is the
 winner's softmax share of the returned relevance scores. This is a
 derived confidence, so interpret ECE separately from native choice
 probabilities. New direct reranker adapters require complete rankings.
-Typed extraction has no scored suite yet. Its field responses remain
-separate from NER span scores.
+Typed extraction is scored on `typed-extract/fields-v2`, one point per field.
+Text and dates must match exactly and numbers by value. A field the document
+leaves out must come back empty. ScaleDown Extract takes text fields only, so
+it cannot run this suite.
 
 The decision track's calibration metrics are computed per run by the
 lake (`packages/lake/src/calibration.ts`) from the `prob` / `probs`

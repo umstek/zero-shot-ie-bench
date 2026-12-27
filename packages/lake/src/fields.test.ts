@@ -17,6 +17,7 @@ test("values match exactly, and null is right only for an absent field", () => {
   });
   expect(scoreFields(answer("42", "2027-01-01", null), gold).correct).toBe(0);
   expect(scoreFields(answer("0042", null, "19.5"), gold).present.correct).toBe(1);
+  expect(scoreFields(answer("0042", "", 19.5), gold).absent.correct).toBe(1);
 });
 
 test("a failed request earns nothing, not even for absent fields", () => {

@@ -1,7 +1,7 @@
 # Benchmark v2 · run plan
 
-**Four suites signed.** `decision/mixed-v2`, `ner/spans-v2`, `decision/hard-v2`
-and `decision/contrast-v2` are live. The other questionnaires are drafts under `suites/<track>/<name>/draft.yaml`. They have no
+**Five suites signed.** `decision/mixed-v2`, `decision/hard-v2`,
+`decision/contrast-v2`, `ner/spans-v2` and `typed-extract/fields-v2` are live. The other questionnaires are drafts under `suites/<track>/<name>/draft.yaml`. They have no
 `suite.yaml`, so the CLI cannot accidentally spend money on them.
 The public pilot is development data. The v1 data stays intact. The NER board now ranks eligible span scores.
 

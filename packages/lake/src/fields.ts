@@ -1,6 +1,7 @@
 // Typed field scoring: one point per field. Browser-safe, no filesystem.
 // Text and dates must match exactly, numbers by value. Null means "not stated"
-// and is right only when the document leaves the field out.
+// and is right only when the document leaves the field out. The prompt says "empty
+// if not stated", so an empty string is read as null.
 
 export type FieldScore = {
   correct: number;
@@ -17,7 +18,8 @@ const record = (v: unknown): Record<string, unknown> | null =>
  *  Undefined (no answer at all) is never right, not even for an absent field. */
 function answeredValue(prediction: unknown, field: string): unknown {
   const answer = record(record(prediction)?.[field]);
-  return answer && Object.hasOwn(answer, "value") ? answer.value : undefined;
+  if (!answer || !Object.hasOwn(answer, "value")) return undefined;
+  return answer.value === "" ? null : answer.value;
 }
 
 export function scoreFields(prediction: unknown, gold: unknown): FieldScore {

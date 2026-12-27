@@ -127,6 +127,42 @@ function SpanTable({ rows }: { rows: V2Row[] }) {
   );
 }
 
+const part = (n?: { correct: number; total: number }) => (n ? `${n.correct}/${n.total}` : "—");
+
+function FieldTable({ rows }: { rows: V2Row[] }) {
+  const sorted = [...rows].sort(
+    (a, b) => (b.fields?.fields?.correct ?? 0) - (a.fields?.fields?.correct ?? 0),
+  );
+  return (
+    <div className="table-wrap">
+      <table className="data-table">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Fields right</th>
+            <th>Stated fields</th>
+            <th>Missing fields left empty</th>
+            <th>Whole documents right</th>
+            <th>p50</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sorted.map((row) => (
+            <tr key={row.key}>
+              <ModelCell row={row} />
+              <td>{part(row.fields?.fields)}</td>
+              <td>{part(row.fields?.fields?.present)}</td>
+              <td>{part(row.fields?.fields?.absent)}</td>
+              <td>{score(row.fields)}</td>
+              <td>{fmtMs(row.fields?.p50_ms ?? null)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export function V2Page() {
   const { deployments, runs } = useBoardData();
   const places = useMemo(
@@ -155,6 +191,7 @@ export function V2Page() {
       {places.map(({ id, title, note, rows }) => {
         const choice = rows.filter((r) => r.main || r.hard);
         const spans = rows.filter((r) => r.spans);
+        const fields = rows.filter((r) => r.fields);
         if (rows.length === 0) return null;
         return (
           <div className="card" key={id}>
@@ -173,6 +210,16 @@ export function V2Page() {
                   boundaries.
                 </p>
                 <SpanTable rows={spans} />
+              </>
+            )}
+            {fields.length > 0 && (
+              <>
+                <h3>Reading invoice fields</h3>
+                <p className="muted">
+                  <code>{V2_SUITES.fields}</code>. Each short document is asked for its invoice
+                  number, due date and total. Some documents leave a field out on purpose.
+                </p>
+                <FieldTable rows={fields} />
               </>
             )}
           </div>

@@ -1,7 +1,7 @@
 // Shapes of the lake build output (build/*.json), as produced by packages/lake.
 // Plain structural types — the lake already validated the source data.
 
-export type Track = "decision" | "ner";
+export type Track = "decision" | "ner" | "typed-extract";
 export type DeploymentKind = "hosted" | "local";
 
 export interface PerLanguageStat {
@@ -67,6 +67,11 @@ export interface Run {
   ner?: NerMetrics;
   /** contrast-v2 only: pairs with both members right */
   pairs?: { correct: number; total: number };
+  /** typed-extract only: field counts; `accuracy` needs a whole document right */
+  fields?: Record<"present" | "absent", { correct: number; total: number }> & {
+    correct: number;
+    total: number;
+  };
   per_language: PerLanguageStat[] | null;
   /** legacy-v0 bookkeeping: per-question cost figure (list-price derived when
    *  the provider reported tokens but no $); present on all lake rows */
