@@ -28,8 +28,11 @@ class TestSamplePdf:
         # save, so strict byte equality is impossible; everything else
         # must be identical
         def normalize(blob):
-            return re.sub(rb"/ID\[<[0-9A-Fa-f]+>\s*<[0-9A-Fa-f]+>\]",
-                          b"/ID[X]", blob)
+            # each half is <hex> or, when that is shorter, a (literal string)
+            blob, found = re.subn(rb"/ID\[.*?\]>>\s*startxref",
+                                  b"/ID[X]>>startxref", blob, flags=re.DOTALL)
+            assert found == 1
+            return blob
 
         assert normalize(original) == normalize(rebuilt)
 
