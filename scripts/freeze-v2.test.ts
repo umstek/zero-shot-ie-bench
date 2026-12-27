@@ -77,6 +77,17 @@ for (const [pool, id, plan] of [
   });
 }
 
+test("the hard pool carries its full rules and needs no source suite", () => {
+  const hard = run("hard", votes("hard"));
+  const { hash } = hard.result();
+  const suite = loadSuite("decision/hard-v2", { root: hard.out });
+  expect(suite.hash).toBe(hash);
+  expect(suite.items.length).toBe(drafts.rows.filter((r) => r.pool === "hard").length);
+  expect(suite.items.every((i) => i.question.instructions && i.question.criteria)).toBe(true);
+  expect("source_suite" in suite.meta).toBe(false);
+  expect(() => run("hard", votes("hard").slice(1)).result()).toThrow(/two independent/);
+});
+
 test("adjudication changes gold while keeping the request", () => {
   const swapped = adjudicate(
     adjudicate(votes("mixed"), "mp-001", "negative"),

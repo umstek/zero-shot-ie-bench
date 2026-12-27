@@ -5,6 +5,7 @@ import { mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from "
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { isDeepStrictEqual, parseArgs } from "node:util";
 import { stringify } from "yaml";
+import { describedQuestion } from "../bench/src/tracks/wording.ts";
 import { loadSuite, repoRoot } from "../packages/lake/src/suite.ts";
 import { SuiteItem, type SuiteItemOut, SuiteMeta } from "../packages/schema/src/suite.ts";
 import { checkDrafts, review } from "./plan-v2.ts";
@@ -12,6 +13,8 @@ import { checkDrafts, review } from "./plan-v2.ts";
 const pools = {
   mixed: { draft: "mixed", suite: "decision/mixed-v2" },
   spans: { draft: "ner", suite: "ner/spans-v2" },
+  // All new questions, so no source suite. Each item carries its full rules.
+  hard: { draft: null, suite: "decision/hard-v2" },
 } as const;
 export type Pool = keyof typeof pools;
 
@@ -102,9 +105,9 @@ type Drafts = Pick<ReturnType<typeof checkDrafts>, "rows" | "mixed" | "ner">;
 // then returns every staged file byte for byte.
 export function signoff(pool: Pool, drafts: Drafts, voteLines: string) {
   const { draft, suite: id } = pools[pool];
-  const plan = drafts[draft];
+  const plan = draft && drafts[draft];
   const ner = pool === "spans";
-  const source = loadSuite(plan.source);
+  const source = plan && loadSuite(plan.source);
   const core = review(drafts.rows, true).filter((r) => r.pool === pool);
   const byId = new Map(core.map((r) => [r.id, r]));
   const byCode = new Map(core.map((r) => [r.code, r]));
@@ -124,10 +127,13 @@ export function signoff(pool: Pool, drafts: Drafts, voteLines: string) {
   const ballot = [...votes.keys()].sort().flatMap((key) => votes.get(key) ?? []);
 
   // Parent order for kept items, then draft order for new ones.
-  const ids = [
-    ...source.items.map((i) => i.item_id).filter((i) => plan.keep.includes(i)),
-    ...plan.add.map((a) => a[0]),
-  ];
+  const ids =
+    plan && source
+      ? [
+          ...source.items.map((i) => i.item_id).filter((i) => plan.keep.includes(i)),
+          ...plan.add.map((a) => a[0]),
+        ]
+      : drafts.rows.filter((r) => r.pool === pool).map((r) => r.id);
   assert.equal(ids.length, core.length);
   const signed = ids.map((itemId) => {
     const row = byId.get(itemId);
@@ -150,8 +156,8 @@ export function signoff(pool: Pool, drafts: Drafts, voteLines: string) {
     }
     const final = judge?.answer ?? proposed;
     const gold = isDeepStrictEqual(final, proposed) ? row.gold : final;
-    const parent = source.items.find((i) => i.item_id === itemId);
-    assert.equal(!!parent, plan.keep.includes(itemId), `${itemId}: cannot recycle a dropped ID`);
+    const parent = source?.items.find((i) => i.item_id === itemId);
+    assert.equal(!!parent, !!plan?.keep.includes(itemId), `${itemId}: cannot recycle a dropped ID`);
     const item: SuiteItemOut = SuiteItem.parse(
       parent
         ? { ...parent, gold }
@@ -160,7 +166,10 @@ export function signoff(pool: Pool, drafts: Drafts, voteLines: string) {
             lang: row.lang,
             tier: null,
             input: { text: row.input, images: [] },
-            question: { type: ner ? "ner-labels" : "choice", options: row.options },
+            question:
+              pool === "hard"
+                ? describedQuestion(row.options, true)
+                : { type: ner ? "ner-labels" : "choice", options: row.options },
             gold,
           },
     );
@@ -170,8 +179,9 @@ export function signoff(pool: Pool, drafts: Drafts, voteLines: string) {
   });
   const items = signed.map((s) => s.item);
 
-  if (pool === "mixed") {
-    for (const options of Object.values(drafts.mixed.options)) {
+  if (!ner) {
+    const sets = new Map(items.map((i) => [String(i.question.options), i.question.options ?? []]));
+    for (const options of sets.values()) {
       const counts = options.map(
         (o) =>
           items.filter((i) => i.gold === o && isDeepStrictEqual(i.question.options, options))
@@ -179,7 +189,7 @@ export function signoff(pool: Pool, drafts: Drafts, voteLines: string) {
       );
       assert(
         counts.every((n) => n > 0 && n === counts[0]),
-        `Unbalanced mixed pool for ${options.join(", ")}: ${counts.join(", ")}`,
+        `Unbalanced ${pool} pool for ${options.join(", ")}: ${counts.join(", ")}`,
       );
     }
   }
@@ -200,12 +210,11 @@ export function signoff(pool: Pool, drafts: Drafts, voteLines: string) {
   const meta = SuiteMeta.parse({
     id,
     version: 2,
-    track: source.meta.track,
-    languages: source.meta.languages,
-    scorer: source.meta.scorer,
-    items_license: source.meta.items_license,
-    source_suite: plan.source,
-    source_hash: source.hash,
+    track: source?.meta.track ?? "decision",
+    languages: source?.meta.languages ?? ["en"],
+    scorer: source?.meta.scorer ?? "exact-choice",
+    items_license: source?.meta.items_license ?? null,
+    ...(source && { source_suite: source.id, source_hash: source.hash }),
     review_digest: digest,
   });
 
@@ -218,7 +227,7 @@ export function signoff(pool: Pool, drafts: Drafts, voteLines: string) {
     [`${id}/items/en.jsonl`]: lines,
     "source-map.json": json({
       suite: id,
-      source: { suite: plan.source, hash: source.hash },
+      source: source && { suite: source.id, hash: source.hash },
       items: signed.map(({ item, code, origin }) => ({ item_id: item.item_id, code, origin })),
     }),
     // Written last: a staging directory without it is incomplete.
@@ -240,10 +249,10 @@ export function signoff(pool: Pool, drafts: Drafts, voteLines: string) {
 }
 
 export function freeze(pool: string, votesPath: string, outPath: string) {
-  assert(pool === "mixed" || pool === "spans", "--pool must be mixed or spans");
+  assert(Object.hasOwn(pools, pool), `--pool must be one of ${Object.keys(pools).join(", ")}`);
   assert(votesPath.endsWith(".jsonl") && statSync(votesPath).isFile(), "--votes must be a .jsonl");
   const out = stagingPath(outPath);
-  const signed = signoff(pool, checkDrafts(), readFileSync(votesPath, "utf8"));
+  const signed = signoff(pool as Pool, checkDrafts(), readFileSync(votesPath, "utf8"));
   const { id, hash, review_digest, items, files } = signed;
 
   const put = ([path, text]: [string, string]) =>
@@ -266,7 +275,7 @@ if (import.meta.main) {
   });
   assert(
     values.pool && values.votes && values.out,
-    "Usage: bun scripts/freeze-v2.ts --pool mixed|spans --votes <file.jsonl> --out <new dir>",
+    "Usage: bun scripts/freeze-v2.ts --pool mixed|spans|hard --votes <file.jsonl> --out <new dir>",
   );
   console.log(JSON.stringify(freeze(values.pool, values.votes, values.out)));
 }

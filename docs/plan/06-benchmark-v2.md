@@ -1,7 +1,7 @@
 # Benchmark v2 · run plan
 
-**Cores signed.** `decision/mixed-v2` and `ner/spans-v2` are live suites. The other
-questionnaires are drafts under `suites/<track>/<name>/draft.yaml`. They have no
+**Cores and hard pool signed.** `decision/mixed-v2`, `ner/spans-v2` and
+`decision/hard-v2` are live suites. The other questionnaires are drafts under `suites/<track>/<name>/draft.yaml`. They have no
 `suite.yaml`, so the CLI cannot accidentally spend money on them.
 The public pilot is development data. The v1 data stays intact. The NER board now ranks eligible span scores.
 
@@ -46,7 +46,8 @@ bun scripts/freeze-v2.ts --pool mixed --votes "$review/mixed-votes.jsonl" --out 
 bun scripts/replay-v2.ts --staged "$review/mixed-stage" --details > "$review/mixed-replay.jsonl"
 ```
 
-Repeat with `spans` in place of `mixed`. Staging requires a new directory under
+Repeat with `spans` or `hard` in place of `mixed`. The hard pool has no v1 source,
+so replay does not apply to it, and each item stores its full prompt. Staging requires a new directory under
 an existing parent. It writes a candidate suite, source map and private signoff.
 Replay verifies the staged files against the votes and current draft. Without
 `--staged`, it uses proposed gold for both cores. Add `--deployment <id>` to
@@ -64,11 +65,22 @@ to dispatch. Answers go to the `--out` file, never to `runs/`. Rerun the same co
 to resume. A charge the provider does not report counts against the cap at the held amount.
 Combined with stored v1 answers, the result is a reused-plus-new cohort, not a fresh run.
 
+## Import finished answers
+
+```sh
+bun scripts/import-v2.ts --suite decision/hard-v2 --hosted _trials/cloud/hard.jsonl
+bun scripts/import-v2.ts --suite ner/spans-v2 --local <dir> --suffix @rep --machine colab-l4
+```
+
+This previews. Add `--write` to append the runs. Local answers must carry the hash of
+the exact signed question. Existing runs are never touched. Runs written this way have
+`source: import:v2`. The board shows them at `/v2`, with cloud, GPU and laptop apart.
+
 ## Release checklist
 
 | Step | Status and next check |
 |---|---|
-| 1. Lock questions | `decision/mixed-v2` and `ner/spans-v2` are signed and live. The other drafts still need votes and native-language review. |
+| 1. Lock questions | `decision/mixed-v2`, `ner/spans-v2` and `decision/hard-v2` are signed and live. The other drafts still need votes and native-language review. |
 | 2. Fix NER | The lake and board separate strict span F1, overlap F1 and document exact match. Summary imports remain visible. Verify the same metrics on signed v2 data before release. |
 | 3. Replay | Offline rescoring, gap reports and new text request fingerprints are available. Implement immutable evaluation manifests and verified reuse before mixing in fresh answers. |
 | 4. Fill text gaps | Start with free choice routes and a compatible GLiNER runner when available. Probe one positive and one empty NER document. Stop on wrong output shape. Then request only approved missing items. Run native-language and contrast diagnostics separately. |

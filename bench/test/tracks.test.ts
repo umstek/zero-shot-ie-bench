@@ -396,6 +396,7 @@ describe("track registry", () => {
     expect(tracks.ner?.id).toBe("ner");
     expect(tracks.decision?.suites.list()).toEqual([
       "canary",
+      "hard-v2",
       "mixed-pool",
       "mixed-v2",
       "multilingual-pool",
