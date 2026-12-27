@@ -4,9 +4,9 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
-import { aggregateNer, parseSpans, scoreNer } from "../bench/src/tracks/ner/scorer.ts";
-import { loadSuite, suitesRoot } from "../bench/src/tracks/suite.ts";
 import { type LoadedRun, loadRuns } from "../packages/lake/src/load.ts";
+import { aggregateNer, parseSpans, scoreNer } from "../packages/lake/src/ner.ts";
+import { loadSuite, suitesRoot } from "../packages/lake/src/suite.ts";
 import type { SuiteItemOut } from "../packages/schema/src/suite.ts";
 
 function draft<T>(id: string): T {

@@ -3,7 +3,7 @@ import { afterAll, expect, test } from "bun:test";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { loadSuite, repoRoot } from "../bench/src/tracks/suite";
+import { loadSuite, repoRoot } from "../packages/lake/src/suite";
 import { freeze, type Pool, type Vote } from "./freeze-v2";
 import { checkDrafts, review } from "./plan-v2";
 

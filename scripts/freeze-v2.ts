@@ -5,7 +5,7 @@ import { mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from "
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { isDeepStrictEqual, parseArgs } from "node:util";
 import { stringify } from "yaml";
-import { loadSuite, repoRoot } from "../bench/src/tracks/suite.ts";
+import { loadSuite, repoRoot } from "../packages/lake/src/suite.ts";
 import { SuiteItem, type SuiteItemOut, SuiteMeta } from "../packages/schema/src/suite.ts";
 import { checkDrafts, review } from "./plan-v2.ts";
 

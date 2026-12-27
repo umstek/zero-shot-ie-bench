@@ -5,6 +5,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./calibration": "./src/calibration.ts",
+    "./decision": "./src/decision.ts",
     "./suite": "./src/suite.ts",
     "./ner": "./src/ner.ts"
   },

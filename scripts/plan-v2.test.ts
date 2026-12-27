@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import { listSuites, loadSuite } from "../bench/src/tracks/suite";
 import { loadRuns } from "../packages/lake/src/load";
+import { listSuites, loadSuite } from "../packages/lake/src/suite";
 import { checkDrafts, inventory, review, unmark, usable } from "./plan-v2";
 
 test("v2 keeps v1 immutable, balances core labels and separates answers from review", () => {
