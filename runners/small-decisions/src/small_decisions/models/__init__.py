@@ -18,6 +18,8 @@ deployment's runtime dict echoed):
 - vllm-sr/vela3.1-pico-150m and vela3-fast    -> models/vela.py (decision + NER)
 - knowledgator/gliclass-v4-edge               -> models/gliclass_v4.py
 - patronus-studio/mglinerx                    -> models/mglinerx.py (NER)
+- alibiserikbay/jevk5-lite                    -> models/jevk5_lite.py
+- the BGE, GTE, mxbai and Nemotron rerankers  -> models/rerankers.py
 
 Deliberately NOT registered: julia/certo/rlcd (no catalog yamls exist —
 they are not v0 system-table systems; models/{julia,certo,rlcd}.py carry
@@ -35,7 +37,21 @@ from __future__ import annotations
 
 from typing import Any
 
-from . import d1, decision2, d3, gliclass_v4, intern_decision, k2type, lumma, mglinerx, mojev, ollaya, vela
+from . import (
+    d1,
+    d3,
+    decision2,
+    gliclass_v4,
+    intern_decision,
+    jevk5_lite,
+    k2type,
+    lumma,
+    mglinerx,
+    mojev,
+    ollaya,
+    rerankers,
+    vela,
+)
 
 MODELS: list[dict[str, Any]] = [
     *decision2.ENTRIES,
@@ -49,6 +65,8 @@ MODELS: list[dict[str, Any]] = [
     *vela.ENTRIES,
     mglinerx.ENTRY,
     gliclass_v4.ENTRY,
+    jevk5_lite.ENTRY,
+    *rerankers.ENTRIES,
 ]
 
 # model_id -> (predict fn, takes model_id?)
@@ -64,6 +82,8 @@ _PREDICT: dict[str, tuple[Any, bool]] = {
     **{model_id: (vela.predict, True) for model_id in vela.MODEL_IDS},
     mglinerx.MODEL_ID: (mglinerx.predict, False),
     gliclass_v4.MODEL_ID: (gliclass_v4.predict, False),
+    jevk5_lite.MODEL_ID: (jevk5_lite.predict, False),
+    **{model_id: (rerankers.predict, True) for model_id in rerankers.MODEL_IDS},
 }
 
 

@@ -24,7 +24,7 @@ claims:
     image_input: false
 status: active
 links:
-  card: https://huggingface.co/Alibaba-NLP/gte-rerank-modernbert-base
+  card: https://huggingface.co/Alibaba-NLP/gte-reranker-modernbert-base
   paper: null
 versions:
 - id: gte-rerank-modernbert-base@unversioned
@@ -32,13 +32,13 @@ versions:
   api_slug: null
   released: null
   params_b: 0.15
-  hf_repo: Alibaba-NLP/gte-rerank-modernbert-base
+  hf_repo: Alibaba-NLP/gte-reranker-modernbert-base
   notes: 150M ModernBERT-base cross-encoder; benched
 deployments:
 - id: gte-rerank-modernbert-base.local
   kind: local
   version: gte-rerank-modernbert-base@unversioned
-  runner: gliner
+  runner: small-decisions
   runtime:
     engine: torch
     dtype: null

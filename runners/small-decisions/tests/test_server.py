@@ -65,6 +65,12 @@ EXPECTED_MODEL_IDS = [
     "vllm-sr/vela3-fast",
     "patronus-studio/mglinerx",
     "knowledgator/gliclass-v4-edge",
+    "alibiserikbay/jevk5-lite",
+    "baai/bge-reranker-v2-m3",
+    "alibaba-nlp/gte-rerank-modernbert-base",
+    "mixedbread-ai/mxbai-rerank-base-v2",
+    "mixedbread-ai/mxbai-rerank-large-v2",
+    "nvidia/nemotron-rerank-1b-v2",
 ]
 
 EXPECTED_VERSIONS = {
@@ -104,6 +110,12 @@ EXPECTED_VERSIONS = {
     "vllm-sr/vela3-fast": "vela3-fast@2026-10",
     "patronus-studio/mglinerx": "mglinerx@2026-12",
     "knowledgator/gliclass-v4-edge": "gliclass-v4-edge@2026-10",
+    "alibiserikbay/jevk5-lite": "jevk5-lite@unversioned",
+    "baai/bge-reranker-v2-m3": "bge-reranker-v2-m3@unversioned",
+    "alibaba-nlp/gte-rerank-modernbert-base": "gte-rerank-modernbert-base@unversioned",
+    "mixedbread-ai/mxbai-rerank-base-v2": "mxbai-rerank-base-v2@unversioned",
+    "mixedbread-ai/mxbai-rerank-large-v2": "mxbai-rerank-large-v2@unversioned",
+    "nvidia/nemotron-rerank-1b-v2": "llama-nemotron-rerank-1b-v2@unversioned",
 }
 
 

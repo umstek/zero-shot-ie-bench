@@ -40,7 +40,7 @@ deployments:
 - id: llama-nemotron-rerank-1b-v2.local
   kind: local
   version: llama-nemotron-rerank-1b-v2@unversioned
-  runner: gliner
+  runner: small-decisions
   runtime:
     engine: torch
     dtype: fp32

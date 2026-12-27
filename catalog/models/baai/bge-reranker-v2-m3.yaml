@@ -38,7 +38,7 @@ deployments:
 - id: bge-reranker-v2-m3.local
   kind: local
   version: bge-reranker-v2-m3@unversioned
-  runner: gliner
+  runner: small-decisions
   runtime:
     engine: torch
     dtype: null

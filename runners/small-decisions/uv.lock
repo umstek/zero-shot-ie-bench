@@ -273,6 +273,25 @@ wheels = [
 ]
 
 [[package]]
+name = "jevk5"
+version = "0.3.1"
+source = { git = "https://github.com/allebee/jevk5?rev=c6d1b01b194d2f36c8be129159c6bd270f3510b4#c6d1b01b194d2f36c8be129159c6bd270f3510b4" }
+dependencies = [
+    { name = "accelerate" },
+    { name = "huggingface-hub" },
+    { name = "jinja2" },
+    { name = "numpy" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
+    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform != 'darwin'" },
+    { name = "transformers" },
+]
+
+[package.optional-dependencies]
+lite = [
+    { name = "safetensors" },
+]
+
+[[package]]
 name = "jinja2"
 version = "3.1.6"
 source = { registry = "https://pypi.org/simple" }
@@ -1189,6 +1208,27 @@ wheels = [
 ]
 
 [[package]]
+name = "sentence-transformers"
+version = "6.3.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "huggingface-hub" },
+    { name = "numpy" },
+    { name = "scikit-learn" },
+    { name = "scipy" },
+    { name = "tokenizers" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
+    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform != 'darwin'" },
+    { name = "tqdm" },
+    { name = "transformers" },
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/f0/8a/c3183ff50acb741b3ba56cee8f8c2537f438e318d149fb95fc2cb9e74095/sentence_transformers-6.3.0.tar.gz", hash = "sha256:a19acbf76a958817136ee4e89f90b483255d77f3dc9a7309814f7600592c450e", size = 625203, upload-time = "2026-11-11T14:34:59.986Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/81/33/efddeeec49af6ddae162e2824c77f8b1136c2ad43ec8d8fec53fb70c93ef/sentence_transformers-6.3.0-py3-none-any.whl", hash = "sha256:fb89d876edb6cb3a82b7a90f74bd7eb1118412ffabe56b249bd1884d35e705db", size = 780346, upload-time = "2026-11-11T14:34:58.244Z" },
+]
+
+[[package]]
 name = "sentencepiece"
 version = "0.2.3"
 source = { registry = "https://pypi.org/simple" }
@@ -1249,11 +1289,13 @@ dependencies = [
     { name = "gliclass" },
     { name = "gliner" },
     { name = "huggingface-hub" },
+    { name = "jevk5", extra = ["lite"] },
     { name = "jsonschema" },
     { name = "pillow" },
     { name = "pydantic" },
     { name = "runner-protocol" },
     { name = "safetensors" },
+    { name = "sentence-transformers" },
     { name = "torch", version = "2.15.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
     { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform != 'darwin'" },
     { name = "torchvision", version = "0.29.2", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
@@ -1276,11 +1318,13 @@ requires-dist = [
     { name = "gliclass", specifier = "==0.1.22" },
     { name = "gliner", specifier = "==0.2.30" },
     { name = "huggingface-hub", specifier = ">=0.34" },
+    { name = "jevk5", extras = ["lite"], git = "https://github.com/allebee/jevk5?rev=c6d1b01b194d2f36c8be129159c6bd270f3510b4" },
     { name = "jsonschema", specifier = ">=4.23" },
     { name = "pillow", specifier = ">=11" },
     { name = "pydantic", specifier = ">=2.14" },
     { name = "runner-protocol", editable = "../_protocol" },
     { name = "safetensors", specifier = ">=0.6" },
+    { name = "sentence-transformers", specifier = ">=5.4" },
     { name = "torch", specifier = ">=2", index = "https://download.pytorch.org/whl/cpu" },
     { name = "torchvision", specifier = ">=0.20", index = "https://download.pytorch.org/whl/cpu" },
     { name = "transformers", specifier = "==5.17.0" },
