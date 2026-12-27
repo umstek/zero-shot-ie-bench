@@ -8,8 +8,8 @@ those requests. A new instruction or definition is a separate experiment.
 
 | Pool | Decision |
 |---|---|
-| [Mixed](../../suites/decision/mixed-v2/draft.yaml) | Keep mp-001–009, 011–012, 014–017, 019, 023–033, 040, 042–043, 048. Add mx-101–117 to balance labels within each task. Retain mp-033 because share movement is the reported event. |
-| Disputed readings | Move mp-010, 013, 035–038, 041, 044–047 to review. The draft lists plausible readings. Preserve raw votes and report agreement. No automatic credit for matching a suggested alternative. |
+| [Mixed](../../suites/decision/mixed-v2/draft.yaml) | Keep mp-001–009, 011–012, 014, 016–017, 019, 023–033, 040, 042–043, 048. Add mx-101–118 to balance labels within each task. Retain mp-033 because share movement is the reported event. |
+| Disputed readings | Move mp-010, 013, 015, 035–038, 041, 044–047 to review. The draft lists plausible readings. Preserve raw votes and report agreement. No automatic credit for matching a suggested alternative. |
 | Sarcasm | Move mp-018, 020–022 to a separate challenge slice. Keep difficult negatives in core without letting sarcasm dictate the class distribution. |
 | Remove | Retire mp-034 from v2 because the agent switches players without explanation. Retire mp-039 because a donation has no matching topic. Keep both in v1. |
 | [Contrasts](../../suites/decision/contrast-v2/draft.yaml) | Change the event while keeping the subject, or change an incidental cue while preserving the answer. Report both-correct per pair, split by invariant vs flip. |
@@ -25,7 +25,7 @@ the headline differently under these rules, keep it diagnostic.
 ## Extraction
 
 - [Core spans](../../suites/ner/spans-v2/draft.yaml) retain the graded pool except
-  np-007, np-008, np-013 and np-015 (diagnostics) and np-018 (remove). Replace those cases with
+  np-007, np-008, np-010, np-013 and np-015 (diagnostics) and np-018 (remove). Replace those cases with
   ns-101–103. Add repeats, aliases, lower case, accents, punctuation, emoji,
   adjacent entities and zero-entity documents.
 - Annotate every occurrence in the original text. Use flat, non-overlapping

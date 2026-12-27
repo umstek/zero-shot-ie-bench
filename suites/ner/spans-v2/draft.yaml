@@ -1,10 +1,11 @@
 source: ner/graded-pool
 hash: sha256:35af2f255ac13427a43c7d44aca9eed9b5b10f8e3b9ee714238df497ab9f1fd2
 options: [person, company, product, location]
-keep: [np-001, np-002, np-003, np-004, np-005, np-006, np-009, np-010, np-011, np-012, np-014, np-016, np-017]
+keep: [np-001, np-002, np-003, np-004, np-005, np-006, np-009, np-011, np-012, np-014, np-016, np-017]
 diagnostic:
   np-007: "Company vs service metonymy in the subscription. Replace with ns-101."
   np-008: "Unclear whether 'series' belongs inside the name. Replace with ns-102."
+  np-010: "Needs brand knowledge to read the possessive ending. Replace with ns-120."
   np-013: "Place name inside a longer description. Replace with ns-117."
   np-015: "The person meant is an unnamed relative. Replace with ns-118."
 drop:
@@ -28,3 +29,4 @@ add:
   - [ns-117, homonym, "In [location|Delhi], [company|Apple] staff handed out apples."]
   - [ns-118, possessive, "[person|Omar Haddad]'s report reached [company|Quill Bank] in [location|Oslo]."]
   - [ns-119, homonym, "[person|Paris Moreau] left [location|Paris] to join [company|Delta Foods]."]
+  - [ns-120, casing, "[person|leo] bought a [product|volt mini] from [company|harbor goods] in [location|leeds]."]

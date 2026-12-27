@@ -14,7 +14,6 @@ keep:
   - mp-011
   - mp-012
   - mp-014
-  - mp-015
   - mp-016
   - mp-017
   - mp-019
@@ -37,6 +36,7 @@ keep:
 diagnostic:
   mp-010: [negative, neutral] # dessert vs experience
   mp-013: [neutral, positive] # awards vs speaker's opinion
+  mp-015: [negative, neutral, positive] # share missing and urgency unstated
   mp-018: [negative] # sarcasm
   mp-020: [negative]
   mp-021: [negative]
@@ -76,3 +76,4 @@ add:
   - [mx-115, topic, politics, "The city council voted to amend the zoning ordinance."]
   - [mx-116, topic, politics, "The opposition won enough seats to form a government."]
   - [mx-117, topic, sports, "The defending chess champion resigned after losing her queen in the final game."]
+  - [mx-118, sentiment, negative, "The jacket looked nice, but the zip broke on the first day and I sent it back."]
