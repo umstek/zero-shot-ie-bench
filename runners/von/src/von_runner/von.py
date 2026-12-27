@@ -260,6 +260,7 @@ def _choices(payload: dict[str, Any], question: dict[str, Any]) -> dict[str, Any
     params = _params_of(payload)
     raw = (
         question.get("choices")
+        or question.get("criteria")
         or params.get("choices")
         or question.get("options")
         or params.get("options")

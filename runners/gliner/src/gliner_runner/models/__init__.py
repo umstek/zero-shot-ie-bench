@@ -144,6 +144,8 @@ def normalize_suite_payload(spec: ModelSpec, payload: dict[str, Any]):
             question["criteria"] = {opt: None for opt in options}
             question.setdefault("instructions", "Choose the best option.")
             return input_value, question
+        if question.get("criteria"):
+            question.pop("options", None)
         if qtype in ("choice", "score", "noul"):
             return input_value, question
     if isinstance(options, list) and not question.get("labels"):
