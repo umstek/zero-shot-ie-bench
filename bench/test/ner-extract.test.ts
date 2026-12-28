@@ -53,3 +53,25 @@ test("a decision model gets name questions on the extraction route", async () =>
   expect(url).toBe("https://openrouter.ai/api/alpha/extractions");
   expect(out.results[0]?.prediction).toEqual([[8, 12, "person"]]);
 });
+
+test("a loose name takes a place no other label holds", () => {
+  const text = "Jordan Lee flew to Jordan.";
+  const answers = { location: { value: ["Jordan"] }, person: { value: ["Jordan Lee"] } };
+  expect(nerSpans(answers, ["location", "person"], text).prediction).toEqual([
+    [0, 10, "person"],
+    [19, 25, "location"],
+  ]);
+  // one place and two labels: both stay, so the wrong one still counts
+  const twice = { company: { value: ["Lee"] }, person: { value: ["Lee"] } };
+  expect(nerSpans(twice, ["company", "person"], text).prediction).toHaveLength(2);
+});
+
+test("a position that does not hold the name is not trusted", () => {
+  const ask = (value: unknown, spans?: unknown) =>
+    nerSpans({ person: { value, spans } }, ["person"], TEXT);
+  expect(ask(["Acme"], [[0, 4]]).prediction).toEqual([[...at("Acme"), "person"]] as never);
+  expect(ask(["bad name"], [[2, 12]]).error).toContain("bad name");
+  expect(ask("Acme").error).toContain("not a list");
+  expect(ask([7]).error).toContain("not a name");
+  expect(ask(null).prediction).toEqual([]);
+});

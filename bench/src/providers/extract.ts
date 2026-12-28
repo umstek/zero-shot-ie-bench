@@ -23,37 +23,46 @@ export function nerSpans(
   const chars = [...text];
   const word = (c?: string) => c !== undefined && /[\p{L}\p{N}]/u.test(c);
   const triples: Triple[] = [];
+  const loose: { name: string; label: string }[] = [];
   const add = (start: number, end: number, label: string) => {
     if (!triples.some((t) => t[0] === start && t[1] === end && t[2] === label))
       triples.push([start, end, label]);
   };
   for (const label of labels) {
     const row = (answers[label] ?? {}) as { value?: unknown; spans?: unknown };
+    if (row.value != null && !Array.isArray(row.value))
+      return { prediction: null, error: `not a list of names: ${label}` };
     const names = Array.isArray(row.value) ? row.value : [];
     const spans = Array.isArray(row.spans) ? row.spans : [];
-    const loose: string[] = [];
     for (const [i, name] of names.entries()) {
+      if (typeof name !== "string" || !name)
+        return { prediction: null, error: `not a name: ${JSON.stringify(name)}` };
       const s = spans[i];
-      if (Array.isArray(s) && Number.isInteger(s[0]) && Number.isInteger(s[1]) && s[0] < s[1])
+      // A position is used only when it holds the name.
+      if (Array.isArray(s) && s[0] >= 0 && chars.slice(s[0], s[1]).join("") === name)
         add(s[0], s[1], label);
-      else if (typeof name === "string" && name) loose.push(name);
+      else loose.push({ name, label });
     }
-    for (const name of loose.sort((a, b) => b.length - a.length)) {
-      const want = [...name];
-      let seen = false;
-      for (let at = 0; at + want.length <= chars.length; at++) {
-        const end = at + want.length;
-        if (!want.every((c, k) => c === chars[at + k])) continue;
-        if (word(chars[at - 1]) && word(want[0])) continue;
-        if (word(chars[end]) && word(want.at(-1))) continue;
-        seen = true;
-        if (triples.some((t) => t[2] === label && t[0] < end && at < t[1])) continue;
-        add(at, end, label);
-        break;
-      }
-      // Dropping an invented name would hide a mistake.
-      if (!seen) return { prediction: null, error: `name not in the text: ${name}` };
+  }
+  for (const { name, label } of loose.sort((a, b) => b.name.length - a.name.length)) {
+    const want = [...name];
+    const places: [number, number][] = [];
+    for (let at = 0; at + want.length <= chars.length; at++) {
+      const end = at + want.length;
+      if (!want.every((c, k) => c === chars[at + k])) continue;
+      if (word(chars[at - 1]) && word(want[0])) continue;
+      if (word(chars[end]) && word(want.at(-1))) continue;
+      places.push([at, end]);
     }
+    // Dropping an invented name would hide a mistake.
+    if (!places.length) return { prediction: null, error: `name not in the text: ${name}` };
+    const free = (own: boolean) =>
+      places.find(
+        ([at, end]) => !triples.some((t) => (!own || t[2] === label) && t[0] < end && at < t[1]),
+      );
+    // With no free place left, a second label for the same words still counts as an answer.
+    const place = free(false) ?? free(true);
+    if (place) add(...place, label);
   }
   triples.sort((a, b) => a[0] - b[0] || a[1] - b[1] || (a[2] < b[2] ? -1 : 1));
   return { prediction: triples, error: null };

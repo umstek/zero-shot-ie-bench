@@ -64,9 +64,14 @@ export async function postJson(
   return json;
 }
 
-/** The item's text input (suite inputs are {text, images}). */
+const textOf = (item: TrackItem) => (item.input as { text?: string } | undefined)?.text ?? "";
+
+/** The text of an item, for contracts that take text only. A picture, sound or video
+ *  sent this way would be dropped and the model would guess, so it stops the run. */
 export function inputText(item: TrackItem): string {
-  return (item.input as { text?: string } | undefined)?.text ?? "";
+  if ((item.input as { media?: unknown } | undefined)?.media)
+    throw new Error("this adapter cannot send media files");
+  return textOf(item);
 }
 
 /** A media item's file as the content part OpenRouter documents. The bench puts the
@@ -86,7 +91,7 @@ function mediaPart(item: TrackItem): unknown {
 /** What the model reads: the text, or a list holding the media file. */
 export function inputState(item: TrackItem): string | unknown[] {
   const part = mediaPart(item);
-  const text = inputText(item);
+  const text = textOf(item);
   return part ? [...(text ? [{ type: "text", text }] : []), part] : text;
 }
 

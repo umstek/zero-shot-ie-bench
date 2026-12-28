@@ -1,11 +1,8 @@
 // bench CLI — run | canary | doctor (docs/plan/05 phase 4).
 // `bun src/cli.ts <command>` (or `bun run dev`).
 
-import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { loadCatalog } from "@zsib/lake";
-import type { RunItemOut, SuiteItemOut, TrackResponseOut } from "@zsib/schema";
+import type { RunItemOut, TrackResponseOut } from "@zsib/schema";
 import { acceptsChoice, deploymentStatus } from "@zsib/schema/availability";
 import {
   fetchInfo,
@@ -21,6 +18,7 @@ import {
   type RequestIdentity,
   requestFingerprint,
 } from "./run/fingerprint.ts";
+import { withMedia } from "./run/media.ts";
 import { type RunIdentity, RunWriter } from "./run/writer.ts";
 import { getScorer } from "./tracks/index.ts";
 import { loadSuite } from "./tracks/suite.ts";
@@ -124,15 +122,9 @@ function identityOf(
   };
 }
 
-/** Add a media item's bytes, refusing a file that is not the one that was reviewed. */
-function withMedia(input: SuiteItemOut["input"], dir: string): unknown {
-  const media = input.media as { file: string; sha256: string } | undefined;
-  if (!media) return input;
-  const bytes = readFileSync(join(dir, media.file));
-  if (createHash("sha256").update(bytes).digest("hex") !== media.sha256)
-    throw new Error(`${media.file} changed since it was reviewed`);
-  return { ...input, media: { ...media, data: bytes.toString("base64") } };
-}
+/** The name every hosted question is sent under. Suite IDs are numbered in order, so
+ *  they could hint at the answer. */
+const ASKED = "question";
 
 async function runDeployment(
   deploymentId: string,
@@ -157,8 +149,11 @@ async function runDeployment(
   const { modality } = suite.meta;
   if (modality && !model.claims.modalities.includes(modality))
     throw new Error(`${model.id} does not take ${modality} input`);
-  if (modality && deployment.kind !== "hosted")
-    throw new Error(`${suiteId}: local runners do not take ${modality} files yet`);
+  // other islands would ignore the file and guess
+  if (modality && deployment.kind === "local" && deployment.runner !== "small-decisions")
+    throw new Error(`the ${deployment.runner} runner does not take ${modality} files`);
+  // read and check every file before the first request
+  const inputs = new Map(suite.items.map((i) => [i.item_id, withMedia(i.input, suite.dir)]));
 
   if (deployment.kind === "hosted") {
     const status = deploymentStatus({ ...deployment, status: deployment.status ?? model.status });
@@ -194,13 +189,13 @@ async function runDeployment(
     // the bench owns retry policy (adapters surface AdapterError with
     // status + retry-after): retry the rate-limit/transport class a few
     // times, pacing to the server's retry-after when given
-    const sendWithRetry = async (itemId: string, input: unknown, question: unknown) => {
+    const sendWithRetry = async (input: unknown, question: unknown) => {
       const requestCtx =
         provider.id === "djev" ? { ...ctx, operationId: crypto.randomUUID() } : ctx;
       for (let attempt = 0; ; attempt++) {
         try {
           return await adapter.send(
-            { model_id: deployment.endpoint, items: [{ item_id: itemId, input, question }] },
+            { model_id: deployment.endpoint, items: [{ item_id: ASKED, input, question }] },
             requestCtx,
           );
         } catch (err) {
@@ -230,20 +225,19 @@ async function runDeployment(
       try {
         const t0 = performance.now();
         const response = await sendWithRetry(
-          item.item_id,
-          withMedia(item.input, suite.dir),
+          inputs.get(item.item_id),
           askedQuestion(suite.meta.id, item.question),
         );
         const latencyMs = performance.now() - t0;
         if (typeof response.served_version === "string") revisions.add(response.served_version);
-        const result = response.results.find((r) => r.item_id === item.item_id);
+        const result = response.results.find((r) => r.item_id === ASKED);
         const prediction = result?.prediction ?? null;
         const scored = scorer.scoreItem(item, prediction);
         // the provider's own accounting is the measured cost — never $0 for
         // metered endpoints (usage.cost when present; tokens always recorded)
         const usage = usageOf(response.usage);
         // a success needs a result row; a missing one carries no identity
-        const failure = result ? result.error : "missing result";
+        const failure = result ? (result.error ?? null) : "missing result";
         writer.push({
           ...identityOf(failure, {
             deployment: deployment.id,
@@ -271,7 +265,7 @@ async function runDeployment(
           lang: item.lang,
           prediction,
           gold: item.gold,
-          correct: scored.correct,
+          correct: failure === null && scored.correct,
           score: scored.score,
           prob: result?.prob ?? null,
           probs: probsOf(result),
@@ -281,7 +275,7 @@ async function runDeployment(
           compute_ms: response.compute_ms || null,
           cost_usd: usage.cost_usd,
           usage: usage.tokens,
-          error: result?.error ?? null,
+          error: failure,
         });
       } catch (err) {
         if (err instanceof AdapterError) {
@@ -382,7 +376,7 @@ async function runDeployment(
         items: [
           {
             item_id: item.item_id,
-            input: item.input,
+            input: inputs.get(item.item_id),
             question: askedQuestion(suite.meta.id, item.question),
           },
         ],
@@ -399,7 +393,7 @@ async function runDeployment(
       const result = response.results.find((r) => r.item_id === item.item_id);
       const prediction = result?.prediction ?? null;
       const scored = scorer.scoreItem(item, prediction);
-      const failure = result ? result.error : "missing result";
+      const failure = result ? (result.error ?? null) : "missing result";
       writer.push({
         ...identityOf(failure, {
           deployment: deployment.id,
@@ -425,7 +419,7 @@ async function runDeployment(
         lang: item.lang,
         prediction,
         gold: item.gold,
-        correct: scored.correct,
+        correct: failure === null && scored.correct,
         score: scored.score,
         prob: result?.prob ?? null,
         probs: probsOf(result),
@@ -435,7 +429,7 @@ async function runDeployment(
         compute_ms: response.compute_ms || null,
         cost_usd: 0,
         usage: null,
-        error: result?.error ?? null,
+        error: failure,
       });
     } catch (err) {
       if (err instanceof RunnerUnavailableError) {
@@ -494,7 +488,8 @@ async function doctor(): Promise<void> {
 const [command, ...args] = process.argv.slice(2);
 const flags = new Map<string, string>();
 for (let i = 0; i < args.length; i++) {
-  if (args[i]?.startsWith("--")) flags.set(args[i]!.slice(2), args[i + 1] ?? "");
+  const name = args[i];
+  if (name?.startsWith("--")) flags.set(name.slice(2), args[i + 1] ?? "");
 }
 
 switch (command) {

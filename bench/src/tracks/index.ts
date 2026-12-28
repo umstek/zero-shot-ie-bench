@@ -10,7 +10,7 @@ import type { SuiteItemOut } from "@zsib/schema";
 import type { DecisionScored } from "./decision/scorer.ts";
 import { scoreDecision } from "./decision/scorer.ts";
 import type { NerAggregate, NerItemScore, Prf } from "./ner/scorer.ts";
-import { aggregateNer, prf, scoreNer } from "./ner/scorer.ts";
+import { aggregateNer, parseSpans, prf, scoreNer } from "./ner/scorer.ts";
 import type { LoadedSuite, SuiteFile, SuitesNamespace } from "./suite.ts";
 import { computeSuiteHash, listSuites, loadSuite, suitesFor } from "./suite.ts";
 
@@ -86,10 +86,13 @@ const decisionScorer: ScorerFn = (input, item) => {
 };
 
 const nerScorer: ScorerFn = (input, item) => {
-  const r: NerItemScore = scoreNer(input.prediction, item.gold);
+  // the lake's rule: an answer that is not a valid span list is wrong, even with no gold
+  const labels = new Set(item.question.options ?? []);
+  const spans = parseSpans(input.prediction, item.input.text ?? "", labels);
+  const r: NerItemScore = scoreNer(spans ?? [], item.gold);
   return {
-    correct: r.correct,
-    score: r.score,
+    correct: spans !== null && r.correct,
+    score: spans === null ? 0 : r.score,
     prob: null,
     metrics: {
       strict_tp: r.spans.strict.tp,

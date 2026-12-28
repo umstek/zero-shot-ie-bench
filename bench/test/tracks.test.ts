@@ -475,3 +475,13 @@ describe("track registry", () => {
     expect(miss.metrics.partial_fn).toBe(1);
   });
 });
+
+test("no answer is wrong even when there is nothing to find", async () => {
+  const items = (await loadSuite("ner/spans-v2")).items;
+  const empty = items.find((i) => (i.gold as unknown[]).length === 0);
+  if (!empty) throw new Error("no item without names");
+  const { scoreItem } = getScorer("ner");
+  expect(scoreItem(empty, [])).toEqual({ correct: true, score: 1 });
+  for (const bad of [null, "none", [[0, 9999, "person"]]])
+    expect(scoreItem(empty, bad)).toEqual({ correct: false, score: 0 });
+});

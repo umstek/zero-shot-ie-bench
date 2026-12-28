@@ -37,7 +37,6 @@ function runDir(track: string, startedAt: Date): string {
 /** Append-only writer: refuses to overwrite an existing run file. */
 export class RunWriter {
   readonly runId: string;
-  private readonly dir: string;
   private readonly items: RunItemOut[] = [];
   // a run begins when its writer does: the run loop creates it just before the
   // first item request and writes it after the last, so this — not the write —
@@ -48,12 +47,9 @@ export class RunWriter {
     readonly identity: RunIdentity,
     readonly where: RunMetaOut["where"],
     runId = newRunId(identity.suite.split("/")[1] ?? "run"),
-    rootOverride?: string, // tests write to a temp tree, never the real runs/
+    private readonly rootOverride?: string, // tests write to a temp tree, never the real runs/
   ) {
     this.runId = runId;
-    this.dir = rootOverride
-      ? join(rootOverride, identity.suite.split("/")[0] ?? "unknown")
-      : runDir(identity.suite.split("/")[0] ?? "unknown", this.startedAt);
   }
 
   push(item: RunItemOut): void {
@@ -75,9 +71,13 @@ export class RunWriter {
     started_at?: string;
     finished_at?: string;
   }): Promise<{ metaPath: string; itemsPath: string }> {
-    mkdirSync(this.dir, { recursive: true });
-    const metaPath = join(this.dir, `${this.runId}.meta.json`);
-    const itemsPath = join(this.dir, `${this.runId}.items.jsonl`);
+    const track = this.identity.suite.split("/")[0] ?? "unknown";
+    // filed under the month the requests were made
+    const started = meta.started_at ? new Date(meta.started_at) : this.startedAt;
+    const dir = this.rootOverride ? join(this.rootOverride, track) : runDir(track, started);
+    mkdirSync(dir, { recursive: true });
+    const metaPath = join(dir, `${this.runId}.meta.json`);
+    const itemsPath = join(dir, `${this.runId}.items.jsonl`);
     if (existsSync(metaPath) || existsSync(itemsPath)) {
       throw new Error(`run ${this.runId} already exists — runs are append-only`);
     }
