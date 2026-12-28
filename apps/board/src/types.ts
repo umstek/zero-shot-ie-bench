@@ -67,7 +67,7 @@ export interface Run {
   ner?: NerMetrics;
   /** contrast-v2 only: pairs with both members right */
   pairs?: { correct: number; total: number };
-  /** languages-v2 only: naming the language, and reading it */
+  /** language suites only: naming the language, and reading it */
   languages?: Record<"which" | "read", { correct: number; total: number }>;
   /** typed-extract only: field counts; `accuracy` needs a whole document right */
   fields?: Record<"present" | "absent", { correct: number; total: number }> & {

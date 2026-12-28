@@ -227,6 +227,38 @@ function LanguageTable({ rows }: { rows: V2Row[] }) {
   );
 }
 
+function SpokenTable({ rows }: { rows: V2Row[] }) {
+  const sorted = [...rows].sort(
+    (a, b) =>
+      (b.spoken?.correct ?? 0) - (a.spoken?.correct ?? 0) ||
+      a.deployment.display.localeCompare(b.deployment.display),
+  );
+  return (
+    <div className="table-wrap">
+      <table className="data-table">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Which language</th>
+            <th>What it says</th>
+            <th>p50</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sorted.map((row) => (
+            <tr key={row.key}>
+              <ModelCell row={row} />
+              <td>{part(row.spoken?.languages?.which)}</td>
+              <td>{part(row.spoken?.languages?.read)}</td>
+              <td>{fmtMs(row.spoken?.p50_ms ?? null)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 const MEDIA = [
   ["imageHard", "Harder pictures"],
   ["image", "Easy pictures"],
@@ -309,6 +341,7 @@ export function V2Page() {
       {places.map(({ id, title, note, rows }) => {
         const choice = rows.filter((r) => r.main || r.hard);
         const languages = rows.filter((r) => r.languages);
+        const spoken = rows.filter((r) => r.spoken);
         const spans = rows.filter((r) => r.spans);
         const records = rows.filter((r) => r.records);
         const fields = rows.filter((r) => r.fields);
@@ -334,15 +367,28 @@ export function V2Page() {
             )}
             <Charts rows={rows} hosted={id === "hosted"} />
             <ChoiceTable rows={choice} hosted={id === "hosted"} />
+            {spoken.length > 0 && (
+              <>
+                <h3>Spoken languages</h3>
+                <p className="muted">
+                  <code>{V2_SUITES.spoken}</code>. One clip in each of nine languages: Spanish,
+                  French, Chinese, Vietnamese, Turkish, Ukrainian, Sinhala, Icelandic and Welsh.
+                  Each clip gets two questions: which of the nine languages it is, and on which of
+                  three days the shop is closed. An AI voice reads the texts. A speech-to-text model
+                  checked the clips, and no person has.
+                </p>
+                <SpokenTable rows={spoken} />
+              </>
+            )}
             {languages.length > 0 && (
               <>
-                <h3>Other languages</h3>
+                <h3>Reading other languages</h3>
                 <p className="muted">
                   <code>{V2_SUITES.languages}</code>. Short texts in Spanish, French, Chinese,
                   Vietnamese, Turkish, Ukrainian, Sinhala, Icelandic and Welsh, with a question in
                   English: which day a shop is closed, or who paid. Two AI models checked every
                   answer, and a person checked two. Rerankers never see the question, so they can
-                  only guess. Naming the language someone speaks is tested in the sound set.
+                  only guess.
                 </p>
                 <LanguageTable rows={languages} />
               </>

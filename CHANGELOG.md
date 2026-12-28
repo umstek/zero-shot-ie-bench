@@ -33,7 +33,9 @@ One entry per release or arrival round. The run history itself lives in
   IDs to cloud models, and never gives credit for a missing answer.
 - Added `decision/languages-v2`. The board shows its 17 questions on understanding a short text
   in nine languages. Its 18 on naming the language of a text are stored but not shown: naming a
-  language is tested on speech, in `decision/audio-v2`.
+  language is tested on speech.
+- Added `decision/speech-languages-v2`: one spoken clip in each of nine languages, asked which
+  language it is and what it says.
 - Asked the cloud decision models every v2 choice question again. The first requests carried
   question numbers, and in parts of two sets those numbers follow the order of the right answers.
 - Runners report the device each request used, and no device when that is unclear.

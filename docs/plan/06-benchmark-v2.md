@@ -2,7 +2,8 @@
 
 **Five suites signed.** `decision/mixed-v2`, `decision/hard-v2`,
 `decision/contrast-v2`, `ner/spans-v2` and `typed-extract/fields-v2` are live. `decision/languages-v2` is live with answers checked by
-two AI models, and by a person for five of its 35 questions. Five more are
+two AI models, and by a person for five of its 35 questions. `decision/speech-languages-v2` is live with clips checked by a
+speech-to-text model. Five more are
 live with answers checked by one person: `decision/image-v2`, `decision/image-hard-v2`,
 `decision/audio-v2`, `decision/video-v2` and `ner/records-v2`. The other questionnaires are drafts under `suites/<track>/<name>/draft.yaml`. They have no
 `suite.yaml`, so the CLI cannot accidentally spend money on them.
