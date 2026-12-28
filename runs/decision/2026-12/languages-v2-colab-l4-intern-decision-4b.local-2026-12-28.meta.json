@@ -1,0 +1,47 @@
+{
+ "run_id": "languages-v2-colab-l4-intern-decision-4b.local-2026-12-28",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "intern-decision-4b.local",
+ "model_version": "intern-decision-4b@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "fp32",
+   "quant": null,
+   "device": "cuda",
+   "torch": "2.15.0+cu132",
+   "transformers": "5.17.0",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "internlm/Intern-Decision-4B": [
+     "38c9dafbbef52dd04bae943c0c6ac918419adfd5"
+    ]
+   }
+  }
+ },
+ "suite": "decision/languages-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:25e67e272742e21cc8be88959e4abd129b82125662cdd2d4b6fe8381985c822e",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "417a99917ea60dacf95a03c2f06de0b60d78f469"
+ },
+ "started_at": "2026-12-28T07:16:23.000Z",
+ "finished_at": "2026-12-28T07:16:23.000Z",
+ "totals": {
+  "items": 35,
+  "correct": 30,
+  "cost_usd": 0,
+  "p50_ms": 110.40296200008015,
+  "p95_ms": 122.96163299993168,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

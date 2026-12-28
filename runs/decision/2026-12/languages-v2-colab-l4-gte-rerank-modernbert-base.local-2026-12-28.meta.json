@@ -1,0 +1,47 @@
+{
+ "run_id": "languages-v2-colab-l4-gte-rerank-modernbert-base.local-2026-12-28",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "gte-rerank-modernbert-base.local",
+ "model_version": "gte-rerank-modernbert-base@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cuda",
+   "torch": "2.15.0+cu132",
+   "transformers": "5.17.0",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "Alibaba-NLP/gte-reranker-modernbert-base": [
+     "f7481e6055501a30fb19d090657df9ec1f79ab2c"
+    ]
+   }
+  }
+ },
+ "suite": "decision/languages-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:25e67e272742e21cc8be88959e4abd129b82125662cdd2d4b6fe8381985c822e",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "417a99917ea60dacf95a03c2f06de0b60d78f469"
+ },
+ "started_at": "2026-12-28T07:15:27.000Z",
+ "finished_at": "2026-12-28T07:15:27.000Z",
+ "totals": {
+  "items": 35,
+  "correct": 10,
+  "cost_usd": 0,
+  "p50_ms": 22.99277399993116,
+  "p95_ms": 30.935006999925463,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

@@ -1,0 +1,47 @@
+{
+ "run_id": "languages-v2-colab-l4-k2-type-0.9b.local-2026-12-28",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "k2-type-0.9b.local",
+ "model_version": "k2-type-0.9b@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "fp32",
+   "quant": null,
+   "device": "cuda",
+   "torch": "2.15.0+cu132",
+   "transformers": "5.17.0",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "IFM/K2-Type-0.9B": [
+     "0648c43e30d20d85b621e3604c397f8af4d5b1de"
+    ]
+   }
+  }
+ },
+ "suite": "decision/languages-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:25e67e272742e21cc8be88959e4abd129b82125662cdd2d4b6fe8381985c822e",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "417a99917ea60dacf95a03c2f06de0b60d78f469"
+ },
+ "started_at": "2026-12-28T07:06:27.000Z",
+ "finished_at": "2026-12-28T07:06:27.000Z",
+ "totals": {
+  "items": 35,
+  "correct": 17,
+  "cost_usd": 0,
+  "p50_ms": 40.03931499994451,
+  "p95_ms": 45.44900799999141,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

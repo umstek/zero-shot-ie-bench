@@ -1,0 +1,47 @@
+{
+ "run_id": "languages-v2-colab-l4-decider-0.8b.local-2026-12-28",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "decider-0.8b.local",
+ "model_version": "decider-0.8b@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cuda",
+   "torch": "2.8.0+cu128",
+   "transformers": "5.17.0",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "Mapika/decider-0.8b": [
+     "a0a01d6f8135298f400a8c856b355793012ae971"
+    ]
+   }
+  }
+ },
+ "suite": "decision/languages-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:25e67e272742e21cc8be88959e4abd129b82125662cdd2d4b6fe8381985c822e",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "417a99917ea60dacf95a03c2f06de0b60d78f469"
+ },
+ "started_at": "2026-12-28T07:03:22.000Z",
+ "finished_at": "2026-12-28T07:03:22.000Z",
+ "totals": {
+  "items": 35,
+  "correct": 20,
+  "cost_usd": 0,
+  "p50_ms": 68.49334999992607,
+  "p95_ms": 82.95809300000201,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

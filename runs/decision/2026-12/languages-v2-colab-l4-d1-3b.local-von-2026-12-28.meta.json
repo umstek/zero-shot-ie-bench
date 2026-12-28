@@ -1,0 +1,48 @@
+{
+ "run_id": "languages-v2-colab-l4-d1-3b.local-von-2026-12-28",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "d1-3b.local-von",
+ "model_version": "d1-3b@2026-10",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cuda",
+   "batch": null,
+   "torch": "2.15.0+cu132",
+   "transformers": "5.17.0",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "LiquidAI/d1-3B": [
+     "05b80faf55536582ad5ffb2da7456f6a653acf71"
+    ]
+   }
+  }
+ },
+ "suite": "decision/languages-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:25e67e272742e21cc8be88959e4abd129b82125662cdd2d4b6fe8381985c822e",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "417a99917ea60dacf95a03c2f06de0b60d78f469"
+ },
+ "started_at": "2026-12-28T07:12:04.000Z",
+ "finished_at": "2026-12-28T07:12:04.000Z",
+ "totals": {
+  "items": 35,
+  "correct": 27,
+  "cost_usd": 0,
+  "p50_ms": 34.415051999985735,
+  "p95_ms": 36.015147999933106,
+  "errors": 0
+ },
+ "source": "import:v2"
+}
