@@ -1,0 +1,48 @@
+{
+ "run_id": "languages-v2-seoul-d1-omni-600m.local-von-2026-12-28",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "d1-omni-600m.local-von",
+ "model_version": "d1-omni-600m@2026-10",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cpu",
+   "batch": null,
+   "torch": "2.15.0+cpu",
+   "transformers": "5.17.0",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "LiquidAI/d1-omni-600M": [
+     "02b55d7076f15129e59ab3f94783f32c4b088674"
+    ]
+   }
+  }
+ },
+ "suite": "decision/languages-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:25e67e272742e21cc8be88959e4abd129b82125662cdd2d4b6fe8381985c822e",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "c7dd0b469b62ca42bec35afd51c522ab1a44019e"
+ },
+ "started_at": "2026-12-28T11:43:21.812Z",
+ "finished_at": "2026-12-28T11:43:21.812Z",
+ "totals": {
+  "items": 35,
+  "correct": 15,
+  "cost_usd": 0,
+  "p50_ms": 93.95210000002407,
+  "p95_ms": 265.90570000189473,
+  "errors": 0
+ },
+ "source": "import:v2"
+}
