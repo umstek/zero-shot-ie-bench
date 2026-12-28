@@ -68,6 +68,26 @@ export function nerSpans(
   return { prediction: triples, error: null };
 }
 
+const MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split(" ");
+
+/** The value of a date or number field that a text-only model copied from the document.
+ *  Text that is not a clear date or number stays as it is, and so counts as wrong. */
+export function fromText(type: unknown, said: unknown): unknown {
+  if (typeof said !== "string") return said;
+  const text = said.trim();
+  if (!text) return null;
+  if (type === "number") {
+    const digits = text.replace(/^[A-Z]{3}\s+|^[$€£]\s*/, "").replace(/,(?=\d{3})/g, "");
+    return /^-?\d+(\.\d+)?$/.test(digits) ? Number(digits) : said;
+  }
+  if (type === "date") {
+    const [, day, name = "", year] = /^(\d{1,2}) ([A-Za-z]{3,9}) (\d{4})$/.exec(text) ?? [];
+    const month = MONTHS.indexOf(name.slice(0, 3).toLowerCase()) + 1;
+    if (day && month) return `${year}-${String(month).padStart(2, "0")}-${day.padStart(2, "0")}`;
+  }
+  return said;
+}
+
 /** A picture goes in the documented `assets` map; without a state it is read on its own. */
 function extractionInput(item: Parameters<typeof inputText>[0]): Record<string, unknown> {
   const { media, text } = item.input as {
@@ -104,12 +124,23 @@ function extractor(workers: boolean): Adapter {
         const fields = labels ? nerFields(labels) : q?.type === "typed-extract" ? q.fields : null;
         if (!fields || !Object.keys(fields).length)
           throw new AdapterError("Expected typed-extract fields", 400, null);
+        // some models take text fields only; their answers are read back into the asked type
+        const textOnly = !labels && ctx.params?.text_fields === true;
+        const typeOf = (k: string) => (fields[k] as { type?: unknown }).type;
+        const asked = textOnly
+          ? Object.fromEntries(
+              Object.entries(fields).map(([k, f]) => [
+                k,
+                { type: "text", instructions: (f as { instructions?: string }).instructions },
+              ]),
+            )
+          : fields;
         const payload = (await postJson(
           url,
           {
             model: workers ? ctx.endpoint.split("/").at(-1) : ctx.endpoint,
             ...(workers ? { state: inputText(item) } : extractionInput(item)),
-            fields,
+            fields: asked,
           },
           ctx,
           id,
@@ -127,7 +158,17 @@ function extractor(workers: boolean): Adapter {
           throw new AdapterError("Incomplete typed extraction response", null, null);
         const answer = labels
           ? nerSpans(answers, labels, inputText(item))
-          : { prediction: answers, error: null };
+          : {
+              prediction: textOnly
+                ? Object.fromEntries(
+                    Object.entries(answers).map(([k, a]) => {
+                      const row = a as { value?: unknown };
+                      return [k, { ...row, value: fromText(k in fields && typeOf(k), row.value) }];
+                    }),
+                  )
+                : answers,
+              error: null,
+            };
         results.push({ item_id: item.item_id, prob: null, ...answer });
         usage.push(data?.usage);
       }

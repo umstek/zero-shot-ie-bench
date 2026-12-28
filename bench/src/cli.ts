@@ -201,10 +201,15 @@ async function runDeployment(
         } catch (err) {
           if (
             err instanceof AdapterError &&
-            attempt < 4 &&
-            (err.status === 429 || err.status === 425 || err.status === 503 || err.retryAfterMs)
+            // SubQ Snap fails at random on pictures with a 502 and charges nothing for it
+            attempt < (err.status === 502 ? 40 : 4) &&
+            (err.status === 429 ||
+              err.status === 425 ||
+              err.status === 503 ||
+              err.status === 502 ||
+              err.retryAfterMs)
           ) {
-            const wait = err.retryAfterMs ?? 3000;
+            const wait = err.retryAfterMs ?? (err.status === 502 ? 500 : 3000);
             await new Promise((resolve) => setTimeout(resolve, wait));
             continue;
           }

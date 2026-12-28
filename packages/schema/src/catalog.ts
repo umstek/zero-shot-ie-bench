@@ -68,6 +68,7 @@ export const HostedDeployment = z.looseObject({
   expires_on: z.iso.date().optional(),
   params: z
     .strictObject({
+      text_fields: z.boolean().optional(),
       label_descriptions: z.boolean().optional(),
       // ask one yes/no question per option in a single request; highest yes wins
       choice_as_noul: z.boolean().optional(),
