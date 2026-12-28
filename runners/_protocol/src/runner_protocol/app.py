@@ -9,8 +9,10 @@ pollutes latency numbers.
 from __future__ import annotations
 
 import sys
+import threading
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
@@ -28,21 +30,58 @@ honouring the keys {"prediction", "prob", "error"} or a bare prediction value
 """
 
 
-def _used_device() -> str:
-    """Where this process actually put its models. Engines pick their own device
-    from an environment variable, so the declared runtime cannot be trusted."""
+def _gpu_allocations() -> int | None:
+    """How many blocks torch has ever placed on a GPU here. None without a GPU."""
     torch = sys.modules.get("torch")
     if torch is None or not torch.cuda.is_available():
-        return "cpu"
-    return "cuda" if torch.cuda.memory_allocated() > 0 else "cpu"
-
-
-def _served_runtime(runtime: Any) -> dict[str, Any] | None:
-    """The declared runtime with the device in use. None for a proxy to another
-    process, whose device is unknown here."""
-    if not isinstance(runtime, dict) or runtime.get("engine") != "torch":
         return None
-    device = _used_device()
+    return sum(
+        torch.cuda.memory_stats(i).get("allocation.all.allocated", 0)
+        for i in range(torch.cuda.device_count())
+    )
+
+
+class _DeviceWatch:
+    """Which device one request ran on. Engines pick their own device from an
+    environment variable, so the declared runtime cannot be trusted, and models
+    share the process, so memory in use may belong to another model. A request
+    that ran on the GPU placed new blocks there."""
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._running = 0
+        self._started = 0
+
+    @contextmanager
+    def request(self) -> Iterator[Callable[[], str | None]]:
+        """Yields a function giving the device, or None when another request
+        overlapped and the blocks could be from either."""
+        with self._lock:
+            alone = self._running == 0
+            self._running += 1
+            self._started += 1
+            mine = self._started
+            before = _gpu_allocations() or 0
+
+        def device() -> str | None:
+            with self._lock:
+                now = _gpu_allocations()
+                if now is None or now == before:
+                    return "cpu"
+                return "cuda" if alone and self._started == mine else None
+
+        try:
+            yield device
+        finally:
+            with self._lock:
+                self._running -= 1
+
+
+def _served_runtime(runtime: Any, device: str | None) -> dict[str, Any] | None:
+    """The declared runtime with the device in use. None when that is unknown:
+    a proxy to another process, or requests that overlapped."""
+    if not isinstance(runtime, dict) or runtime.get("engine") != "torch" or device is None:
+        return None
     # A GPU engine may pick another precision than the declared CPU one.
     changed = {} if device == runtime.get("device") else {"dtype": None}
     return {**runtime, **changed, "device": device}
@@ -70,6 +109,7 @@ def create_app(
     info = RunnerInfo(runner=runner, protocol="v1", models=models, host=host_fingerprint())
 
     runtimes = {m["model_id"]: m.get("runtime") for m in models}
+    watch = _DeviceWatch()
 
     app = FastAPI(title=f"runner:{runner}", version="1.0.0")
 
@@ -85,26 +125,29 @@ def create_app(
     def run_track(track: str, request: TrackRequest) -> TrackResponse:
         if track not in tracks:
             raise HTTPException(status_code=404, detail=f"unknown track: {track!r}")
-        start = time.perf_counter()
-        results: list[dict[str, Any]] = []
-        for item in request.items:
-            payload = {key: value for key, value in item.model_dump().items() if key != "item_id"}
-            try:
-                out = predict(request.model_id, payload)
-            except Exception as exc:  # noqa: BLE001 — per-item isolation by contract
-                results.append({"item_id": item.item_id, "prediction": None, "prob": None, "error": str(exc)})
-                continue
-            if isinstance(out, dict):
-                prediction = out.get("prediction")
-                prob = out.get("prob")
-                error = out.get("error")
-                probs = out.get("probs")
-            else:
-                prediction, prob, error, probs = out, None, None, None
-            result = {"item_id": item.item_id, "prediction": prediction, "prob": prob, "error": error}
-            results.append({**result, "probs": probs} if probs else result)
-        compute_ms = (time.perf_counter() - start) * 1000.0
-        served = _served_runtime(runtimes.get(request.model_id))
+        with watch.request() as device:
+            start = time.perf_counter()
+            results: list[dict[str, Any]] = []
+            for item in request.items:
+                payload = {key: value for key, value in item.model_dump().items() if key != "item_id"}
+                try:
+                    out = predict(request.model_id, payload)
+                except Exception as exc:  # noqa: BLE001 — per-item isolation by contract
+                    results.append({"item_id": item.item_id, "prediction": None, "prob": None, "error": str(exc)})
+                    continue
+                if isinstance(out, dict):
+                    prediction = out.get("prediction")
+                    prob = out.get("prob")
+                    error = out.get("error")
+                    probs = out.get("probs")
+                else:
+                    prediction, prob, error, probs = out, None, None, None
+                result = {"item_id": item.item_id, "prediction": prediction, "prob": prob, "error": error}
+                results.append({**result, "probs": probs} if probs else result)
+            compute_ms = (time.perf_counter() - start) * 1000.0
+            # a request that only failed says nothing about where the model runs
+            used = device() if any(r["error"] is None for r in results) else None
+        served = _served_runtime(runtimes.get(request.model_id), used)
         extra = {"served_runtime": served} if served else {}
         return TrackResponse(
             model_id=request.model_id, results=results, compute_ms=compute_ms, usage=None, **extra
