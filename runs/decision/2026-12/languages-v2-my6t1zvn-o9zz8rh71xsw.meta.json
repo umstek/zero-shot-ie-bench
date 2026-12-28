@@ -1,0 +1,34 @@
+{
+ "run_id": "languages-v2-my6t1zvn-o9zz8rh71xsw",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "kev-4b.openrouter",
+ "model_version": "kev-4b@2026-09",
+ "served_version": "jaredpalmer/kev-4b-20260924",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "jaredpalmer/kev-4b",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/languages-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:25e67e272742e21cc8be88959e4abd129b82125662cdd2d4b6fe8381985c822e",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "c48892423c029ac102d9d8bbe4227b110f3e8065"
+ },
+ "started_at": "2026-12-28T04:56:48.611Z",
+ "finished_at": "2026-12-28T04:57:08.758Z",
+ "totals": {
+  "items": 35,
+  "correct": 30,
+  "cost_usd": 0.00006026999999999999,
+  "p50_ms": 538,
+  "p95_ms": 906,
+  "errors": 0
+ },
+ "source": "bench"
+}

@@ -1,0 +1,34 @@
+{
+ "run_id": "languages-v2-my6t2yzj-28jxdsjl49k6w",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "qwen3-reranker-0.6b.openrouter-rerank",
+ "model_version": "qwen3-reranker-0.6b@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "qwen/qwen3-reranker-0.6b",
+  "adapter": "openrouter.rerank"
+ },
+ "suite": "decision/languages-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:25e67e272742e21cc8be88959e4abd129b82125662cdd2d4b6fe8381985c822e",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "c48892423c029ac102d9d8bbe4227b110f3e8065"
+ },
+ "started_at": "2026-12-28T04:57:34.111Z",
+ "finished_at": "2026-12-28T04:57:54.162Z",
+ "totals": {
+  "items": 35,
+  "correct": 20,
+  "cost_usd": 0.0019144000000000001,
+  "p50_ms": 560,
+  "p95_ms": 690,
+  "errors": 0
+ },
+ "source": "bench"
+}

@@ -1,0 +1,34 @@
+{
+ "run_id": "languages-v2-my6t2ib6-2c3oqr269tgms",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "rerank-5-fast.openrouter-rerank",
+ "model_version": "rerank-5-fast@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "cohere/rerank-5-fast",
+  "adapter": "openrouter.rerank"
+ },
+ "suite": "decision/languages-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:25e67e272742e21cc8be88959e4abd129b82125662cdd2d4b6fe8381985c822e",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "c48892423c029ac102d9d8bbe4227b110f3e8065"
+ },
+ "started_at": "2026-12-28T04:57:12.498Z",
+ "finished_at": "2026-12-28T04:57:35.880Z",
+ "totals": {
+  "items": 35,
+  "correct": 16,
+  "cost_usd": 0.000052879999999999995,
+  "p50_ms": 618,
+  "p95_ms": 1298,
+  "errors": 0
+ },
+ "source": "bench"
+}

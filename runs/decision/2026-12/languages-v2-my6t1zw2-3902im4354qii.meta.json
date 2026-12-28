@@ -1,0 +1,34 @@
+{
+ "run_id": "languages-v2-my6t1zw2-3902im4354qii",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "gliner2.5-base.fastino-chat",
+ "model_version": "gliner2.5-base@2026-09",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "fastino",
+  "endpoint": "fastino/gliner2.5-base-v1",
+  "adapter": "fastino.chat"
+ },
+ "suite": "decision/languages-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:25e67e272742e21cc8be88959e4abd129b82125662cdd2d4b6fe8381985c822e",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "c48892423c029ac102d9d8bbe4227b110f3e8065"
+ },
+ "started_at": "2026-12-28T04:56:48.626Z",
+ "finished_at": "2026-12-28T04:57:47.294Z",
+ "totals": {
+  "items": 35,
+  "correct": 19,
+  "cost_usd": 0,
+  "p50_ms": 472,
+  "p95_ms": 1859,
+  "errors": 0
+ },
+ "source": "bench"
+}

@@ -1,0 +1,34 @@
+{
+ "run_id": "languages-v2-my6t27eo-1ezpnjryhxpc8",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "lingdt-decision-fast-1.0.openrouter-free",
+ "model_version": "lingdt-decision-fast-1.0@2026-12",
+ "served_version": "antdigital/lingdt-decision-fast-1.0-20261126",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "antdigital/lingdt-decision-fast-1.0:free",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/languages-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:25e67e272742e21cc8be88959e4abd129b82125662cdd2d4b6fe8381985c822e",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "c48892423c029ac102d9d8bbe4227b110f3e8065"
+ },
+ "started_at": "2026-12-28T04:56:58.368Z",
+ "finished_at": "2026-12-28T04:58:03.465Z",
+ "totals": {
+  "items": 35,
+  "correct": 25,
+  "cost_usd": 0,
+  "p50_ms": 1334,
+  "p95_ms": 4174,
+  "errors": 0
+ },
+ "source": "bench"
+}

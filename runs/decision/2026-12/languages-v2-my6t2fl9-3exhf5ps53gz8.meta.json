@@ -1,0 +1,34 @@
+{
+ "run_id": "languages-v2-my6t2fl9-3exhf5ps53gz8",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "jev-1.14.openrouter",
+ "model_version": "jev-1.14.0",
+ "served_version": "typesafe/jev-1.14-20261014",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "typesafe/jev-1.14",
+  "adapter": "openrouter.decisions"
+ },
+ "suite": "decision/languages-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:25e67e272742e21cc8be88959e4abd129b82125662cdd2d4b6fe8381985c822e",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "c48892423c029ac102d9d8bbe4227b110f3e8065"
+ },
+ "started_at": "2026-12-28T04:57:08.973Z",
+ "finished_at": "2026-12-28T04:57:18.719Z",
+ "totals": {
+  "items": 35,
+  "correct": 35,
+  "cost_usd": 0.0004701899999999999,
+  "p50_ms": 273,
+  "p95_ms": 312,
+  "errors": 0
+ },
+ "source": "bench"
+}
