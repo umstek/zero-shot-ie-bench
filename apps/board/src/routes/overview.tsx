@@ -20,7 +20,7 @@ const SYSTEM_TYPES: SystemType[] = [
     what: "Small and mid-size language models trained to answer one structured question. They pick one option, give a yes/no, or score text against a rubric. Instead of free text they return a probability for every allowed answer.",
     example:
       "“Is this review positive, negative, or mixed?” returns positive 0.91, mixed 0.07, negative 0.02.",
-    how: "Choice questions about sentiment, topic and short policies. Version 1 also has nine languages. We score accuracy and, where a model reports probabilities, Brier and ECE for whether they are trustworthy.",
+    how: "Choice questions about sentiment, topic and short policies. A separate set asks about texts in 22 languages. We score accuracy and, where a model reports probabilities, Brier and ECE for whether they are trustworthy.",
     families:
       "Jev, SubQ Snap, Mo, Bailian, Nimble, meraGPT Decider, Kai, Djev, Snowflake Decision, Decider, D1, Solar Decide, Laya, Lumma, Decision 2.0 / D3, Vela, GLiClass v4, TypeLLM, Clef, Gemini Decision, Mammoth, Joey, Bison, Groundhog, Nemotron Decision, HeyGen Decision, Sage, Celeris, ScaleDown, LingDT, raven-1, Parallel…",
   },

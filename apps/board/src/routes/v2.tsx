@@ -197,6 +197,40 @@ function FieldTable({ rows }: { rows: V2Row[] }) {
   );
 }
 
+function LanguageTable({ rows }: { rows: V2Row[] }) {
+  const sorted = [...rows].sort(
+    (a, b) =>
+      (b.languages?.correct ?? 0) - (a.languages?.correct ?? 0) ||
+      a.deployment.display.localeCompare(b.deployment.display),
+  );
+  return (
+    <div className="table-wrap">
+      <table className="data-table">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>All</th>
+            <th>Which language</th>
+            <th>Reading</th>
+            <th>p50</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sorted.map((row) => (
+            <tr key={row.key}>
+              <ModelCell row={row} />
+              <td>{score(row.languages)}</td>
+              <td>{part(row.languages?.languages?.which)}</td>
+              <td>{part(row.languages?.languages?.read)}</td>
+              <td>{fmtMs(row.languages?.p50_ms ?? null)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 const MEDIA = [
   ["imageHard", "Harder pictures"],
   ["image", "Easy pictures"],
@@ -261,14 +295,14 @@ export function V2Page() {
           <Link to="/v1">Version 1 results</Link>
         </p>
         <p>
-          The text questions are in English, and one person and one AI model voted on their answers
-          blind. Sets checked by one person say so. Every model gets the same texts and labels, and
-          no prompt is tuned for one model. Most also get the question and a description of each
-          label. Rerankers and a few small models take less. The main set is{" "}
-          <code>{V2_SUITES.main}</code>. The harder set, <code>{V2_SUITES.hard}</code>, uses
-          sarcasm, misleading topics and short policies. A pair is two texts that differ by a few
-          words, and it counts only when both answers are right. One pair is left out, because its
-          answer needs a rule the models were not told.
+          The main questions are in English, and one person and one AI model voted on their answers
+          blind. Sets checked another way say so. Every model gets the same texts and labels, and no
+          prompt is tuned for one model. Most also get the question and a description of each label.
+          Rerankers and a few small models take less. The main set is <code>{V2_SUITES.main}</code>.
+          The harder set, <code>{V2_SUITES.hard}</code>, uses sarcasm, misleading topics and short
+          policies. A pair is two texts that differ by a few words, and it counts only when both
+          answers are right. One pair is left out, because its answer needs a rule the models were
+          not told.
         </p>
         <p className="muted">
           Small gaps mean little. For example, if one system wins six questions that the other gets
@@ -278,6 +312,7 @@ export function V2Page() {
       </header>
       {places.map(({ id, title, note, rows }) => {
         const choice = rows.filter((r) => r.main || r.hard);
+        const languages = rows.filter((r) => r.languages);
         const spans = rows.filter((r) => r.spans);
         const records = rows.filter((r) => r.records);
         const fields = rows.filter((r) => r.fields);
@@ -303,6 +338,20 @@ export function V2Page() {
             )}
             <Charts rows={rows} hosted={id === "hosted"} />
             <ChoiceTable rows={choice} hosted={id === "hosted"} />
+            {languages.length > 0 && (
+              <>
+                <h3>Other languages</h3>
+                <p className="muted">
+                  <code>{V2_SUITES.languages}</code>. The questions are in English and the texts are
+                  not. Some ask which of a few similar languages a text is in, and three of those
+                  texts are Sinhala, Tamil and Hindi typed in English letters. The others need the
+                  text to be understood: which day a shop is closed, or who paid. Two AI models
+                  checked every answer, and a person checked five. Rerankers never see the question,
+                  so they can only guess at the reading part.
+                </p>
+                <LanguageTable rows={languages} />
+              </>
+            )}
             {spans.length > 0 && (
               <>
                 <h3>Finding names (NER)</h3>

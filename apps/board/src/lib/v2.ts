@@ -7,6 +7,7 @@ export const V2_SUITES = {
   main: "decision/mixed-v2",
   hard: "decision/hard-v2",
   pairs: "decision/contrast-v2",
+  languages: "decision/languages-v2",
   spans: "ner/spans-v2",
   records: "ner/records-v2",
   fields: "typed-extract/fields-v2",
@@ -22,6 +23,7 @@ export interface V2Row {
   main?: Run;
   hard?: Run;
   pairs?: Run;
+  languages?: Run;
   spans?: Run;
   records?: Run;
   fields?: Run;

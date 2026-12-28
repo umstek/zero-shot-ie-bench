@@ -47,6 +47,8 @@ export type RunAggregate = {
   ner?: NerMetrics;
   /** contrast-v2 only: pairs with both members right, of all scored pairs */
   pairs?: { correct: number; total: number };
+  /** languages-v2 only: naming the language, and reading it */
+  languages?: Record<"which" | "read", { correct: number; total: number }>;
   /** typed-extract only: field counts; `accuracy` needs a whole document right */
   fields?: FieldScore;
   per_language: LangMetrics[];
@@ -96,6 +98,15 @@ export function pairScore(items: Pick<RunItem, "item_id" | "correct">[]) {
   }
   const right = [...pairs.values()].filter((p) => p.length === 2 && p.every(Boolean));
   return { correct: right.length, total: pairs.size };
+}
+
+/** Which-language items are numbered lg-, reading items rd-. */
+export function languageScore(items: Pick<RunItem, "item_id" | "correct">[]) {
+  const part = (prefix: string) => {
+    const own = items.filter((i) => i.item_id.startsWith(prefix));
+    return { correct: own.filter((i) => i.correct === true).length, total: own.length };
+  };
+  return { which: part("lg-"), read: part("rd-") };
 }
 
 export function aggregateRun(meta: RunMeta, items: RunItem[], suite?: NerSuite): RunAggregate {
@@ -213,6 +224,7 @@ export function aggregateRun(meta: RunMeta, items: RunItem[], suite?: NerSuite):
       ? { fields: sumFields(items.map((i) => scoreFields(i.prediction, i.gold))) }
       : {}),
     ...(meta.suite === "decision/contrast-v2" ? { pairs: pairScore(items) } : {}),
+    ...(meta.suite === "decision/languages-v2" ? { languages: languageScore(items) } : {}),
     v0_rank:
       typeof (meta as { v0_rank?: unknown }).v0_rank === "number"
         ? ((meta as { v0_rank?: number }).v0_rank ?? null)

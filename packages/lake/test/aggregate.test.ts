@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import type { RunItemOut as RunItem, RunMetaOut as RunMeta } from "@zsib/schema";
-import { aggregateRun, percentile } from "../src/aggregate.ts";
+import { aggregateRun, languageScore, percentile } from "../src/aggregate.ts";
 
 const meta = {
   run_id: "r1",
@@ -168,5 +168,17 @@ describe("aggregateRun", () => {
       ]);
       expect(agg.ece).toBeNull();
     });
+  });
+});
+
+test("language scores split naming a language from reading it", () => {
+  const items = [
+    { item_id: "lg-01", correct: true },
+    { item_id: "lg-02", correct: false },
+    { item_id: "rd-01", correct: true },
+  ];
+  expect(languageScore(items)).toEqual({
+    which: { correct: 1, total: 2 },
+    read: { correct: 1, total: 1 },
   });
 });
