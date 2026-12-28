@@ -1,0 +1,47 @@
+{
+ "run_id": "languages-v2-seoul-mxbai-rerank-large-v2.local-2026-12-28",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "mxbai-rerank-large-v2.local",
+ "model_version": "mxbai-rerank-large-v2@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "transformers": "5.17.0",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "mixedbread-ai/mxbai-rerank-large-v2": [
+     "ca7e1ee484c37c0ddd8d178a9a5c33cec575c5e6"
+    ]
+   }
+  }
+ },
+ "suite": "decision/languages-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:25e67e272742e21cc8be88959e4abd129b82125662cdd2d4b6fe8381985c822e",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "72cd70c96ac483fad4e3cafe070d67c7ebe30889"
+ },
+ "started_at": "2026-12-28T10:22:27.303Z",
+ "finished_at": "2026-12-28T10:22:27.303Z",
+ "totals": {
+  "items": 35,
+  "correct": 18,
+  "cost_usd": 0,
+  "p50_ms": 18546.03490000227,
+  "p95_ms": 24375.607499998296,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

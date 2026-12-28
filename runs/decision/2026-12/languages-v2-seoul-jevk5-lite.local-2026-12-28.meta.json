@@ -1,0 +1,47 @@
+{
+ "run_id": "languages-v2-seoul-jevk5-lite.local-2026-12-28",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "jevk5-lite.local",
+ "model_version": "jevk5-lite@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "transformers": "5.17.0",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "alibiserikbay/JevK5-Lite": [
+     "315ee211f828a899161477c534cea23e84ba3568"
+    ]
+   }
+  }
+ },
+ "suite": "decision/languages-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:25e67e272742e21cc8be88959e4abd129b82125662cdd2d4b6fe8381985c822e",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "72cd70c96ac483fad4e3cafe070d67c7ebe30889"
+ },
+ "started_at": "2026-12-28T10:22:25.780Z",
+ "finished_at": "2026-12-28T10:22:25.780Z",
+ "totals": {
+  "items": 35,
+  "correct": 21,
+  "cost_usd": 0,
+  "p50_ms": 227.79329999866604,
+  "p95_ms": 309.912800001257,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

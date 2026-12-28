@@ -1,0 +1,47 @@
+{
+ "run_id": "languages-v2-seoul-classify-500m.local-2026-12-28",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "classify-500m.local",
+ "model_version": "classify-500m@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "fp32",
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.14.0+cpu",
+   "transformers": "4.57.6",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "minimodels-ai/classify-500m": [
+     "313eceb1bd3e3068444da3b69553d48c7a700ea7"
+    ]
+   }
+  }
+ },
+ "suite": "decision/languages-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:25e67e272742e21cc8be88959e4abd129b82125662cdd2d4b6fe8381985c822e",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "72cd70c96ac483fad4e3cafe070d67c7ebe30889"
+ },
+ "started_at": "2026-12-28T10:22:27.212Z",
+ "finished_at": "2026-12-28T10:22:27.212Z",
+ "totals": {
+  "items": 35,
+  "correct": 21,
+  "cost_usd": 0,
+  "p50_ms": 152.4637000002258,
+  "p95_ms": 248.31360000098357,
+  "errors": 0
+ },
+ "source": "import:v2"
+}
