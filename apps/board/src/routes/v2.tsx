@@ -200,7 +200,7 @@ function FieldTable({ rows }: { rows: V2Row[] }) {
 function LanguageTable({ rows }: { rows: V2Row[] }) {
   const sorted = [...rows].sort(
     (a, b) =>
-      (b.languages?.correct ?? 0) - (a.languages?.correct ?? 0) ||
+      (b.languages?.languages?.read.correct ?? 0) - (a.languages?.languages?.read.correct ?? 0) ||
       a.deployment.display.localeCompare(b.deployment.display),
   );
   return (
@@ -209,9 +209,7 @@ function LanguageTable({ rows }: { rows: V2Row[] }) {
         <thead>
           <tr>
             <th>Model</th>
-            <th>All</th>
-            <th>Which language</th>
-            <th>Reading</th>
+            <th>Right answers</th>
             <th>p50</th>
           </tr>
         </thead>
@@ -219,8 +217,6 @@ function LanguageTable({ rows }: { rows: V2Row[] }) {
           {sorted.map((row) => (
             <tr key={row.key}>
               <ModelCell row={row} />
-              <td>{score(row.languages)}</td>
-              <td>{part(row.languages?.languages?.which)}</td>
               <td>{part(row.languages?.languages?.read)}</td>
               <td>{fmtMs(row.languages?.p50_ms ?? null)}</td>
             </tr>
@@ -342,12 +338,11 @@ export function V2Page() {
               <>
                 <h3>Other languages</h3>
                 <p className="muted">
-                  <code>{V2_SUITES.languages}</code>. The questions are in English and the texts are
-                  not. Some ask which of a few similar languages a text is in, and three of those
-                  texts are Sinhala, Tamil and Hindi typed in English letters. The others need the
-                  text to be understood: which day a shop is closed, or who paid. Two AI models
-                  checked every answer, and a person checked five. Rerankers never see the question,
-                  so they can only guess at the reading part.
+                  <code>{V2_SUITES.languages}</code>. Short texts in Spanish, French, Chinese,
+                  Vietnamese, Turkish, Ukrainian, Sinhala, Icelandic and Welsh, with a question in
+                  English: which day a shop is closed, or who paid. Two AI models checked every
+                  answer, and a person checked two. Rerankers never see the question, so they can
+                  only guess. Naming the language someone speaks is tested in the sound set.
                 </p>
                 <LanguageTable rows={languages} />
               </>
