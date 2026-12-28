@@ -309,6 +309,8 @@ export function V2Page() {
                 <p className="muted">
                   <code>{V2_SUITES.spans}</code>. Strict F1 needs the right label and both
                   boundaries.
+                  {id === "hosted" &&
+                    " Some cloud models answer differently when asked again, so a gap of a question or two means little."}
                   {spans.some((r) => r.spans?.errors) &&
                     " A dash means the model returned names that are not in the text, so it has no score."}
                 </p>
