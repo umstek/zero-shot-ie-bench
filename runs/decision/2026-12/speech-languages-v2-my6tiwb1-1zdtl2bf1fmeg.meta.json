@@ -1,0 +1,34 @@
+{
+ "run_id": "speech-languages-v2-my6tiwb1-1zdtl2bf1fmeg",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "gemini-decision-1.openrouter",
+ "model_version": "gemini-decision-1@2026-12",
+ "served_version": "google/gemini-decision-1-20261111",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "google/gemini-decision-1",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/speech-languages-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:9aeb3937c5513ad6de4d670498c539ca89d03a53a1804c48b79ccacd04b8f62b",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "d985b2e97dcce1b186b672cef9e7f92c12d458a5"
+ },
+ "started_at": "2026-12-28T05:09:57.133Z",
+ "finished_at": "2026-12-28T05:10:07.615Z",
+ "totals": {
+  "items": 18,
+  "correct": 16,
+  "cost_usd": 0.0004946,
+  "p50_ms": 505,
+  "p95_ms": 952,
+  "errors": 0
+ },
+ "source": "bench"
+}
