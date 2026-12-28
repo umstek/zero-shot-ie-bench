@@ -7,9 +7,8 @@ all `runner: gliner` deployments):
   - gliner2.5-multi.local   -> fastino/gliner2.5-multi-v1 (287M, multilingual)
   - gliner2.5-decide.local  -> fastino/GLiNER2.5-Decide (340M)
 
-Tracks: classify + ner, one call per question at the package's default
-thresholds unless params.threshold is supplied. The checkpoints also claim relations;
-those are not wired up here yet.
+Tracks: classify + ner + relation, one call per question at the package's default
+thresholds unless params.threshold is supplied.
 
 Answers are validated rather than coerced: a malformed response, or a span
 whose offsets do not slice the input to exactly the reported text, raises
@@ -97,3 +96,28 @@ def run_ner(model: Any, input_: Any, question: dict[str, Any],
             raise ValueError(f"gliner2 NER returned a malformed group: {label!r}: {found!r}")
         spans.update(_span(text, label, entity) for entity in found)
     return sorted(spans), None
+
+
+def run_relation(model: Any, input_: Any, question: dict[str, Any],
+                 params: dict[str, Any]) -> tuple[list[dict[str, str]], None]:
+    """Every pair of names for each relation, as {head, relation, tail} rows. The
+    descriptions say which name comes first, so they are sent when given."""
+    labels = question.get("relation_labels")
+    if not isinstance(labels, list) or not all(isinstance(label, str) for label in labels):
+        raise ValueError("gliner2 relations expect `question.relation_labels` as a list of strings")
+    text = as_text(input_, "gliner2 relations")  # validated before any model call
+    told = question.get("descriptions") or {}
+    asked = {label: told.get(label, label) for label in labels}
+    out = model.extract_relations(text, asked, **_options(params))
+    found = out.get("relation_extraction") if isinstance(out, dict) else None
+    if not isinstance(found, dict):
+        raise ValueError(f"gliner2 relations returned a malformed answer: {out!r}")
+    rows = []
+    for label, pairs in found.items():
+        if label not in labels or not isinstance(pairs, list):
+            raise ValueError(f"gliner2 relations returned a malformed group: {label!r}: {pairs!r}")
+        for pair in pairs:
+            if len(pair) != 2 or not all(isinstance(name, str) and name for name in pair):
+                raise ValueError(f"gliner2 relations returned a malformed pair: {pair!r}")
+            rows.append({"head": pair[0], "relation": label, "tail": pair[1]})
+    return rows, None

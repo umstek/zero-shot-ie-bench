@@ -32,10 +32,8 @@ class TestServer:
         assert set(body["host"]) == {"hostname", "cpu", "ram_gb", "gpus", "os"}
 
     def test_unknown_track_404s(self):
-        # glirel is relation-only and the route set is the island's bench
-        # surface (["ner", "classify", "decision"]) — see README known gap
         client = TestClient(app)
-        assert client.post("/v1/relation", json={
+        assert client.post("/v1/rerank", json={
             "model_id": "glirel-large-v0.local",
             "items": [{"item_id": "q1", "input": "x", "question": {}}],
         }).status_code == 404
@@ -123,9 +121,7 @@ class TestServer:
         }]
 
     def test_relation_dispatch_runs_off_the_question_shape(self, monkeypatch):
-        # no /v1/relation route yet (see README known gap) — the relex
-        # relations handler is still reachable through predict() because the
-        # question shape decides the track, which is what this pins
+        # the protocol does not pass the track to predict(), so the question shape decides
         def inference(**kwargs):
             return (None, [[{"relation": "works for",
                              "head": {"text": "Ada", "type": "person"},
@@ -179,4 +175,4 @@ class TestServer:
         assert response.status_code == 422
 
     def test_tracks_module_constant_matches_the_protocol_routes(self):
-        assert TRACKS == ["ner", "classify", "decision"]
+        assert TRACKS == ["ner", "classify", "decision", "relation"]

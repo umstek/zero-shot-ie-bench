@@ -94,16 +94,16 @@ _REGISTRY: tuple[ModelSpec, ...] = (
               runtime={"engine": "torch", "dtype": "fp32", "quant": None,
                        "device": "cpu"}),
     ModelSpec("fastino/gliner2.5-small", "gliner2.5-small@2026-09",
-              "fastino/gliner2.5-small-v1", fastino, ("classify", "ner"),
+              "fastino/gliner2.5-small-v1", fastino, ("classify", "ner", "relation"),
               alias="gliner2.5-small.local"),
     ModelSpec("fastino/gliner2.5-base", "gliner2.5-base@2026-09",
-              "fastino/gliner2.5-base-v1", fastino, ("classify", "ner"),
+              "fastino/gliner2.5-base-v1", fastino, ("classify", "ner", "relation"),
               alias="gliner2.5-base.local"),
     ModelSpec("fastino/gliner2.5-multi", "gliner2.5-multi@2026-09",
-              "fastino/gliner2.5-multi-v1", fastino, ("classify", "ner"),
+              "fastino/gliner2.5-multi-v1", fastino, ("classify", "ner", "relation"),
               alias="gliner2.5-multi.local"),
     ModelSpec("fastino/gliner2.5-decide", "gliner2.5-decide@2026-09",
-              "fastino/GLiNER2.5-Decide", fastino, ("classify", "ner"),
+              "fastino/GLiNER2.5-Decide", fastino, ("classify", "ner", "relation"),
               alias="gliner2.5-decide.local"),
     ModelSpec("minimodels-ai/classify-500m", "classify-500m@2026-12",
               "minimodels-ai/classify-500m", nli, ("decision",),
@@ -148,6 +148,12 @@ def normalize_suite_payload(spec: ModelSpec, payload: dict[str, Any]):
     question: dict[str, Any] = dict(payload.get("question") or {})
     qtype = question.get("type")
     options = question.get("options")
+    if qtype == "relation-labels":
+        if "relation" not in spec.tracks:
+            raise ValueError(f"{spec.served_id} does not find relations")
+        return input_value, {"relation_labels": options,
+                             "entity_labels": question.get("entity_labels"),
+                             "descriptions": question.get("criteria") or {}}
     if qtype == "choice" and isinstance(options, list) and "classify" in spec.tracks:
         return input_value, {"labels": {opt: None for opt in options}}
     if "decision" in spec.tracks:
@@ -209,8 +215,8 @@ def predict(model_id: str, payload: dict[str, Any]) -> dict[str, Any]:
     if spec is None:
         return {"prediction": None, "prob": None,
                 "error": f"unknown model_id: {model_id!r}"}
-    input_value, question = normalize_suite_payload(spec, payload)
     try:
+        input_value, question = normalize_suite_payload(spec, payload)
         track = resolve_track(spec, question)
         run = getattr(spec.module, f"run_{track}", None)
         if run is None:

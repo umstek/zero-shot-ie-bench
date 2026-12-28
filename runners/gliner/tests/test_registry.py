@@ -41,8 +41,7 @@ CATALOG = {
 }
 
 # catalog claims per deployment (claims.tracks; relex's classify row is the
-# census-row multitask mapping, see models/gliner_relex.py; GLiNER2.5's
-# relation claim is not implemented yet).
+# census-row multitask mapping, see models/gliner_relex.py).
 CAPABILITIES = {
     "gliformer-base-v1.local": {"classify", "ner"},
     "gliformer-large-v1.local": {"classify", "ner"},
@@ -55,10 +54,10 @@ CAPABILITIES = {
     "laya.router": {"decision"},
     "laya-typed-decisions.local": {"decision"},
     "laya-multilingual.local": {"decision"},
-    "gliner2.5-small.local": {"classify", "ner"},
-    "gliner2.5-base.local": {"classify", "ner"},
-    "gliner2.5-multi.local": {"classify", "ner"},
-    "gliner2.5-decide.local": {"classify", "ner"},
+    "gliner2.5-small.local": {"classify", "ner", "relation"},
+    "gliner2.5-base.local": {"classify", "ner", "relation"},
+    "gliner2.5-multi.local": {"classify", "ner", "relation"},
+    "gliner2.5-decide.local": {"classify", "ner", "relation"},
     "classify-500m.local": {"decision"},
     "indic-gliner-base.local": {"ner"},
     "otter-cross-mmbert.local": {"ner"},

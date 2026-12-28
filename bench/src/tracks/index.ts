@@ -11,6 +11,7 @@ import type { DecisionScored } from "./decision/scorer.ts";
 import { scoreDecision } from "./decision/scorer.ts";
 import type { NerAggregate, NerItemScore, Prf } from "./ner/scorer.ts";
 import { aggregateNer, parseSpans, prf, scoreNer } from "./ner/scorer.ts";
+import { scoreRelation } from "./relation/scorer.ts";
 import type { LoadedSuite, SuiteFile, SuitesNamespace } from "./suite.ts";
 import { computeSuiteHash, listSuites, loadSuite, suitesFor } from "./suite.ts";
 
@@ -114,9 +115,20 @@ const fieldScorer: ScorerFn = (input, item) => {
   return { correct: correct === total, score: correct / total, prob: null, metrics: {} };
 };
 
+const relationScorer: ScorerFn = (input, item) => {
+  const r = scoreRelation(input.prediction, item.gold, item.question.options ?? []);
+  return {
+    correct: r.correct,
+    score: r.correct ? 1 : 0,
+    prob: null,
+    metrics: { strict_tp: r.tp, strict_fp: r.fp, strict_fn: r.fn },
+  };
+};
+
 export const tracks: Record<string, TrackDef> = {
   decision: { id: "decision", scorer: decisionScorer, suites: suitesFor("decision") },
   ner: { id: "ner", scorer: nerScorer, suites: suitesFor("ner") },
+  relation: { id: "relation", scorer: relationScorer, suites: suitesFor("relation") },
   "typed-extract": {
     id: "typed-extract",
     scorer: fieldScorer,
