@@ -17,7 +17,10 @@ const app = (
 // served content for crawlers and attaches interactivity on top. Vite dev and
 // the empty dist/index.html SPA fallback start empty and mount with createRoot.
 if (container.hasChildNodes()) {
-  hydrateRoot(container, app);
+  // React must start from exactly the prerendered tree: `ssr` stops the router from
+  // adding a wrapper of its own, and loading first puts the matched route in place.
+  router.ssr = { manifest: undefined };
+  router.load().then(() => hydrateRoot(container, app));
 } else {
   createRoot(container).render(app);
 }

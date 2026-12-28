@@ -1,7 +1,7 @@
 // Build-time prerenderer: renders every route to static HTML so crawlers see
 // real content (the board's stated purpose is an SEO-friendly static app).
 // Runs after `vite build` — reads dist/index.html as the shell, renders each
-// route with react-dom/server over a memory-history router, and writes
+// route with react-dom/static over a memory-history router, and writes
 // dist/<path>/index.html. dist/index.html stays as the SPA fallback for any
 // path not prerendered. The browser entry hydrates the same markup.
 //
@@ -12,7 +12,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createMemoryHistory, RouterProvider } from "@tanstack/react-router";
 import { createElement } from "react";
-import { renderToReadableStream } from "react-dom/server";
+import { prerender } from "react-dom/static";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const distDir = resolve(here, "../dist");
@@ -103,9 +103,12 @@ let rendered = 0;
 for (const path of routes) {
   const router = createAppRouter(createMemoryHistory({ initialEntries: [path] }));
   await router.load(); // resolve matches before rendering, like the SSR docs
-  const stream = await renderToReadableStream(createElement(RouterProvider, { router }));
-  await stream.allReady; // full content before we snapshot — no fallback HTML
-  const html = await new Response(stream).text();
+  // Finished HTML, with nothing left to stream: streaming leaves scripts inside #root,
+  // which the browser's first render then does not match.
+  const { prelude } = await prerender(createElement(RouterProvider, { router }), {
+    progressiveChunkSize: Number.POSITIVE_INFINITY,
+  });
+  const html = await new Response(prelude).text();
   if (html.length < 500 || html.includes("Switched to client rendering")) {
     throw new Error(`prerender: ${path} rendered badly (${html.length} bytes) — see errors above`);
   }
