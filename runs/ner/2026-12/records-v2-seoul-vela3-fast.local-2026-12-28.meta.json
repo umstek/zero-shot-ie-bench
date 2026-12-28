@@ -1,0 +1,47 @@
+{
+ "run_id": "records-v2-seoul-vela3-fast.local-2026-12-28",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "vela3-fast.local",
+ "model_version": "vela3-fast@2026-10",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "fp32",
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "transformers": "5.17.0",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "vllm-sr/vela3-fast": [
+     "fa60e3aa41132c60bf05a84cabfdced39cb6d4f7"
+    ]
+   }
+  }
+ },
+ "suite": "ner/records-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:d50e80752fb2e20673dbbdd7df0d6373637ace32a65e45396c8d8c016bc2cb37",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "06899db7054a5525562ba1106ac6d691fc3797d3"
+ },
+ "started_at": "2026-12-28T02:13:49.000Z",
+ "finished_at": "2026-12-28T02:13:49.000Z",
+ "totals": {
+  "items": 22,
+  "correct": 12,
+  "cost_usd": 0,
+  "p50_ms": 92.14110000175424,
+  "p95_ms": 124.57900001027156,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

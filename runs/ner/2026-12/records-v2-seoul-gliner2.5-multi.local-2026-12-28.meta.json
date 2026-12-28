@@ -1,0 +1,48 @@
+{
+ "run_id": "records-v2-seoul-gliner2.5-multi.local-2026-12-28",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "gliner2.5-multi.local",
+ "model_version": "gliner2.5-multi@2026-09",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cpu",
+   "batch": null,
+   "torch": "2.14.0+cpu",
+   "transformers": "4.57.6",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "fastino/gliner2.5-multi-v1": [
+     "7b005274e82da37dcf1f5fd9d6a2ef413c6a004c"
+    ]
+   }
+  }
+ },
+ "suite": "ner/records-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:d50e80752fb2e20673dbbdd7df0d6373637ace32a65e45396c8d8c016bc2cb37",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "06899db7054a5525562ba1106ac6d691fc3797d3"
+ },
+ "started_at": "2026-12-28T01:54:53.000Z",
+ "finished_at": "2026-12-28T01:54:53.000Z",
+ "totals": {
+  "items": 22,
+  "correct": 14,
+  "cost_usd": 0,
+  "p50_ms": 70.76000000233762,
+  "p95_ms": 85.04599999287166,
+  "errors": 0
+ },
+ "source": "import:v2"
+}
