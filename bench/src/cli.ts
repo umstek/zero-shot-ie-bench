@@ -192,16 +192,22 @@ async function runDeployment(
     const sendWithRetry = async (input: unknown, question: unknown) => {
       const requestCtx =
         provider.id === "djev" ? { ...ctx, operationId: crypto.randomUUID() } : ctx;
+      let name = ASKED;
       for (let attempt = 0; ; attempt++) {
         try {
-          return await adapter.send(
-            { model_id: deployment.endpoint, items: [{ item_id: ASKED, input, question }] },
+          const t0 = performance.now();
+          const response = await adapter.send(
+            { model_id: deployment.endpoint, items: [{ item_id: name, input, question }] },
             requestCtx,
           );
+          // only the try that answered: failed tries and waits say nothing about the model
+          return { response, latencyMs: performance.now() - t0 };
         } catch (err) {
           if (
             err instanceof AdapterError &&
-            // SubQ Snap fails at random on pictures with a 502 and charges nothing for it
+            // SubQ Snap answers 502 to most pictures, free of charge, and always the same way
+            // for the same request. Another name for the question gets a new chance; the model
+            // does not see the name (same tokens, same probabilities).
             attempt < (err.status === 502 ? 40 : 4) &&
             (err.status === 429 ||
               err.status === 425 ||
@@ -211,6 +217,7 @@ async function runDeployment(
           ) {
             const wait = err.retryAfterMs ?? (err.status === 502 ? 500 : 3000);
             await new Promise((resolve) => setTimeout(resolve, wait));
+            if (err.status === 502) name = `${ASKED}${attempt + 1}`;
             continue;
           }
           throw err;
@@ -228,14 +235,12 @@ async function runDeployment(
     const revisions = new Set<string>();
     for (const item of suite.items) {
       try {
-        const t0 = performance.now();
-        const response = await sendWithRetry(
+        const { response, latencyMs } = await sendWithRetry(
           inputs.get(item.item_id),
           askedQuestion(suite.meta.id, item.question),
         );
-        const latencyMs = performance.now() - t0;
         if (typeof response.served_version === "string") revisions.add(response.served_version);
-        const result = response.results.find((r) => r.item_id === ASKED);
+        const result = response.results[0];
         const prediction = result?.prediction ?? null;
         const scored = scorer.scoreItem(item, prediction);
         // the provider's own accounting is the measured cost — never $0 for
