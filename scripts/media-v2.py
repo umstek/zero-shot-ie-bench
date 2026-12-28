@@ -10,6 +10,7 @@ import math
 import subprocess
 import sys
 import wave
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -308,20 +309,28 @@ sound("mu-03b", Q, ["same", "different"], "different", pair(A, B), "music")
 FPS, W, H = 24, 640, 480
 
 
+POOL = ThreadPoolExecutor(4)
+jobs = []
+
+
 def clip(id, kind, prompt, options, answer, draw, sec=4, audio=None):
+    item(id, kind, prompt, options, answer, f"{id}.mp4")
+    jobs.append(POOL.submit(encode, id, draw, sec, audio))
+
+
+def encode(id, draw, sec, audio):
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]
     if audio is not None:
         save_wav(f"_{id}.wav", audio)
         cmd += ["-i", str(OUT / f"_{id}.wav"), "-c:a", "aac", "-shortest"]
     cmd += ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-map_metadata", "-1", str(OUT / f"{id}.mp4")]
-    raw = b""
+    frames = []
     for i in range(sec * FPS):
         p = Page(W, H)
         draw(p, i / FPS)
-        raw += p.small().tobytes()
-    subprocess.run(cmd, input=raw, check=True)
+        frames.append(p.small().tobytes())
+    subprocess.run(cmd, input=b"".join(frames), check=True)
     (OUT / f"_{id}.wav").unlink(missing_ok=True)
-    item(id, kind, prompt, options, answer, f"{id}.mp4")
 
 
 def shape(p, name, x=320, y=240, r=90):
@@ -661,5 +670,163 @@ O = ["Desk 1", "Desk 2", "Desk 3"]
 hard("hi-12a", Q, O, "Desk 2", flow("Over 10 kg?", "Desk 1", "Desk 2", "Desk 3"))
 hard("hi-12b", Q, O, "Desk 3", flow("Over 5 kg?", "Desk 3", "Desk 1", "Desk 2"))
 
+# --- harder sounds: each needs counting, remembering or listening through noise.
+# These come last, so the random numbers of everything above stay the same.
+AH = "sound-hard"
+O = ["knock", "whistle", "bell"]
+Q = "Rain is falling the whole time. Which sound comes second?"
+three = lambda a, b, c: place(7, (0.1, rain(6.8)), (0.6, a), (2.7, b), (4.8, c))
+sound("ah-01a", Q, O, "bell", three(whistle(), bell(), knocks()), AH)
+sound("ah-01b", Q, O, "whistle", three(bell(), whistle(), knocks()), AH)
+Q = "You hear claps and a bell. How many claps are there? Do not count the bell."
+O = ["three", "four", "five"]
+mixed = lambda claps, bells: place(6, *[(at, 1.4 * clap()) for at in claps], *[(at, 0.7 * bell(0.9)) for at in bells])
+sound("ah-02a", Q, O, "five", mixed((0.3, 1.0, 2.6, 3.3, 5.2), (1.5, 3.9)), AH)
+sound("ah-02b", Q, O, "three", mixed((0.3, 2.6, 5.2), (0.8, 1.6, 3.2, 4.0)), AH)
+Q = "Which sound comes right after the second bell?"
+O = ["knock", "whistle", "clap"]
+chain = lambda *xs: place(1.3 * len(xs) + 0.6, *[(0.2 + 1.3 * i, x) for i, x in enumerate(xs)])
+ring = lambda: bell(1.0)
+sound("ah-03a", Q, O, "knock", chain(ring(), whistle(), clap(), ring(), knocks(), whistle()), AH)
+sound("ah-03b", Q, O, "clap", chain(ring(), knocks(), whistle(), ring(), clap(), knocks()), AH)
+Q = "A short tune plays, then a pause, then a second tune. Is the second tune the first one played backwards, or the first one again?"
+O = ["backwards", "again"]
+A = [262, 294, 392, 330, 523]
+sound("ah-04a", Q, O, "backwards", pair(A, A[::-1]), AH)
+sound("ah-04b", Q, O, "again", pair(A, A), AH)
+Q = "Three notes play, one after another. Which one is the highest?"
+O = ["the first", "the second", "the third"]
+notes = lambda *f: place(4, *[(0.2 + 1.2 * i, pluck(x, 0.9)) for i, x in enumerate(f)])
+sound("ah-05a", Q, O, "the first", notes(494, 440, 466), AH)
+sound("ah-05b", Q, O, "the third", notes(440, 415, 466), AH)
+
+# --- harder clips: follow, count or compare. Every step is shown for 0.6 s or more
+VH = "video-hard"
+SLOTS = (130, 320, 510)
+
+
+def cups(start, swaps):
+    """The ball goes under one of three cups, then two cups at a time change places."""
+    where, order = [0, 1, 2], []
+    for a, b in swaps:
+        order.append((where.index(a), where.index(b)))
+        i, j = order[-1]
+        where[i], where[j] = where[j], where[i]
+    final = where[start]
+
+    def draw(p, s):
+        xs, up = list(SLOTS), [0, 0, 0]
+        lift = 90 * max(0, 1 - max(0, s - 1.2) / 0.6)
+        for k, (i, j) in enumerate(order):
+            u = min(max((s - 2.2 - 1.8 * k) / 1.5, 0), 1)
+            up[i] += 170 * math.sin(math.pi * u)  # one cup passes over the other
+            xs[i], xs[j] = xs[i] + (xs[j] - xs[i]) * u, xs[j] + (xs[i] - xs[j]) * u
+        if lift > 0:
+            p.dot(SLOTS[start], 345, 28, RED)
+        for i, x in enumerate(xs):
+            y = 380 - up[i] - (lift if i == start else 0)
+            p.poly([(x - 60, y), (x + 60, y), (x + 42, y - 120), (x - 42, y - 120)], BLUE)
+        p.line((40, 382), (600, 382), fill=GRAY)
+    return final, draw
+
+
+Q = "A red ball goes under one of three cups. Then the cups change places. Where is the ball at the end?"
+O = ["left", "middle", "right"]
+for name, start, swaps in (("vh-01a", 2, [(1, 2), (0, 2), (0, 1)]), ("vh-01b", 1, [(0, 2), (1, 2), (0, 1)])):
+    final, draw = cups(start, swaps)
+    clip(name, VH, Q, O, O[final], draw, sec=8)
+
+
+def bounces(n, sec=6):
+    def draw(p, s):
+        u = s / sec * n
+        x = 60 + 500 * abs(math.sin(math.pi * u))
+        p.box(560, 60, 580, 420, fill=INK)
+        p.dot(min(x, 530), 160, 30, RED)
+        p.box(80 + 380 * (s / sec), 320, 160 + 380 * (s / sec), 400, fill=BLUE, line=BLUE)
+    return draw
+
+
+Q = "How many times does the red ball touch the black wall?"
+O = ["three", "four", "five"]
+clip("vh-02a", VH, Q, O, "four", bounces(4), sec=6)
+clip("vh-02b", VH, Q, O, "three", bounces(3), sec=6)
+COLORS = {"red": RED, "blue": BLUE, "green": "#16a34a", "yellow": "#facc15"}
+Q = "Four colors fill the screen, one after another. Which color comes third?"
+parade = lambda order: lambda p, s: p.box(0, 0, W, H, fill=COLORS[order[min(int(s), 3)]], line=None, width=0)
+clip("vh-03a", VH, Q, list(COLORS), "blue", parade(["green", "red", "blue", "yellow"]))
+clip("vh-03b", VH, Q, list(COLORS), "green", parade(["yellow", "blue", "green", "red"]))
+
+
+def basket(moves):
+    """Balls enter the box from the left (1) or leave it to the right (-1), one at a time."""
+    def draw(p, s):
+        k = int(s / 1.1)
+        u = min((s - 1.1 * k) / 0.9, 1)
+        if k < len(moves):
+            p.dot((-30 + 320 * u) if moves[k] > 0 else (350 + 330 * u), 250, 26, RED)
+        p.box(220, 140, 420, 360, fill="#b45309")
+    return draw
+
+
+Q = "The box is empty at the start. Red balls go in from the left and come out on the right. How many balls are in the box at the end?"
+O = ["one", "two", "three"]
+clip("vh-04a", VH, Q, O, "two", basket([1, 1, -1, 1]), sec=5)
+clip("vh-04b", VH, Q, O, "one", basket([1, 1, -1, 1, -1]), sec=6)
+
+
+def race(speeds):
+    def draw(p, s):
+        p.line((560, 40), (560, 440), width=6)
+        for y, (name, v) in zip((110, 240, 370), speeds.items()):
+            p.dot(60 + min(v * s, 500), y, 28, COLORS[name])
+    return draw
+
+
+Q = "Three balls roll to the black line. Which one reaches it last?"
+O = ["red", "blue", "green"]
+clip("vh-05a", VH, Q, O, "blue", race({"red": 150, "blue": 100, "green": 200}), sec=6)
+clip("vh-05b", VH, Q, O, "red", race({"red": 100, "blue": 200, "green": 150}), sec=6)
+
+# --- invoices as pictures. The answers go to invoices.json, in the form of typed-extract
+invoices = []
+
+
+def invoice(id, number, due, total, *, order=None, issued="4 March 2027", note=None, rows=(("Paper", "12.00"), ("Ink", "30.00")), gold):
+    p = Page(900, 1100)
+    p.text(70, 90, "BRIGHT OFFICE LTD", 34, bold=True)
+    p.text(70, 135, "12 Mill Lane, Leeds", 22, fill="#475569")
+    p.text(830, 90, "INVOICE", 40, bold=True, anchor="rm")
+    y = 210
+    for name, value in (("Invoice no.", number), ("Order no.", order), ("Issued", issued), ("Payment due", due)):
+        if value:
+            p.text(70, y, name, 24, fill="#475569")
+            p.text(300, y, value, 24, bold=True)
+            y += 44
+    p.line((70, 420), (830, 420), width=2)
+    for i, (name, price) in enumerate(rows):
+        p.text(70, 470 + i * 50, name, 24)
+        p.text(830, 470 + i * 50, price, 24, anchor="rm")
+    p.line((70, 700), (830, 700), width=2)
+    for i, (name, value) in enumerate(total):
+        p.text(440, 745 + i * 50, name, 26, bold=name == "Total due")
+        p.text(830, 745 + i * 50, value, 26, bold=name == "Total due", anchor="rm")
+    for i, line in enumerate((note or "").split("\n")):
+        p.text(70, 980 + i * 36, line, 22)
+    p.small().save(OUT / f"{id}.png")
+    invoices.append(dict(id=id, file=f"{id}.png", gold=dict(zip(("invoice_number", "due_date", "total_due"), gold))))
+
+
+full = lambda sub, tax, total: (("Subtotal", sub), ("Tax", tax), ("Total due", total))
+invoice("ip-01", "BO-0412", "18 March 2027", full("42.00", "8.40", "USD 50.40"), gold=("BO-0412", "2027-03-18", 50.4))
+invoice("ip-02", "00731", "2 April 2027", full("120.00", "24.00", "USD 144.00"), order="99120", rows=(("Desk lamp", "80.00"), ("Shelf", "40.00")), gold=("00731", "2027-04-02", 144))
+invoice("ip-03", "BO-0533", None, full("42.00", "8.40", "USD 50.40"), order="A-7781", gold=("BO-0533", None, 50.4))
+invoice("ip-04", None, "9 May 2027", full("15.00", "3.00", "USD 18.00"), order="A-7790", rows=(("Pens", "15.00"),), gold=(None, "2027-05-09", 18))
+invoice("ip-05", "BO-0608", "21 April 2027", (("Subtotal", "310.00"), ("Tax", "62.00")), rows=(("Office chair", "310.00"),), note="The total will be confirmed in a separate letter.", gold=("BO-0608", "2027-04-21", None))
+invoice("ip-06", "BO-0619", "30 April 2027", full("1,240.00", "248.00", "USD 1,488.00"), rows=(("Table", "940.00"), ("Two chairs", "300.00")), note="The payment date above has changed.\nPlease pay by 14 May 2027 instead.", gold=("BO-0619", "2027-05-14", 1488))
+(OUT / "invoices.json").write_text(json.dumps(invoices, indent=1))
+
+for job in jobs:
+    job.result()  # a clip that failed must stop the script
 (OUT / "items.json").write_text(json.dumps(items, indent=1))
 print(len(items), "items")
