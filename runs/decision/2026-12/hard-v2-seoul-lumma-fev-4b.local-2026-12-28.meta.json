@@ -1,0 +1,47 @@
+{
+ "run_id": "hard-v2-seoul-lumma-fev-4b.local-2026-12-28",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "lumma-fev-4b.local",
+ "model_version": "lumma-fev-4b@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "transformers": "5.17.0",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "FrontiersMind/Lumma-fev-4b": [
+     "6fea60ae613c832b41c65a74095ae20428ca7d7b"
+    ]
+   }
+  }
+ },
+ "suite": "decision/hard-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:4167139fd5374c44080652b4fd017af7abda2e7890b8e8e0048c3d480f6f6bb5",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "23c577748b6567e5b2f0983c4f14c848ea9189ff"
+ },
+ "started_at": "2026-12-28T17:14:13.155Z",
+ "finished_at": "2026-12-28T17:14:13.155Z",
+ "totals": {
+  "items": 48,
+  "correct": 38,
+  "cost_usd": 0,
+  "p50_ms": 5095.62719999667,
+  "p95_ms": 6310.849599998619,
+  "errors": 0
+ },
+ "source": "import:v2"
+}
