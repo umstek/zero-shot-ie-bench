@@ -1,0 +1,47 @@
+{
+ "run_id": "languages-v2-colab-l4-nli-modernbert-large.ollaya-2026-12-28",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "nli-modernbert-large.ollaya",
+ "model_version": "modernbert-large@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": null,
+   "dtype": null,
+   "quant": null,
+   "device": "cuda",
+   "torch": "2.15.0+cu132",
+   "transformers": "5.17.0",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "ollaya:nli:modernbert-large": [
+     "nli:modernbert-large 0c984ae95685 799 MB 28 seconds ago"
+    ]
+   }
+  }
+ },
+ "suite": "decision/languages-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:25e67e272742e21cc8be88959e4abd129b82125662cdd2d4b6fe8381985c822e",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "6641c6d5f369f0b930e8f0326588071f17c7dcce"
+ },
+ "started_at": "2026-12-28T08:03:27.000Z",
+ "finished_at": "2026-12-28T08:03:27.000Z",
+ "totals": {
+  "items": 35,
+  "correct": 13,
+  "cost_usd": 0,
+  "p50_ms": 15.605335999680392,
+  "p95_ms": 37.28642799978843,
+  "errors": 0
+ },
+ "source": "import:v2"
+}
