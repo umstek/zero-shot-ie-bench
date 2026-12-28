@@ -17,7 +17,7 @@ Models with a version 2 result, by what their makers say they take. One model ca
 
 | Input | Cloud | GPU | Seoul |
 | --- | --- | --- | --- |
-| Text | 65 | 63 | 45 |
+| Text | 65 | 63 | 54 |
 | Pictures | 26 | 10 | 7 |
 | Sound | 5 | 1 | 1 |
 | Video | 5 | 5 | 3 |
@@ -46,8 +46,8 @@ Every model takes text. These take more:
 
 | Job | What it means | Models in the catalog | Tested: Cloud | Tested: GPU | Tested: Seoul |
 | --- | --- | --- | --- | --- | --- |
-| Decide | pick one of the given answers, with a probability for each | 105 | 40 | 41 | 25 |
-| Classify | small models that only match a text to a label | 19 | 9 | 12 | 10 |
+| Decide | pick one of the given answers, with a probability for each | 105 | 40 | 41 | 32 |
+| Classify | small models that only match a text to a label | 19 | 9 | 12 | 12 |
 | Rerank | search models, used here to rank the labels for a text | 22 | 13 | 5 | 5 |
 | Find names | mark people, places, codes and dates in a text | 24 | 12 | 13 | 13 |
 | Find relations | link two names, such as a person and their employer | 12 | no questions | no questions | no questions |
@@ -58,13 +58,13 @@ Every model takes text. These take more:
 
 - **Cloud:** Bison 1 31B, Celeris 1.1 Decision, Clef, Clef 2, Clef-flash, Clef-omni, D1-ultra, D1.2, D1.3, D1.3-ultra, Decider Flash V1.2, Decider Flash V1.3, Decider V1.2 27B, Decider V1.3 27B, Decisions Fast, Drex Max v2, Elephant-1 9B, Gemini Decision 1, Gemini Decision 2, GLiDE, GPT-6 Luna Decisions, Groundhog 1 26B-A4B, Guardian 1 Decider, HeyGen Decision 1, HeyGen Decision 1 Turbo, Jev 1.13, Jev 1.14, Jev 1.16, Joey 1 2B, Kev 4B, LingDT Decision Fast 1.0, Mammoth 1 27B, Microsoft Decision-1, Microsoft Decision-1.1, Nemotron 3.5 Decision 8B, raven-1, Reflex, Sage2, Solar Decide, Solar Decide Flash, Span-02, SubQ Snap 1.3
 - **GPU:** AgentJev 0.6B, arbiter 4B, credence 7.5B, D1 3B, D1-omni 600M, decider 0.8B, decider 2B, decima 321M, decima agent 321M, decima small 122M, decision 0.75B, Decision 2.0 Eos 0.8B, Decision 2.0 Kai 0.6B, Decision 2.0 Lux 9B, Decision 2.0 Nox 4B, Decision 2.0 Sol 2B, Decision 3.0 Edge 0.6B, Decision 3.0 Flash 8.4B, Decision 3.0 Lite 0.85B, Decision 3.0 Mini 4.5B, Decision 3.0 Nano 2B, GLiClass v4 Edge, Intern-Decision 0.8B, Intern-Decision 2B, Intern-Decision 4B, jevk5 4B, JevK5-Lite, K2-Type 0.9B, Kev 0.8B, Laya, Laya multilingual, Laya Router, Laya typed-decisions, Lumma-fev 0.15B, Lumma-fev 0.6B, Lumma-fev 4B, Lumma-fev 9B, MoJev 0.85B, OpenThai 0.8B, snap 2B, Vela 3 Fast, Vela 3.1 Pico 150M, winnow e4b
-- **Seoul:** AgentJev 0.6B, D1 3B, D1-omni 600M, decider 0.8B, decider 2B, Decision 2.0 Eos 0.8B, Decision 2.0 Kai 0.6B, Decision 2.0 Sol 2B, Decision 3.0 Edge 0.6B, Decision 3.0 Lite 0.85B, Decision 3.0 Nano 2B, GLiClass v4 Edge, Intern-Decision 0.8B, Intern-Decision 2B, JevK5-Lite, K2-Type 0.9B, Kev 0.8B, Laya, Laya multilingual, Laya Router, Laya typed-decisions, Lumma-fev 0.15B, Lumma-fev 0.6B, MoJev 0.85B, OpenThai 0.8B, Vela 3 Fast, Vela 3.1 Pico 150M
+- **Seoul:** AgentJev 0.6B, arbiter 4B, D1 3B, D1-omni 600M, decider 0.8B, decider 2B, decima 321M, decima agent 321M, decima small 122M, decision 0.75B, Decision 2.0 Eos 0.8B, Decision 2.0 Kai 0.6B, Decision 2.0 Sol 2B, Decision 3.0 Edge 0.6B, Decision 3.0 Lite 0.85B, Decision 3.0 Nano 2B, GLiClass v4 Edge, Intern-Decision 0.8B, Intern-Decision 2B, jevk5 4B, JevK5-Lite, K2-Type 0.9B, Kev 0.8B, Laya, Laya multilingual, Laya Router, Laya typed-decisions, Lumma-fev 0.15B, Lumma-fev 0.6B, MoJev 0.85B, OpenThai 0.8B, snap 2B, Vela 3 Fast, Vela 3.1 Pico 150M
 
 **Classify**
 
 - **Cloud:** GLiNER2 Base, GLiNER2 Large, GLiNER2 Multi, GLiNER2 Multi Large, GLiNER2.5-base, GLiNER2.5-Decide, GLiNER2.5-multi, Span-01, Span-01 Lite
 - **GPU:** Classify 500M, gliclass-base, gliclass-large, gliclass-modern-base, GLiFormer-base, GLiFormer-large, GLiNER2.5-base, GLiNER2.5-Decide, GLiNER2.5-multi, GLiNER2.5-small, nli deberta-v3-large, nli modernbert-large
-- **Seoul:** Classify 500M, gliclass-base, gliclass-large, gliclass-modern-base, GLiFormer-base, GLiFormer-large, GLiNER2.5-base, GLiNER2.5-Decide, GLiNER2.5-multi, GLiNER2.5-small
+- **Seoul:** Classify 500M, gliclass-base, gliclass-large, gliclass-modern-base, GLiFormer-base, GLiFormer-large, GLiNER2.5-base, GLiNER2.5-Decide, GLiNER2.5-multi, GLiNER2.5-small, nli deberta-v3-large, nli modernbert-large
 
 **Rerank**
 
@@ -88,8 +88,8 @@ Every model takes text. These take more:
 
 - **Cloud:** 65 models.
 - **GPU (NVIDIA L4):** 63 models. This includes every model that ran on Seoul.
-- **Seoul (laptop, no GPU):** 45 models.
-- **Tested on the GPU only:** arbiter 4B, credence 7.5B, decima 321M, decima agent 321M, decima small 122M, decision 0.75B, Decision 2.0 Lux 9B, Decision 2.0 Nox 4B, Decision 3.0 Flash 8.4B, Decision 3.0 Mini 4.5B, Intern-Decision 4B, jevk5 4B, Lumma-fev 4B, Lumma-fev 9B, nli deberta-v3-large, nli modernbert-large, snap 2B, winnow e4b
+- **Seoul (laptop, no GPU):** 54 models.
+- **Tested on the GPU only:** credence 7.5B, Decision 2.0 Lux 9B, Decision 2.0 Nox 4B, Decision 3.0 Flash 8.4B, Decision 3.0 Mini 4.5B, Intern-Decision 4B, Lumma-fev 4B, Lumma-fev 9B, winnow e4b
 
 ## 4 and 5. Language and difficulty: the questions
 
@@ -98,12 +98,12 @@ The last three columns count deployments with a result. The same model from two 
 | Set | What it asks | Input | Questions | Languages | Cloud | GPU | Seoul |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `decision/audio-v2` | Sounds, music, speech, and which language is spoken | Sound | 39 | en | 5 | 1 | 1 |
-| `decision/contrast-v2` | Pairs of texts that differ by a few words | Text | 28 | en | 65 | 61 | 43 |
-| `decision/hard-v2` | Sarcasm, misleading topics and short policies | Text | 48 | en | 65 | 61 | 43 |
+| `decision/contrast-v2` | Pairs of texts that differ by a few words | Text | 28 | en | 65 | 61 | 52 |
+| `decision/hard-v2` | Sarcasm, misleading topics and short policies | Text | 48 | en | 65 | 61 | 52 |
 | `decision/image-hard-v2` | Pictures that need a second step, such as reading a clock | Pictures | 24 | en | 26 | 10 | 7 |
 | `decision/image-v2` | Easy pictures and photos | Pictures | 24 | en | 26 | 10 | 7 |
-| `decision/languages-v2` | Texts in other languages: what they say, and which language it is | Text | 35 | 22 | 65 | 61 | 43 |
-| `decision/mixed-v2` | Mood and topic of short texts | Text | 48 | en | 65 | 61 | 43 |
+| `decision/languages-v2` | Texts in other languages: what they say, and which language it is | Text | 35 | 22 | 65 | 61 | 52 |
+| `decision/mixed-v2` | Mood and topic of short texts | Text | 48 | en | 65 | 61 | 52 |
 | `decision/speech-languages-v2` | One clip in each of nine languages: which language, what it says | Sound | 18 | 9 | 5 | 1 | 1 |
 | `decision/video-v2` | Short clips, some of which also need the sound | Video | 20 | en | 5 | 5 | 3 |
 | `ner/records-v2` | Delivery and meeting details | Text | 22 | en | 12 | 13 | 13 |

@@ -1,0 +1,47 @@
+{
+ "run_id": "hard-v2-seoul-snap.ollaya-2026-12-28",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "snap.ollaya",
+ "model_version": "snap1-2b@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "llama.cpp",
+   "dtype": null,
+   "quant": "Q8_0",
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "transformers": "5.17.0",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "ollaya:snap": [
+     "ollaya version is 0.18.0 | NAME ID SIZE MODIFIED snap:latest f356b13c9441 2.7 GB Less than a second ago"
+    ]
+   }
+  }
+ },
+ "suite": "decision/hard-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:4167139fd5374c44080652b4fd017af7abda2e7890b8e8e0048c3d480f6f6bb5",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "6b1e035ad8f058f5f7fef6d9e41826097e7d1572"
+ },
+ "started_at": "2026-12-28T14:32:31.517Z",
+ "finished_at": "2026-12-28T14:32:31.517Z",
+ "totals": {
+  "items": 48,
+  "correct": 34,
+  "cost_usd": 0,
+  "p50_ms": 2590.7723999989685,
+  "p95_ms": 3123.63209999603,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

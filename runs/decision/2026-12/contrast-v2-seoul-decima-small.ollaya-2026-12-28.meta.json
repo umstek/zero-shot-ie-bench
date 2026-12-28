@@ -1,0 +1,47 @@
+{
+ "run_id": "contrast-v2-seoul-decima-small.ollaya-2026-12-28",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "decima-small.ollaya",
+ "model_version": "decima-small-1.1@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": null,
+   "dtype": null,
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "transformers": "5.17.0",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "ollaya:decima:small": [
+     "ollaya version is 0.18.0 | NAME ID SIZE MODIFIED decima:small ae8ba9b80ee1 510 MB Less than a second ago"
+    ]
+   }
+  }
+ },
+ "suite": "decision/contrast-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:7b5ec00299ad711d00a07822524b60abe1f43d1d7186e65695ebd5cff3502de2",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "6b1e035ad8f058f5f7fef6d9e41826097e7d1572"
+ },
+ "started_at": "2026-12-28T14:31:56.619Z",
+ "finished_at": "2026-12-28T14:31:56.619Z",
+ "totals": {
+  "items": 28,
+  "correct": 21,
+  "cost_usd": 0,
+  "p50_ms": 60.357700000167824,
+  "p95_ms": 83.3597999990161,
+  "errors": 0
+ },
+ "source": "import:v2"
+}
