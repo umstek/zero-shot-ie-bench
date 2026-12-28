@@ -205,9 +205,13 @@ const MEDIA = [
 ] as const;
 
 function MediaTable({ rows }: { rows: V2Row[] }) {
-  const right = (r: V2Row) => MEDIA.reduce((n, [k]) => n + (r[k]?.correct ?? 0), 0);
   const kinds = MEDIA.filter(([k]) => rows.some((r) => r[k]));
-  const sorted = [...rows].sort((a, b) => right(b) - right(a));
+  const sorted = [...rows].sort(
+    (a, b) =>
+      (b.imageHard?.correct ?? -1) - (a.imageHard?.correct ?? -1) ||
+      (b.image?.correct ?? -1) - (a.image?.correct ?? -1) ||
+      a.deployment.display.localeCompare(b.deployment.display),
+  );
   return (
     <div className="table-wrap">
       <table className="data-table">
@@ -258,17 +262,18 @@ export function V2Page() {
         </p>
         <p>
           The text questions are in English, and one person and one AI model voted on their answers
-          blind. Every model is sent the same question and the same label descriptions, and no
-          prompt is tuned for one model. The main set is <code>{V2_SUITES.main}</code>. The harder
-          set, <code>{V2_SUITES.hard}</code>, uses sarcasm, misleading topics and short policies. A
-          pair is two texts that differ by a few words, and it counts only when both answers are
-          right. One pair is left out, because its answer needs a rule the models were not told.
+          blind. Sets checked by one person say so. Every model gets the same texts and labels, and
+          no prompt is tuned for one model. Most also get the question and a description of each
+          label. Rerankers and a few small models take less. The main set is{" "}
+          <code>{V2_SUITES.main}</code>. The harder set, <code>{V2_SUITES.hard}</code>, uses
+          sarcasm, misleading topics and short policies. A pair is two texts that differ by a few
+          words, and it counts only when both answers are right. One pair is left out, because its
+          answer needs a rule the models were not told.
         </p>
         <p className="muted">
-          Small gaps mean little. With this many questions, one system has to win at least six
-          questions that the other gets wrong, and lose none, before the difference passes a 5%
-          test. Rerankers score each label description against the text and never see the question
-          sentence.
+          Small gaps mean little. For example, if one system wins six questions that the other gets
+          wrong and loses none, the difference just passes a 5% test. Five is not enough. Rerankers
+          score each label description against the text and never see the question sentence.
         </p>
       </header>
       {places.map(({ id, title, note, rows }) => {
@@ -282,7 +287,7 @@ export function V2Page() {
           <div className="card" key={id}>
             <h2>{title}</h2>
             <p className="muted">
-              {choice.length} deployments. {note}
+              {rows.length} deployments. {note}
               {choice.some((r) => namesOnly(r.deployment)) &&
                 " * These models read label names only, so they never see the descriptions."}
             </p>
@@ -337,7 +342,8 @@ export function V2Page() {
                 <p className="muted">
                   Every file was drawn by code or made by an AI model for this test, so no model can
                   have trained on it. One person answered every question before testing. A dash
-                  means the model does not take that kind of file. Each video question has two
+                  means there is no score, nearly always because the model does not take that kind
+                  of file. Models are sorted by the harder pictures. Each video question has two
                   options, so guessing gets about half right. Eight of the 20 clips also need the
                   sound, which Decision 3.0 cannot hear. The easy pictures only show which models
                   can read one. The harder ones need a second step, like following a line, reading a

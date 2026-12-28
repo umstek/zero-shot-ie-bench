@@ -42,7 +42,7 @@ const SYSTEM_TYPES: SystemType[] = [
     what: "Cross-encoders built for search. Given a query and a list of documents, they score how relevant each document is so the best results come first. Retrieval and RAG pipelines use them as a second stage.",
     example:
       "Query: “refund policy”. They rank the FAQ entry on returns above the one on shipping times.",
-    how: "Used as classifiers: the question is the query and each label is a document. The top-ranked label is the answer, and a softmax over the scores gives probabilities.",
+    how: "Used as classifiers: the text is the query and each label, with its description, is a document. The top-ranked label is the answer, and a softmax over the scores gives probabilities.",
     families:
       "Jina Reranker, Cohere Rerank, Voyage Rerank, BGE reranker, mxbai-rerank, GTE reranker, Amazon Rerank, Nemotron Rerank, Qwen3 Reranker",
   },
@@ -303,9 +303,9 @@ export function OverviewPage() {
             measurements.
           </li>
           <li>
-            <strong>Truthful latency &amp; cost:</strong> Local runs report runner-measured{" "}
-            <code>compute_ms</code> and amortized hardware cost (never <code>$0</code>); hosted runs
-            report client-side latency and provider-reported usage.
+            <strong>Truthful latency &amp; cost:</strong> Local runs report the model’s own time (
+            <code>compute_ms</code>). Their hardware cost is not worked out yet, so they show no
+            price. Hosted runs report client-side latency and the cost the provider charged.
           </li>
           <li>
             <strong>Zero Data Retention (ZDR):</strong> The <Link to="/v1/explore">Explorer</Link>{" "}

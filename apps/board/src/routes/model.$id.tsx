@@ -169,7 +169,8 @@ export function ModelPage() {
       <div className="card">
         <h2>Accuracy history</h2>
         <p className="muted">
-          One point per OK run. Diamonds mark a model-version boundary; hover for the run id.
+          One point per OK run, one line per question set and place. Diamonds mark a model-version
+          boundary; hover for the run id.
         </p>
         <EChart option={lineOption} height={320} />
       </div>
@@ -196,6 +197,7 @@ export function ModelPage() {
                 <th>Run</th>
                 <th>Track</th>
                 <th>Suite</th>
+                <th>Place</th>
                 <th>Date</th>
                 <th>Status</th>
                 <th>Accuracy</th>
@@ -210,6 +212,7 @@ export function ModelPage() {
                   <td className="mono">{r.run_id}</td>
                   <td>{r.track}</td>
                   <td>{r.suite}</td>
+                  <td>{r.where.kind === "local" ? r.where.machine : "cloud"}</td>
                   <td>{fmtDate(r.started_at)}</td>
                   <td>
                     {r.status}

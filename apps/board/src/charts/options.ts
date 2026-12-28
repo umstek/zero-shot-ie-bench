@@ -29,20 +29,24 @@ interface SeriesPoint {
   data?: Partial<HistoryPoint>;
 }
 
-/** Accuracy (0–100) over time, one series per deployment, with version markers. */
+/** Accuracy (0–100) over time, with version markers. One series per deployment, suite and
+ *  place, because scores from different questions do not make a trend. */
 export function historyLineOption(
   runs: RunWithTrack[],
   deployments: Deployment[],
 ): EChartsCoreOption {
   const byDep = new Map<string, RunWithTrack[]>();
   for (const run of runs) {
-    const list = byDep.get(run.deployment);
+    if (run.status !== "ok") continue;
+    const place = run.where.kind === "local" ? run.where.machine : "cloud";
+    const key = [run.deployment, run.suite, place].join(" · ");
+    const list = byDep.get(key);
     if (list) list.push(run);
-    else byDep.set(run.deployment, [run]);
+    else byDep.set(key, [run]);
   }
   const display = new Map(deployments.map((d): [string, string] => [d.deployment_id, d.display]));
 
-  const series = [...byDep.entries()].map(([depId, depRuns]) => {
+  const series = [...byDep.entries()].map(([key, depRuns]) => {
     const sorted = [...depRuns].sort((a, b) => Date.parse(a.started_at) - Date.parse(b.started_at));
     const points: HistoryPoint[] = [];
     const versions = new Set<string>();
@@ -66,7 +70,7 @@ export function historyLineOption(
       }
     }
     return {
-      name: display.get(depId) ?? depId,
+      name: key.replace(/^[^ ]+/, (id) => display.get(id) ?? id),
       type: "line" as const,
       symbolSize: 8,
       connectNulls: true,
@@ -728,6 +732,8 @@ export function v2Points(rows: V2Row[]): ComparePoint[] {
   const both = rows.some((r) => r.hard);
   return rows.flatMap(({ deployment, main, hard }) => {
     if (!main || (both && !hard)) return [];
+    // an unfinished run would put a model lower than it is
+    if (main.status !== "ok" || (hard && hard.status !== "ok")) return [];
     const correct = (main.correct ?? 0) + (hard?.correct ?? 0);
     const items = main.items + (hard?.items ?? 0);
     const suite = hard ? `${main.suite} + ${hard.suite}` : main.suite;

@@ -73,6 +73,7 @@ test("v2 points add both sets up and leave out rows with only one", () => {
   const run = (correct: number, p50_ms: number, suite: string) => ({
     correct,
     items: 48,
+    status: "ok",
     accuracy: correct / 48,
     p50_ms,
     suite,

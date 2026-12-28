@@ -43,6 +43,11 @@ const correct = (run?: Run) => run?.correct ?? 0;
 export function v2Rows(deployments: Deployment[], runs: RunWithTrack[], place: string): V2Row[] {
   const byId = new Map(deployments.map((d) => [d.deployment_id, d]));
   const rows = new Map<string, V2Row>();
+  // a run that did not reach every question has no comparable score
+  const size = new Map<string, number>();
+  for (const r of runs) size.set(r.suite, Math.max(size.get(r.suite) ?? 0, r.items));
+  const newer = (a: Run, b: Run) =>
+    a.status === b.status ? a.started_at > b.started_at : a.status === "ok";
   for (const run of runs) {
     const slot = (Object.keys(V2_SUITES) as (keyof typeof V2_SUITES)[]).find(
       (k) => V2_SUITES[k] === run.suite,
@@ -51,9 +56,10 @@ export function v2Rows(deployments: Deployment[], runs: RunWithTrack[], place: s
     const deployment = byId.get(run.deployment);
     if (!slot || !deployment || at !== place || run.accuracy == null) continue;
     if (run.status === "failed" || run.status === "deferred") continue;
+    if (run.items < (size.get(run.suite) ?? 0)) continue;
     const row = rows.get(run.deployment) ?? { key: `${place}/${run.deployment}`, deployment };
     const old = row[slot];
-    if (!old || run.started_at > old.started_at) row[slot] = run;
+    if (!old || newer(run, old)) row[slot] = run;
     rows.set(run.deployment, row);
   }
   return [...rows.values()].sort(
