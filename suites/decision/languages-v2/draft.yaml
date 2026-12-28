@@ -1,5 +1,5 @@
-# Two English questions about text in other languages. Votes pending.
-# which: tell close languages apart. The same sentence in each, "I would like a cup of coffee without sugar, please."
+# Two English questions about text in other languages. See review.json for who checked them.
+# which: tell close languages apart. The same request in each: a cup of coffee without sugar.
 which:
   prompt: "Which language is this text written in?"
   groups:
@@ -16,8 +16,8 @@ which:
         - [lg-07, ca, Catalan, "Vull una tassa de cafè sense sucre, si us plau."]
     - options: [Ukrainian, Russian, Bulgarian]
       items:
-        - [lg-08, uk, Ukrainian, "Я хочу чашку кави без цукру, будь ласка."]
-        - [lg-09, ru, Russian, "Я хочу чашку кофе без сахара, пожалуйста."]
+        - [lg-08, uk, Ukrainian, "Мені, будь ласка, чашку кави без цукру."]
+        - [lg-09, ru, Russian, "Мне, пожалуйста, чашку кофе без сахара."]
         - [lg-10, bg, Bulgarian, "Искам чаша кафе без захар, моля."]
     - options: [Hindi, Marathi, Nepali]
       items:
@@ -26,7 +26,7 @@ which:
         - [lg-13, ne, Nepali, "मलाई चिनी नभएको एक कप कफी चाहियो।"]
     - options: [Turkish, Azerbaijani]
       items:
-        - [lg-14, tr, Turkish, "Şekersiz bir fincan kahve istiyorum, lütfen."]
+        - [lg-14, tr, Turkish, "Şekersiz bir fincan kahve alabilir miyim, lütfen?"]
         - [lg-15, az, Azerbaijani, "Zəhmət olmasa, şəkərsiz bir fincan qəhvə istəyirəm."]
     # typed in English letters, the way people write in chats
     - options: [Sinhala, Tamil, Hindi]

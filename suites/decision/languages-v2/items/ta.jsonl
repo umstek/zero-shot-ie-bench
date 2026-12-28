@@ -1,0 +1,1 @@
+{"item_id":"lg-17","lang":"ta","tier":null,"input":{"text":"Enakku sakkarai illaama oru kaapi venum.","images":[]},"question":{"type":"choice","options":["Sinhala","Tamil","Hindi"],"instructions":"Which language is this text written in?"},"gold":"Tamil"}

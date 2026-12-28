@@ -1,0 +1,1 @@
+{"item_id":"rd-09","lang":"cy","tier":null,"input":{"text":"Mae'r siop ar agor bob dydd heblaw dydd Sul. Mae'n cau'n gynharach ddydd Mawrth.","images":[]},"question":{"type":"choice","options":["Monday","Tuesday","Sunday"],"instructions":"On which day is the shop closed all day?"},"gold":"Sunday"}

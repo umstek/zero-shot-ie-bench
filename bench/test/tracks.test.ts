@@ -401,6 +401,7 @@ describe("track registry", () => {
       "hard-v2",
       "image-hard-v2",
       "image-v2",
+      "languages-v2",
       "mixed-pool",
       "mixed-v2",
       "multilingual-pool",

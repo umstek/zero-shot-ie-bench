@@ -1,0 +1,2 @@
+{"item_id":"rd-08","lang":"is","tier":null,"input":{"text":"Búðin er opin alla daga nema mánudaga. Á sunnudögum lokar hún fyrr.","images":[]},"question":{"type":"choice","options":["Monday","Tuesday","Sunday"],"instructions":"On which day is the shop closed all day?"},"gold":"Monday"}
+{"item_id":"rd-18","lang":"is","tier":null,"input":{"text":"Omar vildi borga fyrir matinn en á endanum borgaði Ana.","images":[]},"question":{"type":"choice","options":["Ana","Omar"],"instructions":"Who paid for the meal?"},"gold":"Ana"}

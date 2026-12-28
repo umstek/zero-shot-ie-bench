@@ -1,0 +1,1 @@
+{"item_id":"lg-05","lang":"pt","tier":null,"input":{"text":"Quero uma chávena de café sem açúcar, por favor.","images":[]},"question":{"type":"choice","options":["Spanish","Portuguese","Galician","Catalan"],"instructions":"Which language is this text written in?"},"gold":"Portuguese"}

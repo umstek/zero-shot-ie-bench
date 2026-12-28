@@ -16,6 +16,7 @@ test("v2 keeps v1 immutable, balances core labels and separates answers from rev
     "hard-v2",
     "image-hard-v2",
     "image-v2",
+    "languages-v2",
     "mixed-v2",
     "video-v2",
     "records-v2",
@@ -53,6 +54,12 @@ test("v2 keeps v1 immutable, balances core labels and separates answers from rev
       .map(facts)
       .sort(),
   );
+  const languages = rows.filter((r) => r.pool === "languages");
+  expect(
+    loadSuite("decision/languages-v2")
+      .items.map((i) => [i.item_id, i.lang, i.input.text, i.question.options, i.gold])
+      .sort(),
+  ).toEqual(languages.map((r) => [r.id, r.lang, r.input, r.options, r.gold]).sort());
   for (const pool of ["hard", "contrast"]) {
     const core = rows.filter((r) => r.pool === pool);
     const signed = loadSuite(`decision/${pool}-v2`).items;

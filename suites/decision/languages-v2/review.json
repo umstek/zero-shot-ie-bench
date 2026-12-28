@@ -1,0 +1,664 @@
+[
+  {
+    "item_id": "lg-01",
+    "gold": "Danish",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Danish",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Danish",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "lg-02",
+    "gold": "Norwegian",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Norwegian",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Norwegian",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "lg-03",
+    "gold": "Swedish",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Swedish",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Swedish",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "lg-04",
+    "gold": "Spanish",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Spanish",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Spanish",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "lg-05",
+    "gold": "Portuguese",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Portuguese",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Portuguese",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "lg-06",
+    "gold": "Galician",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Galician",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Galician",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "lg-07",
+    "gold": "Catalan",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Catalan",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Catalan",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "lg-08",
+    "gold": "Ukrainian",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Ukrainian",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Ukrainian",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "lg-09",
+    "gold": "Russian",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Russian",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Russian",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "lg-10",
+    "gold": "Bulgarian",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Bulgarian",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Bulgarian",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "lg-11",
+    "gold": "Hindi",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Hindi",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Hindi",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "lg-12",
+    "gold": "Marathi",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Marathi",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Marathi",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "lg-13",
+    "gold": "Nepali",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Nepali",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Nepali",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "lg-14",
+    "gold": "Turkish",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Turkish",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Turkish",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "lg-15",
+    "gold": "Azerbaijani",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Azerbaijani",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Azerbaijani",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "lg-16",
+    "gold": "Sinhala",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Sinhala",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Sinhala",
+        "confidence": 0.95
+      },
+      {
+        "reviewer": "human-1",
+        "blind": true,
+        "answer": "Sinhala",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "lg-17",
+    "gold": "Tamil",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Tamil",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Tamil",
+        "confidence": 0.95
+      },
+      {
+        "reviewer": "human-1",
+        "blind": true,
+        "answer": "Tamil",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "lg-18",
+    "gold": "Hindi",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Hindi",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Hindi",
+        "confidence": 0.95
+      },
+      {
+        "reviewer": "human-1",
+        "blind": true,
+        "answer": "Hindi",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "rd-01",
+    "gold": "Tuesday",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Tuesday",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Tuesday",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "rd-02",
+    "gold": "Monday",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Monday",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Monday",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "rd-03",
+    "gold": "Sunday",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Sunday",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Sunday",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "rd-04",
+    "gold": "Tuesday",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Tuesday",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Tuesday",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "rd-05",
+    "gold": "Sunday",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Sunday",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Sunday",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "rd-06",
+    "gold": "Monday",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Monday",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Monday",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "rd-07",
+    "gold": "Tuesday",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Tuesday",
+        "confidence": 0.98,
+        "natural": false,
+        "reason": "Mixes formal 'කඩය' and intransitive 'ඇරෙන්නේ නැහැ' with colloquial transitive verbs; more natural: 'කඩේ අඟහරුවාදා අරින්නේ නැහැ. අනිත් හැම දවසකම අරිනවා. සඳුදාට වේලාසනින් වහනවා.'"
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Tuesday",
+        "confidence": 0.95
+      },
+      {
+        "reviewer": "human-1",
+        "blind": true,
+        "answer": "Tuesday",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "rd-08",
+    "gold": "Monday",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Monday",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Monday",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "rd-09",
+    "gold": "Sunday",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Sunday",
+        "confidence": 0.98
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Sunday",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "rd-11",
+    "gold": "Omar",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Omar",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Omar",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "rd-12",
+    "gold": "Ana",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Ana",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Ana",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "rd-13",
+    "gold": "Omar",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Omar",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Omar",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "rd-14",
+    "gold": "Ana",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Ana",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Ana",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "rd-15",
+    "gold": "Omar",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Omar",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Omar",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "rd-16",
+    "gold": "Ana",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Ana",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Ana",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "rd-17",
+    "gold": "Omar",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Omar",
+        "confidence": 0.98
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Omar",
+        "confidence": 0.95
+      },
+      {
+        "reviewer": "human-1",
+        "blind": true,
+        "answer": "Omar",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "item_id": "rd-18",
+    "gold": "Ana",
+    "votes": [
+      {
+        "reviewer": "gemini-4-neon",
+        "blind": true,
+        "answer": "Ana",
+        "confidence": 1
+      },
+      {
+        "reviewer": "claude-opus-5-6",
+        "blind": false,
+        "answer": "Ana",
+        "confidence": 0.95
+      }
+    ]
+  }
+]

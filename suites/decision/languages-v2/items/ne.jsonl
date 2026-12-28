@@ -1,0 +1,1 @@
+{"item_id":"lg-13","lang":"ne","tier":null,"input":{"text":"मलाई चिनी नभएको एक कप कफी चाहियो।","images":[]},"question":{"type":"choice","options":["Hindi","Marathi","Nepali"],"instructions":"Which language is this text written in?"},"gold":"Nepali"}

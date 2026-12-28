@@ -1,0 +1,29 @@
+id: decision/languages-v2
+version: 2
+track: decision
+languages:
+  - az
+  - bg
+  - ca
+  - cy
+  - da
+  - es
+  - fr
+  - gl
+  - hi
+  - is
+  - mr
+  - ne
+  - no
+  - pt
+  - ru
+  - si
+  - sv
+  - ta
+  - tr
+  - uk
+  - vi
+  - zh
+scorer: exact-choice
+items_license: null
+reviewers: two AI models, and a person for 5 of 35, see review.json
