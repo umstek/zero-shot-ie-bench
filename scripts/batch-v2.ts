@@ -93,6 +93,8 @@ async function work(d: (typeof jobs)[number]) {
         question: q,
       }));
       for (let attempt = 0; ; attempt++) {
+        // another model may have reached the cap while this one waited
+        if (spent >= cap) return;
         const start = performance.now();
         let wait = 0;
         let answer: { prediction: unknown; error: string | null } = {
@@ -100,6 +102,7 @@ async function work(d: (typeof jobs)[number]) {
           error: null,
         };
         let cost = 0;
+        let unpriced = false;
         try {
           const response = await adapter.send(
             { model_id: d.endpoint, items },
@@ -112,7 +115,9 @@ async function work(d: (typeof jobs)[number]) {
                 fetch(u, { ...o, signal: AbortSignal.timeout(60_000) })) as typeof fetch,
             },
           );
-          cost = Number((response.usage as { cost?: number } | null)?.cost ?? 0);
+          const reported = (response.usage as { cost?: number } | null)?.cost;
+          unpriced = typeof reported !== "number";
+          cost = reported ?? 0;
           const r = response.results[at];
           answer = { prediction: r?.prediction ?? null, error: r ? r.error : "missing result" };
         } catch (err) {
@@ -139,6 +144,8 @@ async function work(d: (typeof jobs)[number]) {
           latency_ms: Math.round(performance.now() - start),
         };
         appendFileSync(out, `${JSON.stringify(record)}\n`);
+        // the cap cannot hold a route that does not say what it charged
+        if (unpriced) return;
         break;
       }
     }

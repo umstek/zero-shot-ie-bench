@@ -95,6 +95,7 @@ type Cohort = {
   model_version: string;
   where: RunMetaOut["where"];
   served_version: string | null;
+  params?: Record<string, unknown>;
   started_at: string;
   finished_at: string;
   answers: Map<string, Answer>;
@@ -116,6 +117,12 @@ function hosted(path: string, suite: string): Cohort[] {
     "decision/hard-v2": "hard",
   }[suite];
   assert(pool, `no hosted answers for ${suite}`);
+  const codes = new Map(
+    loadSuite(suite).items.map((i) => [
+      i.item_id,
+      sha([i.lang, i.item_id, i.input.text, i.question.options]).slice(0, 16),
+    ]),
+  );
   const groups = new Map<string, ReturnType<typeof readRows>>();
   for (const row of readRows(path)) {
     assert(row.described !== false, `${path}: bare wording`);
@@ -124,8 +131,15 @@ function hosted(path: string, suite: string): Cohort[] {
   return [...groups].map(([id, rows]) => {
     const d = deployments.get(id);
     assert(d?.kind === "hosted", `unknown hosted deployment ${id}`);
+    const setup = (r: (typeof rows)[number]) => JSON.stringify([r.model_version, r.params]);
+    assert(
+      rows.every((r) => setup(r) === setup(rows[0])),
+      `${id}: answers from different versions or settings`,
+    );
     const answers = new Map<string, Answer>();
     for (const row of rows) {
+      const code = codes.get(row.item_id);
+      assert(!code || row.code === code, `${id}: ${row.item_id} was asked a different question`);
       const old = answers.get(row.item_id);
       // Keep the answer when an earlier or later attempt failed, but every charge.
       const best = old && !old.error ? old : row;
@@ -136,6 +150,7 @@ function hosted(path: string, suite: string): Cohort[] {
       deployment: id,
       model_version: rows[0].model_version,
       where: { kind: "hosted", provider: d.provider, endpoint: d.endpoint, adapter: d.adapter },
+      params: rows[0].params ?? {},
       served_version: rows.findLast((r) => r.served_version)?.served_version ?? null,
       started_at: at[0] ?? "",
       finished_at: at.at(-1) ?? "",
@@ -146,10 +161,8 @@ function hosted(path: string, suite: string): Cohort[] {
 
 function local(dir: string, suffix: string, suite: string, machine: string): Cohort[] {
   const { models, machines } = loadCatalog();
-  assert(
-    machines.some((m) => m.id === machine),
-    `unknown machine ${machine}`,
-  );
+  const spec = machines.find((m) => m.id === machine);
+  assert(spec, `unknown machine ${machine}`);
   const all = models.flatMap((m) =>
     m.deployments.flatMap((d) => (d.kind === "local" ? [{ model: m.id, d }] : [])),
   );
@@ -159,6 +172,14 @@ function local(dir: string, suffix: string, suite: string, machine: string): Coh
     const rows = new Map(readRows(join(dir, file)).map((r) => [r.item_id, r]));
     if (!asked.some((a) => rows.has(a.id))) return []; // a model for the other track
     const [first] = rows.values();
+    const setup = (r: typeof first) =>
+      JSON.stringify([r.model, r.revisions, r.torch, r.transformers, r.threads, r.gpu]);
+    assert(
+      [...rows.values()].every((r) => setup(r) === setup(first)),
+      `${file}: answers from different models or machines`,
+    );
+    // a GPU machine's answers must come from its GPU, a laptop's from its processor
+    assert.equal(first.gpu ?? null, spec.gpus[0]?.model ?? null, `${file}: not run on ${machine}`);
     const name = first.model as string;
     const short = name.split("/").at(-1);
     const own = all.filter((x) => x.d.id === name);
@@ -227,22 +248,30 @@ if (import.meta.main) {
     const gaps = items.filter((i) => i.error && i.error !== "model refused").length;
     const complete = items.length === suite.items.length && gaps === 0;
     const place = c.where.kind === "local" ? c.where.machine : "hosted";
-    const runId = [args.suite.split("/")[1], place, c.deployment, c.finished_at.slice(0, 10)]
+    let runId = [args.suite.split("/")[1], place, c.deployment, c.finished_at.slice(0, 10)]
       .join("-")
       .replaceAll(/[^\w.-]/g, "_");
     const month = c.started_at.slice(0, 7);
-    const path = `runs/${suite.meta.track}/${month}/${runId}.meta.json`;
+    const file = (id: string) => `runs/${suite.meta.track}/${month}/${id}.meta.json`;
+    const root = join(import.meta.dir, "..");
+    // a second set of answers from the same day gets its own ID
+    if (
+      existsSync(join(root, file(runId))) &&
+      JSON.parse(readFileSync(join(root, file(runId)), "utf8")).finished_at !== c.finished_at
+    )
+      runId += `T${c.finished_at.slice(11, 19).replaceAll(":", "")}`;
+    const path = file(runId);
     console.log(
       `${sum.correct}/${suite.items.length}${complete ? "" : ` partial (${gaps} failed, ${suite.items.length - items.length} missing)`} ${path}`,
     );
-    if (!args.write || existsSync(join(import.meta.dir, "..", path))) continue;
+    if (!args.write || existsSync(join(root, path))) continue;
     const identity = {
       deployment: c.deployment,
       model_version: c.model_version,
       suite: suite.id,
       suite_version: suite.meta.version,
       suite_hash: suite.hash,
-      params: {},
+      params: c.params ?? {},
     };
     const writer = new RunWriter(identity, c.where, runId);
     for (const item of items) writer.push(item);

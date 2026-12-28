@@ -314,7 +314,8 @@ export function review(rows: Row[], key: boolean) {
       return {
         code,
         task,
-        lang,
+        // for a question about the language, its code is the answer
+        ...(id.startsWith("lg-") && !key ? {} : { lang }),
         input,
         options,
         ...(prompt && { prompt }),

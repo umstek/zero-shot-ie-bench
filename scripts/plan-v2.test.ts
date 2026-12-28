@@ -70,12 +70,14 @@ test("v2 keeps v1 immutable, balances core labels and separates answers from rev
     const shown = [
       "code",
       "input",
-      "lang",
+      // on a question about the language, its code would be the answer
+      ...("lang" in r ? ["lang"] : []),
       "options",
       ...("prompt" in r ? ["prompt"] : []),
       "task",
     ];
     expect(Object.keys(r).sort()).toEqual(shown);
+    expect("lang" in r).toBe(!key.find((k) => k.code === r.code)?.id?.startsWith("lg-"));
     if (r.task === "ner-labels") expect(r.input).not.toContain("|");
   }
 });
