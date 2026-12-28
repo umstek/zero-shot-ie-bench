@@ -45,7 +45,8 @@ both metrics.
 Cost per item, latency and failure rate apply to every track. Local
 latency is the runner's server-measured `compute_ms`; hosted latency is
 client-side around the adapter call, with the provider's own usage block
-recorded per item.
+recorded per item. Runs marked `import:v2` were collected
+outside the bench command and carry no token usage.
 
 ## NER scores
 
@@ -101,6 +102,6 @@ as `v0_cost_derived`. The run format also uses zero for missing spend.
 For new rows the README labels a zero total as free only for an explicit
 `:free` route. Unpriced and zero-spend runs are excluded from price picks.
 
-Local cost uses `machine.$/h × wall-time
-÷ items`, with owned machines carrying an amortised rate (hardware ÷
-expected life + power) — local cost is never shown as $0.
+Local cost is not measured yet: local runs record zero, and the board and README
+show no price for them. The plan is `machine.$/h × wall-time ÷ items`, with owned
+machines carrying an amortised rate (hardware ÷ expected life + power).

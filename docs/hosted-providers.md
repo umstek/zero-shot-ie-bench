@@ -81,8 +81,8 @@ total number
 The editor supports `text`, `number` and `date`. The response preserves
 the vendor's field values and any evidence or uncertainty it returns.
 OpenRouter uses its alpha extraction endpoint. Workers AI Clairic and
-Clairic Flash use a separate adapter. Typed extraction has no scored
-suite yet. Use the CLI for span NER.
+Clairic Flash use a separate adapter. Typed extraction is scored on
+`typed-extract/fields-v2`. Use the CLI for span NER.
 
 The playground keeps credentials in tab memory and sends requests directly
 to the chosen provider. Reload to clear the keys. Keep server credentials

@@ -1,7 +1,9 @@
 # Benchmark v2 · run plan
 
 **Five suites signed.** `decision/mixed-v2`, `decision/hard-v2`,
-`decision/contrast-v2`, `ner/spans-v2` and `typed-extract/fields-v2` are live. The other questionnaires are drafts under `suites/<track>/<name>/draft.yaml`. They have no
+`decision/contrast-v2`, `ner/spans-v2` and `typed-extract/fields-v2` are live. Five more are
+live with answers checked by one person: `decision/image-v2`, `decision/image-hard-v2`,
+`decision/audio-v2`, `decision/video-v2` and `ner/records-v2`. The other questionnaires are drafts under `suites/<track>/<name>/draft.yaml`. They have no
 `suite.yaml`, so the CLI cannot accidentally spend money on them.
 The public pilot is development data. The v1 data stays intact. The NER board now ranks eligible span scores.
 
@@ -61,8 +63,10 @@ inspect one deployment. Neither command promotes a suite or sends requests.
 ## Fill choice gaps
 
 ```sh
-bun scripts/gap-v2.ts --provider openrouter --pools mixed,contrast --out _trials/cloud/openrouter.jsonl
+bun scripts/gap-v2.ts --provider openrouter --pools mixed,contrast --described --out _trials/cloud/openrouter.jsonl
 ```
+
+The live suites use the described wording, and the importer refuses answers to the bare one.
 
 This plans only. It lists each deployment with its missing question IDs, and a cost
 estimate from past runs. Name only signed pools when sending. Unavailable deployments are left out of v2. Add `--send --max-usd N`

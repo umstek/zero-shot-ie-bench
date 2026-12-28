@@ -12,8 +12,9 @@ One entry per release or arrival round. The run history itself lives in
   [runner](runners/gliner-moe/README.md).
 - Retired Von, which its author has archived.
 - Added benchmark v2 results on a new board page. Every model gets the same
-  described question. Cloud, GPU and laptop results have separate tables.
-- Added speed and price charts to the v2 page, one set per place the models ran.
+  texts and labels. Cloud, GPU and laptop results have separate tables.
+- Added accuracy against speed charts to the v2 page, one per place the models ran, and
+  accuracy against price for the cloud.
 - Benchmark v2 is now the front page. Version 1 moved to `/v1`, and its old
   addresses redirect. Models, terms and methods moved to `/about`.
 - Added cloud name-finding through OpenRouter's extraction models.
@@ -26,6 +27,10 @@ One entry per release or arrival round. The run history itself lives in
 - The small-decisions runner takes pictures (D1, Decision 3.0, Intern-Decision), sound
   (D1 Omni) and video (Decision 3.0).
 - Added `ner/records-v2`: tracking codes, cities, carriers, dates, times and rooms.
+- Fixed name positions when a cloud model returns names without them: a name now takes a
+  place that no other label holds. Affected models were tested again.
+- The bench stops when an adapter would drop a picture, sound or video, sends no question
+  IDs to cloud models, and never gives credit for a missing answer.
 - Drafted questions about other languages.
 - Signed `decision/hard-v2`: sarcasm, misleading topics and short policies,
   with every rule stated in the prompt.
