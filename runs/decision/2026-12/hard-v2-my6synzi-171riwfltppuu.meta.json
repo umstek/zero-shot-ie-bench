@@ -1,0 +1,34 @@
+{
+ "run_id": "hard-v2-my6synzi-171riwfltppuu",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "clef-2.openrouter",
+ "model_version": "clef-2@2026-12",
+ "served_version": "cloudflare/clef-2-20261211",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "cloudflare/clef-2",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/hard-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:4167139fd5374c44080652b4fd017af7abda2e7890b8e8e0048c3d480f6f6bb5",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "c48892423c029ac102d9d8bbe4227b110f3e8065"
+ },
+ "started_at": "2026-12-28T04:54:13.230Z",
+ "finished_at": "2026-12-28T04:54:24.790Z",
+ "totals": {
+  "items": 48,
+  "correct": 46,
+  "cost_usd": 0.0026359200000000004,
+  "p50_ms": 241,
+  "p95_ms": 329,
+  "errors": 0
+ },
+ "source": "bench"
+}

@@ -1,0 +1,34 @@
+{
+ "run_id": "contrast-v2-my6szjje-14csn8wj51w5s",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "guardian-1-decider.openrouter",
+ "model_version": "guardian-1-decider@2026-12",
+ "served_version": "perplexity/guardian-1-decider-20261216",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "perplexity/guardian-1-decider",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/contrast-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:7b5ec00299ad711d00a07822524b60abe1f43d1d7186e65695ebd5cff3502de2",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "c48892423c029ac102d9d8bbe4227b110f3e8065"
+ },
+ "started_at": "2026-12-28T04:54:54.122Z",
+ "finished_at": "2026-12-28T04:55:03.647Z",
+ "totals": {
+  "items": 28,
+  "correct": 26,
+  "cost_usd": 0.00006337999999999999,
+  "p50_ms": 332,
+  "p95_ms": 385,
+  "errors": 0
+ },
+ "source": "bench"
+}

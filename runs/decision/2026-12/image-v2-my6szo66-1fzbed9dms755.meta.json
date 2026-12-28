@@ -1,0 +1,34 @@
+{
+ "run_id": "image-v2-my6szo66-1fzbed9dms755",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "heygen-decision-1-turbo.openrouter",
+ "model_version": "heygen-decision-1-turbo@2026-12",
+ "served_version": "heygen/heygen-decision-1-turbo-20261112",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "heygen/heygen-decision-1-turbo",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/image-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:2d4480c54838e316c2104fd42179eea28bb241262862fff7bf47a5cc1b756c73",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "c48892423c029ac102d9d8bbe4227b110f3e8065"
+ },
+ "started_at": "2026-12-28T04:55:00.126Z",
+ "finished_at": "2026-12-28T04:55:18.649Z",
+ "totals": {
+  "items": 24,
+  "correct": 24,
+  "cost_usd": 0.00255294,
+  "p50_ms": 698,
+  "p95_ms": 1283,
+  "errors": 0
+ },
+ "source": "bench"
+}

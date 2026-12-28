@@ -1,0 +1,36 @@
+{
+ "run_id": "hard-v2-my6t0a63-3fdy14ejv9tqu",
+ "status": "partial",
+ "deferred_reason": null,
+ "deployment": "span-01-lite.openrouter-free",
+ "model_version": "span-01-lite@2026-09",
+ "served_version": "respan/span-01-lite-20260925",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "respan/span-01-lite:free",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/hard-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:4167139fd5374c44080652b4fd017af7abda2e7890b8e8e0048c3d480f6f6bb5",
+ "params": {
+  "choice_as_noul": true
+ },
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "c48892423c029ac102d9d8bbe4227b110f3e8065"
+ },
+ "started_at": "2026-12-28T04:55:28.635Z",
+ "finished_at": "2026-12-28T04:59:11.924Z",
+ "totals": {
+  "items": 48,
+  "correct": 43,
+  "cost_usd": 0,
+  "p50_ms": 3449,
+  "p95_ms": 12548,
+  "errors": 3
+ },
+ "source": "bench"
+}

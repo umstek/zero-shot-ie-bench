@@ -1,0 +1,34 @@
+{
+ "run_id": "image-v2-my6t0tc4-yszomft6bslo",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "guardian-1-decider.openrouter",
+ "model_version": "guardian-1-decider@2026-12",
+ "served_version": "perplexity/guardian-1-decider-20261216",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "perplexity/guardian-1-decider",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/image-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:2d4480c54838e316c2104fd42179eea28bb241262862fff7bf47a5cc1b756c73",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "c48892423c029ac102d9d8bbe4227b110f3e8065"
+ },
+ "started_at": "2026-12-28T04:55:53.476Z",
+ "finished_at": "2026-12-28T04:56:06.634Z",
+ "totals": {
+  "items": 24,
+  "correct": 24,
+  "cost_usd": 0.00030886,
+  "p50_ms": 429,
+  "p95_ms": 952,
+  "errors": 0
+ },
+ "source": "bench"
+}

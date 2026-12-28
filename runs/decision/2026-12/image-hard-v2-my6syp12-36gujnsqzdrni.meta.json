@@ -1,0 +1,34 @@
+{
+ "run_id": "image-hard-v2-my6syp12-36gujnsqzdrni",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "joey-1.openrouter",
+ "model_version": "joey-1@2026-12",
+ "served_version": "baseten/joey-1-20261029",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "baseten/joey-1",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/image-hard-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:81dc31fe341ccf80a6f5fb8764767338779732105dcee43a104b21256e0a222c",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "c48892423c029ac102d9d8bbe4227b110f3e8065"
+ },
+ "started_at": "2026-12-28T04:54:14.582Z",
+ "finished_at": "2026-12-28T04:54:33.143Z",
+ "totals": {
+  "items": 24,
+  "correct": 11,
+  "cost_usd": 0.0001853,
+  "p50_ms": 830,
+  "p95_ms": 882,
+  "errors": 0
+ },
+ "source": "bench"
+}
