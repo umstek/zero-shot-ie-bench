@@ -1,0 +1,34 @@
+{
+ "run_id": "hard-v2-my79fd4v-p8534k60ab9z",
+ "status": "partial",
+ "deferred_reason": null,
+ "deployment": "sage2.openrouter",
+ "model_version": "sage2@2026-12",
+ "served_version": "levanto/sage2-20261209",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "levanto/sage2",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/hard-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:4167139fd5374c44080652b4fd017af7abda2e7890b8e8e0048c3d480f6f6bb5",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "2004ff66938db8f7692721d298dbf2a6aebb0e60"
+ },
+ "started_at": "2026-12-28T12:35:06.175Z",
+ "finished_at": "2026-12-28T12:35:29.049Z",
+ "totals": {
+  "items": 48,
+  "correct": 46,
+  "cost_usd": 0.0009247000000000005,
+  "p50_ms": 411,
+  "p95_ms": 675,
+  "errors": 1
+ },
+ "source": "bench"
+}

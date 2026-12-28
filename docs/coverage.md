@@ -100,9 +100,9 @@ The last three columns count deployments with a result. The same model from two 
 | `decision/audio-v2` | Sounds, music, speech, and which language is spoken | Sound | 39 | en | 5 | 1 | 1 |
 | `decision/contrast-v2` | Pairs of texts that differ by a few words | Text | 28 | en | 65 | 61 | 43 |
 | `decision/hard-v2` | Sarcasm, misleading topics and short policies | Text | 48 | en | 65 | 61 | 43 |
-| `decision/image-hard-v2` | Pictures that need a second step, such as reading a clock | Pictures | 24 | en | 25 | 10 | 7 |
+| `decision/image-hard-v2` | Pictures that need a second step, such as reading a clock | Pictures | 24 | en | 26 | 10 | 7 |
 | `decision/image-v2` | Easy pictures and photos | Pictures | 24 | en | 26 | 10 | 7 |
-| `decision/languages-v2` | Texts in other languages: what they say, and which language it is | Text | 35 | 22 | 64 | 61 | 43 |
+| `decision/languages-v2` | Texts in other languages: what they say, and which language it is | Text | 35 | 22 | 65 | 61 | 43 |
 | `decision/mixed-v2` | Mood and topic of short texts | Text | 48 | en | 65 | 61 | 43 |
 | `decision/speech-languages-v2` | One clip in each of nine languages: which language, what it says | Sound | 18 | 9 | 5 | 1 | 1 |
 | `decision/video-v2` | Short clips, some of which also need the sound | Video | 20 | en | 5 | 5 | 3 |
