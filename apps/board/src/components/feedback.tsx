@@ -90,9 +90,22 @@ function fmtTimestamp(epochMs: number): string {
   return date.toISOString().slice(0, 16).replace("T", " ");
 }
 
-export function FeedbackSection() {
+/** Comments for the page, or for one `topic` on it, such as a question. */
+export function FeedbackSection({
+  topic,
+  title = "Feedback",
+  intro = "Spot a bug, missing model, or question about this page? Leave a note — no account required.",
+  empty = "No feedback on this page yet.",
+  placeholder = "Share feedback, corrections, or model requests…",
+}: {
+  topic?: string;
+  title?: string;
+  intro?: string;
+  empty?: string;
+  placeholder?: string;
+}) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const thread = useMemo(() => threadForPathname(pathname), [pathname]);
+  const thread = useMemo(() => threadForPathname(topic ?? pathname), [topic, pathname]);
 
   const authorInputId = useId();
   const bodyInputId = useId();
@@ -346,10 +359,10 @@ export function FeedbackSection() {
   }
 
   return (
-    <section className="card feedback" aria-label="Feedback and discussion">
+    <section className={topic ? "feedback" : "card feedback"} aria-label={title}>
       <div className="feedback-head">
         <h2>
-          Feedback{" "}
+          {title}{" "}
           {mounted && !loading && (
             <span className="type-count" title={`${comments.length} comments`}>
               {comments.length}
@@ -358,9 +371,7 @@ export function FeedbackSection() {
         </h2>
         <span className="muted mono feedback-thread">/{thread}</span>
       </div>
-      <p className="muted feedback-intro">
-        Spot a bug, missing model, or question about this page? Leave a note — no account required.
-      </p>
+      <p className="muted feedback-intro">{intro}</p>
 
       {!mounted || loading ? (
         <p className="muted feedback-status">Loading feedback…</p>
@@ -369,7 +380,7 @@ export function FeedbackSection() {
           {loadError}
         </p>
       ) : roots.length === 0 ? (
-        <p className="muted feedback-status">No feedback on this page yet.</p>
+        <p className="muted feedback-status">{empty}</p>
       ) : (
         <>
           <ul className="feedback-list">{roots.map((c) => renderComment(c, false))}</ul>
@@ -424,7 +435,7 @@ export function FeedbackSection() {
             required
             value={body}
             onChange={(e) => setBody(e.target.value)}
-            placeholder="Share feedback, corrections, or model requests…"
+            placeholder={placeholder}
           />
         </div>
 

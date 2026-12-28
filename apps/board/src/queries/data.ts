@@ -1,5 +1,5 @@
 import { use } from "react";
-import type { Deployment, Run, RunWithTrack, Spectrum } from "../types";
+import type { Deployment, QuestionSet, Run, RunWithTrack, Spectrum } from "../types";
 
 // Promise cache keyed by URL — survives re-renders; re-created on HMR, which is fine.
 const cache = new Map<string, Promise<unknown>>();
@@ -49,4 +49,9 @@ export function boardData(): Promise<BoardData> {
 /** Suspends until the lake JSON is loaded — wrap the route tree in <Suspense>. */
 export function useBoardData(): BoardData {
   return use(boardData());
+}
+
+/** Every version 2 question with its answer. Only the questions page loads it. */
+export function useQuestions(): QuestionSet[] {
+  return use(fetchJson<QuestionSet[]>("/data/questions.json"));
 }

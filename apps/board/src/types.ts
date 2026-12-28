@@ -152,3 +152,30 @@ export interface Deployment {
   feasible_on?: Record<string, boolean>;
   latest_run?: DeploymentLatestRun;
 }
+
+/** One version 2 question (build/questions.json). */
+export interface Question {
+  id: string;
+  /** null when the question asks which language it is */
+  lang: string | null;
+  type: "choice" | "ner-labels" | "typed-extract";
+  text: string | null;
+  media?: { type: "image" | "audio" | "video"; url: string } | null;
+  ask: string | null;
+  options: string[] | null;
+  criteria: Record<string, string> | null;
+  fields: Record<string, { type: string; instructions: string }> | null;
+  gold: unknown;
+}
+
+export interface QuestionSet {
+  id: string;
+  title: string;
+  input: "text" | "image" | "audio" | "video";
+  /** who checked the answers, where the set says so */
+  reviewers: string | null;
+  items: Question[];
+  /** one character per question: the option picked ("-" for none), or 1 and 0 for
+   *  right and wrong where the answer is not a choice */
+  systems: { deployment: string; answers: string }[];
+}

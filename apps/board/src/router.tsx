@@ -17,6 +17,7 @@ import { ModelPage } from "./routes/model.$id";
 import { NerPage } from "./routes/ner";
 import { OverviewPage } from "./routes/overview";
 import { PicksPage } from "./routes/picks";
+import { QuestionsPage } from "./routes/questions";
 import { V2Page } from "./routes/v2";
 
 // Code-based route tree (no codegen step): the component files live in
@@ -30,6 +31,11 @@ export const ROUTE_META: Record<string, { title: string; description: string }> 
     title: "zsib — zero-shot IE & decision benchmark",
     description:
       "Open benchmark of zero-shot decision, reranking, name-finding and field-reading models: accuracy, speed and measured price in the cloud, on a GPU and on a laptop.",
+  },
+  "/questions": {
+    title: "zsib — answer the questions yourself",
+    description:
+      "Every question of the benchmark, with its text, picture, sound or video. Answer them, see where you would rank among the models, and challenge an answer you disagree with.",
   },
   "/about": {
     title: "zsib — what is tested and how",
@@ -60,6 +66,7 @@ export const ROUTE_META: Record<string, { title: string; description: string }> 
 
 const NAV = [
   { to: "/", label: "Results", exact: true },
+  { to: "/questions", label: "Questions", exact: false },
   { to: "/about", label: "About", exact: false },
   { to: "/v1", label: "Version 1", exact: false },
 ] as const;
@@ -240,8 +247,15 @@ const v2Route = createRoute({
   component: V2Page,
 });
 
+const questionsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/questions",
+  component: QuestionsPage,
+});
+
 const routeTree = rootRoute.addChildren([
   overviewRoute,
+  questionsRoute,
   picksRoute,
   exploreRoute,
   compareRoute,

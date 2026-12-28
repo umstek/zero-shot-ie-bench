@@ -87,7 +87,7 @@ from the catalog and need no edits.
 | `bench/` | Bun CLI: `run`, `canary`, `doctor`; provider adapters; scorers; README renderer |
 | `runners/` | Python/uv dependency islands speaking one HTTP protocol (`runners/_protocol`) |
 | `packages/schema`, `packages/lake` | Zod schemas (source of truth) and lake builder (`build/*.json`) |
-| `apps/board` | static board (current results, About, and version 1 under `/v1`) |
+| `apps/board` | static board (current results, Questions, About, and version 1 under `/v1`) |
 | `apps/cloud` | `/try/` BYOK tryer; lists hosted deployments from the catalog automatically |
 | `apps/local` | local playground |
 

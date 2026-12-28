@@ -5,7 +5,7 @@ The benchmark board (`apps/board`) and browser BYOK tryer (`apps/cloud`) are bui
 ## Domains and Routing
 
 - **Production:** `https://zsib.umstek.com` (Worker `zsib`)
-  - `/` (current results, plus `/about`, `/v1`, `/v1/explore`, `/v1/compare`, `/v1/ner`, `/model/*`; `_redirects` sends the old version 1 addresses there) → `apps/board`
+  - `/` (current results, plus `/questions`, `/about`, `/v1`, `/v1/explore`, `/v1/compare`, `/v1/ner`, `/model/*`; `_redirects` sends the old version 1 addresses there) → `apps/board`
   - `/try/` → `apps/cloud`
 - **Staging:** `https://zsib.staging.umstek.com` (Worker `zsib-staging`, same unified layout)
 - **301 Redirect aliases** → `https://zsib.umstek.com` (preserving path and query string):

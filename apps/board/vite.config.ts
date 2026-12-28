@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { copyFile, mkdir, readdir } from "node:fs/promises";
-import { dirname, join, resolve, sep } from "node:path";
+import { dirname, extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
@@ -8,9 +8,17 @@ import { defineConfig, type Plugin } from "vite";
 const here = dirname(fileURLToPath(import.meta.url));
 const buildDir = resolve(here, "../../build");
 
+const TYPES: Record<string, string> = {
+  ".json": "application/json; charset=utf-8",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".wav": "audio/wav",
+  ".mp4": "video/mp4",
+};
+
 // The board reads the lake output (build/*.json) under /data with plain fetch().
 // - dev: a middleware maps /data/** onto ../../build/** (no publicDir symlink).
-// - build: the JSON tree is copied into dist/data so the site stays fully static.
+// - build: the JSON and media are copied into dist/data so the site stays fully static.
 function lakeData(): Plugin {
   return {
     name: "zsib-lake-data",
@@ -25,7 +33,7 @@ function lakeData(): Plugin {
           res.end(`not found: ${rel} — run \`bun run lake\` at the repo root to build the lake`);
           return;
         }
-        res.setHeader("Content-Type", "application/json; charset=utf-8");
+        res.setHeader("Content-Type", TYPES[extname(file)] ?? "application/octet-stream");
         res.setHeader("Cache-Control", "no-store");
         res.end(readFileSync(file));
       });
@@ -37,21 +45,21 @@ function lakeData(): Plugin {
         );
         return;
       }
-      const copied = await copyJsonTree(buildDir, resolve(here, "dist", "data"));
+      const copied = await copyTree(buildDir, resolve(here, "dist", "data"));
       console.log(`[board] copied ${copied} data file(s) from build/ into dist/data`);
     },
   };
 }
 
-async function copyJsonTree(src: string, dest: string): Promise<number> {
+async function copyTree(src: string, dest: string): Promise<number> {
   let count = 0;
   await mkdir(dest, { recursive: true });
   for (const entry of await readdir(src, { withFileTypes: true })) {
     const s = join(src, entry.name);
     const d = join(dest, entry.name);
     if (entry.isDirectory()) {
-      count += await copyJsonTree(s, d);
-    } else if (entry.name.endsWith(".json")) {
+      count += await copyTree(s, d);
+    } else if (extname(entry.name) in TYPES) {
       await copyFile(s, d);
       count += 1;
     }

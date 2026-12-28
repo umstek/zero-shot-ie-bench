@@ -35,7 +35,7 @@
     "test": "bun test",
     "lint": "bunx biome check .",
     "check": "bun run typecheck && bun test && bun run lint",
-    "lake": "bun run --cwd packages/lake build",
+    "lake": "bun run --cwd packages/lake build && bun scripts/questions.ts",
     "render": "bun run lake && bun run --cwd bench render && bun scripts/coverage.ts",
     "build:site": "bun run lake && bun run --cwd apps/board build && bun run --cwd apps/cloud build && bun scripts/build-site.ts"
   }

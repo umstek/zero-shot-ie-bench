@@ -86,7 +86,7 @@ export function percentile(sortedValues: number[], p: 50 | 95): number | null {
 
 /** Its answer rests on a rule that only the reviewers were given (a quoted rating
  *  alone is neutral), so the pair is asked and stored but not scored. */
-const UNSCORED_PAIRS = new Set(["ct-04"]);
+export const UNSCORED_PAIRS = new Set(["ct-04"]);
 
 /** Pair members share an ID up to a final "a" or "b". A half pair counts as wrong. */
 export function pairScore(items: Pick<RunItem, "item_id" | "correct">[]) {

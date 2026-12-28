@@ -90,6 +90,7 @@ function renderPage(path: string, html: string): string {
 
 const routes = [
   "/",
+  "/questions",
   "/about",
   "/v1",
   "/v1/explore",

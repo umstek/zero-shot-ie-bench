@@ -34,6 +34,8 @@ One entry per release or arrival round. The run history itself lives in
 - Added `decision/languages-v2`. The board shows its 17 questions on understanding a short text
   in nine languages. Its 18 on naming the language of a text are stored but not shown: naming a
   language is tested on speech.
+- Added a [questions page](https://zsib.umstek.com/questions): read, hear or watch every shown
+  v2 question, answer it, see your place among the models, and challenge an answer.
 - Added [what the benchmark covers](docs/coverage.md), made from the data.
 - Added `decision/speech-languages-v2`: one spoken clip in each of nine languages, asked which
   language it is and what it says.

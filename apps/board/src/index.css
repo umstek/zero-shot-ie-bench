@@ -658,6 +658,165 @@ code,
   text-decoration: underline;
 }
 
+/* questions */
+
+.q-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin: 10px 0;
+  font-size: 13.5px;
+}
+
+.q-filters select,
+.q-filters input {
+  font: inherit;
+  max-width: 100%;
+  padding: 5px 8px;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.q-meta,
+.q-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 13px;
+}
+
+.q-meta a {
+  margin-left: auto;
+  color: inherit;
+}
+
+.q-actions {
+  margin-top: 8px;
+}
+
+.q-actions .linkish {
+  padding: 0;
+}
+
+.q-text {
+  margin: 10px 0;
+  font-size: 17px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.q-text mark {
+  padding: 2px 4px;
+  color: inherit;
+  background: var(--accent-soft);
+  border-bottom: 2px solid var(--accent);
+}
+
+.q-text mark::after {
+  content: attr(data-label);
+  margin-left: 6px;
+  color: var(--accent);
+  font-size: 11px;
+  user-select: none;
+}
+
+.q-media {
+  display: block;
+  max-width: 100%;
+  max-height: 440px;
+  margin: 12px 0;
+}
+
+audio.q-media {
+  width: min(420px, 100%);
+}
+
+.q-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.q-options .btn {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.q-option {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+}
+
+.q-option .muted {
+  max-width: 300px;
+  font-size: 12.5px;
+  font-weight: 400;
+}
+
+.q-hint {
+  margin: 0;
+  font-size: 13px;
+}
+
+.q-fields {
+  display: grid;
+  gap: 12px;
+  max-width: 560px;
+}
+
+.q-right {
+  color: #166534;
+}
+
+.q-wrong {
+  color: #b91c1c;
+}
+
+.q-bars {
+  display: grid;
+  gap: 4px;
+  max-width: 520px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.q-bars li {
+  display: grid;
+  grid-template-columns: minmax(90px, 160px) 1fr 32px;
+  align-items: center;
+  gap: 10px;
+}
+
+.q-bar {
+  height: 8px;
+  background: var(--bg);
+  border-radius: 4px;
+}
+
+.q-bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 4px;
+}
+
+.data-table .q-you td {
+  background: var(--accent-soft);
+}
+
+.data-table .q-gap td {
+  border-top: 3px double var(--line);
+}
+
 /* footer */
 
 footer {
