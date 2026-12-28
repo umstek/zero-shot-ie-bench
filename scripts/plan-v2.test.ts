@@ -18,6 +18,7 @@ test("v2 keeps v1 immutable, balances core labels and separates answers from rev
     "image-v2",
     "languages-v2",
     "mixed-v2",
+    "speech-languages-v2",
     "video-v2",
     "records-v2",
     "spans-v2",

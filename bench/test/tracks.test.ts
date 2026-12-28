@@ -405,6 +405,7 @@ describe("track registry", () => {
       "mixed-pool",
       "mixed-v2",
       "multilingual-pool",
+      "speech-languages-v2",
       "video-v2",
     ]);
     expect(tracks.ner?.suites.list()).toEqual(["canary", "graded-pool", "records-v2", "spans-v2"]);

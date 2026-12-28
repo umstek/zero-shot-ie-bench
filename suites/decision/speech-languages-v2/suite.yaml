@@ -1,0 +1,17 @@
+id: decision/speech-languages-v2
+version: 2
+track: decision
+languages:
+  - cy
+  - es
+  - fr
+  - is
+  - si
+  - tr
+  - uk
+  - vi
+  - zh
+scorer: exact-choice
+items_license: null
+modality: audio
+reviewers: texts by two AI models, clips by a speech-to-text model, see review.json
