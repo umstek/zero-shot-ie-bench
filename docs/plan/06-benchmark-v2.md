@@ -1,7 +1,8 @@
 # Benchmark v2 · run plan
 
 **Five suites signed.** `decision/mixed-v2`, `decision/hard-v2`,
-`decision/contrast-v2`, `ner/spans-v2` and `typed-extract/fields-v2` are live. Five more are
+`decision/contrast-v2`, `ner/spans-v2` and `typed-extract/fields-v2` are live. `decision/languages-v2` is live with answers checked by
+two AI models, and by a person for five of its 35 questions. Five more are
 live with answers checked by one person: `decision/image-v2`, `decision/image-hard-v2`,
 `decision/audio-v2`, `decision/video-v2` and `ner/records-v2`. The other questionnaires are drafts under `suites/<track>/<name>/draft.yaml`. They have no
 `suite.yaml`, so the CLI cannot accidentally spend money on them.
@@ -90,7 +91,7 @@ the exact signed question. Existing runs are never touched. Runs written this wa
 
 | Step | Status and next check |
 |---|---|
-| 1. Lock questions | `decision/mixed-v2`, `ner/spans-v2`, `decision/hard-v2` and `decision/contrast-v2` are signed and live. The other drafts still need votes and native-language review. |
+| 1. Lock questions | `decision/mixed-v2`, `ner/spans-v2`, `decision/hard-v2` and `decision/contrast-v2` are signed and live. `decision/languages-v2` is live on AI checks. The other drafts still need votes. |
 | 2. Fix NER | The lake and board separate strict span F1, overlap F1 and document exact match. Summary imports remain visible. Verify the same metrics on signed v2 data before release. |
 | 3. Replay | Offline rescoring, gap reports and new text request fingerprints are available. Implement immutable evaluation manifests and verified reuse before mixing in fresh answers. |
 | 4. Fill text gaps | Start with free choice routes and a compatible GLiNER runner when available. Probe one positive and one empty NER document. Stop on wrong output shape. Then request only approved missing items. Run native-language and contrast diagnostics separately. |

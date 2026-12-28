@@ -31,7 +31,12 @@ One entry per release or arrival round. The run history itself lives in
   place that no other label holds. Affected models were tested again.
 - The bench stops when an adapter would drop a picture, sound or video, sends no question
   IDs to cloud models, and never gives credit for a missing answer.
-- Drafted questions about other languages.
+- Added `decision/languages-v2`: 18 questions on telling similar languages apart and 17 on
+  understanding a short text, in 22 languages. Gemini answered them blind, Claude checked them
+  and a person checked five.
+- Asked the cloud decision models every v2 choice question again. The first requests carried
+  question numbers, and in parts of two sets those numbers follow the order of the right answers.
+- Runners report the device each request used, and no device when that is unclear.
 - Signed `decision/hard-v2`: sarcasm, misleading topics and short policies,
   with every rule stated in the prompt.
 - Signed `decision/contrast-v2`: pairs of texts that differ by a few words,

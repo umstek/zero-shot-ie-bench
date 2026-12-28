@@ -57,6 +57,9 @@ models also claim image, audio or video input, recorded as vendor claims in
 `decision/image-v2`, `decision/image-hard-v2`, `decision/audio-v2` and
 `decision/video-v2`, test those claims. Their files were made for this benchmark by code or AI models.
 
+**Languages.** Most v2 questions are in English. `decision/languages-v2` asks English questions
+about texts in other languages.
+
 Contributors and coding agents: see [AGENTS.md](AGENTS.md) for which files to
 touch when adding or updating a model.
 
