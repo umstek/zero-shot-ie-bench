@@ -60,6 +60,9 @@ const paramsOf = new Map(
   ),
 );
 
+// Question IDs are numbered in order and could hint at the answer, so they are never sent.
+const ASKED = "question";
+
 // A refusal is the model's answer: scored wrong and never retried.
 const REFUSED = "model refused";
 // Resume: only answers and refusals count as done, but every charge counts as spent.
@@ -162,7 +165,7 @@ async function work({ model, d, items, known, hold }: (typeof todo)[number]) {
           : { type: "choice" as const, options: row.options };
         const input = { text: row.input, images: [] };
         const response = await adapter.send(
-          { model_id: d.endpoint, items: [{ item_id: row.id, input, question }] },
+          { model_id: d.endpoint, items: [{ item_id: ASKED, input, question }] },
           {
             ...ctx,
             operationId,
@@ -170,7 +173,7 @@ async function work({ model, d, items, known, hold }: (typeof todo)[number]) {
               fetch(u, { ...i, signal: AbortSignal.timeout(60_000) })) as typeof fetch,
           },
         );
-        const result = response.results.find((r) => r.item_id === row.id);
+        const result = response.results.find((r) => r.item_id === ASKED);
         const usage = (response.usage ?? {}) as Record<string, unknown>;
         const reported = usage.cost ?? usage.cost_usd;
         const cost = typeof reported === "number" ? reported : 0;
