@@ -57,6 +57,9 @@ models also claim image, audio or video input, recorded as vendor claims in
 `decision/image-v2`, `decision/image-hard-v2`, `decision/audio-v2` and
 `decision/video-v2`, test those claims. Their files were made for this benchmark by code or AI models.
 
+**All dimensions.** [What the benchmark covers](docs/coverage.md) lists the models and question
+sets by input, job, place and language, and what is still missing.
+
 **Languages.** Most v2 questions are in English. `decision/languages-v2` asks English questions
 about texts in nine other languages, and `decision/speech-languages-v2` asks which
 of those languages a clip is in and what it says.
