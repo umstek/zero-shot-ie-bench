@@ -68,6 +68,18 @@ export function nerSpans(
   return { prediction: triples, error: null };
 }
 
+/** A picture goes in the documented `assets` map; without a state it is read on its own. */
+function extractionInput(item: Parameters<typeof inputText>[0]): Record<string, unknown> {
+  const { media, text } = item.input as {
+    text?: string | null;
+    media?: { type: string; mime: string; data?: string };
+  };
+  if (media?.type !== "image" || text) return { state: inputText(item) };
+  if (!media.data) throw new AdapterError("media item without its bytes", 400, null);
+  const format = media.mime.split("/")[1];
+  return { assets: { page: { type: "image", format, data_base64: media.data } } };
+}
+
 function extractor(workers: boolean): Adapter {
   const id = workers ? "workers-ai.extract" : "openrouter.extractions";
   return {
@@ -96,7 +108,7 @@ function extractor(workers: boolean): Adapter {
           url,
           {
             model: workers ? ctx.endpoint.split("/").at(-1) : ctx.endpoint,
-            state: inputText(item),
+            ...(workers ? { state: inputText(item) } : extractionInput(item)),
             fields,
           },
           ctx,
