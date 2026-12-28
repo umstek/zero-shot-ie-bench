@@ -23,7 +23,10 @@ from gliner_runner.models import SERVED_MODELS, predict
 
 RUNNER = "gliner"
 
-TRACKS = ["ner", "classify", "decision", "relation"]
+# GLiREL is relation-only and relex also claims relation, but the protocol's
+# route set here is the island's bench surface: /v1/relation arrives when
+# the shared route set grows (see README "Known gap").
+TRACKS = ["ner", "classify", "decision"]
 
 app = create_app(runner=RUNNER, models=SERVED_MODELS, predict=predict,
                  tracks=TRACKS, ui=None)

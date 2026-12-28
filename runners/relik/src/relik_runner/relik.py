@@ -284,8 +284,6 @@ def resolve_track(model_id: str, question: dict[str, Any],
         explicit = source.get("track")
         if explicit in ("ner", "relation"):
             return str(explicit)
-    if question.get("type") == "relation-labels":
-        return "relation"
     if any(key in question or key in params
            for key in ("relations", "relation_labels", "triplets")):
         return "relation"

@@ -91,27 +91,6 @@ function spansFromContent(content: unknown): Array<[number, number, string]> {
   return spans;
 }
 
-/** {"relation_extraction": {kind: [{head: {text}, tail: {text}}]}} → [head, kind, tail].
- *  A pair in another shape is an error, not a missing fact. */
-function factsFromContent(content: unknown): ContentParse {
-  const found = contentNode(content).relation_extraction;
-  if (typeof found !== "object" || found === null)
-    return { prediction: null, prob: null, error: "relation content missing" };
-  const facts: string[][] = [];
-  for (const [kind, pairs] of Object.entries(found)) {
-    if (!Array.isArray(pairs))
-      return { prediction: null, prob: null, error: `not a list of pairs: ${kind}` };
-    for (const pair of pairs) {
-      const head = pair?.head?.text;
-      const tail = pair?.tail?.text;
-      if (typeof head !== "string" || typeof tail !== "string")
-        return { prediction: null, prob: null, error: `not a pair: ${safeJson(pair)}` };
-      facts.push([head, kind, tail]);
-    }
-  }
-  return { prediction: facts, prob: null, error: null };
-}
-
 function chatContent(payload: unknown): unknown {
   const p = payload as { choices?: Array<{ message?: { content?: unknown } }> } | null;
   const content = p?.choices?.[0]?.message?.content;
@@ -153,7 +132,6 @@ export const chat: Adapter = {
             options?: string[];
             instructions?: string;
             criteria?: Record<string, string>;
-            entity_labels?: string[];
           }
         | undefined;
       const criteria = q?.criteria;
@@ -185,14 +163,6 @@ export const chat: Adapter = {
       } else if (q?.type === "ner-labels" && Array.isArray(q.options)) {
         schema = { entities: q.options.map((label) => ({ name: label, description: label })) };
         parse = (content) => ({ prediction: spansFromContent(content), prob: null, error: null });
-      } else if (q?.type === "relation-labels" && Array.isArray(q.options)) {
-        schema = {
-          entities: (q.entity_labels ?? []).map((name) => ({ name, description: name })),
-          relations: Object.fromEntries(
-            q.options.map((o) => [o, { description: criteria?.[o] ?? o }]),
-          ),
-        };
-        parse = factsFromContent;
       } else {
         results.push({
           item_id: item.item_id,

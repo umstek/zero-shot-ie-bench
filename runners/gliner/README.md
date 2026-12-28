@@ -81,7 +81,11 @@ Laya's question dicts are the Jev/Laya typed-question shape
 with the answer's `confidence` as `prob`; score/noul answer their number.
 NER answers are sorted, deduped `(start, end, label)` char-span tuples.
 
-Relations are served at `POST /v1/relation` by GLiREL, relex and the GLiNER2.5 models.
+**Known gap:** GLiREL is relation-only, but the tracks list is currently
+`["ner", "classify", "decision"]`, so no `/v1/relation` route exists yet.
+GLiREL and relex relations are reachable through the `predict` dispatch (and
+tested directly); adding `"relation"` to `TRACKS` in `src/gliner/server.py`
+is the one-line change once the protocol's route set grows.
 
 GLiREL needs entity spans as input (its catalog note: "needs entity spans as
 input"). Its question may carry them directly — `"ner"` in GLiREL token
