@@ -47,6 +47,8 @@ One entry per release or arrival round. The run history itself lives in
   Decision 3.0 models now have laptop results next to their GPU results.
 - The bench tries again after a gateway timeout, and times only the try that answered. SubQ Snap
   and ScaleDown Classify-1 now have complete runs.
+- The front page says it is version 2, has a contents list, and has speed and price charts for
+  finding names.
 - Field models that return text only are asked for text, and their dates and numbers are read back.
 - Signed `decision/hard-v2`: sarcasm, misleading topics and short policies,
   with every rule stated in the prompt.

@@ -742,13 +742,30 @@ export function v2Points(rows: V2Row[]): ComparePoint[] {
   });
 }
 
-/** Speed or price (log) against v2 accuracy. The best trade-offs are named. */
-export function v2ScatterOption(points: ComparePoint[], by: "speed" | "price"): EChartsCoreOption {
+/** One point per row with a strict F1 on a name-finding set. */
+export function v2SpanPoints(rows: V2Row[], set: "spans" | "records"): ComparePoint[] {
+  return rows.flatMap((row) => {
+    const run = row[set];
+    const f1 = run?.ner?.status === "scored" ? run.ner.strict.f1 : null;
+    return run && f1 != null ? [{ ...toPoint(row.deployment, run), accuracy: f1 }] : [];
+  });
+}
+
+/** Speed or price (log) against a v2 score. The best trade-offs are named. */
+export function v2ScatterOption(
+  points: ComparePoint[],
+  by: "speed" | "price",
+  measure = "accuracy",
+): EChartsCoreOption {
   const speed = by === "speed";
   const x = (p: ComparePoint) => (speed ? (p.p50Ms ?? 0) : (p.perItem ?? 0) * 1000);
   const usable = points.filter((p) => x(p) > 0);
   const best = paretoFrontier(usable, x);
   const lowest = Math.min(1, ...usable.map((p) => p.accuracy));
+  // a log axis has too few labels when the values are close together
+  const xs = usable.map(x);
+  const log = Math.max(...xs) >= 10 * Math.min(...xs);
+  const scale = log ? " (log scale)" : "";
   const axisX = (v: number) => (speed ? fmtMs(v) : `$${Number(v.toPrecision(2))}`);
   return {
     tooltip: {
@@ -758,7 +775,7 @@ export function v2ScatterOption(points: ComparePoint[], by: "speed" | "price"): 
         if (!d) return "";
         return [
           `${d.display ?? ""} · ${d.platform ?? ""}`,
-          `accuracy ${fmtPct(d.accuracy)} · p50 ${fmtMs(d.p50Ms)}`,
+          `${measure} ${fmtPct(d.accuracy)} · p50 ${fmtMs(d.p50Ms)}`,
           ...(d.perItem ? [fmtCostPer1k(d.perItem)] : []),
           `${d.suite ?? ""} · ${fmtDate(d.startedAt ?? "")}`,
         ].join("<br/>");
@@ -767,11 +784,11 @@ export function v2ScatterOption(points: ComparePoint[], by: "speed" | "price"): 
     legend: { top: 0 },
     grid: { left: 48, right: 40, top: 44, bottom: 62 },
     xAxis: {
-      type: "log",
-      name: speed ? "p50 latency (log scale)" : "$ per 1k questions (log scale)",
+      type: log ? "log" : "value",
+      name: (speed ? "p50 latency" : "$ per 1k questions") + scale,
       nameLocation: "middle",
       nameGap: 32,
-      max: Math.max(...usable.map(x)) * 1.3,
+      max: Math.max(...xs) * (log ? 1.3 : 1.1),
       splitLine: { show: false },
       axisLabel: { formatter: axisX, showMaxLabel: false },
     },

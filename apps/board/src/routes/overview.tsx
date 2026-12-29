@@ -266,7 +266,7 @@ export function OverviewPage() {
         <h2>How to use this site</h2>
         <div className="overview-grid">
           <Link to="/" className="guide-card">
-            <strong>Results</strong>
+            <strong>Version 2 results</strong>
             <span className="muted">
               The current benchmark. Accuracy, speed and price for cloud models, a GPU and a laptop,
               plus name-finding and invoice fields.

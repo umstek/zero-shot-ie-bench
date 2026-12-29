@@ -7,6 +7,7 @@ import {
   nerF1BarOption,
   v2Points,
   v2ScatterOption,
+  v2SpanPoints,
 } from "./options";
 
 const prf = (f1: number | null) => ({
@@ -95,6 +96,12 @@ test("v2 points add both sets up and leave out rows with only one", () => {
     [...points, { ...points[0], p50Ms: 90 } as (typeof points)[0]],
     "speed",
   );
+  expect(v2ScatterOption(points, "speed")).toMatchObject({ xAxis: { type: "value" } });
+  expect(
+    v2ScatterOption([...points, ...v2Points([row("slow", 500, 1, 1)])], "speed"),
+  ).toMatchObject({
+    xAxis: { type: "log" },
+  });
   expect(option).toMatchObject({
     yAxis: { min: 70 },
     series: [
@@ -102,4 +109,23 @@ test("v2 points add both sets up and leave out rows with only one", () => {
       { data: [{ label: { show: true } }, { label: { show: true } }, { label: { show: false } }] },
     ],
   });
+});
+
+test("name-finding points use strict F1 and leave out rows without a score", () => {
+  const row = (display: string, ner?: NerMetrics) =>
+    ({
+      deployment: { deployment_id: display, display, kind: "local", runner: "r" },
+      spans: { suite: "ner/spans-v2", accuracy: 1, p50_ms: 5, started_at: "2026-12-29", ner },
+    }) as unknown as V2Row;
+  const rows = [
+    row("good", scored(0.8)),
+    row("zero", scored(0)),
+    row("no score", { status: "unavailable", reason: "run has errors" }),
+    row("old"),
+  ];
+  expect(v2SpanPoints(rows, "spans").map((p) => [p.display, p.accuracy])).toEqual([
+    ["good", 0.8],
+    ["zero", 0],
+  ]);
+  expect(v2SpanPoints(rows, "records")).toEqual([]);
 });

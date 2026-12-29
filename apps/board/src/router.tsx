@@ -28,7 +28,7 @@ import { V2Page } from "./routes/v2";
  *  build-time prerenderer so SPA navigation and served HTML always agree. */
 export const ROUTE_META: Record<string, { title: string; description: string }> = {
   "/": {
-    title: "zsib — zero-shot IE & decision benchmark",
+    title: "zsib v2 — zero-shot IE & decision benchmark",
     description:
       "Open benchmark of zero-shot decision, reranking, name-finding and field-reading models: accuracy, speed and measured price in the cloud, on a GPU and on a laptop.",
   },
@@ -65,7 +65,7 @@ export const ROUTE_META: Record<string, { title: string; description: string }> 
 };
 
 const NAV = [
-  { to: "/", label: "Results", exact: true },
+  { to: "/", label: "Version 2 results", exact: true },
   { to: "/questions", label: "Questions", exact: false },
   { to: "/about", label: "About", exact: false },
   { to: "/v1", label: "Version 1", exact: false },
