@@ -213,6 +213,9 @@ async function runDeployment(
               err.status === 425 ||
               err.status === 503 ||
               err.status === 502 ||
+              err.status === 504 ||
+              // the name lookup failed here, so nothing was sent
+              err.message.includes("EAI_AGAIN") ||
               err.retryAfterMs)
           ) {
             const wait = err.retryAfterMs ?? (err.status === 502 ? 500 : 3000);
