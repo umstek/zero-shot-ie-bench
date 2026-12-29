@@ -1,0 +1,47 @@
+{
+ "run_id": "image-hard-v2-seoul-intern-decision-4b.local-2026-12-29",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "intern-decision-4b.local",
+ "model_version": "intern-decision-4b@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "fp32",
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "transformers": "5.17.0",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "internlm/Intern-Decision-4B": [
+     "38c9dafbbef52dd04bae943c0c6ac918419adfd5"
+    ]
+   }
+  }
+ },
+ "suite": "decision/image-hard-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:81dc31fe341ccf80a6f5fb8764767338779732105dcee43a104b21256e0a222c",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "bbdc8f60ab00a34bdc33b91fa2dbec7861be5392"
+ },
+ "started_at": "2026-12-29T02:30:18.439Z",
+ "finished_at": "2026-12-29T02:30:18.439Z",
+ "totals": {
+  "items": 24,
+  "correct": 16,
+  "cost_usd": 0,
+  "p50_ms": 26876.50020000001,
+  "p95_ms": 27616.56850000145,
+  "errors": 0
+ },
+ "source": "import:v2"
+}
