@@ -43,6 +43,11 @@ One entry per release or arrival round. The run history itself lives in
 - Asked the cloud decision models every v2 choice question again. The first requests carried
   question numbers, and in parts of two sets those numbers follow the order of the right answers.
 - Runners report the device each request used, and no device when that is unclear.
+- Ran every model on every v2 question set it can take. The large Ollaya, Decision and
+  Decision 3.0 models now have laptop results next to their GPU results.
+- The bench tries again after a gateway timeout, and times only the try that answered. SubQ Snap
+  and ScaleDown Classify-1 now have complete runs.
+- Field models that return text only are asked for text, and their dates and numbers are read back.
 - Signed `decision/hard-v2`: sarcasm, misleading topics and short policies,
   with every rule stated in the prompt.
 - Signed `decision/contrast-v2`: pairs of texts that differ by a few words,

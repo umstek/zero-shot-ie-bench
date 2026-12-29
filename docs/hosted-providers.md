@@ -106,6 +106,8 @@ settings.
   receives a user message as state. These settings are recorded per run.
   ScaleDown returned HTTP 502 and 504 errors on most multilingual
   requests. Treat its multilingual result as an availability observation.
+  This is about version 1. On the v2 sets it answered everything, after
+  timed-out requests were sent again.
 - OpenRouter returned the expected synthetic invoice number from Clairic,
   Schematron v2 Small and Turbo, and ScaleDown Extract. This was a field
   extraction smoke test. It contributes no leaderboard scores.
