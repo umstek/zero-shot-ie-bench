@@ -15,7 +15,7 @@ dependencies = [
     # PIN: torch 2.8.0 is what the kev clone pins (>=2.6,<2.9) and validated on;
     # decider-ai (unpinned) and openthai-systemone (>=2.4) and the AgentJev clone
     # (>=2.0) all accept it.
-    "torch==2.8.0",
+    "torch==2.13.0",
     # kev folds its LoRA through peft (kev.evaluate.load imports PeftModel).
     "peft==0.21.0",
     "accelerate>=1.15",
