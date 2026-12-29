@@ -1,6 +1,6 @@
-// CI append-only gate (docs/plan/02 invariant 3): no PR may modify or
-// delete an existing runs/ file. Run from repo root on a PR branch:
-//   bun run scripts/check-append-only.ts <merge-base-sha>
+// CI append-only gate (docs/plan/02 invariant 3): no change may modify
+// or delete an existing runs/ file. PRs run no CI, so run this before merging:
+//   bun run scripts/check-append-only.ts origin/main
 // Files under runs/ that already exist in the base must be byte-identical.
 import { join } from "node:path";
 
