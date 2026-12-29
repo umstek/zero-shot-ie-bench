@@ -1,0 +1,47 @@
+{
+ "run_id": "video-v2-seoul-d3-mini.local-2026-12-29",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "d3-mini.local",
+ "model_version": "d3-mini@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "bf16",
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "transformers": "5.17.0",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "vllm-sr/d3-mini": [
+     "df99bf4ca4418bc6908ee68e9b7479af1f3b8800"
+    ]
+   }
+  }
+ },
+ "suite": "decision/video-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:01a80d958fc1369c1875e60426bd3733e813fb38e88745eb7862bc19af3f04d4",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "f6d76c741f5d225b1f50df8ced5e88209a13d01b"
+ },
+ "started_at": "2026-12-29T04:44:53.761Z",
+ "finished_at": "2026-12-29T04:44:53.761Z",
+ "totals": {
+  "items": 20,
+  "correct": 13,
+  "cost_usd": 0,
+  "p50_ms": 164021.05860000302,
+  "p95_ms": 184276.59480000148,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

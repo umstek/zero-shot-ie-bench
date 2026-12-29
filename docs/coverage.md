@@ -100,12 +100,12 @@ The last three columns count deployments with a result. The same model from two 
 | `decision/audio-v2` | Sounds, music, speech, and which language is spoken | Sound | 39 | en | 5 | 1 | 1 |
 | `decision/contrast-v2` | Pairs of texts that differ by a few words | Text | 28 | en | 66 | 61 | 59 |
 | `decision/hard-v2` | Sarcasm, misleading topics and short policies | Text | 48 | en | 66 | 61 | 59 |
-| `decision/image-hard-v2` | Pictures that need a second step, such as reading a clock | Pictures | 24 | en | 27 | 10 | 9 |
-| `decision/image-v2` | Easy pictures and photos | Pictures | 24 | en | 27 | 10 | 9 |
+| `decision/image-hard-v2` | Pictures that need a second step, such as reading a clock | Pictures | 24 | en | 27 | 10 | 10 |
+| `decision/image-v2` | Easy pictures and photos | Pictures | 24 | en | 27 | 10 | 10 |
 | `decision/languages-v2` | Texts in other languages: what they say, and which language it is | Text | 35 | 22 | 66 | 61 | 59 |
 | `decision/mixed-v2` | Mood and topic of short texts | Text | 48 | en | 66 | 61 | 59 |
 | `decision/speech-languages-v2` | One clip in each of nine languages: which language, what it says | Sound | 18 | 9 | 5 | 1 | 1 |
-| `decision/video-v2` | Short clips, some of which also need the sound | Video | 20 | en | 5 | 5 | 4 |
+| `decision/video-v2` | Short clips, some of which also need the sound | Video | 20 | en | 5 | 5 | 5 |
 | `ner/records-v2` | Delivery and meeting details | Text | 22 | en | 12 | 13 | 13 |
 | `ner/spans-v2` | People, companies, products and places | Text | 30 | en | 12 | 13 | 13 |
 | `typed-extract/fields-v2` | Invoice number, due date and total | Text | 8 | en | 6 | — | — |
