@@ -31,6 +31,7 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
 
 // Import after the fetch patch: module code may capture references eagerly.
 const { createAppRouter, ROUTE_META } = await import("../src/router");
+const { JOBS } = await import("../src/lib/jobs");
 
 type Deployment = { model_id: string; display: string };
 const deployments: Deployment[] = await Bun.file(join(distDir, "data/deployments.json")).json();
@@ -90,6 +91,8 @@ function renderPage(path: string, html: string): string {
 
 const routes = [
   "/",
+  "/results",
+  ...JOBS.map((j) => `/results/${j.id}`),
   "/questions",
   "/about",
   "/v1",

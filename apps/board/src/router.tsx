@@ -10,15 +10,17 @@ import {
 import { Suspense, useEffect } from "react";
 import { FeedbackSection } from "./components/feedback";
 import { fmtDate } from "./lib/format";
+import { JOBS } from "./lib/jobs";
 import { useBoardData } from "./queries/data";
 import { ComparePage } from "./routes/compare";
 import { ExplorerPage } from "./routes/explore";
+import { HomePage } from "./routes/home";
 import { ModelPage } from "./routes/model.$id";
 import { NerPage } from "./routes/ner";
 import { OverviewPage } from "./routes/overview";
 import { PicksPage } from "./routes/picks";
 import { QuestionsPage } from "./routes/questions";
-import { V2Page } from "./routes/v2";
+import { ResultsPage } from "./routes/results";
 
 // Code-based route tree (no codegen step): the component files live in
 // src/routes/ with the planned names, registered here. Planned-but-unbuilt
@@ -32,6 +34,20 @@ export const ROUTE_META: Record<string, { title: string; description: string }> 
     description:
       "Open benchmark of zero-shot decision, reranking, name-finding and field-reading models: accuracy, speed and measured price in the cloud, on a GPU and on a laptop.",
   },
+  "/results": {
+    title: "zsib v2 — all results",
+    description:
+      "Every version 2 result in sortable tables: right answers, speed, price and memory for cloud and self-hosted models.",
+  },
+  ...Object.fromEntries(
+    JOBS.map((j) => [
+      `/results/${j.id}`,
+      {
+        title: `zsib v2 — ${j.title.toLowerCase()}`,
+        description: `Which model is best? ${j.title}: right answers, speed, price and memory for cloud and self-hosted models.`,
+      },
+    ]),
+  ),
   "/questions": {
     title: "zsib — answer the questions yourself",
     description:
@@ -65,7 +81,8 @@ export const ROUTE_META: Record<string, { title: string; description: string }> 
 };
 
 const NAV = [
-  { to: "/", label: "Version 2 results", exact: true },
+  { to: "/", label: "Overview", exact: true },
+  { to: "/results", label: "Results", exact: false },
   { to: "/questions", label: "Questions", exact: false },
   { to: "/about", label: "About", exact: false },
   { to: "/v1", label: "Version 1", exact: false },
@@ -83,7 +100,7 @@ function Nav() {
   return (
     <nav className="nav">
       <Link to="/" className="brand">
-        zsib <span className="muted">board</span>
+        zsib <span className="version">v2</span>
       </Link>
       {NAV.map((item) => (
         <Link
@@ -241,10 +258,22 @@ const nerRoute = createRoute({
   component: NerPage,
 });
 
-const v2Route = createRoute({
+const homeRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/",
-  component: V2Page,
+  component: HomePage,
+});
+
+// The first job, or one named in the address. ?at= says where the model runs.
+const resultsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/results",
+  component: ResultsPage,
+});
+const jobRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/results/$job",
+  component: ResultsPage,
 });
 
 const questionsRoute = createRoute({
@@ -260,7 +289,9 @@ const routeTree = rootRoute.addChildren([
   exploreRoute,
   compareRoute,
   nerRoute,
-  v2Route,
+  homeRoute,
+  resultsRoute,
+  jobRoute,
   modelRoute,
 ]);
 

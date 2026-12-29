@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { WORDS } from "../lib/words";
 import { useBoardData } from "../queries/data";
 
 interface SystemType {
@@ -53,7 +54,7 @@ const SYSTEM_TYPES: SystemType[] = [
     what: "Named-entity recognition (NER) finds and labels exact spans of text, such as people, places, drugs, or invoice numbers, for any entity types you name at run time. Relation extraction then links pairs of entities, for example person → works at → company.",
     example:
       "“Dr. Silva prescribed 20 mg atorvastatin in Kandy” gives person: Dr. Silva, dosage: 20 mg, drug: atorvastatin, location: Kandy.",
-    how: "Short texts with people, companies, products and places. Strict micro-F1 needs exact span boundaries and labels, while partial F1 also credits overlapping spans. Results are under each place on the front page.",
+    how: "Short texts with people, companies, products and places. Strict micro-F1 needs exact span boundaries and labels, while partial F1 also credits overlapping spans. Results are on the results page.",
     families:
       "Extract-it, GLiNER2, GLiNER2.5, GLiNER-relex, Indic GLiNER, GLiNER-MoE, mGLiNERx, Otter, Vela, GLiFormer, GLiREL, ReLiK",
   },
@@ -74,41 +75,6 @@ const MODALITIES = [
   { key: "audio", label: "Audio" },
   { key: "video", label: "Video" },
 ] as const;
-
-const GLOSSARY: [string, string][] = [
-  [
-    "Zero-shot",
-    "The task is described only at inference time, through labels, descriptions, or an entity schema. The model sees no training examples for it.",
-  ],
-  [
-    "Hosted vs. local",
-    "Hosted means a paid API endpoint (OpenRouter, Workers AI, vendor APIs). Local means open weights running on our own CPU or GPU machine through a runner.",
-  ],
-  [
-    "Deployment",
-    "One way to run a model: a specific provider endpoint or a specific local runtime. The same model can have several deployments with different speed and cost.",
-  ],
-  [
-    "Accuracy",
-    "Share of choice questions answered correctly. This is the main metric for decision models, classifiers, and rerankers used as classifiers.",
-  ],
-  [
-    "Brier / ECE",
-    "Calibration metrics. They measure whether a model that says 90% is right about 90% of the time. Lower is better.",
-  ],
-  [
-    "Strict / partial F1",
-    "NER span scores. Strict needs exact boundaries and the right label; partial also credits overlapping spans with the right label.",
-  ],
-  [
-    "p50 / p95 latency",
-    "Median and 95th-percentile time per item. For local runs this is the runner's measured compute time, and for hosted runs it is client-side wall time.",
-  ],
-  [
-    "ZDR",
-    "Zero data retention means prompts and outputs are discarded after processing. Unknown includes routes that depend on account settings.",
-  ],
-];
 
 export function OverviewPage() {
   const { deployments, runs } = useBoardData();
@@ -160,7 +126,7 @@ export function OverviewPage() {
         </div>
 
         <div className="overview-actions">
-          <Link to="/" className="btn btn-primary">
+          <Link to="/results" className="btn btn-primary">
             See the results →
           </Link>
           <a href="/try/" className="btn">
@@ -236,8 +202,9 @@ export function OverviewPage() {
         <p className="muted">
           A modality is the kind of input a model can read. Every model reads text, and some also
           accept images, audio, or video. <strong>Most questions are text.</strong> Version 2 also
-          has small sets of pictures, sounds and clips, and the <Link to="/">results page</Link>{" "}
-          shows which models have been tested on them. The counts here are what the vendors claim.
+          has small sets of pictures, sounds and clips, and the{" "}
+          <Link to="/results">results page</Link> shows which models have been tested on them. The
+          counts here are what the vendors claim.
         </p>
         <div className="overview-stats">
           {MODALITIES.map((m) => (
@@ -251,9 +218,9 @@ export function OverviewPage() {
           ))}
         </div>
 
-        <h3 className="overview-subhead">Glossary</h3>
+        <h3 className="overview-subhead">What the words mean</h3>
         <dl className="glossary">
-          {GLOSSARY.map(([term, def]) => (
+          {Object.values(WORDS).map(([term, def]) => (
             <div key={term}>
               <dt>{term}</dt>
               <dd className="muted">{def}</dd>
@@ -265,7 +232,7 @@ export function OverviewPage() {
       <article className="card">
         <h2>How to use this site</h2>
         <div className="overview-grid">
-          <Link to="/" className="guide-card">
+          <Link to="/results" className="guide-card">
             <strong>Version 2 results</strong>
             <span className="muted">
               The current benchmark. Accuracy, speed and price for cloud models, a GPU and a laptop,

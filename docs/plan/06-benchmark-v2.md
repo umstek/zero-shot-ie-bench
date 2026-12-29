@@ -86,7 +86,7 @@ bun scripts/import-v2.ts --suite ner/spans-v2 --local <dir> --suffix @rep --mach
 
 This previews. Add `--write` to append the runs. Local answers must carry the hash of
 the exact signed question. Existing runs are never touched. Runs written this way have
-`source: import:v2`. The board shows them on its front page, with cloud, GPU and laptop apart.
+`source: import:v2`. The board shows them at `/results`, with cloud, GPU and laptop apart, and sums them up on its front page.
 
 ## Release checklist
 

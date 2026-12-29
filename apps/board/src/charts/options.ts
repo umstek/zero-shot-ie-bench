@@ -1,9 +1,9 @@
 import type { EChartsCoreOption } from "echarts/core";
 import { measuredPerItem } from "../lib/cost";
 import { fmtCostPer1k, fmtDate, fmtMs, fmtPct, platformOf } from "../lib/format";
+import type { Entry } from "../lib/jobs";
 import { langLabel, orderLangs } from "../lib/languages";
 import { latestMixedPoolRun } from "../lib/latest";
-import type { V2Row } from "../lib/v2";
 import type {
   Deployment,
   DeploymentKind,
@@ -725,30 +725,12 @@ export function priceScatterOption(points: ComparePoint[]): EChartsCoreOption {
   };
 }
 
-/** One point per v2 row: right answers over the main and harder questions
- *  together. Where a place ran the harder set, a row without it is left out,
- *  because its score would come from easier questions. */
-export function v2Points(rows: V2Row[]): ComparePoint[] {
-  const both = rows.some((r) => r.hard);
-  return rows.flatMap(({ deployment, main, hard }) => {
-    if (!main || (both && !hard)) return [];
-    // an unfinished run would put a model lower than it is
-    if (main.status !== "ok" || (hard && hard.status !== "ok")) return [];
-    const correct = (main.correct ?? 0) + (hard?.correct ?? 0);
-    const items = main.items + (hard?.items ?? 0);
-    const suite = hard ? `${main.suite} + ${hard.suite}` : main.suite;
-    // Speed and price come from the main run, as in the table.
-    return [{ ...toPoint(deployment, main), accuracy: correct / items, suite }];
-  });
-}
-
-/** One point per row with a strict F1 on a name-finding set. */
-export function v2SpanPoints(rows: V2Row[], set: "spans" | "records"): ComparePoint[] {
-  return rows.flatMap((row) => {
-    const run = row[set];
-    const f1 = run?.ner?.status === "scored" ? run.ner.strict.f1 : null;
-    return run && f1 != null ? [{ ...toPoint(row.deployment, run), accuracy: f1 }] : [];
-  });
+/** One point per ranked model of a version 2 job. */
+export function jobPoints(entries: Entry[]): ComparePoint[] {
+  return entries.map(({ row, score }) => ({
+    ...toPoint(row.deployment, score.run),
+    accuracy: score.value,
+  }));
 }
 
 /** Speed or price (log) against a v2 score. The best trade-offs are named. */
@@ -775,7 +757,7 @@ export function v2ScatterOption(
         if (!d) return "";
         return [
           `${d.display ?? ""} · ${d.platform ?? ""}`,
-          `${measure} ${fmtPct(d.accuracy)} · p50 ${fmtMs(d.p50Ms)}`,
+          `${measure} ${fmtPct(d.accuracy)} · typical time ${fmtMs(d.p50Ms)}`,
           ...(d.perItem ? [fmtCostPer1k(d.perItem)] : []),
           `${d.suite ?? ""} · ${fmtDate(d.startedAt ?? "")}`,
         ].join("<br/>");
@@ -785,7 +767,7 @@ export function v2ScatterOption(
     grid: { left: 48, right: 40, top: 44, bottom: 62 },
     xAxis: {
       type: log ? "log" : "value",
-      name: (speed ? "p50 latency" : "$ per 1k questions") + scale,
+      name: (speed ? "typical time" : "$ per 1,000 questions") + scale,
       nameLocation: "middle",
       nameGap: 32,
       max: Math.max(...xs) * (log ? 1.3 : 1.1),
