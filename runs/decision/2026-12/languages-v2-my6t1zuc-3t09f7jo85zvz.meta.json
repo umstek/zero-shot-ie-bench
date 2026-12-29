@@ -1,0 +1,36 @@
+{
+ "run_id": "languages-v2-my6t1zuc-3t09f7jo85zvz",
+ "status": "partial",
+ "deferred_reason": null,
+ "deployment": "span-01-lite.openrouter-free",
+ "model_version": "span-01-lite@2026-09",
+ "served_version": "respan/span-01-lite-20260925",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "respan/span-01-lite:free",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/languages-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:25e67e272742e21cc8be88959e4abd129b82125662cdd2d4b6fe8381985c822e",
+ "params": {
+  "choice_as_noul": true
+ },
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "c48892423c029ac102d9d8bbe4227b110f3e8065"
+ },
+ "started_at": "2026-12-28T04:56:48.564Z",
+ "finished_at": "2026-12-28T04:59:46.231Z",
+ "totals": {
+  "items": 35,
+  "correct": 30,
+  "cost_usd": 0,
+  "p50_ms": 3481,
+  "p95_ms": 9529,
+  "errors": 4
+ },
+ "source": "bench"
+}

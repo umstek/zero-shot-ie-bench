@@ -1,15 +1,32 @@
 import { Link } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { EChart } from "../charts/echart";
-import { type NerEntry, nerF1BarOption } from "../charts/options";
+import { compareNerEntries, type NerEntry, nerF1BarOption, nerSpanF1 } from "../charts/options";
 import { fmtDate, fmtMs, fmtPct, platformOf } from "../lib/format";
 import { latestSuiteRun } from "../lib/latest";
 import { useBoardData } from "../queries/data";
-import type { Deployment } from "../types";
+import type { Deployment, NerMetrics } from "../types";
 
-// /ner — the extraction track: strict micro-F1 on ner/graded-pool (18 items,
-// span-triple gold). One row per deployment, its canonical latest scored run —
-// the same selection rule every other board view uses.
+// /ner — the extraction track on ner/graded-pool (span-triple gold): strict
+// span micro-F1 beside document exact match. One row per deployment, its
+// latest run with a document exact score — the same selection rule every other
+// board view uses. Partial runs qualify: errored documents count as misses
+// there, while their span metrics stay unavailable.
+
+function spanStatus(ner: NerMetrics | undefined): string {
+  switch (ner?.status) {
+    case "scored":
+      return ner.strict.f1 == null ? "Unscored: no spans" : "Scored";
+    case "summary":
+      return "Summary only: no predictions recorded";
+    case "invalid":
+      return `Invalid output: ${ner.invalid_documents} of ${ner.documents} documents`;
+    case "unavailable":
+      return `Unavailable: ${ner.reason}`;
+    default:
+      return "Unavailable: not computed";
+  }
+}
 
 export function NerPage() {
   const { deployments, runs } = useBoardData();
@@ -31,16 +48,16 @@ export function NerPage() {
           display: dep.display,
           platform: platformOf(dep),
           kind: dep.kind,
-          f1: run.accuracy ?? 0,
+          exact: run.accuracy,
+          ner: run.ner,
+          documents: run.items,
           p50Ms: run.p50_ms,
           suite: run.suite,
           startedAt: run.started_at,
         },
       });
     }
-    return out.sort(
-      (a, b) => b.entry.f1 - a.entry.f1 || a.entry.display.localeCompare(b.entry.display),
-    );
+    return out.sort((a, b) => compareNerEntries(a.entry, b.entry));
   }, [latest, byId]);
 
   const unbenched = useMemo(
@@ -53,34 +70,40 @@ export function NerPage() {
   );
 
   const option = useMemo(() => nerF1BarOption(rows.map((r) => r.entry)), [rows]);
+  const eligible = rows.filter((r) => nerSpanF1(r.entry) != null).length;
 
   return (
     <section>
       <header className="page-head">
         <h1>NER</h1>
         <p>
-          Span extraction on <code>ner/graded-pool</code> — 18 items with span-triple gold, strict
-          micro-F1 (a predicted span counts only on an exact label-and-boundary set match, the v0
-          rule). One row per deployment: its latest scored run, the same selection rule as every
-          other board view.
+          Span extraction on <code>ner/graded-pool</code>. Strict micro-F1 pools spans across
+          documents. A match requires the same label and both boundaries. Document exact is the
+          share of documents whose whole span set matches. Each row shows a deployment’s latest run
+          with a document exact score, including partial runs. Errored documents count as misses in
+          that score, and runs with errors get no span metrics.
         </p>
       </header>
 
       <div className="card">
-        <h2>Strict micro-F1</h2>
+        <h2>Strict span micro-F1</h2>
         <p className="muted">
-          Highest first. Hover a bar for its p50 and run date; every run on this suite measured zero
-          spend, so there is no price view here.
+          {eligible} of {rows.length} deployments have a span score. Hover over a bar for median
+          latency and run date.
         </p>
-        {rows.length === 0 ? (
-          <p className="muted">No data.</p>
+        {eligible === 0 ? (
+          <p className="muted">No eligible span scores.</p>
         ) : (
-          <EChart option={option} height={340} />
+          <EChart option={option} height={Math.max(120, 80 + 32 * eligible)} />
         )}
       </div>
 
       <div className="card">
         <h2>Runs</h2>
+        <p className="muted">
+          Precision and recall are strict. Overlap F1 matches same-label spans that overlap, one to
+          one.
+        </p>
         <div className="table-wrap">
           <table className="data-table">
             <thead>
@@ -88,26 +111,41 @@ export function NerPage() {
                 <th>Model</th>
                 <th>Kind</th>
                 <th>Provider / runner</th>
-                <th>Micro-F1 (strict)</th>
+                <th>Documents</th>
+                <th>Document exact</th>
+                <th>Precision</th>
+                <th>Recall</th>
+                <th>Strict F1</th>
+                <th>Overlap F1</th>
+                <th>Span metrics</th>
                 <th>p50</th>
                 <th>Run date</th>
               </tr>
             </thead>
             <tbody>
-              {rows.map(({ dep, entry }) => (
-                <tr key={dep.deployment_id}>
-                  <td>
-                    <Link to="/model/$" params={{ _splat: dep.model_id }}>
-                      {dep.display}
-                    </Link>
-                  </td>
-                  <td>{dep.kind}</td>
-                  <td>{entry.platform}</td>
-                  <td>{fmtPct(entry.f1)}</td>
-                  <td>{fmtMs(entry.p50Ms)}</td>
-                  <td>{fmtDate(entry.startedAt)}</td>
-                </tr>
-              ))}
+              {rows.map(({ dep, entry }) => {
+                const scored = entry.ner?.status === "scored" ? entry.ner : null;
+                return (
+                  <tr key={dep.deployment_id}>
+                    <td>
+                      <Link to="/model/$" params={{ _splat: dep.model_id }}>
+                        {dep.display}
+                      </Link>
+                    </td>
+                    <td>{dep.kind}</td>
+                    <td>{entry.platform}</td>
+                    <td>{entry.documents}</td>
+                    <td>{fmtPct(entry.exact)}</td>
+                    <td>{fmtPct(scored?.strict.precision)}</td>
+                    <td>{fmtPct(scored?.strict.recall)}</td>
+                    <td>{fmtPct(scored?.strict.f1)}</td>
+                    <td>{fmtPct(scored?.overlap.f1)}</td>
+                    <td>{spanStatus(entry.ner)}</td>
+                    <td>{fmtMs(entry.p50Ms)}</td>
+                    <td>{fmtDate(entry.startedAt)}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

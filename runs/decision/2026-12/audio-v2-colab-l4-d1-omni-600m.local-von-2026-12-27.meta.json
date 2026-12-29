@@ -1,0 +1,48 @@
+{
+ "run_id": "audio-v2-colab-l4-d1-omni-600m.local-von-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "d1-omni-600m.local-von",
+ "model_version": "d1-omni-600m@2026-10",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cuda",
+   "batch": null,
+   "torch": "2.15.0+cu132",
+   "transformers": "5.17.0",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "LiquidAI/d1-omni-600M": [
+     "02b55d7076f15129e59ab3f94783f32c4b088674"
+    ]
+   }
+  }
+ },
+ "suite": "decision/audio-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:625ea5a6012bae9b53b4af11fe5b57f0e150258bede0115d583d7f72a8729073",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "85f74bfe45a70be64903dbb1ad7c33b4abaf86a3"
+ },
+ "started_at": "2026-12-27T17:52:19.000Z",
+ "finished_at": "2026-12-27T17:52:19.000Z",
+ "totals": {
+  "items": 39,
+  "correct": 18,
+  "cost_usd": 0,
+  "p50_ms": 63.948761000006016,
+  "p95_ms": 102.25043500008724,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

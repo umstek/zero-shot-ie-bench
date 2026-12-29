@@ -44,23 +44,34 @@ training. A model can belong to more than one group.
 
 | Group | What it does | How it's benched | Families |
 |---|---|---|---|
-| **Decision models** (`decision`, `score`) | LMs trained to answer one structured question (pick an option, yes/no, or score on a rubric) and return a probability for every allowed answer instead of free text | Choice questions (mixed pool, multilingual pool); accuracy + Brier/ECE calibration | Jev, SubQ Snap, Mo, Bailian, Nimble, meraGPT Decider, Kai, Djev, Snowflake Decision, Decider, D1, Solar Decide, Laya, Lumma, Decision 2.0 / D3, TypeLLM, Clef, Gemini Decision, Mammoth, Joey, Bison, Groundhog, Nemotron Decision, HeyGen Decision, Sage, Celeris, ScaleDown, LingDT, raven-1, Parallel… |
-| **Zero-shot classifiers** (`classify`) | Small encoders that score text against each candidate label (NLI entailment or GLiClass-style one-pass) | Same choice questions; the top label is the answer | BART MNLI, NLI DeBERTa-v3 / ModernBERT, GLiClass, GLiNER2, GLiNER2.5, GLiFormer |
-| **Rerankers** (`rerank`) | Search cross-encoders that score how relevant each document is to a query (the second stage in retrieval/RAG) | Used as classifiers: query = question, documents = labels; argmax + softmax | Jina Reranker, Cohere Rerank, Voyage Rerank, BGE reranker, mxbai-rerank, GTE reranker, Amazon Rerank, Nemotron Rerank, Qwen3 Reranker |
-| **NER & relation extractors** (`ner`, `relation`) | Named-entity recognition: find and label exact text spans for any entity types named at run time; relations link entity pairs | Graded NER pool; strict + partial span micro-F1 | Extract-it, GLiNER2, GLiNER2.5, GLiNER-relex, GLiFormer, GLiREL, ReLiK |
-| **Typed extraction** (`typed-extract`) | Read named fields and return values with evidence where available | Try text, number and date fields in the [playground](https://zsib.umstek.com/try/). Scoring is pending a versioned suite. | Clairic, Clairic Flash, Schematron, ScaleDown Extract |
+| **Decision models** (`decision`, `score`) | LMs trained to answer one structured question (pick an option, yes/no, or score on a rubric) and return a probability for every allowed answer instead of free text | Choice questions (mixed pool, multilingual pool); accuracy + Brier/ECE calibration | Jev, SubQ Snap, Mo, Bailian, Nimble, meraGPT Decider, Kai, Djev, Snowflake Decision, Decider, D1, Solar Decide, Laya, Lumma, Decision 2.0 / D3, Vela, GLiClass v4, TypeLLM, Clef, Gemini Decision, Mammoth, Joey, Bison, Groundhog, Nemotron Decision, HeyGen Decision, Sage, Celeris, ScaleDown, LingDT, raven-1, Parallel… |
+| **Zero-shot classifiers** (`classify`) | Small encoders that score text against each candidate label (NLI entailment or GLiClass-style one-pass) | Same choice questions; the top label is the answer | BART MNLI, NLI DeBERTa-v3 / ModernBERT, Classify 500M, GLiClass, GLiNER2, GLiNER2.5, GLiFormer |
+| **Rerankers** (`rerank`) | Search cross-encoders that score how relevant each document is to a query (the second stage in retrieval/RAG) | Used as classifiers: query = the text, documents = labels with their descriptions; argmax + softmax | Jina Reranker, Cohere Rerank, Voyage Rerank, BGE reranker, mxbai-rerank, GTE reranker, Amazon Rerank, Nemotron Rerank, Qwen3 Reranker |
+| **NER & relation extractors** (`ner`, `relation`) | Named-entity recognition: find and label exact text spans for any entity types named at run time; relations link entity pairs | Graded NER pool; strict + partial span micro-F1 | Extract-it, GLiNER2, GLiNER2.5, GLiNER-relex, Indic GLiNER, GLiNER-MoE, mGLiNERx, Otter, Vela, GLiFormer, GLiREL, ReLiK |
+| **Typed extraction** (`typed-extract`) | Read named fields and return values with evidence where available | Try text, number and date fields in the [playground](https://zsib.umstek.com/try/). Scored on a small set of short invoices; see the [board](https://zsib.umstek.com/). | Clairic, Clairic Flash, Schematron, ScaleDown Extract |
 
-**Modalities.** Every catalog model reads text, and the suites are text-only
-for now. Some models also claim image, audio or video input. These are
-recorded as vendor claims in `catalog/` (counts on the
-[board](https://zsib.umstek.com/#what-we-cover)) and have not been
-benchmarked yet.
+**Modalities.** Every catalog model reads text, and most suites are text. Some
+models also claim image, audio or video input, recorded as vendor claims in
+`catalog/` (counts on the
+[board](https://zsib.umstek.com/about#what-we-cover)). Four small suites,
+`decision/image-v2`, `decision/image-hard-v2`, `decision/audio-v2` and
+`decision/video-v2`, test those claims. Their files were made for this benchmark by code or AI models.
+
+**The questions.** Read, answer and challenge them on the
+[questions page](https://zsib.umstek.com/questions).
+
+**All dimensions.** [What the benchmark covers](docs/coverage.md) lists the models and question
+sets by input, job, place and language, and what is still missing.
+
+**Languages.** Most v2 questions are in English. `decision/languages-v2` asks English questions
+about texts in nine other languages, and `decision/speech-languages-v2` asks which
+of those languages a clip is in and what it says.
 
 Contributors and coding agents: see [AGENTS.md](AGENTS.md) for which files to
 touch when adding or updating a model.
 
-Planned tracks with schemas but no suites yet: `typed-extract`,
-`schema-extract`, `event` (see [`catalog/tracks.yaml`](catalog/tracks.yaml)).
+Planned tracks with schemas but no suites yet: `schema-extract` and
+`event` (see [`catalog/tracks.yaml`](catalog/tracks.yaml)).
 
 ## Mixed-pool spectrum benchmark
 
@@ -69,7 +80,7 @@ Every system answers the same 48 mixed classification questions
 questions. A † marks hosted rows without an assured zero-retention route.
 Partial rows show the fraction of requests with errors. Failed requests
 count as incorrect, and calibration uses only reported probabilities.
-Historical results include unavailable routes. Check the [Explorer](https://zsib.umstek.com/explore)
+Historical results include unavailable routes. Check the [Explorer](https://zsib.umstek.com/v1/explore)
 for current status and confirm retention settings before submitting data.
 
 <!-- gen:mixed-pool -->
@@ -79,16 +90,15 @@ for current status and confirm retention settings before submitting data.
 | Gemini Decision 1 (OpenRouter) † | **97.9%** | 0.53 | n/a |  |
 | Microsoft Decision-1.1 (OpenRouter) | **97.9%** | 0.598 | n/a |  |
 | Mammoth 1 27B (OpenRouter) | **97.9%** | 0.599 | n/a |  |
-| Solar Decide (OpenRouter) † | **97.9%** | 0.654 | n/a |  |
 | Jev 1.14 (OpenRouter) † | 95.8% | 0.259 | n/a |  |
 | Jev 1.13 (OpenRouter) † | 95.8% | 0.265 | n/a |  |
 | Decider V1.3 27B (OpenRouter) | 95.8% | 0.36 | n/a |  |
-| GPT-6 Luna Decisions (OpenRouter) † | 95.8% | 0.419 | n/a |  |
 | Gemini Decision 2 (OpenRouter) † | 95.8% | 0.552 | n/a |  |
 | D1 (OpenRouter) † | 93.8% | 0.031 | n/a |  |
 | Solar Decide Flash (OpenRouter) † | 93.8% | 0.069 | n/a |  |
 | Decider V1 27B (OpenRouter) | 93.8% | 0.075 | n/a |  |
 | Decider V1.1 27B (OpenRouter) | 93.8% | 0.080 | n/a |  |
+| GPT-6 Luna Decisions (OpenRouter) † | 93.8% | 0.243 | n/a |  |
 | Reflex (OpenRouter) † | 93.8% | 0.604 | n/a |  |
 | Drex Max (OpenRouter) | 93.8% | 0.613 | n/a |  |
 | Microsoft Decision-1 (OpenRouter) | 91.7% | 0.065 | n/a |  |
@@ -96,15 +106,16 @@ for current status and confirm retention settings before submitting data.
 | Decision 3.0 Nano 2B (local) | 91.7% | 9.376 | n/a |  |
 | Decision 2.0 Lux 9B (local) | 91.7% | 0.087 | n/a |  |
 | Jev 1.16 (OpenRouter) † | 91.7% | 0.302 | n/a |  |
+| Decider V1.2 27B (OpenRouter) | 91.7% | 0.327 | n/a |  |
 | Guardian 1 Decider (OpenRouter) | 91.7% | 0.34 | n/a |  |
 | Groundhog 1 26B-A4B (OpenRouter) | 91.7% | 0.406 | n/a |  |
 | Bison 1 31B (OpenRouter) | 91.7% | 0.41 | n/a |  |
 | SubQ Snap 1.3 (OpenRouter) † | 91.7% | 0.41 | n/a |  |
+| Solar Decide (OpenRouter) † | 91.7% | 0.412 | n/a |  |
+| D1-ultra (OpenRouter) † | 91.7% | 0.415 | n/a |  |
 | Drex Max v2 (OpenRouter) | 91.7% | 0.447 | n/a |  |
 | Drex v1.5 (OpenRouter) | 91.7% | 0.537 | n/a |  |
-| Decider V1.2 27B (OpenRouter) | 91.7% | 0.539 | n/a |  |
 | D1.2-ultra (OpenRouter) | 91.7% | 0.595 | n/a |  |
-| D1-ultra (OpenRouter) † | 91.7% | 0.602 | n/a |  |
 | raven-1 (OpenRouter) † | 91.7% | 0.649 | n/a |  |
 | D1.3-ultra (OpenRouter) | 91.7% | 0.688 | n/a |  |
 | D1.1 (OpenRouter) † | 91.7% | 0.708 | n/a |  |
@@ -257,8 +268,10 @@ values are flagged in the run metadata.
 | Guardian 1 Decider (OpenRouter) | $0.000079 | $0.000097 | $0.00000165 |
 | voyage-rerank-3 (OpenRouter) † | $0.000086 | $0.000208 | $0.00000178 |
 | Drex v2.0 (OpenRouter) † | $0.00009 | $0.000125 | $0.00000188 |
+| Decider V1.2 27B (OpenRouter) | $0.000092 | $0.000124 | $0.00000191 |
 | SubQ Snap 1.3 (OpenRouter) † | $0.000092 | $0.000111 | $0.00000191 |
 | Microsoft Decision-1.1 (OpenRouter) | $0.000104 | $0.000129 | $0.00000217 |
+| D1-ultra (OpenRouter) † | $0.000105 | $0.000171 | $0.00000219 |
 | D1.2-ultra (OpenRouter) | $0.000105 | $0.000135 | $0.00000219 |
 | D1.3-ultra (OpenRouter) | $0.000105 | $0.000135 | $0.00000219 |
 | cohere-rerank-5-pro (OpenRouter) | $0.000108 | $0.000207 | $0.00000226 |
@@ -278,9 +291,11 @@ values are flagged in the run metadata.
 | Sage2 (OpenRouter) | $0.00049 (partial, 5/48 errors) | $0.00058 | $0.00001021 |
 | Mammoth 1 27B (OpenRouter) | $0.000496 | $0.000591 | $0.00001034 |
 | Bison 1 31B (OpenRouter) | $0.000502 | $0.000587 | $0.00001046 |
+| GPT-6 Luna Decisions (OpenRouter) † | $0.000596 | $0.000759 | $0.00001241 |
 | Jev 1.13 (OpenRouter) † | $0.000624 | $0.000722 | $0.000013 |
 | Jev 1.14 (OpenRouter) † | $0.000624 | $0.000722 | $0.000013 |
 | HeyGen Decision 1 Turbo (OpenRouter) † | $0.000662 | $0.000567 | $0.00001379 |
+| Solar Decide (OpenRouter) † | $0.000834 | $0.001 | $0.00001738 |
 | HeyGen Decision 1 (OpenRouter) † | $0.001054 | $0.000882 | $0.00002196 |
 | Clef-omni (OpenRouter) | $0.001065 | $0.001266 | $0.00002218 |
 | Clef (OpenRouter) | $0.00139 | $0.001593 | $0.00002896 |
@@ -289,13 +304,9 @@ values are flagged in the run metadata.
 | amazon-rerank-v1 (OpenRouter) | $0.048 | $0.054 | $0.001 |
 | Decisions Fast (OpenRouter) † | $0.048 | $0.054 | $0.001 |
 | Clef (Workers AI) | n/a | $0.0021 | n/a |
-| D1-ultra (OpenRouter) † | n/a | $0.000171 | n/a |
-| Decider V1.2 27B (OpenRouter) | n/a | $0.000124 | n/a |
 | Drex v1.5 (OpenRouter) | n/a | $0.000101 | n/a |
 | GLiDE (Fastino) | n/a | $0.00071 | n/a |
-| GPT-6 Luna Decisions (OpenRouter) † | n/a | $0.000759 | n/a |
 | Jev (cloud, jev-1.14.0) | n/a | $0.00027 | n/a |
-| Solar Decide (OpenRouter) † | n/a | $0.001 | n/a |
 | TypeLLM (hosted) † | n/a | $0.00017 | n/a |
 <!-- /gen:cost -->
 
@@ -312,6 +323,7 @@ board's model pages show the same values.
 | System | Accuracy | Brier ↓ | ECE ↓ |
 |---|---|---|---|
 | HeyGen Decision 1 (OpenRouter) † | 89.6% | 0.159 | 0.039 |
+| GPT-6 Luna Decisions (OpenRouter) † | 93.8% | 0.054 | 0.039 |
 | Jev 1.16 (OpenRouter) † | 91.7% | 0.095 | 0.040 |
 | Clef 2 (OpenRouter) | 85.4% | 0.226 | 0.040 |
 | Groundhog 1 26B-A4B (OpenRouter) | 91.7% | 0.157 | 0.050 |
@@ -321,9 +333,11 @@ board's model pages show the same values.
 | Decision 3.0 Flash 8.4B (local) | 87.5% | n/a | 0.054 |
 | raven-1 (OpenRouter) † | 91.7% | 0.102 | 0.058 |
 | Nemotron 3.5 Decision 8B (OpenRouter) | 97.9% | 0.057 | 0.059 |
+| Solar Decide (OpenRouter) † | 91.7% | 0.145 | 0.066 |
 | Drex Max v2 (OpenRouter) | 91.7% | 0.159 | 0.067 |
 | Mammoth 1 27B (OpenRouter) | 97.9% | 0.049 | 0.069 |
 | D1.2 (OpenRouter) | 87.5% | 0.167 | 0.069 |
+| D1-ultra (OpenRouter) † | 91.7% | 0.137 | 0.072 |
 | Elephant-1 9B (OpenRouter, paid) | 89.6% | 0.198 | 0.074 |
 | Decider V1.3 27B (OpenRouter) | 95.8% | 0.097 | 0.075 |
 | SubQ Snap 1.3 (OpenRouter) † | 91.7% | 0.140 | 0.075 |
@@ -332,6 +346,7 @@ board's model pages show the same values.
 | Jev 1.14 (OpenRouter) † | 95.8% | 0.082 | 0.076 |
 | Jev 1.13 (OpenRouter) † | 95.8% | 0.065 | 0.076 |
 | Celeris 1.1 Decision (OpenRouter) † | 89.6% | 0.152 | 0.077 |
+| Decider V1.2 27B (OpenRouter) | 91.7% | 0.146 | 0.079 |
 | Decisions Fast (OpenRouter) † | 89.6% | 0.163 | 0.082 |
 | Clef (OpenRouter) | 87.5% | 0.200 | 0.085 |
 | LingDT Decision Fast 1.0 (OpenRouter) † | 85.4% | 0.211 | 0.086 |

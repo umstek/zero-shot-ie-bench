@@ -1,0 +1,1 @@
+{"item_id":"lg-12","lang":"mr","tier":null,"input":{"text":"मला साखर नसलेली एक कप कॉफी हवी आहे.","images":[]},"question":{"type":"choice","options":["Hindi","Marathi","Nepali"],"instructions":"Which language is this text written in?"},"gold":"Marathi"}

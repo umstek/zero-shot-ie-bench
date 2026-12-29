@@ -1,0 +1,8 @@
+id: decision/contrast-v2
+version: 2
+track: decision
+languages:
+  - en
+scorer: exact-choice
+items_license: null
+review_digest: sha256:2320247eb9f3cc97d8fb3b4b6a1f89c7b995b5226eef70380d76b22b431f134a

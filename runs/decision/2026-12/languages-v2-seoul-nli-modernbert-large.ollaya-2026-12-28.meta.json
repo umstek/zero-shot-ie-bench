@@ -1,0 +1,47 @@
+{
+ "run_id": "languages-v2-seoul-nli-modernbert-large.ollaya-2026-12-28",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "nli-modernbert-large.ollaya",
+ "model_version": "modernbert-large@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": null,
+   "dtype": null,
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "transformers": "5.17.0",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "ollaya:nli:modernbert-large": [
+     "ollaya version is 0.18.0 | NAME ID SIZE MODIFIED nli:modernbert-large 0c984ae95685 799 MB Less than a second ago"
+    ]
+   }
+  }
+ },
+ "suite": "decision/languages-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:25e67e272742e21cc8be88959e4abd129b82125662cdd2d4b6fe8381985c822e",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "6b1e035ad8f058f5f7fef6d9e41826097e7d1572"
+ },
+ "started_at": "2026-12-28T14:32:07.112Z",
+ "finished_at": "2026-12-28T14:32:07.112Z",
+ "totals": {
+  "items": 35,
+  "correct": 13,
+  "cost_usd": 0,
+  "p50_ms": 277.2689999983413,
+  "p95_ms": 593.0746999983967,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

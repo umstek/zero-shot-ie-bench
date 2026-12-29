@@ -35,7 +35,7 @@ import sys
 import threading
 from typing import Any
 
-from . import _systemone
+from . import _base, _systemone
 
 MODEL_ID = "ifm/k2-type"
 VERSION = "k2-type-0.9b@unversioned"  # catalog/models/ifm/k2-type.yaml
@@ -217,7 +217,7 @@ def predict(payload: dict[str, Any]) -> dict[str, Any]:
     state = _systemone.state_text(payload.get("input"))
     with _LOCK:
         if not _ENGINE:
-            _ENGINE.append(load_engine())
+            _ENGINE.append(load_engine(**_base.device_args("K2TYPE_DEVICE")))
         engine = _ENGINE[0]
     out = engine.predict(state, {"q": question})
     return _systemone.answer_to_result(question["type"], out["answers"]["q"])

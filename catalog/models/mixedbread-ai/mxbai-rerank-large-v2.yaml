@@ -38,7 +38,7 @@ deployments:
 - id: mxbai-rerank-large-v2.local
   kind: local
   version: mxbai-rerank-large-v2@unversioned
-  runner: gliner
+  runner: small-decisions
   runtime:
     engine: torch
     dtype: null

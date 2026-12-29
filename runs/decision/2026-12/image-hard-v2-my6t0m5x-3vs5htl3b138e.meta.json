@@ -1,0 +1,34 @@
+{
+ "run_id": "image-hard-v2-my6t0m5x-3vs5htl3b138e",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "d1.3-ultra.openrouter",
+ "model_version": "d1.3-ultra@2026-12",
+ "served_version": "liquid/d1.3-ultra-20261130",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "liquid/d1.3-ultra",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/image-hard-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:81dc31fe341ccf80a6f5fb8764767338779732105dcee43a104b21256e0a222c",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "c48892423c029ac102d9d8bbe4227b110f3e8065"
+ },
+ "started_at": "2026-12-28T04:55:44.181Z",
+ "finished_at": "2026-12-28T04:55:57.865Z",
+ "totals": {
+  "items": 24,
+  "correct": 21,
+  "cost_usd": 0.0009587759999999998,
+  "p50_ms": 553,
+  "p95_ms": 675,
+  "errors": 0
+ },
+ "source": "bench"
+}

@@ -1,0 +1,47 @@
+{
+ "run_id": "languages-v2-seoul-gliformer-base-v1.local-2026-12-28",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "gliformer-base-v1.local",
+ "model_version": "gliformer-base-v1@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.14.0+cpu",
+   "transformers": "4.57.6",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "knowledgator/gliformer-base-v1": [
+     "590f9d3f577ea2f6d685aaec84b2d66b6db86b15"
+    ]
+   }
+  }
+ },
+ "suite": "decision/languages-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:25e67e272742e21cc8be88959e4abd129b82125662cdd2d4b6fe8381985c822e",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "72cd70c96ac483fad4e3cafe070d67c7ebe30889"
+ },
+ "started_at": "2026-12-28T10:22:26.764Z",
+ "finished_at": "2026-12-28T10:22:26.764Z",
+ "totals": {
+  "items": 35,
+  "correct": 7,
+  "cost_usd": 0,
+  "p50_ms": 70.9792000016023,
+  "p95_ms": 134.78739999845857,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

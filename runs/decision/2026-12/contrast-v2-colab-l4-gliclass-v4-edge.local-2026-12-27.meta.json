@@ -1,0 +1,47 @@
+{
+ "run_id": "contrast-v2-colab-l4-gliclass-v4-edge.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "gliclass-v4-edge.local",
+ "model_version": "gliclass-v4-edge@2026-10",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "fp32",
+   "quant": null,
+   "device": "cuda",
+   "torch": "2.15.0+cu132",
+   "transformers": "5.17.0",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "knowledgator/gliclass-v4-edge": [
+     "885af1af8a07edf4ed34df83ca0d995ed8201283"
+    ]
+   }
+  }
+ },
+ "suite": "decision/contrast-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:7b5ec00299ad711d00a07822524b60abe1f43d1d7186e65695ebd5cff3502de2",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "ba5abc26421db7a22363408536f6634520c3690c"
+ },
+ "started_at": "2026-12-27T11:33:29.000Z",
+ "finished_at": "2026-12-27T11:33:29.000Z",
+ "totals": {
+  "items": 28,
+  "correct": 26,
+  "cost_usd": 0,
+  "p50_ms": 55.16379000255256,
+  "p95_ms": 57.737285998882726,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

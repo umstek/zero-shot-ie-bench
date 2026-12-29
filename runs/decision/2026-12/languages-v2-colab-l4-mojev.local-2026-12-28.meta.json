@@ -1,0 +1,47 @@
+{
+ "run_id": "languages-v2-colab-l4-mojev.local-2026-12-28",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "mojev.local",
+ "model_version": "mojev@0c8695b6252f4205907433d4e196a94f032e60c3",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cuda",
+   "torch": "2.15.0+cu132",
+   "transformers": "5.17.0",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "MoLeMo-Lab/mojev": [
+     "0c8695b6252f4205907433d4e196a94f032e60c3"
+    ]
+   }
+  }
+ },
+ "suite": "decision/languages-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:25e67e272742e21cc8be88959e4abd129b82125662cdd2d4b6fe8381985c822e",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "07ef942253966cc028769e7ee082e078da354037"
+ },
+ "started_at": "2026-12-28T08:18:57.000Z",
+ "finished_at": "2026-12-28T08:18:57.000Z",
+ "totals": {
+  "items": 35,
+  "correct": 18,
+  "cost_usd": 0,
+  "p50_ms": 77.61678600036248,
+  "p95_ms": 91.77136399921437,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

@@ -1,0 +1,47 @@
+{
+ "run_id": "contrast-v2-colab-l4-decider-0.8b.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "decider-0.8b.local",
+ "model_version": "decider-0.8b@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cuda",
+   "torch": "2.8.0+cu128",
+   "transformers": "5.17.0",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "Mapika/decider-0.8b": [
+     "a0a01d6f8135298f400a8c856b355793012ae971"
+    ]
+   }
+  }
+ },
+ "suite": "decision/contrast-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:7b5ec00299ad711d00a07822524b60abe1f43d1d7186e65695ebd5cff3502de2",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "ba5abc26421db7a22363408536f6634520c3690c"
+ },
+ "started_at": "2026-12-27T11:27:35.000Z",
+ "finished_at": "2026-12-27T11:27:35.000Z",
+ "totals": {
+  "items": 28,
+  "correct": 25,
+  "cost_usd": 0,
+  "p50_ms": 72.54018499952508,
+  "p95_ms": 77.8623330006667,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

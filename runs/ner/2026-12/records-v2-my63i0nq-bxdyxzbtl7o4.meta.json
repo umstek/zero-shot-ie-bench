@@ -1,0 +1,36 @@
+{
+ "run_id": "records-v2-my63i0nq-bxdyxzbtl7o4",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "gliner2.5-multi.fastino-chat",
+ "model_version": "gliner2.5-multi@2026-09",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "fastino",
+  "endpoint": "fastino/gliner2.5-multi-v1",
+  "adapter": "fastino.chat"
+ },
+ "suite": "ner/records-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:d50e80752fb2e20673dbbdd7df0d6373637ace32a65e45396c8d8c016bc2cb37",
+ "params": {
+  "label_descriptions": true
+ },
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "5545a547c50912ee3558d2c95facfbf7d2b36e40"
+ },
+ "started_at": "2026-12-27T17:01:26.102Z",
+ "finished_at": "2026-12-27T17:01:38.815Z",
+ "totals": {
+  "items": 22,
+  "correct": 14,
+  "cost_usd": 0,
+  "p50_ms": 480,
+  "p95_ms": 913,
+  "errors": 0
+ },
+ "source": "bench"
+}

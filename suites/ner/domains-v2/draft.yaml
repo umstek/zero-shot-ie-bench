@@ -1,0 +1,43 @@
+# Request only the block's options. Preserve spelling, separators and repeats.
+# [ID, language, marked text]
+blocks:
+  shipping:
+    options: [tracking_code, destination_city, carrier]
+    add:
+      - [ship-01, en, "Send parcel [tracking_code|XY-1048] to [destination_city|Leeds] with [carrier|Swift Cart]."]
+      - [ship-02, en, "From Quito to [destination_city|Lima] via [carrier|Dawn Post]. Reference AB-19, tracking [tracking_code|BX-24]."]
+      - [ship-03, en, "[carrier|Jet Box] will deliver to [destination_city|Port Louis]. [carrier|Jet Box] confirmed it."]
+      - [ship-04, en, "The origin is Rome. The destination and tracking number are pending."]
+      - [ship-05, en, "[carrier|North Van] picked up [tracking_code|NV-55021] this morning. It is going to [destination_city|Turin]."]
+      - [ship-06, en, "Your order 7714 left Madrid today. Follow it with code [tracking_code|QF7K2]."]
+      - [ship-07, en, "Two parcels, [tracking_code|LK-01] and [tracking_code|LK-02], are on the way to [destination_city|Galle]."]
+      - [ship-08, en, "[carrier|Blue Kite] and [carrier|Swift Cart] both deliver to [destination_city|Quito]."]
+      - [ship-09, en, "please send it to [destination_city|kandy] with [carrier|dawn post], code [tracking_code|dp 118 4]"]
+      - [ship-10, en, "The parcel weighs 12 kg and costs 40 euros to send."]
+      - [ship-11, en, "[tracking_code|ZR/2210/B] arrives in [destination_city|New York] on Friday."]
+      - [ship-12, en, "Nobody has collected the parcel yet, so it has no tracking code."]
+  calendar:
+    options: [meeting_date, start_time, room]
+    add:
+      - [cal-01, en, "Meet in [room|Hall B] on [meeting_date|4 May] from [start_time|09:15] until 10:00."]
+      - [cal-05, en, "The meeting is on [meeting_date|Tuesday] at [start_time|2 pm]. Lunch comes after it."]
+      - [cal-03, en, "[room|Studio 7] is reserved for the meeting starting at [start_time|noon]."]
+      - [cal-04, en, "The clock was fixed at 14:30 on Wednesday. No meeting is scheduled."]
+      - [cal-06, en, "We meet at [start_time|08:00] in [room|Room 12] and finish by 09:00."]
+      - [cal-07, en, "Can we meet on [meeting_date|3 June 2027]? The [room|Maple Room] is free."]
+      - [cal-08, en, "The team meets on [meeting_date|12/08/2027] at [start_time|half past four]."]
+      - [cal-10, en, "see you [meeting_date|friday] in [room|lab 3], we start at [start_time|11]"]
+      - [cal-11, en, "Our meeting on [meeting_date|Monday] is in [room|Hall A]. The one on [meeting_date|Thursday] is in [room|Hall C]."]
+      - [cal-12, en, "The report is due on 9 May. We have no meeting about it."]
+  multilingual:
+    options: [person, company, product, location]
+    add:
+      - [loc-01, es, "[person|Ana Ruiz] abrió una oficina de [company|Sol Norte] en [location|Bogotá]."]
+      - [loc-02, fr, "[person|Léa Morel] présente le casque [product|Onde Pro] à [location|Lyon]."]
+      - [loc-03, zh, "[person|林敏]在[location|上海]创办了[company|青禾科技]。"]
+      - [loc-04, vi, "[person|Mai Anh] giới thiệu điện thoại [product|Sao Mini] tại [location|Hà Nội]."]
+      - [loc-05, tr, "[person|Ece Yılmaz], [location|İzmir'de] [company|Ada Yazılım] şirketini kurdu."]
+      - [loc-06, uk, "[person|Олена Коваль] представила планшет [product|Світло] у [location|Львові]."]
+      - [loc-10, si, "[person|නිමාලි පෙරේරා] [location|මහනුවර] දී [product|Lumo X2] නම් ජංගම දුරකථනය හඳුන්වා දුන්නා."]
+      - [loc-08, is, "[person|Anna Jónsdóttir] kynnti símann [product|Eldur] í [location|Reykjavík]."]
+      - [loc-09, cy, "Lansiodd [person|Carys Jones] y ffôn [product|Seren] yng [location|Nghaerdydd]."]

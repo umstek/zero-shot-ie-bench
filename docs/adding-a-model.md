@@ -22,7 +22,7 @@ every existing one.
   evidence and environment variable **names**. Use `cli_only: true` for
   server credentials or account-specific setup.
 - Record request variants in deployment `params`. Supported keys are
-  `conversation`, `label_descriptions`, `thinking` and `thinking_budget`.
+  `conversation`, `label_descriptions`, `choice_as_noul`, `thinking` and `thinking_budget`.
   Flag fixed-label models with `claims.capabilities.custom_labels: false`.
   Use deployment `status: unavailable` for a missing route and
   `expires_on: YYYY-MM-DD` for a confirmed sunset. Keep history intact.

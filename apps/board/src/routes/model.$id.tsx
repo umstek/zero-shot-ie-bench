@@ -1,11 +1,23 @@
 import { Link, useParams } from "@tanstack/react-router";
 import { deploymentStatus } from "@zsib/schema/availability";
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { EChart } from "../charts/echart";
 import { historyLineOption, languageHeatmapOption } from "../charts/options";
-import { fmtCostPer1k, fmtDate, fmtMs, fmtPct } from "../lib/format";
+import { placeTitle, useRows } from "../components/place-switch";
+import { Term } from "../components/term";
+import { fmtCostPer1k, fmtDate, fmtMs, fmtPct, fmtUsdCompact } from "../lib/format";
 import { latestMixedPoolRun } from "../lib/latest";
+import {
+  highlights,
+  modelName,
+  type Result,
+  rankText,
+  resultsOf,
+  sentence,
+  similar,
+} from "../lib/model-summary";
 import { useBoardData } from "../queries/data";
+import type { Deployment } from "../types";
 
 // /model/<model_id> — splat route, because model ids contain a slash
 // (e.g. fastino/gliner2.5-base) and one model can own several deployments.
@@ -13,6 +25,72 @@ import { useBoardData } from "../queries/data";
 // calibration cells: 3 decimals, the page's — when the run stored no
 // probabilities (lower is better for both)
 const fmtCalibration = (v: number | null | undefined): string => (v == null ? "—" : v.toFixed(3));
+
+/** What the version 2 results say, before the detailed tables. */
+function Summary({ name, first, results }: { name: string; first: Deployment; results: Result[] }) {
+  return (
+    <div className="card">
+      <h2>How good is {name}?</h2>
+      <p>
+        {name} is made by {first.org}.{" "}
+        {first.open_weights
+          ? "Its weights are open, so you can run it on your own machine."
+          : "Its weights are not public, so you use it through a provider."}{" "}
+        {results.length === 0 && "It has no complete version 2 result."}
+      </p>
+      {results.length > 0 && (
+        <>
+          <ul className="plain">
+            {highlights(results).map((r) => (
+              <li key={`${r.job.id}/${r.at}/${r.entry.row.key}`}>{sentence(r)}</li>
+            ))}
+          </ul>
+          <h3>All version 2 results</h3>
+          <div className="sheet">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Job</th>
+                  <th>Where</th>
+                  <th>Score</th>
+                  <th>
+                    <Term word="rank">Place</Term>
+                  </th>
+                  <th>
+                    <Term word="typical">Typical time</Term>
+                  </th>
+                  <th>
+                    <Term word="price">Price per 1,000</Term>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {results.map((r) => (
+                  <tr key={`${r.job.id}/${r.at}/${r.entry.row.key}`}>
+                    <td>
+                      <Link to="/results/$job" params={{ job: r.job.id }} search={{ at: r.at }}>
+                        {r.job.short}
+                      </Link>
+                    </td>
+                    <td>{placeTitle(r.at)}</td>
+                    <td>{r.entry.score.text}</td>
+                    <td>{rankText(r)}</td>
+                    <td>{fmtMs(r.entry.time)}</td>
+                    <td>{r.entry.price == null ? "—" : fmtUsdCompact(r.entry.price / 1000)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="muted small">
+            Small gaps mean little: the question sets are small. The tables below also hold version
+            1 results.
+          </p>
+        </>
+      )}
+    </div>
+  );
+}
 
 export function ModelPage() {
   const params = useParams({ from: "/model/$" });
@@ -47,13 +125,10 @@ export function ModelPage() {
     return modelDeployments.map((d) => latest.get(d.deployment_id)).filter((r) => r !== undefined);
   }, [runs, modelDeployments]);
 
-  // Refine the tab title once the display name resolves (SEO title comes from
-  // the prerenderer, which knows the name at build time).
-  const displayName =
-    modelDeployments.length === 1 ? (modelDeployments[0]?.display ?? modelId) : modelId;
-  useEffect(() => {
-    document.title = `${displayName} — zsib board`;
-  }, [displayName]);
+  const rows = useRows();
+  const results = useMemo(() => resultsOf(modelId, rows), [modelId, rows]);
+  const alike = useMemo(() => similar(modelId, rows, deployments), [modelId, rows, deployments]);
+  const name = modelName(modelId, deployments);
 
   if (modelDeployments.length === 0) {
     return (
@@ -61,7 +136,9 @@ export function ModelPage() {
         <h1>Unknown model</h1>
         <p className="muted">
           No deployment in the lake for <code>{modelId}</code>.{" "}
-          <Link to="/explore">Back to the explorer.</Link>
+          <Link to="/results/$job" params={{ job: "text" }}>
+            Back to the results.
+          </Link>
         </p>
       </section>
     );
@@ -72,8 +149,8 @@ export function ModelPage() {
   return (
     <section>
       <header className="page-head">
-        {displayName !== modelId && <p className="muted mono">{modelId}</p>}
-        <h1>{displayName}</h1>
+        <p className="muted mono">{modelId}</p>
+        <h1>{name}</h1>
         <p>
           {first && `${first.org} · `}
           {modelDeployments.length} deployment{modelDeployments.length === 1 ? "" : "s"} ·{" "}
@@ -81,8 +158,22 @@ export function ModelPage() {
         </p>
       </header>
 
+      {first && <Summary name={name} first={first} results={results} />}
+      {alike.length > 0 && (
+        <div className="card">
+          <h2>Similar models</h2>
+          <p className="chips">
+            {alike.map((id) => (
+              <Link key={id} to="/model/$" params={{ _splat: id }} className="btn">
+                {modelName(id, deployments)}
+              </Link>
+            ))}
+          </p>
+        </div>
+      )}
+
       <div className="card">
-        <h2>Deployments</h2>
+        <h2>Ways to run it</h2>
         <div className="table-wrap">
           <table className="data-table">
             <thead>
@@ -169,7 +260,8 @@ export function ModelPage() {
       <div className="card">
         <h2>Accuracy history</h2>
         <p className="muted">
-          One point per OK run. Diamonds mark a model-version boundary; hover for the run id.
+          One point per OK run, one line per question set and place. Diamonds mark a model-version
+          boundary; hover for the run id.
         </p>
         <EChart option={lineOption} height={320} />
       </div>
@@ -196,6 +288,7 @@ export function ModelPage() {
                 <th>Run</th>
                 <th>Track</th>
                 <th>Suite</th>
+                <th>Place</th>
                 <th>Date</th>
                 <th>Status</th>
                 <th>Accuracy</th>
@@ -210,6 +303,7 @@ export function ModelPage() {
                   <td className="mono">{r.run_id}</td>
                   <td>{r.track}</td>
                   <td>{r.suite}</td>
+                  <td>{r.where.kind === "local" ? r.where.machine : "cloud"}</td>
                   <td>{fmtDate(r.started_at)}</td>
                   <td>
                     {r.status}

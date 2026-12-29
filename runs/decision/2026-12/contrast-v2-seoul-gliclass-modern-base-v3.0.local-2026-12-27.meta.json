@@ -1,0 +1,47 @@
+{
+ "run_id": "contrast-v2-seoul-gliclass-modern-base-v3.0.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "gliclass-modern-base-v3.0.local",
+ "model_version": "gliclass-modern-base-v3.0@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.14.0+cpu",
+   "transformers": "4.57.6",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "knowledgator/gliclass-modern-base-v3.0": [
+     "ac369222ca4375ca66ebaf7fb5220f223514c035"
+    ]
+   }
+  }
+ },
+ "suite": "decision/contrast-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:7b5ec00299ad711d00a07822524b60abe1f43d1d7186e65695ebd5cff3502de2",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "ba5abc26421db7a22363408536f6634520c3690c"
+ },
+ "started_at": "2026-12-27T08:21:01.000Z",
+ "finished_at": "2026-12-27T08:21:01.000Z",
+ "totals": {
+  "items": 28,
+  "correct": 20,
+  "cost_usd": 0,
+  "p50_ms": 32.226400002400624,
+  "p95_ms": 39.37559999758378,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

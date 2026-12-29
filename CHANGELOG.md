@@ -4,7 +4,72 @@ One entry per release or arrival round. The run history itself lives in
 `runs/` (append-only); every table below is generated from the lake by
 `bun run render` — nothing here is a hand-edited number.
 
-## Unreleased
+## v2.0.0 (2026-12-29)
+
+- Added eight local models: GLiClass v4 Edge, Vela 3.1 Pico 150M, Vela 3
+  Fast, Classify 500M, Indic GLiNER Base, Otter Cross, mGLiNERx and
+  GLiNER-MoE Multilingual, whose card lists Sinhala. The last has its own
+  [runner](runners/gliner-moe/README.md).
+- Retired Von, which its author has archived.
+- Added benchmark v2 results on a new board page. Every model gets the same
+  texts and labels. Cloud, GPU and laptop results have separate tables.
+- Added accuracy against speed charts to the v2 page, one per place the models ran, and
+  accuracy against price for the cloud.
+- Benchmark v2 is now the front page. Version 1 moved to `/v1`, and its old
+  addresses redirect. Models, terms and methods moved to `/about`.
+- Added cloud name-finding through OpenRouter's extraction models.
+- Ran the eight Fastino models on the v2 questions.
+- Tested [several questions in one request](docs/research/2026-12-27-batching.md)
+  on the cloud decision models.
+- Added `decision/image-v2`, `decision/audio-v2` and `decision/video-v2`, and ran them on
+  the cloud models that take each kind of file.
+- Added `decision/image-hard-v2`, a harder set of pictures.
+- The small-decisions runner takes pictures (D1, Decision 3.0, Intern-Decision), sound
+  (D1 Omni) and video (Decision 3.0).
+- Added `ner/records-v2`: tracking codes, cities, carriers, dates, times and rooms.
+- Fixed name positions when a cloud model returns names without them: a name now takes a
+  place that no other label holds. Affected models were tested again.
+- The bench stops when an adapter would drop a picture, sound or video, sends no question
+  IDs to cloud models, and never gives credit for a missing answer.
+- Added `decision/languages-v2`. The board shows its 17 questions on understanding a short text
+  in nine languages. Its 18 on naming the language of a text are stored but not shown: naming a
+  language is tested on speech.
+- Added a [questions page](https://zsib.umstek.com/questions): read, hear or watch every shown
+  v2 question, answer it, see your place among the models, and challenge an answer.
+- Fixed the React error that every prerendered board page logged while loading.
+- Added [what the benchmark covers](docs/coverage.md), made from the data.
+- Added `decision/speech-languages-v2`: one spoken clip in each of nine languages, asked which
+  language it is and what it says.
+- Asked the cloud decision models every v2 choice question again. The first requests carried
+  question numbers, and in parts of two sets those numbers follow the order of the right answers.
+- Runners report the device each request used, and no device when that is unclear.
+- Ran every model on every v2 question set it can take. The large Ollaya, Decision and
+  Decision 3.0 models now have laptop results next to their GPU results.
+- The bench tries again after a gateway timeout, and times only the try that answered. SubQ Snap
+  and ScaleDown Classify-1 now have complete runs.
+- A new front page shows who is best at each job and by how much, helps to find a model, and says
+  if self-hosting is good enough. The full results moved to `/results`, one job at a time.
+- Result tables can be sorted, searched and filtered. Hard words have an explanation.
+- Finding names has speed and price charts.
+- Field models that return text only are asked for text, and their dates and numbers are read back.
+- Signed `decision/hard-v2`: sarcasm, misleading topics and short policies,
+  with every rule stated in the prompt.
+- Signed `decision/contrast-v2`: pairs of texts that differ by a few words,
+  scored only when both answers are right. Pair ct-04 is not scored: its
+  answer needs a rule that was missing from the prompt.
+- Signed `typed-extract/fields-v2` and scored typed extraction for the first
+  time: invoice number, due date and total, with some left out on purpose.
+- The [small-decisions runner](runners/small-decisions/README.md) now serves
+  JevK5-Lite and the local BGE, GTE, mxbai and Nemotron rerankers.
+
+- Enabled local GLiNER2.5 classification and span extraction in the
+  [GLiNER runner](runners/gliner/README.md), including the Decide checkpoint.
+
+- Corrected the NER chart to rank strict corpus span F1. The board now
+  shows overlap F1 and document exact match separately.
+- Added [v2 questionnaires and offline tools](docs/plan/06-benchmark-v2.md)
+  for blind review, staged gold labels, historical rescoring and gap reports.
+  The bench records revision and request evidence for future reuse.
 
 - Added hosted decisions from Subquadratic, Modaic, Vercel AI Gateway,
   Model Studio, Foundry, DigitalOcean, Upstage, meraGPT, Bespoke, Hanzo,
@@ -23,6 +88,11 @@ One entry per release or arrival round. The run history itself lives in
 - Benchmarked OpenRouter Snap 1.3, Jev 1.13 and 1.14, Parallel Decisions
   Fast, raven-1 and ScaleDown Classify-1. ScaleDown encountered upstream
   timeouts. See the generated README tables and board run history.
+- Model pages start with a short summary of their version 2 results, made from the data,
+  and link to similar models.
+- Pages have clear titles, link previews, structured data and dates in the sitemap. Wrong
+  addresses now give a real 404 page, and models without a result stay out of search engines.
+- The chart library loads only on pages with charts.
 
 ## v1.3.0 (2026-12-21)
 

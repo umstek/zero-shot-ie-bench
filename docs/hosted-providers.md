@@ -81,8 +81,8 @@ total number
 The editor supports `text`, `number` and `date`. The response preserves
 the vendor's field values and any evidence or uncertainty it returns.
 OpenRouter uses its alpha extraction endpoint. Workers AI Clairic and
-Clairic Flash use a separate adapter. Typed extraction has no scored
-suite yet. Use the CLI for span NER.
+Clairic Flash use a separate adapter. Typed extraction is scored on
+`typed-extract/fields-v2`. Use the CLI for span NER.
 
 The playground keeps credentials in tab memory and sends requests directly
 to the chosen provider. Reload to clear the keys. Keep server credentials
@@ -106,12 +106,16 @@ settings.
   receives a user message as state. These settings are recorded per run.
   ScaleDown returned HTTP 502 and 504 errors on most multilingual
   requests. Treat its multilingual result as an availability observation.
+  This is about version 1. On the v2 sets it answered everything, after
+  timed-out requests were sent again.
 - OpenRouter returned the expected synthetic invoice number from Clairic,
   Schematron v2 Small and Turbo, and ScaleDown Extract. This was a field
   extraction smoke test. It contributes no leaderboard scores.
 - The new direct routes have offline tests of request and response handling.
   Live benchmarks still need each vendor's credentials. TypeLLM thinking
   now requests its budget per question. Historical runs predate that fix.
+- The `fastino.chat`, `typellm.generate` and `huggingface.classify` adapters send
+  bare labels, without the v2 instructions or label descriptions. Mark such a result "names only" before comparing it on v2.
 - Missing provider listings are marked `unavailable` while history remains
   visible. The CLI, picks and playground honor scheduled retirements from
   the start of the recorded UTC date. Verify the endpoint before reactivating

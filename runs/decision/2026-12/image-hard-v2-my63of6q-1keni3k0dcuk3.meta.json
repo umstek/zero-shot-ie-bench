@@ -1,0 +1,34 @@
+{
+ "run_id": "image-hard-v2-my63of6q-1keni3k0dcuk3",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "drex-max-v2.openrouter",
+ "model_version": "drex-max-v2@2026-12",
+ "served_version": "nace-ai/drex-max-v2-20261214",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "nace-ai/drex-max-v2",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/image-hard-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:81dc31fe341ccf80a6f5fb8764767338779732105dcee43a104b21256e0a222c",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "9f55f4c9ad89baaef437b88ecd17a8c883266829"
+ },
+ "started_at": "2026-12-27T17:06:24.866Z",
+ "finished_at": "2026-12-27T17:06:57.214Z",
+ "totals": {
+  "items": 24,
+  "correct": 20,
+  "cost_usd": 0.00099804,
+  "p50_ms": 726,
+  "p95_ms": 5352,
+  "errors": 0
+ },
+ "source": "bench"
+}

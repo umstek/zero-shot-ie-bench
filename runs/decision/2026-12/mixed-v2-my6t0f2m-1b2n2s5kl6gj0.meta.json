@@ -1,0 +1,36 @@
+{
+ "run_id": "mixed-v2-my6t0f2m-1b2n2s5kl6gj0",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "span-01-lite.openrouter",
+ "model_version": "span-01-lite@2026-09",
+ "served_version": "respan/span-01-lite-20260925",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "respan/span-01-lite",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/mixed-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:9e1d653fd5c074492e6ddaaabd7042701dcd15d75972ab331d980872f3a65229",
+ "params": {
+  "choice_as_noul": true
+ },
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "c48892423c029ac102d9d8bbe4227b110f3e8065"
+ },
+ "started_at": "2026-12-28T04:55:34.989Z",
+ "finished_at": "2026-12-28T04:56:14.657Z",
+ "totals": {
+  "items": 48,
+  "correct": 48,
+  "cost_usd": 0,
+  "p50_ms": 470,
+  "p95_ms": 2264,
+  "errors": 0
+ },
+ "source": "bench"
+}

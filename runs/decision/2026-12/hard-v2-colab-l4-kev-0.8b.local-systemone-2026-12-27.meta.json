@@ -1,0 +1,54 @@
+{
+ "run_id": "hard-v2-colab-l4-kev-0.8b.local-systemone-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "kev-0.8b.local-systemone",
+ "model_version": "kev-0.8b@2026-09",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cuda",
+   "batch": null,
+   "torch": "2.8.0+cu128",
+   "transformers": "5.17.0",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "Qwen/Qwen3.5-0.8B-Base": [
+     "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68"
+    ],
+    "jaredpalmer/kev-0.8b": [
+     "bf75a6a8848ea6960ff2ed108d9ed44c2941174f"
+    ],
+    "https://github.com/jaredpalmer/kev": [
+     "3aa96e53f8ed00a87434d69cb62b24bb16246816"
+    ]
+   }
+  }
+ },
+ "suite": "decision/hard-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:4167139fd5374c44080652b4fd017af7abda2e7890b8e8e0048c3d480f6f6bb5",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "68f15e11dcd5d0168d6cc030d2d7666632c0fd40"
+ },
+ "started_at": "2026-12-27T11:32:59.000Z",
+ "finished_at": "2026-12-27T11:32:59.000Z",
+ "totals": {
+  "items": 48,
+  "correct": 30,
+  "cost_usd": 0,
+  "p50_ms": 69.05197400192264,
+  "p95_ms": 76.93976800146629,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

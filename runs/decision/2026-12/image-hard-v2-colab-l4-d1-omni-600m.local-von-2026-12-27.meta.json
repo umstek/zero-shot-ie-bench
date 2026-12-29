@@ -1,0 +1,48 @@
+{
+ "run_id": "image-hard-v2-colab-l4-d1-omni-600m.local-von-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "d1-omni-600m.local-von",
+ "model_version": "d1-omni-600m@2026-10",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cuda",
+   "batch": null,
+   "torch": "2.15.0+cu132",
+   "transformers": "5.17.0",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "LiquidAI/d1-omni-600M": [
+     "02b55d7076f15129e59ab3f94783f32c4b088674"
+    ]
+   }
+  }
+ },
+ "suite": "decision/image-hard-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:81dc31fe341ccf80a6f5fb8764767338779732105dcee43a104b21256e0a222c",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "85f74bfe45a70be64903dbb1ad7c33b4abaf86a3"
+ },
+ "started_at": "2026-12-27T17:52:19.000Z",
+ "finished_at": "2026-12-27T17:52:19.000Z",
+ "totals": {
+  "items": 24,
+  "correct": 4,
+  "cost_usd": 0,
+  "p50_ms": 119.30399899995336,
+  "p95_ms": 121.89721100003226,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

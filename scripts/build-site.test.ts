@@ -76,6 +76,8 @@ describe("assembleSite", () => {
     }
     expect(headers).not.toContain("X-Robots-Tag");
 
+    const redirects = await readFile(join(outDir, "_redirects"), "utf8");
+    expect(redirects).toContain("/explore /v1/explore/ 301\n/explore/ /v1/explore/ 301\n");
     const robots = await readFile(join(outDir, "robots.txt"), "utf8");
     expect(robots).toBe("User-agent: *\nAllow: /\nSitemap: https://zsib.umstek.com/sitemap.xml\n");
 
@@ -132,6 +134,29 @@ describe("assembleSite", () => {
     const sitemap = await readFile(join(outDir, "sitemap.xml"), "utf8");
     expect(sitemap).toContain("<loc>https://zsib.staging.umstek.com/</loc>");
     expect(sitemap).toContain("<loc>https://zsib.staging.umstek.com/try/</loc>");
+  });
+
+  test("the sitemap has the date of a page, and leaves out pages that search engines should skip", async () => {
+    const root = await makeTempDir();
+    const boardDist = join(root, "board-dist");
+    const cloudDist = join(root, "cloud-dist");
+    const outDir = join(root, "dist-site");
+    await writeFixture(boardDist, {
+      "index.html": '<head><meta name="last-modified" content="2026-12-01" /></head>',
+      "model/empty/index.html": '<head><meta name="robots" content="noindex" /></head>',
+      "404.html": "<html>not found</html>",
+      "data/deployments.json": "[]",
+    });
+    await writeFixture(cloudDist, {
+      "index.html": "<html>cloud</html>",
+      "data/deployments.json": "[]",
+    });
+    await assembleSite({ boardDist, cloudDist, outDir });
+    const sitemap = await readFile(join(outDir, "sitemap.xml"), "utf8");
+    expect(sitemap.match(/<loc>/g)).toHaveLength(2);
+    expect(sitemap).toContain("<lastmod>2026-12-01</lastmod>");
+    expect(sitemap).not.toContain("/model/empty/");
+    expect(existsSync(join(outDir, "404.html"))).toBe(true);
   });
 
   test("throws when critical output files are missing", async () => {

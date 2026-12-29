@@ -1,0 +1,47 @@
+{
+ "run_id": "languages-v2-seoul-gte-rerank-modernbert-base.local-2026-12-28",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "gte-rerank-modernbert-base.local",
+ "model_version": "gte-rerank-modernbert-base@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "transformers": "5.17.0",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "Alibaba-NLP/gte-reranker-modernbert-base": [
+     "f7481e6055501a30fb19d090657df9ec1f79ab2c"
+    ]
+   }
+  }
+ },
+ "suite": "decision/languages-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:25e67e272742e21cc8be88959e4abd129b82125662cdd2d4b6fe8381985c822e",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "72cd70c96ac483fad4e3cafe070d67c7ebe30889"
+ },
+ "started_at": "2026-12-28T10:22:25.721Z",
+ "finished_at": "2026-12-28T10:22:25.721Z",
+ "totals": {
+  "items": 35,
+  "correct": 10,
+  "cost_usd": 0,
+  "p50_ms": 61.51059999865538,
+  "p95_ms": 143.15489999899,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

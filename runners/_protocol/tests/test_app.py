@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
+import sys
+import threading
 from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -131,3 +135,77 @@ def test_models_are_validated_at_startup() -> None:
 
 def test_create_app_returns_fastapi() -> None:
     assert isinstance(create_app(runner="stub", models=MODELS, predict=fake_predict), FastAPI)
+
+
+class FakeCuda:
+    """A GPU that already holds another model's blocks."""
+
+    def __init__(self) -> None:
+        self.blocks = 7
+
+    def is_available(self) -> bool:
+        return True
+
+    def device_count(self) -> int:
+        return 1
+
+    def memory_stats(self, _index: int) -> dict[str, int]:
+        return {"allocation.all.allocated": self.blocks}
+
+
+@pytest.fixture
+def cuda(monkeypatch: pytest.MonkeyPatch) -> FakeCuda:
+    fake = FakeCuda()
+    monkeypatch.setitem(sys.modules, "torch", SimpleNamespace(cuda=fake))
+    return fake
+
+
+@pytest.mark.parametrize(("placed", "device", "dtype"), [(0, "cpu", "fp16"), (3, "cuda", None)])
+def test_response_reports_the_device_this_request_used(
+    cuda: FakeCuda, placed: int, device: str, dtype: str | None
+) -> None:
+    def predict(*_: object) -> str:
+        cuda.blocks += placed
+        return "yes"
+
+    app = create_app(runner="stub", models=MODELS, predict=predict)
+    with TestClient(app) as client:
+        served = client.post("/v1/decision", json=REQUEST_BODY).json()["served_runtime"]
+    assert served == {"engine": "torch", "dtype": dtype, "device": device, "batch": 1}
+
+
+def test_a_failed_request_claims_no_device(cuda: FakeCuda) -> None:
+    def predict(*_: object) -> str:
+        raise RuntimeError("no weights")
+
+    app = create_app(runner="stub", models=MODELS, predict=predict)
+    with TestClient(app) as client:
+        assert "served_runtime" not in client.post("/v1/decision", json=REQUEST_BODY).json()
+
+
+def test_overlapping_requests_do_not_guess_the_device(cuda: FakeCuda) -> None:
+    both = threading.Barrier(2, timeout=10)
+
+    def predict(*_: object) -> str:
+        both.wait()
+        cuda.blocks += 1
+        both.wait()
+        return "yes"
+
+    body = {**REQUEST_BODY, "items": REQUEST_BODY["items"][:1]}
+    app = create_app(runner="stub", models=MODELS, predict=predict)
+    with TestClient(app) as client, ThreadPoolExecutor(2) as pool:
+        replies = list(pool.map(lambda _: client.post("/v1/decision", json=body).json(), range(2)))
+    assert all("served_runtime" not in reply for reply in replies)
+
+
+def test_a_proxy_claims_no_device_and_distributions_pass_through() -> None:
+    models = [{**MODELS[0], "runtime": {"engine": "ollaya", "device": "cpu"}}]
+    probs = {"yes": 0.87, "no": 0.13}
+    app = create_app(
+        runner="stub", models=models, predict=lambda *_: {"prediction": "yes", "prob": 0.87, "probs": probs}
+    )
+    with TestClient(app) as proxy:
+        body = proxy.post("/v1/decision", json=REQUEST_BODY).json()
+    assert "served_runtime" not in body
+    assert body["results"][0]["probs"] == probs

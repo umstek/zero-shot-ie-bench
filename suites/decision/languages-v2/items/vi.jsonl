@@ -1,0 +1,2 @@
+{"item_id":"rd-04","lang":"vi","tier":null,"input":{"text":"Cửa hàng mở cửa mọi ngày trừ thứ Ba. Chủ nhật đóng cửa sớm hơn.","images":[]},"question":{"type":"choice","options":["Monday","Tuesday","Sunday"],"instructions":"On which day is the shop closed all day?"},"gold":"Tuesday"}
+{"item_id":"rd-14","lang":"vi","tier":null,"input":{"text":"Omar muốn trả tiền bữa ăn, nhưng cuối cùng Ana đã trả.","images":[]},"question":{"type":"choice","options":["Ana","Omar"],"instructions":"Who paid for the meal?"},"gold":"Ana"}

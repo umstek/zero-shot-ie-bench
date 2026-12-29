@@ -1,0 +1,53 @@
+{
+ "run_id": "languages-v2-colab-l4-agentjev-v1.local-2026-12-28",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "agentjev-v1.local",
+ "model_version": "agentjev-v1@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "fp32",
+   "quant": null,
+   "device": "cuda",
+   "torch": "2.14.0+cu132",
+   "transformers": "4.57.6",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "aimeigaoshou/agent-jev": [
+     "0e2593e6e6c0eade0700712ac13c4389aa7654cc"
+    ],
+    "Qwen/Qwen3-0.6B": [
+     "c1899de289a04d12100db370d81485cdf75e47ca"
+    ],
+    "https://github.com/malevrigns/agent-jev": [
+     "fbe1bc97c76873d08f0820adf0dead55e95d5fc6"
+    ]
+   }
+  }
+ },
+ "suite": "decision/languages-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:25e67e272742e21cc8be88959e4abd129b82125662cdd2d4b6fe8381985c822e",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "417a99917ea60dacf95a03c2f06de0b60d78f469"
+ },
+ "started_at": "2026-12-28T07:19:49.000Z",
+ "finished_at": "2026-12-28T07:19:49.000Z",
+ "totals": {
+  "items": 35,
+  "correct": 17,
+  "cost_usd": 0,
+  "p50_ms": 48.2893650000733,
+  "p95_ms": 57.02409600007741,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

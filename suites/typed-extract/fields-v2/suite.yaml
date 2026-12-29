@@ -1,0 +1,8 @@
+id: typed-extract/fields-v2
+version: 2
+track: typed-extract
+languages:
+  - en
+scorer: exact-fields
+items_license: null
+review_digest: sha256:77fa69861cdd17a38a4e5cc59c2b75140b22d151572681dcc98c1f399f39863d

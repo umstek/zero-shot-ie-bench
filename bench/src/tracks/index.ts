@@ -5,11 +5,12 @@
 
 import type { CalibrationSample, ReliabilityBin } from "@zsib/lake/calibration";
 import { expectedCalibrationError, reliabilityBins } from "@zsib/lake/calibration";
+import { scoreFields } from "@zsib/lake/fields";
 import type { SuiteItemOut } from "@zsib/schema";
 import type { DecisionScored } from "./decision/scorer.ts";
 import { scoreDecision } from "./decision/scorer.ts";
 import type { NerAggregate, NerItemScore, Prf } from "./ner/scorer.ts";
-import { aggregateNer, prf, scoreNer } from "./ner/scorer.ts";
+import { aggregateNer, parseSpans, prf, scoreNer } from "./ner/scorer.ts";
 import type { LoadedSuite, SuiteFile, SuitesNamespace } from "./suite.ts";
 import { computeSuiteHash, listSuites, loadSuite, suitesFor } from "./suite.ts";
 
@@ -85,10 +86,13 @@ const decisionScorer: ScorerFn = (input, item) => {
 };
 
 const nerScorer: ScorerFn = (input, item) => {
-  const r: NerItemScore = scoreNer(input.prediction, item.gold);
+  // the lake's rule: an answer that is not a valid span list is wrong, even with no gold
+  const labels = new Set(item.question.options ?? []);
+  const spans = parseSpans(input.prediction, item.input.text ?? "", labels);
+  const r: NerItemScore = scoreNer(spans ?? [], item.gold);
   return {
-    correct: r.correct,
-    score: r.score,
+    correct: spans !== null && r.correct,
+    score: spans === null ? 0 : r.score,
     prob: null,
     metrics: {
       strict_tp: r.spans.strict.tp,
@@ -104,9 +108,20 @@ const nerScorer: ScorerFn = (input, item) => {
   };
 };
 
+/** `correct` needs every field right; `score` is the share of fields right. */
+const fieldScorer: ScorerFn = (input, item) => {
+  const { correct, total } = scoreFields(input.prediction, item.gold);
+  return { correct: correct === total, score: correct / total, prob: null, metrics: {} };
+};
+
 export const tracks: Record<string, TrackDef> = {
   decision: { id: "decision", scorer: decisionScorer, suites: suitesFor("decision") },
   ner: { id: "ner", scorer: nerScorer, suites: suitesFor("ner") },
+  "typed-extract": {
+    id: "typed-extract",
+    scorer: fieldScorer,
+    suites: suitesFor("typed-extract"),
+  },
 };
 
 export function getTrack(id: string): TrackDef {

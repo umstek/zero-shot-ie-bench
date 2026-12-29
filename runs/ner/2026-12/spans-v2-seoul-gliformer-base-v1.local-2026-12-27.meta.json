@@ -1,0 +1,47 @@
+{
+ "run_id": "spans-v2-seoul-gliformer-base-v1.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "gliformer-base-v1.local",
+ "model_version": "gliformer-base-v1@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.14.0+cpu",
+   "transformers": "4.57.6",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "knowledgator/gliformer-base-v1": [
+     "590f9d3f577ea2f6d685aaec84b2d66b6db86b15"
+    ]
+   }
+  }
+ },
+ "suite": "ner/spans-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:974492da0ef7a6dc4b14b03898df7bdf6975b05db7e4fe062f17bb17212816e7",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "b6c911871bf4b5ceb9dd78a2be45867b0fb4105d"
+ },
+ "started_at": "2026-12-27T10:20:27.000Z",
+ "finished_at": "2026-12-27T10:20:27.000Z",
+ "totals": {
+  "items": 30,
+  "correct": 21,
+  "cost_usd": 0,
+  "p50_ms": 73.47960000333842,
+  "p95_ms": 82.38580000033835,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

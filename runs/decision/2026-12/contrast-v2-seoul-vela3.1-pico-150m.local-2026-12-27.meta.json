@@ -1,0 +1,47 @@
+{
+ "run_id": "contrast-v2-seoul-vela3.1-pico-150m.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "vela3.1-pico-150m.local",
+ "model_version": "vela3.1-pico-150m@2026-11",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "fp32",
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "transformers": "5.17.0",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "vllm-sr/vela3.1-pico-150m": [
+     "8d64b784777d2cf7d5527a0edab769bc323c84c1"
+    ]
+   }
+  }
+ },
+ "suite": "decision/contrast-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:7b5ec00299ad711d00a07822524b60abe1f43d1d7186e65695ebd5cff3502de2",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "ba5abc26421db7a22363408536f6634520c3690c"
+ },
+ "started_at": "2026-12-27T12:31:19.000Z",
+ "finished_at": "2026-12-27T12:31:19.000Z",
+ "totals": {
+  "items": 28,
+  "correct": 25,
+  "cost_usd": 0,
+  "p50_ms": 72.14419999945676,
+  "p95_ms": 83.63490000192542,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

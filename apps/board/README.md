@@ -40,14 +40,15 @@ error (root `errorComponent`) when a file is missing.
 
 ## Views
 
-| Route                                                                                                                                               | Status |
-| --------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| `/` Overview of system types, modalities and coverage                                                                                               | real   |
-| `/ner` Graded span extraction results                                                                                                               | real   |
-| `/picks` Picks — cheapest ≥90%, fastest local on CPU, best rare-language (mean over si/is/cy from `per_language`), best open-weights, ZDR-safe only | real   |
-| `/explore` — TanStack Table with faceted filters (kind, family, provider/runner, status, ZDR) + sortable columns                                    | real   |
-| `/model/$` — deployment status, provider docs, playground links, calibration, accuracy history, language heatmap and runs                           | real   |
-| `/compare` Charts — speed vs accuracy (p50 log scale, hosted/local) and price vs accuracy ($ per 1k items, measured spend only) scatters            | real   |
+| Route                                                                                                                                            | Status |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | ------ |
+| `/` Current results: benchmark v2 for cloud, GPU and laptop                                                                                      | real   |
+| `/about` What is tested, kinds of models, glossary and methodology                                                                               | real   |
+| `/v1/ner` Graded span extraction results                                                                                                         | real   |
+| `/v1` Picks — cheapest ≥90%, fastest local on CPU, best rare-language (mean over si/is/cy from `per_language`), best open-weights, ZDR-safe only | real   |
+| `/v1/explore` — TanStack Table with faceted filters (kind, family, provider/runner, status, ZDR) + sortable columns                              | real   |
+| `/model/$` — deployment status, provider docs, playground links, calibration, accuracy history, language heatmap and runs                        | real   |
+| `/v1/compare` Charts — speed vs accuracy (p50 log scale, hosted/local) and price vs accuracy ($ per 1k items, measured spend only) scatters      | real   |
 
 Planned but not built: self-host vs API, provider picker, GPU planner — intent
 tracked in `docs/board-roadmap.md`; add the route when implemented.

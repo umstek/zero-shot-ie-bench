@@ -1,0 +1,47 @@
+{
+ "run_id": "mixed-v2-seoul-gliclass-large-v3.0.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "gliclass-large-v3.0.local",
+ "model_version": "gliclass-large-v3.0@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.14.0+cpu",
+   "transformers": "4.57.6",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "knowledgator/gliclass-large-v3.0": [
+     "e065d1844f913a9aa611cf33623a9538b8aa8841"
+    ]
+   }
+  }
+ },
+ "suite": "decision/mixed-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:9e1d653fd5c074492e6ddaaabd7042701dcd15d75972ab331d980872f3a65229",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "b6c911871bf4b5ceb9dd78a2be45867b0fb4105d"
+ },
+ "started_at": "2026-12-27T09:12:31.000Z",
+ "finished_at": "2026-12-27T09:12:31.000Z",
+ "totals": {
+  "items": 48,
+  "correct": 45,
+  "cost_usd": 0,
+  "p50_ms": 204.7753000006196,
+  "p95_ms": 245.27279999892926,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

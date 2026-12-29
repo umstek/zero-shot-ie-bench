@@ -1,9 +1,17 @@
 import type { EChartsCoreOption } from "echarts/core";
 import { measuredPerItem } from "../lib/cost";
 import { fmtCostPer1k, fmtDate, fmtMs, fmtPct, platformOf } from "../lib/format";
+import type { Entry } from "../lib/jobs";
 import { langLabel, orderLangs } from "../lib/languages";
 import { latestMixedPoolRun } from "../lib/latest";
-import type { Deployment, DeploymentKind, RunWithTrack, SpectrumItem } from "../types";
+import type {
+  Deployment,
+  DeploymentKind,
+  NerMetrics,
+  Run,
+  RunWithTrack,
+  SpectrumItem,
+} from "../types";
 
 // Pure option builders — no echarts imports beyond types, so the chart modules
 // stay in echart.tsx and tree-shaking has a single registration point.
@@ -21,20 +29,24 @@ interface SeriesPoint {
   data?: Partial<HistoryPoint>;
 }
 
-/** Accuracy (0–100) over time, one series per deployment, with version markers. */
+/** Accuracy (0–100) over time, with version markers. One series per deployment, suite and
+ *  place, because scores from different questions do not make a trend. */
 export function historyLineOption(
   runs: RunWithTrack[],
   deployments: Deployment[],
 ): EChartsCoreOption {
   const byDep = new Map<string, RunWithTrack[]>();
   for (const run of runs) {
-    const list = byDep.get(run.deployment);
+    if (run.status !== "ok") continue;
+    const place = run.where.kind === "local" ? run.where.machine : "cloud";
+    const key = [run.deployment, run.suite, place].join(" · ");
+    const list = byDep.get(key);
     if (list) list.push(run);
-    else byDep.set(run.deployment, [run]);
+    else byDep.set(key, [run]);
   }
   const display = new Map(deployments.map((d): [string, string] => [d.deployment_id, d.display]));
 
-  const series = [...byDep.entries()].map(([depId, depRuns]) => {
+  const series = [...byDep.entries()].map(([key, depRuns]) => {
     const sorted = [...depRuns].sort((a, b) => Date.parse(a.started_at) - Date.parse(b.started_at));
     const points: HistoryPoint[] = [];
     const versions = new Set<string>();
@@ -58,7 +70,7 @@ export function historyLineOption(
       }
     }
     return {
-      name: display.get(depId) ?? depId,
+      name: key.replace(/^[^ ]+/, (id) => display.get(id) ?? id),
       type: "line" as const,
       symbolSize: 8,
       connectNulls: true,
@@ -283,21 +295,35 @@ export function languageSupportOption(
 
 // NER: strict micro-F1 ranked bar over the canonical ner/graded-pool run.
 
-/** One plotted deployment on the NER view. */
+/** One deployment on the NER view. */
 export interface NerEntry {
   display: string;
   platform: string;
   kind: DeploymentKind;
-  /** strict micro-F1, 0–1 */
-  f1: number;
+  /** document exact match, 0–1 — never plotted as span F1 */
+  exact: number | null;
+  /** absent when the lake emitted no span block */
+  ner?: NerMetrics;
+  documents: number;
   p50Ms: number | null;
   suite: string;
   startedAt: string;
 }
 
-/** Strict micro-F1 horizontal bar, highest first, with tooltip provenance. */
+/** Strict span micro-F1, 0–1; null when the run has no eligible score. */
+export function nerSpanF1(entry: NerEntry): number | null {
+  return entry.ner?.status === "scored" ? entry.ner.strict.f1 : null;
+}
+
+/** Highest strict span F1 first, then the entries without one by name. */
+export function compareNerEntries(a: NerEntry, b: NerEntry): number {
+  return (nerSpanF1(b) ?? -1) - (nerSpanF1(a) ?? -1) || a.display.localeCompare(b.display);
+}
+
+/** Strict micro-F1 horizontal bar over the eligible entries, highest first,
+ *  with tooltip provenance. */
 export function nerF1BarOption(entries: NerEntry[]): EChartsCoreOption {
-  const sorted = [...entries].sort((a, b) => b.f1 - a.f1 || a.display.localeCompare(b.display));
+  const sorted = entries.filter((e) => nerSpanF1(e) != null).sort(compareNerEntries);
   return {
     tooltip: {
       trigger: "item",
@@ -307,7 +333,7 @@ export function nerF1BarOption(entries: NerEntry[]): EChartsCoreOption {
         if (!e) return "";
         return [
           `${e.display} · ${e.platform}`,
-          `micro-F1 ${fmtPct(e.f1)} · p50 ${fmtMs(e.p50Ms)}`,
+          `strict span micro-F1 ${fmtPct(nerSpanF1(e))} · p50 ${fmtMs(e.p50Ms)}`,
           `${e.suite} · ${fmtDate(e.startedAt)}`,
         ].join("<br/>");
       },
@@ -323,7 +349,7 @@ export function nerF1BarOption(entries: NerEntry[]): EChartsCoreOption {
     series: [
       {
         type: "bar" as const,
-        data: sorted.map((e) => Math.round(e.f1 * 1000) / 10),
+        data: sorted.map((e) => Math.round((nerSpanF1(e) ?? 0) * 1000) / 10),
         label: { show: true, position: "right" as const, formatter: "{c}%" },
         itemStyle: { color: "#3b82f6" },
         barMaxWidth: 22,
@@ -535,7 +561,7 @@ interface ScatterDatum {
   data?: Partial<ScatterPoint>;
 }
 
-function toPoint(dep: Deployment, run: RunWithTrack): ComparePoint {
+function toPoint(dep: Deployment, run: Run): ComparePoint {
   return {
     deployment: dep.deployment_id,
     display: dep.display,
@@ -695,6 +721,95 @@ export function priceScatterOption(points: ComparePoint[]): EChartsCoreOption {
     series: [
       { name: "hosted", type: "scatter" as const, symbolSize: 10, data },
       frontierSeries(usable, (p) => (p.perItem ?? 0) * 1000),
+    ],
+  };
+}
+
+/** One point per ranked model of a version 2 job. */
+export function jobPoints(entries: Entry[]): ComparePoint[] {
+  return entries.map(({ row, score }) => ({
+    ...toPoint(row.deployment, score.run),
+    accuracy: score.value,
+  }));
+}
+
+/** Speed or price (log) against a v2 score. The best trade-offs are named. */
+export function v2ScatterOption(
+  points: ComparePoint[],
+  by: "speed" | "price",
+  measure = "accuracy",
+): EChartsCoreOption {
+  const speed = by === "speed";
+  const x = (p: ComparePoint) => (speed ? (p.p50Ms ?? 0) : (p.perItem ?? 0) * 1000);
+  const usable = points.filter((p) => x(p) > 0);
+  const best = paretoFrontier(usable, x);
+  const lowest = Math.min(1, ...usable.map((p) => p.accuracy));
+  // a log axis has too few labels when the values are close together
+  const xs = usable.map(x);
+  const log = Math.max(...xs) >= 10 * Math.min(...xs);
+  const scale = log ? " (log scale)" : "";
+  const axisX = (v: number) => (speed ? fmtMs(v) : `$${Number(v.toPrecision(2))}`);
+  return {
+    tooltip: {
+      trigger: "item",
+      formatter: (params: unknown) => {
+        const d = (params as ScatterDatum).data;
+        if (!d) return "";
+        return [
+          `${d.display ?? ""} · ${d.platform ?? ""}`,
+          `${measure} ${fmtPct(d.accuracy)} · typical time ${fmtMs(d.p50Ms)}`,
+          ...(d.perItem ? [fmtCostPer1k(d.perItem)] : []),
+          `${d.suite ?? ""} · ${fmtDate(d.startedAt ?? "")}`,
+        ].join("<br/>");
+      },
+    },
+    legend: { top: 0 },
+    grid: { left: 48, right: 40, top: 44, bottom: 62 },
+    xAxis: {
+      type: log ? "log" : "value",
+      name: (speed ? "typical time" : "$ per 1,000 questions") + scale,
+      nameLocation: "middle",
+      nameGap: 32,
+      max: Math.max(...xs) * (log ? 1.3 : 1.1),
+      splitLine: { show: false },
+      axisLabel: { formatter: axisX, showMaxLabel: false },
+    },
+    yAxis: {
+      type: "value",
+      min: Math.floor(lowest * 10) * 10,
+      max: 100,
+      axisLabel: { formatter: "{value}%" },
+      splitLine: { lineStyle: { color: "#e2e8f0" } },
+    },
+    series: [
+      {
+        name: "Best trade-offs",
+        type: "line" as const,
+        step: "end" as const,
+        symbol: "none",
+        silent: true,
+        lineStyle: { type: "dashed" as const, width: 1.5, color: "#64748b" },
+        itemStyle: { color: "#64748b" },
+        data: scatterData(best, x),
+      },
+      {
+        name: "Models",
+        type: "scatter" as const,
+        symbolSize: 11,
+        itemStyle: { color: "#3b82f6", borderColor: "#ffffff", borderWidth: 1.5 },
+        labelLayout: { hideOverlap: true },
+        data: scatterData(usable, x).map((d, i) => ({
+          ...d,
+          label: {
+            show: best.includes(usable[i] as ComparePoint),
+            // Nothing faster or cheaper is as accurate, so this side is clear.
+            position: "left" as const,
+            color: "#1a2233",
+            fontSize: 11,
+            formatter: d.display.replace(/ \([^)]*\)$/, ""),
+          },
+        })),
+      },
     ],
   };
 }

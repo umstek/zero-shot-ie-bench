@@ -1,0 +1,17 @@
+# Separate fresh diagnostic. Use mixed-v2 option order. Score both members together.
+# Pair ID, task, A gold, A text, B gold, B text. Unchanged gold tests invariance.
+pairs:
+  - [ct-01, sentiment, positive, "I would book this room again.", negative, "I would never book this room again."]
+  - [ct-02, sentiment, neutral, "The menu lists twelve dishes.", positive, "The menu lists twelve dishes and I loved every one."]
+  - [ct-03, sentiment, negative, "Another flawless launch. It froze on startup.", positive, "Another flawless launch. It worked on startup."]
+  - [ct-04, sentiment, neutral, "The label reads 'Excellent'.", neutral, "The label reads 'Terrible'."]
+  - [ct-05, sentiment, negative, "The cover is lovely but the pages fell out. Avoid it.", negative, "The cover is plain but the pages fell out. Avoid it."]
+  - [ct-06, sentiment, neutral, "The replacement arrived today.", positive, "The replacement arrived today and I am delighted."]
+  - [ct-07, topic, business, "The football club reported a record operating profit.", sports, "The football club recorded a win in extra time."]
+  - [ct-08, topic, politics, "The senate voted to require public audits of chip subsidies.", technology, "Engineers redesigned the chip to reduce heat."]
+  - [ct-09, topic, sports, "The Olympic committee disqualified the relay team.", business, "The sponsor reported a loss on its Olympic advertising deal."]
+  - [ct-10, topic, technology, "The video app added offline decoding.", politics, "The legislature voted to ban the video app."]
+  - [ct-11, topic, business, "Shares in a console maker fell after its earnings report.", business, "Shares in a shoe maker fell after its earnings report."]
+  - [ct-12, topic, politics, "The mayor resigned in a televised address.", politics, "The mayor resigned in a livestreamed address."]
+  - [ct-13, topic, sports, "The referee ruled the goal offside after a video review.", sports, "The referee ruled the goal offside after consulting an assistant."]
+  - [ct-14, topic, technology, "A driver update fixed the stadium display.", technology, "A driver update fixed the parliament display."]

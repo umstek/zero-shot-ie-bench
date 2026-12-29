@@ -1,0 +1,36 @@
+{
+ "run_id": "spans-v2-my61ppnz-yx2f7ow8a4cr",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "gliner2.5-multi.fastino-chat",
+ "model_version": "gliner2.5-multi@2026-09",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "fastino",
+  "endpoint": "fastino/gliner2.5-multi-v1",
+  "adapter": "fastino.chat"
+ },
+ "suite": "ner/spans-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:974492da0ef7a6dc4b14b03898df7bdf6975b05db7e4fe062f17bb17212816e7",
+ "params": {
+  "label_descriptions": true
+ },
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "226f7949a7467ca271e1fd7aae78de7b305d9ba2"
+ },
+ "started_at": "2026-12-27T16:11:25.871Z",
+ "finished_at": "2026-12-27T16:12:08.621Z",
+ "totals": {
+  "items": 30,
+  "correct": 21,
+  "cost_usd": 0,
+  "p50_ms": 661,
+  "p95_ms": 4299,
+  "errors": 0
+ },
+ "source": "bench"
+}

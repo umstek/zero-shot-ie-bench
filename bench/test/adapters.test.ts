@@ -226,6 +226,75 @@ describe("workers-ai.clef", () => {
   });
 });
 
+describe("choice_as_noul", () => {
+  const ctx = {
+    baseUrl: "https://openrouter.ai/api/v1",
+    auth: { OPENROUTER_API_KEY: "k" },
+    endpoint: "respan/span-01",
+    params: { choice_as_noul: true },
+  };
+  const item = {
+    input: { text: "Great." },
+    question: { type: "choice", options: ["bad", "good"] },
+  };
+  const req = { model_id: "respan/span-01", items: [{ item_id: "a", ...item }] };
+
+  test("batches one yes/no question per option and picks the highest", async () => {
+    const { fetchImpl, calls } = mockFetch(() =>
+      Response.json({ model: "m", answers: { a__0: { noul: 0.2 }, a__1: { noul: 0.7 } } }),
+    );
+    const out = await openrouterSystemone.send(req, { ...ctx, fetchImpl });
+    expect(calls).toHaveLength(1);
+    const questions = calls[0]?.body.questions as Record<string, object>;
+    expect(Object.keys(questions)).toEqual(["a__0", "a__1"]);
+    for (const q of Object.values(questions))
+      expect(Object.keys(q)).toEqual(["type", "instructions"]);
+    expect(out.results[0]).toMatchObject({ prediction: "good", prob: null, error: null });
+  });
+
+  test("reports a missing score and a refusal as errors", async () => {
+    const partial = mockFetch(() => Response.json({ answers: { a__1: { noul: 0.7 } } }));
+    const one = await openrouterSystemone.send(req, { ...ctx, fetchImpl: partial.fetchImpl });
+    expect(one.results[0]).toMatchObject({ prediction: null, error: "no yes/no answer for bad" });
+    const refusal = mockFetch(() => Response.json({ answers: { a: { type: "refusal" } } }));
+    const two = await openrouterSystemone.send(req, {
+      ...ctx,
+      params: undefined,
+      fetchImpl: refusal.fetchImpl,
+    });
+    expect(two.results[0]).toMatchObject({ prediction: null, error: "model refused" });
+    const perOption = mockFetch(() =>
+      Response.json({ answers: { a__0: { type: "refusal" }, a__1: { type: "refusal" } } }),
+    );
+    const three = await openrouterSystemone.send(req, { ...ctx, fetchImpl: perOption.fetchImpl });
+    expect(three.results[0]).toMatchObject({ prediction: null, error: "model refused" });
+  });
+
+  test("keeps the task when only instructions are given", async () => {
+    const { fetchImpl, calls } = mockFetch(() =>
+      Response.json({ answers: { a__0: { noul: 0.2 }, a__1: { noul: 0.7 } } }),
+    );
+    const question = { ...item.question, instructions: "Is this a refund request?" };
+    await openrouterSystemone.send(
+      { ...req, items: [{ item_id: "a", input: item.input, question }] },
+      { ...ctx, fetchImpl },
+    );
+    for (const q of Object.values(calls[0]?.body.questions as Record<string, object>))
+      expect(JSON.stringify(q)).toContain("Is this a refund request?");
+  });
+
+  test("rejects an item named like another item's option", async () => {
+    const { fetchImpl, calls } = mockFetch(() => Response.json({ answers: {} }));
+    const clash = { item_id: "a__0", input: item.input, question: { type: "noul" } };
+    const items = [{ item_id: "a", ...item }, clash];
+    for (const order of [items, items.toReversed()])
+      await expect(
+        openrouterSystemone.send({ ...req, items: order }, { ...ctx, fetchImpl }),
+      ).rejects.toThrow("used twice");
+    expect(calls).toHaveLength(0);
+  });
+});
+
 describe("fastino.systemone", () => {
   const ctx = {
     baseUrl: "https://api.fastino.ai/v1",

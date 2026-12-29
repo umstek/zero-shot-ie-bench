@@ -1,5 +1,5 @@
-# gliner runner island — GLiFormer / GLiREL / GLiNER-relex / GLiClass / Laya
-# on the transformers 4.57.x CPU stack (torch CPU wheels via the pytorch-cpu
+# gliner runner island — GLiFormer / GLiREL / GLiNER-relex / GLiClass / Laya /
+# GLiNER2.5 on the transformers 4.57.x CPU stack (torch CPU wheels via the pytorch-cpu
 # index baked into uv.lock).
 #
 # Build from the REPO ROOT: the island depends on runners/_protocol as a path

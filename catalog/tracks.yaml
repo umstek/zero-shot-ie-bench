@@ -41,7 +41,7 @@
   metrics:
     primary: [field_value_accuracy]
     secondary: [p_null, offset_grounding_rate]
-  live: false
+  live: true
 - id: schema-extract
   description: JSON-Schema-constrained extraction (Nuextract-class engines)
   metrics:

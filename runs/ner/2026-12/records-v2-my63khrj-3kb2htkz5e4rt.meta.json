@@ -1,0 +1,34 @@
+{
+ "run_id": "records-v2-my63khrj-3kb2htkz5e4rt",
+ "status": "partial",
+ "deferred_reason": null,
+ "deployment": "schematron-v2-turbo.openrouter",
+ "model_version": "schematron-v2-turbo@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "inference-net/schematron-v2-turbo",
+  "adapter": "openrouter.extractions"
+ },
+ "suite": "ner/records-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:d50e80752fb2e20673dbbdd7df0d6373637ace32a65e45396c8d8c016bc2cb37",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "5545a547c50912ee3558d2c95facfbf7d2b36e40"
+ },
+ "started_at": "2026-12-27T17:03:21.583Z",
+ "finished_at": "2026-12-27T17:04:42.021Z",
+ "totals": {
+  "items": 22,
+  "correct": 6,
+  "cost_usd": 0.00015842999999999996,
+  "p50_ms": 512,
+  "p95_ms": 26189,
+  "errors": 2
+ },
+ "source": "bench"
+}

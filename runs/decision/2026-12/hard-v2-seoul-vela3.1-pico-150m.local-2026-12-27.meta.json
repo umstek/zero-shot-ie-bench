@@ -1,0 +1,47 @@
+{
+ "run_id": "hard-v2-seoul-vela3.1-pico-150m.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "vela3.1-pico-150m.local",
+ "model_version": "vela3.1-pico-150m@2026-11",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "fp32",
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "transformers": "5.17.0",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "vllm-sr/vela3.1-pico-150m": [
+     "8d64b784777d2cf7d5527a0edab769bc323c84c1"
+    ]
+   }
+  }
+ },
+ "suite": "decision/hard-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:4167139fd5374c44080652b4fd017af7abda2e7890b8e8e0048c3d480f6f6bb5",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "6505fef54eb0ad8f5359726518ae325b22b5d35e"
+ },
+ "started_at": "2026-12-27T15:07:24.000Z",
+ "finished_at": "2026-12-27T15:07:24.000Z",
+ "totals": {
+  "items": 48,
+  "correct": 29,
+  "cost_usd": 0,
+  "p50_ms": 108.75749999831896,
+  "p95_ms": 151.07050000369782,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

@@ -1,0 +1,47 @@
+{
+ "run_id": "image-v2-seoul-d3-edge.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "d3-edge.local",
+ "model_version": "d3-edge@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "bf16",
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "transformers": "5.17.0",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "vllm-sr/d3-edge": [
+     "bee5e872f75b9c5d1405767bf244a6948b95c0af"
+    ]
+   }
+  }
+ },
+ "suite": "decision/image-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:2d4480c54838e316c2104fd42179eea28bb241262862fff7bf47a5cc1b756c73",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "ce25f93bdee6990c87d7535077ecbd51aad232bc"
+ },
+ "started_at": "2026-12-27T20:36:17.000Z",
+ "finished_at": "2026-12-27T20:36:17.000Z",
+ "totals": {
+  "items": 24,
+  "correct": 22,
+  "cost_usd": 0,
+  "p50_ms": 23213.940900001035,
+  "p95_ms": 25354.685400001472,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

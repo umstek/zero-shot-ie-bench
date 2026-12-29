@@ -14,7 +14,7 @@ from types import SimpleNamespace
 import pytest
 
 from gliner_runner import models
-from gliner_runner.models import gliformer, gliner_relex, glirel, gliclass, laya
+from gliner_runner.models import fastino, gliformer, gliner_relex, glirel, gliclass, laya
 
 
 class TestGliclassDispatch:
@@ -325,6 +325,110 @@ class TestLayaDispatch:
         second = laya.load_router("convaiinnovations/laya")
         assert built == ["cpu"]  # built once, cached afterwards
         assert first is second
+
+
+class TestFastinoDispatch:
+    REPO = "fastino/gliner2.5-small-v1"
+    TEXT = "🚀 Zoë joined Acme"
+
+    def _ner(self, monkeypatch, answer):
+        model = SimpleNamespace(
+            extract_entities=lambda text, labels, include_spans: answer)
+        monkeypatch.setitem(fastino._LOADED, self.REPO, model)
+        return models.predict("fastino/gliner2.5-small",
+                              {"input": {"text": self.TEXT},
+                               "question": {"labels": ["person", "company"]}})
+
+    def test_load_accepts_a_directory_and_caches(self, monkeypatch, tmp_path):
+        calls = []
+
+        class FakeExtractor:
+            @staticmethod
+            def from_pretrained(repo, map_location):
+                calls.append((repo, map_location))
+                return object()
+
+        monkeypatch.setitem(sys.modules, "gliner2",
+                            SimpleNamespace(AutoExtractor=FakeExtractor))
+        monkeypatch.setattr(fastino, "_LOADED", {})
+        monkeypatch.delenv("GLINER_DEVICE", raising=False)
+        first = fastino.load(str(tmp_path))
+        assert fastino.load(str(tmp_path)) is first
+        assert calls == [(str(tmp_path), "cpu")]
+        monkeypatch.setenv("GLINER_DEVICE", "cuda")
+        monkeypatch.setattr(fastino, "_LOADED", {})
+        fastino.load(str(tmp_path))
+        assert calls[-1] == (str(tmp_path), "cuda")
+
+    def test_classify_suite_choice_uses_the_neutral_task(self, monkeypatch):
+        seen = []
+
+        def classify_text(text, tasks):
+            seen.append((text, tasks))
+            return {"label": "positive"}
+
+        monkeypatch.setitem(fastino._LOADED, self.REPO,
+                            SimpleNamespace(classify_text=classify_text))
+        out = models.predict("gliner2.5-small.local",
+                             {"input": {"text": "great"},
+                              "question": {"type": "choice",
+                                           "options": ["negative", "positive"]}})
+        assert seen == [("great", {"label": ["negative", "positive"]})]
+        assert out == {"prediction": "positive", "prob": None, "error": None}
+
+    @pytest.mark.parametrize("answer", [
+        None, {}, {"label": None}, {"label": ["positive"]}, {"label": "other"}])
+    def test_malformed_classification_is_a_per_item_error(self, monkeypatch, answer):
+        monkeypatch.setitem(fastino._LOADED, self.REPO, SimpleNamespace(
+            classify_text=lambda text, tasks: answer))
+        out = models.predict("gliner2.5-small.local",
+                             {"input": "x", "question": {"labels": {"positive": "d"}}})
+        assert out["prediction"] is None
+        assert out["error"] is not None and "ValueError" in out["error"]
+
+    def test_threshold_overrides(self):
+        seen = []
+        model = SimpleNamespace(
+            classify_text=lambda text, tasks, **kw: seen.append(kw) or {"label": "ok"},
+            extract_entities=lambda text, labels, **kw: seen.append(kw) or {"entities": {}})
+        fastino.run_classify(model, "x", {"labels": ["ok"]}, {"threshold": 0})
+        fastino.run_ner(model, "x", {"labels": ["person"]}, {"threshold": 0.7})
+        assert seen == [{"threshold": 0}, {"include_spans": True, "threshold": 0.7}]
+        for value in [True, -0.1, 1.1, "0.5", float("nan")]:
+            with pytest.raises(ValueError, match="threshold"):
+                fastino.run_ner(model, "x", {"labels": ["person"]}, {"threshold": value})
+
+    def test_ner_sorts_and_dedupes_unicode_spans(self, monkeypatch):
+        person = {"text": "Zoë", "start": 2, "end": 5}
+        out = self._ner(monkeypatch, {"entities": {
+            "company": [{"text": "Acme", "start": 13, "end": 17}],
+            "person": [person, person]}})
+        assert out == {"prediction": [(2, 5, "person"), (13, 17, "company")],
+                       "prob": None, "error": None}
+
+    def test_ner_without_entities_answers_an_empty_list(self, monkeypatch):
+        out = self._ner(monkeypatch, {"entities": {"person": [], "company": []}})
+        assert out == {"prediction": [], "prob": None, "error": None}
+
+    @pytest.mark.parametrize("answer", [
+        None,
+        {},
+        {"entities": []},
+        {"entities": {"person": None}},
+        {"entities": {"person": ["Zoë"]}},
+        {"entities": {"person": [{"text": "Zoë"}]}},
+        {"entities": {"city": []}},  # label never asked for
+        {"entities": {"person": [{"text": "Zoë", "start": 3, "end": 6}]}},  # UTF-16
+        {"entities": {"person": [{"text": "Zoë", "start": "2", "end": 5}]}},
+        {"entities": {"person": [{"text": "🚀", "start": False, "end": True}]}},
+        {"entities": {"person": [{"text": "", "start": 2, "end": 2}]}},
+        {"entities": {"person": [{"text": "Acme", "start": -4, "end": 17}]}},
+        {"entities": {"person": [{"text": "Acme", "start": 13, "end": 99}]}},
+    ])
+    def test_malformed_ner_is_a_per_item_error(self, monkeypatch, answer):
+        out = self._ner(monkeypatch, answer)
+        assert out["prediction"] is None
+        assert out["error"] is not None and "ValueError" in out["error"]
 
 
 class TestPredictContract:

@@ -1,0 +1,34 @@
+{
+ "run_id": "image-v2-my79fd4x-gjeito700qoy",
+ "status": "failed",
+ "deferred_reason": null,
+ "deployment": "nemotron-3.5-rerank-8b.openrouter-rerank",
+ "model_version": "nemotron-3.5-rerank-8b@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "nvidia/nemotron-3.5-rerank-8b",
+  "adapter": "openrouter.rerank"
+ },
+ "suite": "decision/image-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:2d4480c54838e316c2104fd42179eea28bb241262862fff7bf47a5cc1b756c73",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "2004ff66938db8f7692721d298dbf2a6aebb0e60"
+ },
+ "started_at": "2026-12-28T12:35:06.177Z",
+ "finished_at": "2026-12-28T12:35:22.040Z",
+ "totals": {
+  "items": 24,
+  "correct": 0,
+  "cost_usd": 0,
+  "p50_ms": null,
+  "p95_ms": null,
+  "errors": 24
+ },
+ "source": "bench"
+}

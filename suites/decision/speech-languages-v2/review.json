@@ -1,0 +1,76 @@
+[
+  {
+    "lang": "es",
+    "said": "La tienda abre todos los días menos el martes. El lunes cierra más temprano.",
+    "made_with": "google/gemini-3.8-flash-lite-tts",
+    "listener": "elevenlabs/scribe-v3",
+    "heard": "La tienda abre todos los días menos el martes. El lunes cierra más temprano.",
+    "ok": true
+  },
+  {
+    "lang": "fr",
+    "said": "Le magasin est ouvert tous les jours sauf le lundi. Le mardi, il ferme plus tôt.",
+    "made_with": "google/gemini-3.8-flash-lite-tts",
+    "listener": "elevenlabs/scribe-v3",
+    "heard": "Le magasin est ouvert tous les jours, sauf le lundi. Le mardi, il ferme plus tôt.",
+    "ok": true
+  },
+  {
+    "lang": "zh",
+    "said": "这家店除了星期日每天都营业。星期一提前关门。",
+    "made_with": "google/gemini-3.8-flash-lite-tts",
+    "listener": "elevenlabs/scribe-v3",
+    "heard": "这家店除了星期日每天都营业，星期一提前关门。",
+    "ok": true
+  },
+  {
+    "lang": "vi",
+    "said": "Cửa hàng mở cửa mọi ngày trừ thứ Ba. Chủ nhật đóng cửa sớm hơn.",
+    "made_with": "google/gemini-3.8-flash-lite-tts",
+    "listener": "elevenlabs/scribe-v3",
+    "heard": "Cửa hàng mở cửa mọi ngày trừ thứ Ba, Chủ nhật đóng cửa sớm hơn.",
+    "ok": true
+  },
+  {
+    "lang": "tr",
+    "said": "Dükkân pazar hariç her gün açık. Salı günü daha erken kapanıyor.",
+    "made_with": "google/gemini-3.8-flash-lite-tts",
+    "listener": "elevenlabs/scribe-v3",
+    "heard": "Dükkân pazar hariç her gün açık. Salı günü daha erken kapanıyor.",
+    "ok": true
+  },
+  {
+    "lang": "uk",
+    "said": "Магазин працює щодня, крім понеділка. У неділю він зачиняється раніше.",
+    "made_with": "google/gemini-3.8-flash-lite-tts",
+    "listener": "elevenlabs/scribe-v3",
+    "heard": "Магазин працює щодня, крім понеділка. У неділю він зачиняється раніше.",
+    "ok": true
+  },
+  {
+    "lang": "si",
+    "said": "කඩය අඟහරුවාදා ඇරෙන්නේ නැහැ. අනිත් හැම දවසකම අරිනවා. සඳුදාට වේලාසනින් වහනවා.",
+    "made_with": "google/gemini-3.8-flash-lite-tts",
+    "listener": "elevenlabs/scribe-v3",
+    "heard": "kadaya anga haruwada arenne ne anith hema davasakama arinawa sandu data welasanin mahanawa",
+    "ok": true,
+    "note": "Written in English letters, and the sounds match the text."
+  },
+  {
+    "lang": "is",
+    "said": "Búðin er opin alla daga nema mánudaga. Á sunnudögum lokar hún fyrr.",
+    "made_with": "google/gemini-3.8-flash-lite-tts",
+    "listener": "elevenlabs/scribe-v3",
+    "heard": "Búðin er opin alla daga nema mánudaga. Á sunnudögum lokar hún fyrr.",
+    "ok": true
+  },
+  {
+    "lang": "cy",
+    "said": "Mae'r siop ar agor bob dydd heblaw dydd Sul. Mae'n cau'n gynharach ddydd Mawrth.",
+    "made_with": "google/gemini-3.8-flash-lite-tts",
+    "listener": "elevenlabs/scribe-v3",
+    "heard": "Mae siop ar agor bob dydd heblaw dydd Sul. Mae'n cawn ein cynnalach dydd Mawrth.",
+    "ok": true,
+    "note": "Some words were misheard. Both days and \"except\" match."
+  }
+]

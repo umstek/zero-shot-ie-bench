@@ -1,0 +1,1 @@
+{"item_id":"lg-07","lang":"ca","tier":null,"input":{"text":"Vull una tassa de cafè sense sucre, si us plau.","images":[]},"question":{"type":"choice","options":["Spanish","Portuguese","Galician","Catalan"],"instructions":"Which language is this text written in?"},"gold":"Catalan"}

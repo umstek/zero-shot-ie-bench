@@ -51,7 +51,7 @@ import sys
 import threading
 from typing import Any
 
-from . import _systemone
+from . import _base, _media, _systemone
 
 # catalog model id -> benchmark/demo shorthand (legacy SIZES keys)
 MODEL_IDS = {
@@ -164,10 +164,16 @@ def predict(model_id: str, payload: dict[str, Any]) -> dict[str, Any]:
         raise KeyError(f"unknown model_id: {model_id!r} (served: {sorted(MODEL_IDS)})")
     question = _systemone.normalize_question(payload.get("question"))
     state = _systemone.state_text(payload.get("input"))
+    media = _media.media_of(payload.get("input"), ("image",))
     with _LOCK:
         engine = _ENGINE_KEYED.get(size)
         if engine is None:
-            engine = load_engine(size)
+            engine = load_engine(size, **_base.device_args("INTERN_DECISION_DEVICE"))
             _ENGINE_KEYED[size] = engine
-    out = engine.predict({"state": state, "questions": {"q": question}})
+    request = {"state": state, "questions": {"q": question}}
+    if media is None:
+        out = engine.predict(request)
+    else:
+        with _media.media_file(media[1], ".img") as path:
+            out = engine.predict({**request, "images": [path]})
     return _systemone.systemone_result(question["type"], out["answers"]["q"])

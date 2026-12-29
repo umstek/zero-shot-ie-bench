@@ -3,14 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>zsib — cloud tryer (BYOK)</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Try zero-shot AI models in your browser, with your own key | zsib</title>
     <meta
       name="description"
-      content="Try the bench's hosted deployments with your own API keys. Pure static page: keys stay in this browser tab and go only to the provider."
+      content="Ask a cloud model your own question: pick a label, find names or read fields. Your API key stays in this browser tab and goes only to the provider."
     />
+    <link rel="canonical" href="https://zsib.umstek.com/try/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="zsib" />
+    <meta property="og:title" content="Try zero-shot AI models in your browser" />
+    <meta property="og:description" content="Ask a cloud model your own question, with your own API key." />
+    <meta property="og:url" content="https://zsib.umstek.com/try/" />
+    <meta property="og:image" content="https://zsib.umstek.com/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main>
+        <h1>Try zero-shot AI models in your browser</h1>
+        <p>
+          Ask a cloud model your own question: pick a label, find names or read fields. You need
+          your own API key. It stays in this tab and goes only to the provider.
+        </p>
+        <p><a href="/">See which model is best for your job</a></p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

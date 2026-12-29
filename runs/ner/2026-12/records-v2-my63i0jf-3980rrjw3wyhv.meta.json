@@ -1,0 +1,34 @@
+{
+ "run_id": "records-v2-my63i0jf-3980rrjw3wyhv",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "d1.2.openrouter",
+ "model_version": "d1.2@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "liquid/d1.2",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "ner/records-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:d50e80752fb2e20673dbbdd7df0d6373637ace32a65e45396c8d8c016bc2cb37",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "5545a547c50912ee3558d2c95facfbf7d2b36e40"
+ },
+ "started_at": "2026-12-27T17:01:25.947Z",
+ "finished_at": "2026-12-27T17:01:36.347Z",
+ "totals": {
+  "items": 22,
+  "correct": 19,
+  "cost_usd": 0.00035512000000000006,
+  "p50_ms": 448,
+  "p95_ms": 573,
+  "errors": 0
+ },
+ "source": "bench"
+}

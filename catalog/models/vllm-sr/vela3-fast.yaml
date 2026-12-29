@@ -1,0 +1,55 @@
+id: vllm-sr/vela3-fast
+family: vela
+org: vLLM Semantic Router contributors
+license: Apache-2.0
+open_weights: true
+params_b: 0.38
+claims:
+  tracks:
+  - decision
+  - ner
+  modalities:
+  - text
+  languages: en
+  capabilities:
+    ner_spans: true
+    text_classification: true
+    one_pass: true
+    relations: true
+    span_attributes: false
+    structured_records: false
+    ordinal_rubrics: false
+    yes_no: true
+    text_embeddings: false
+    runs_offline: true
+    image_input: false
+status: active
+links:
+  card: https://huggingface.co/vllm-sr/vela3-fast
+  paper: null
+versions:
+- id: vela3-fast@2026-10
+  hf_revision: fa60e3aa41132c60bf05a84cabfdced39cb6d4f7
+  api_slug: null
+  released: '2026-10-31'
+  params_b: 0.38
+  hf_repo: vllm-sr/vela3-fast
+  notes: 380M UltraBERT backbone plus task adapters; English
+deployments:
+- id: vela3-fast.local
+  kind: local
+  version: vela3-fast@2026-10
+  runner: small-decisions
+  runtime:
+    engine: torch
+    dtype: fp32
+    quant: null
+    device: cpu
+  requires:
+    vram_gb: 0
+    ram_gb: 7
+    accel: cpu
+    note: ram_gb estimated from params (fp32)
+  notes: the package's Vela3Encoder at the pinned revision, all adapters loaded
+  display: Vela 3 Fast
+  zdr_safe: true

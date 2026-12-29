@@ -1,0 +1,34 @@
+{
+ "run_id": "image-hard-v2-my79fd2k-37ukcwmfoyhth",
+ "status": "failed",
+ "deferred_reason": null,
+ "deployment": "nemotron-3.5-rerank-8b.openrouter-rerank",
+ "model_version": "nemotron-3.5-rerank-8b@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "nvidia/nemotron-3.5-rerank-8b",
+  "adapter": "openrouter.rerank"
+ },
+ "suite": "decision/image-hard-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:81dc31fe341ccf80a6f5fb8764767338779732105dcee43a104b21256e0a222c",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "2004ff66938db8f7692721d298dbf2a6aebb0e60"
+ },
+ "started_at": "2026-12-28T12:35:06.092Z",
+ "finished_at": "2026-12-28T12:35:21.843Z",
+ "totals": {
+  "items": 24,
+  "correct": 0,
+  "cost_usd": 0,
+  "p50_ms": null,
+  "p95_ms": null,
+  "errors": 24
+ },
+ "source": "bench"
+}

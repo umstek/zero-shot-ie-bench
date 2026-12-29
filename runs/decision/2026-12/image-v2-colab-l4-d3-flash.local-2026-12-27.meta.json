@@ -1,0 +1,47 @@
+{
+ "run_id": "image-v2-colab-l4-d3-flash.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "d3-flash.local",
+ "model_version": "d3-flash@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "bf16",
+   "quant": null,
+   "device": "cuda",
+   "torch": "2.15.0+cu132",
+   "transformers": "5.17.0",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "vllm-sr/d3-flash": [
+     "67e03e1bc157961c582ee7c6a35d9b15fada3dec"
+    ]
+   }
+  }
+ },
+ "suite": "decision/image-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:2d4480c54838e316c2104fd42179eea28bb241262862fff7bf47a5cc1b756c73",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "85f74bfe45a70be64903dbb1ad7c33b4abaf86a3"
+ },
+ "started_at": "2026-12-27T17:51:40.000Z",
+ "finished_at": "2026-12-27T17:51:40.000Z",
+ "totals": {
+  "items": 24,
+  "correct": 24,
+  "cost_usd": 0,
+  "p50_ms": 419.53523999995923,
+  "p95_ms": 430.54359799998565,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

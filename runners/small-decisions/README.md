@@ -30,6 +30,17 @@ intern_decision_client,julia_client,d1_client,ollaya_client}.py` and
 | `internlm/intern-decision-2b` | `intern-decision-2b@unversioned` | Intern-Decision 2B |
 | `internlm/intern-decision-4b` | `intern-decision-4b@unversioned` | Intern-Decision 4B |
 
+Also in-process, each pinned to one revision in its module:
+
+| model_id | module |
+|---|---|
+| `knowledgator/gliclass-v4-edge`, `vllm-sr/vela3-fast`, `vllm-sr/vela3.1-pico-150m`, `patronus-studio/mglinerx` | see `models/__init__.py` |
+| `alibiserikbay/jevk5-lite` | `jevk5_lite.py` (author's `jevk5` package) |
+| `baai/bge-reranker-v2-m3`, `alibaba-nlp/gte-rerank-modernbert-base`, `mixedbread-ai/mxbai-rerank-base-v2`, `mixedbread-ai/mxbai-rerank-large-v2`, `nvidia/nemotron-rerank-1b-v2` | `rerankers.py` |
+
+A reranker reads the text as the query and each label description as a document.
+It never sees the question sentence.
+
 ### Ollaya HTTP proxies (require the local Ollaya daemon)
 
 | model_id | version | Ollaya tag |

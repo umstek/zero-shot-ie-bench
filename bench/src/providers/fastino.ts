@@ -49,8 +49,10 @@ function choiceFromContent(content: unknown, task: string): ContentParse {
   const answer = wrapped ? wrapped[task] : node[task];
   if (typeof answer === "string") return { prediction: answer, prob: null, error: null };
   if (typeof answer === "object" && answer !== null) {
-    const row = answer as { label?: unknown; confidence?: unknown };
-    const label = typeof row.label === "string" ? row.label : null;
+    // the described form answers {"value"}, the plain one {"label"}
+    const row = answer as { label?: unknown; value?: unknown; confidence?: unknown };
+    const said = row.label ?? row.value;
+    const label = typeof said === "string" ? said : null;
     return {
       prediction: label,
       prob: typeof row.confidence === "number" ? row.confidence : null,
@@ -124,13 +126,39 @@ export const chat: Adapter = {
     const results: TrackResponseOut["results"] = [];
     const usageRows: unknown[] = [];
     for (const item of req.items) {
-      const q = item.question as { type?: string; options?: string[] } | undefined;
+      const q = item.question as
+        | {
+            type?: string;
+            options?: string[];
+            instructions?: string;
+            criteria?: Record<string, string>;
+          }
+        | undefined;
+      const criteria = q?.criteria;
       let schema: Record<string, unknown>;
       let parse: (content: unknown) => ContentParse;
       if (q?.type === "choice" && Array.isArray(q.options)) {
-        schema = {
-          classifications: [{ task: CHAT_TASK, labels: q.options, multi_label: false, top_k: 1 }],
-        };
+        // only models with Fastino's constrained classification accept the
+        // question and label descriptions; the others answer 400
+        schema =
+          ctx.params?.label_descriptions && criteria
+            ? {
+                version: 3,
+                tasks: {
+                  [CHAT_TASK]: {
+                    labels: Object.fromEntries(q.options.map((o) => [o, criteria[o] ?? o])),
+                    min_labels: 1,
+                    max_labels: 1,
+                    ...(q.instructions && { instruction: q.instructions }),
+                  },
+                },
+                constraints: [],
+              }
+            : {
+                classifications: [
+                  { task: CHAT_TASK, labels: q.options, multi_label: false, top_k: 1 },
+                ],
+              };
         parse = (content) => choiceFromContent(content, CHAT_TASK);
       } else if (q?.type === "ner-labels" && Array.isArray(q.options)) {
         schema = { entities: q.options.map((label) => ({ name: label, description: label })) };

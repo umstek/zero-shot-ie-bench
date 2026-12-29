@@ -1,0 +1,2 @@
+{"item_id":"lg-11","lang":"hi","tier":null,"input":{"text":"मुझे बिना चीनी की एक कप कॉफ़ी चाहिए।","images":[]},"question":{"type":"choice","options":["Hindi","Marathi","Nepali"],"instructions":"Which language is this text written in?"},"gold":"Hindi"}
+{"item_id":"lg-18","lang":"hi","tier":null,"input":{"text":"Mujhe bina cheeni ki ek coffee chahiye.","images":[]},"question":{"type":"choice","options":["Sinhala","Tamil","Hindi"],"instructions":"Which language is this text written in?"},"gold":"Hindi"}

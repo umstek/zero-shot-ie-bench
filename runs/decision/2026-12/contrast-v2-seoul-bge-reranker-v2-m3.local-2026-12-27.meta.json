@@ -1,0 +1,47 @@
+{
+ "run_id": "contrast-v2-seoul-bge-reranker-v2-m3.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "bge-reranker-v2-m3.local",
+ "model_version": "bge-reranker-v2-m3@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "transformers": "5.17.0",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "BAAI/bge-reranker-v2-m3": [
+     "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+    ]
+   }
+  }
+ },
+ "suite": "decision/contrast-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:7b5ec00299ad711d00a07822524b60abe1f43d1d7186e65695ebd5cff3502de2",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "b54e7c8c82de46f23f89533d523fcd3e24135ce8"
+ },
+ "started_at": "2026-12-27T13:47:49.000Z",
+ "finished_at": "2026-12-27T13:47:49.000Z",
+ "totals": {
+  "items": 28,
+  "correct": 22,
+  "cost_usd": 0,
+  "p50_ms": 193.88910000270698,
+  "p95_ms": 222.36880000127712,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

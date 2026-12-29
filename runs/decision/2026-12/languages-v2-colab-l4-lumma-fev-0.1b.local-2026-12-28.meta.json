@@ -1,0 +1,47 @@
+{
+ "run_id": "languages-v2-colab-l4-lumma-fev-0.1b.local-2026-12-28",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "lumma-fev-0.1b.local",
+ "model_version": "lumma-fev-0.1b@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cuda",
+   "torch": "2.15.0+cu132",
+   "transformers": "5.17.0",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "FrontiersMind/Lumma-fev-0.1b": [
+     "4eb5d5ceec18cc42d3a0e7227b090b90dcd20ab8"
+    ]
+   }
+  }
+ },
+ "suite": "decision/languages-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:25e67e272742e21cc8be88959e4abd129b82125662cdd2d4b6fe8381985c822e",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "417a99917ea60dacf95a03c2f06de0b60d78f469"
+ },
+ "started_at": "2026-12-28T07:00:27.000Z",
+ "finished_at": "2026-12-28T07:00:27.000Z",
+ "totals": {
+  "items": 35,
+  "correct": 13,
+  "cost_usd": 0,
+  "p50_ms": 40.8776870000338,
+  "p95_ms": 222.22143599992705,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

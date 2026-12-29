@@ -7,6 +7,10 @@ import {
   expectedCalibrationError,
   optionDistribution,
 } from "./calibration.ts";
+import { type FieldScore, scoreFields, sumFields } from "./fields.ts";
+import { NER_SUITES, type NerMetrics, type NerSuite, nerMetrics } from "./ner-metrics.ts";
+
+export * from "./ner-metrics.ts";
 
 export type LangMetrics = {
   lang: string;
@@ -38,6 +42,15 @@ export type RunAggregate = {
   // from before probabilities were captured, not 0.
   brier: number | null;
   ece: number | null;
+  /** span metrics, only on `NER_SUITES` runs; `accuracy` stays document exact
+   *  match */
+  ner?: NerMetrics;
+  /** contrast-v2 only: pairs with both members right, of all scored pairs */
+  pairs?: { correct: number; total: number };
+  /** language suites only: naming the language, and reading it */
+  languages?: Record<"which" | "read", { correct: number; total: number }>;
+  /** typed-extract only: field counts; `accuracy` needs a whole document right */
+  fields?: FieldScore;
   per_language: LangMetrics[];
   // legacy-v0 bookkeeping: row order in the v0 README table (arrival order),
   // the sort tiebreak where v0 used the repo's arrival history
@@ -71,7 +84,32 @@ export function percentile(sortedValues: number[], p: 50 | 95): number | null {
   return sortedValues[idx] ?? null;
 }
 
-export function aggregateRun(meta: RunMeta, items: RunItem[]): RunAggregate {
+/** Its answer rests on a rule that only the reviewers were given (a quoted rating
+ *  alone is neutral), so the pair is asked and stored but not scored. */
+export const UNSCORED_PAIRS = new Set(["ct-04"]);
+
+/** Pair members share an ID up to a final "a" or "b". A half pair counts as wrong. */
+export function pairScore(items: Pick<RunItem, "item_id" | "correct">[]) {
+  const pairs = new Map<string, boolean[]>();
+  for (const { item_id, correct } of items) {
+    const id = item_id.slice(0, -1);
+    if (UNSCORED_PAIRS.has(id)) continue;
+    pairs.set(id, [...(pairs.get(id) ?? []), correct === true]);
+  }
+  const right = [...pairs.values()].filter((p) => p.length === 2 && p.every(Boolean));
+  return { correct: right.length, total: pairs.size };
+}
+
+/** Text items are numbered lg- and rd-, spoken ones which- and understand-. */
+export function languageScore(items: Pick<RunItem, "item_id" | "correct">[]) {
+  const part = (prefix: RegExp) => {
+    const own = items.filter((i) => prefix.test(i.item_id));
+    return { correct: own.filter((i) => i.correct === true).length, total: own.length };
+  };
+  return { which: part(/^(lg|which)-/), read: part(/^(rd|understand)-/) };
+}
+
+export function aggregateRun(meta: RunMeta, items: RunItem[], suite?: NerSuite): RunAggregate {
   // local runs: the runner's server-measured compute_ms is the latency of
   // record (docs/plan/02) — HTTP round-trip stays on the item but never
   // pollutes the percentiles
@@ -179,6 +217,16 @@ export function aggregateRun(meta: RunMeta, items: RunItem[]): RunAggregate {
         ? brierScores.reduce((sum, b) => sum + b, 0) / brierScores.length
         : null,
     ece: expectedCalibrationError(calibration),
+    ...((NER_SUITES as readonly string[]).includes(meta.suite)
+      ? { ner: nerMetrics(meta, items, suite) }
+      : {}),
+    ...(meta.suite.startsWith("typed-extract/") && items.length
+      ? { fields: sumFields(items.map((i) => scoreFields(i.prediction, i.gold))) }
+      : {}),
+    ...(meta.suite === "decision/contrast-v2" ? { pairs: pairScore(items) } : {}),
+    ...(/^decision\/(speech-)?languages-v2$/.test(meta.suite)
+      ? { languages: languageScore(items) }
+      : {}),
     v0_rank:
       typeof (meta as { v0_rank?: unknown }).v0_rank === "number"
         ? ((meta as { v0_rank?: number }).v0_rank ?? null)

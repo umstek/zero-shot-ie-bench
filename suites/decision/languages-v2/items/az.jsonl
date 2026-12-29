@@ -1,0 +1,1 @@
+{"item_id":"lg-15","lang":"az","tier":null,"input":{"text":"Zəhmət olmasa, şəkərsiz bir fincan qəhvə istəyirəm.","images":[]},"question":{"type":"choice","options":["Turkish","Azerbaijani"],"instructions":"Which language is this text written in?"},"gold":"Azerbaijani"}

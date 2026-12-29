@@ -1,0 +1,34 @@
+{
+ "run_id": "contrast-v2-my6syo3c-1izfewie7pqp1",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "joey-1.openrouter",
+ "model_version": "joey-1@2026-12",
+ "served_version": "baseten/joey-1-20261029",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "baseten/joey-1",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/contrast-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:7b5ec00299ad711d00a07822524b60abe1f43d1d7186e65695ebd5cff3502de2",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "c48892423c029ac102d9d8bbe4227b110f3e8065"
+ },
+ "started_at": "2026-12-28T04:54:13.368Z",
+ "finished_at": "2026-12-28T04:54:23.767Z",
+ "totals": {
+  "items": 28,
+  "correct": 27,
+  "cost_usd": 0.00003761,
+  "p50_ms": 355,
+  "p95_ms": 477,
+  "errors": 0
+ },
+ "source": "bench"
+}

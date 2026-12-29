@@ -1,0 +1,34 @@
+{
+ "run_id": "image-v2-my78993g-3abzdzf1galav",
+ "status": "partial",
+ "deferred_reason": null,
+ "deployment": "subq-snap-1.3.openrouter",
+ "model_version": "subq-snap-1.3",
+ "served_version": "subquadratic/subq-snap-1.3-20261216",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "subquadratic/subq-snap-1.3",
+  "adapter": "openrouter.decisions"
+ },
+ "suite": "decision/image-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:2d4480c54838e316c2104fd42179eea28bb241262862fff7bf47a5cc1b756c73",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "3cec53ffc9fe1ec0c72bb7b26678eb7ad2d0dad8"
+ },
+ "started_at": "2026-12-28T12:02:21.388Z",
+ "finished_at": "2026-12-28T12:02:51.213Z",
+ "totals": {
+  "items": 24,
+  "correct": 4,
+  "cost_usd": 0.0000993,
+  "p50_ms": 763,
+  "p95_ms": 2509,
+  "errors": 20
+ },
+ "source": "bench"
+}

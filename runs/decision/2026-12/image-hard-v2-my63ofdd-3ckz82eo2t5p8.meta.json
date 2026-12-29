@@ -1,0 +1,34 @@
+{
+ "run_id": "image-hard-v2-my63ofdd-3ckz82eo2t5p8",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "jev-1.13.openrouter",
+ "model_version": "jev-1.13.0",
+ "served_version": "typesafe/jev-1.13-20260917",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "typesafe/jev-1.13",
+  "adapter": "openrouter.decisions"
+ },
+ "suite": "decision/image-hard-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:81dc31fe341ccf80a6f5fb8764767338779732105dcee43a104b21256e0a222c",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "9f55f4c9ad89baaef437b88ecd17a8c883266829"
+ },
+ "started_at": "2026-12-27T17:06:25.105Z",
+ "finished_at": "2026-12-27T17:06:46.543Z",
+ "totals": {
+  "items": 24,
+  "correct": 15,
+  "cost_usd": 0.0019688340000000005,
+  "p50_ms": 609,
+  "p95_ms": 1456,
+  "errors": 0
+ },
+ "source": "bench"
+}

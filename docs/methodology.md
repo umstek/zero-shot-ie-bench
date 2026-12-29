@@ -24,8 +24,10 @@ The maximum score selects the label. Hosted reranker confidence is the
 winner's softmax share of the returned relevance scores. This is a
 derived confidence, so interpret ECE separately from native choice
 probabilities. New direct reranker adapters require complete rankings.
-Typed extraction has no scored suite yet. Its field responses remain
-separate from NER span scores.
+Typed extraction is scored on `typed-extract/fields-v2`, one point per field.
+Text and dates must match exactly and numbers by value. A field the document
+leaves out must come back empty. ScaleDown Extract takes text fields only, so
+it cannot run this suite.
 
 The decision track's calibration metrics are computed per run by the
 lake (`packages/lake/src/calibration.ts`) from the `prob` / `probs`
@@ -43,7 +45,24 @@ both metrics.
 Cost per item, latency and failure rate apply to every track. Local
 latency is the runner's server-measured `compute_ms`; hosted latency is
 client-side around the adapter call, with the provider's own usage block
-recorded per item.
+recorded per item. Runs marked `import:v2` were collected
+outside the bench command and carry no token usage.
+
+## NER scores
+
+The board reports strict span micro-F1 as `2TP / (2TP + FP + FN)` across
+the corpus. Each label and both half-open Unicode code point offsets must
+match. Overlap F1 uses one-to-one matches with the same label, highest
+IoU first. Undefined ratios are blank. Only complete, valid span outputs
+for the recorded suite hash enter the ranking. The historical document
+exact rate counts whole span sets that match. Summary imports retain this
+rate without a span score. Relation outputs cannot establish a span score.
+
+## Proposed v2
+
+The [v2 design](plan/06-benchmark-v2.md) includes draft questionnaires,
+offline review and historical reuse checks. Retained-subset scores remain
+separate from the live board.
 
 ## Suites
 
@@ -83,6 +102,6 @@ as `v0_cost_derived`. The run format also uses zero for missing spend.
 For new rows the README labels a zero total as free only for an explicit
 `:free` route. Unpriced and zero-spend runs are excluded from price picks.
 
-Local cost uses `machine.$/h × wall-time
-÷ items`, with owned machines carrying an amortised rate (hardware ÷
-expected life + power) — local cost is never shown as $0.
+Local cost is not measured yet: local runs record zero, and the board and README
+show no price for them. The plan is `machine.$/h × wall-time ÷ items`, with owned
+machines carrying an amortised rate (hardware ÷ expected life + power).

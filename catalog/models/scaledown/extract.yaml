@@ -28,5 +28,6 @@ deployments:
   provider: openrouter
   endpoint: scaledown/extract
   adapter: openrouter.extractions
+  params: { text_fields: true }  # takes text and lists of text only
   display: 'ScaleDown: Extract (OpenRouter)'
   zdr_safe: null

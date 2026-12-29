@@ -1,0 +1,34 @@
+{
+ "run_id": "records-v2-my6qoc3x-24vypqc4w0jvk",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "sage2.openrouter",
+ "model_version": "sage2@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "levanto/sage2",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "ner/records-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:d50e80752fb2e20673dbbdd7df0d6373637ace32a65e45396c8d8c016bc2cb37",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "5af19d0d0162a0567079e615b76e84e93dfd1e06"
+ },
+ "started_at": "2026-12-28T03:50:12.045Z",
+ "finished_at": "2026-12-28T03:50:23.687Z",
+ "totals": {
+  "items": 22,
+  "correct": 15,
+  "cost_usd": 0.0038923,
+  "p50_ms": 493,
+  "p95_ms": 628,
+  "errors": 0
+ },
+ "source": "bench"
+}

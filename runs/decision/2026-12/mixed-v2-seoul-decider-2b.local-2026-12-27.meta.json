@@ -1,0 +1,47 @@
+{
+ "run_id": "mixed-v2-seoul-decider-2b.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "decider-2b.local",
+ "model_version": "decider-2b@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.8.0+cpu",
+   "transformers": "5.17.0",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "Mapika/decider-2b": [
+     "7614a6c7ea5a047aa7d7bcfb1a0015469381c3e3"
+    ]
+   }
+  }
+ },
+ "suite": "decision/mixed-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:9e1d653fd5c074492e6ddaaabd7042701dcd15d75972ab331d980872f3a65229",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "b6c911871bf4b5ceb9dd78a2be45867b0fb4105d"
+ },
+ "started_at": "2026-12-27T09:26:30.000Z",
+ "finished_at": "2026-12-27T09:26:30.000Z",
+ "totals": {
+  "items": 48,
+  "correct": 48,
+  "cost_usd": 0,
+  "p50_ms": 1496.6381000012916,
+  "p95_ms": 1668.6879000008048,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

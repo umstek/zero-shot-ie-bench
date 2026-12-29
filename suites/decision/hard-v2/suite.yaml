@@ -1,0 +1,8 @@
+id: decision/hard-v2
+version: 2
+track: decision
+languages:
+  - en
+scorer: exact-choice
+items_license: null
+review_digest: sha256:9d955c19abfe79867d796a312c213c387d5f36f1bf8e0273830181bd474dc78b

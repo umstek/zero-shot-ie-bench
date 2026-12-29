@@ -235,7 +235,13 @@
               "params": {
                 "type": "object",
                 "properties": {
+                  "text_fields": {
+                    "type": "boolean"
+                  },
                   "label_descriptions": {
+                    "type": "boolean"
+                  },
+                  "choice_as_noul": {
                     "type": "boolean"
                   },
                   "conversation": {

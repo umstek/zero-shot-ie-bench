@@ -1,0 +1,630 @@
+[
+  {
+    "item_id": "cal-01",
+    "code": "03e05509fa5b7dac",
+    "gold": [
+      [
+        8,
+        14,
+        "room"
+      ],
+      [
+        18,
+        23,
+        "meeting_date"
+      ],
+      [
+        29,
+        34,
+        "start_time"
+      ]
+    ],
+    "vote": [
+      [
+        8,
+        14,
+        "room"
+      ],
+      [
+        18,
+        23,
+        "meeting_date"
+      ],
+      [
+        29,
+        34,
+        "start_time"
+      ]
+    ],
+    "confidence": 0.95
+  },
+  {
+    "item_id": "cal-03",
+    "code": "2c7b85c6ab1413d5",
+    "gold": [
+      [
+        0,
+        8,
+        "room"
+      ],
+      [
+        49,
+        53,
+        "start_time"
+      ]
+    ],
+    "vote": [
+      [
+        0,
+        8,
+        "room"
+      ],
+      [
+        49,
+        53,
+        "start_time"
+      ]
+    ],
+    "confidence": 0.95
+  },
+  {
+    "item_id": "cal-04",
+    "code": "0ba10da435652ac3",
+    "gold": [],
+    "vote": [],
+    "confidence": 0.75
+  },
+  {
+    "item_id": "cal-05",
+    "code": "e57cd5d72832ca9b",
+    "gold": [
+      [
+        18,
+        25,
+        "meeting_date"
+      ],
+      [
+        29,
+        33,
+        "start_time"
+      ]
+    ],
+    "vote": [
+      [
+        18,
+        25,
+        "meeting_date"
+      ],
+      [
+        29,
+        33,
+        "start_time"
+      ]
+    ],
+    "confidence": 0.95
+  },
+  {
+    "item_id": "cal-06",
+    "code": "424a230abbd52e8c",
+    "gold": [
+      [
+        11,
+        16,
+        "start_time"
+      ],
+      [
+        20,
+        27,
+        "room"
+      ]
+    ],
+    "vote": [
+      [
+        11,
+        16,
+        "start_time"
+      ],
+      [
+        20,
+        27,
+        "room"
+      ]
+    ],
+    "confidence": 0.95
+  },
+  {
+    "item_id": "cal-07",
+    "code": "e4497aa142e234ca",
+    "gold": [
+      [
+        15,
+        26,
+        "meeting_date"
+      ],
+      [
+        32,
+        42,
+        "room"
+      ]
+    ],
+    "vote": [
+      [
+        15,
+        26,
+        "meeting_date"
+      ],
+      [
+        32,
+        42,
+        "room"
+      ]
+    ],
+    "confidence": 0.95
+  },
+  {
+    "item_id": "cal-08",
+    "code": "59bde96d4df06b90",
+    "gold": [
+      [
+        18,
+        28,
+        "meeting_date"
+      ],
+      [
+        32,
+        46,
+        "start_time"
+      ]
+    ],
+    "vote": [
+      [
+        18,
+        28,
+        "meeting_date"
+      ],
+      [
+        32,
+        46,
+        "start_time"
+      ]
+    ],
+    "confidence": 0.95
+  },
+  {
+    "item_id": "cal-10",
+    "code": "c0634355dc875d46",
+    "gold": [
+      [
+        8,
+        14,
+        "meeting_date"
+      ],
+      [
+        18,
+        23,
+        "room"
+      ],
+      [
+        37,
+        39,
+        "start_time"
+      ]
+    ],
+    "vote": [
+      [
+        8,
+        14,
+        "meeting_date"
+      ],
+      [
+        18,
+        23,
+        "room"
+      ],
+      [
+        37,
+        39,
+        "start_time"
+      ]
+    ],
+    "confidence": 0.95
+  },
+  {
+    "item_id": "cal-11",
+    "code": "29d2385e55f19684",
+    "gold": [
+      [
+        15,
+        21,
+        "meeting_date"
+      ],
+      [
+        28,
+        34,
+        "room"
+      ],
+      [
+        47,
+        55,
+        "meeting_date"
+      ],
+      [
+        62,
+        68,
+        "room"
+      ]
+    ],
+    "vote": [
+      [
+        15,
+        21,
+        "meeting_date"
+      ],
+      [
+        28,
+        34,
+        "room"
+      ],
+      [
+        47,
+        55,
+        "meeting_date"
+      ],
+      [
+        62,
+        68,
+        "room"
+      ]
+    ],
+    "confidence": 0.95
+  },
+  {
+    "item_id": "cal-12",
+    "code": "ee6bd531f8c007ac",
+    "gold": [],
+    "vote": [],
+    "confidence": 0.95
+  },
+  {
+    "item_id": "ship-01",
+    "code": "22c2926b1af89bda",
+    "gold": [
+      [
+        12,
+        19,
+        "tracking_code"
+      ],
+      [
+        23,
+        28,
+        "destination_city"
+      ],
+      [
+        34,
+        44,
+        "carrier"
+      ]
+    ],
+    "vote": [
+      [
+        12,
+        19,
+        "tracking_code"
+      ],
+      [
+        23,
+        28,
+        "destination_city"
+      ],
+      [
+        34,
+        44,
+        "carrier"
+      ]
+    ],
+    "confidence": 0.95
+  },
+  {
+    "item_id": "ship-02",
+    "code": "8a4a5aa62257c855",
+    "gold": [
+      [
+        14,
+        18,
+        "destination_city"
+      ],
+      [
+        23,
+        32,
+        "carrier"
+      ],
+      [
+        60,
+        65,
+        "tracking_code"
+      ]
+    ],
+    "vote": [
+      [
+        14,
+        18,
+        "destination_city"
+      ],
+      [
+        23,
+        32,
+        "carrier"
+      ],
+      [
+        60,
+        65,
+        "tracking_code"
+      ]
+    ],
+    "confidence": 0.95
+  },
+  {
+    "item_id": "ship-03",
+    "code": "3f7eb49f477f5202",
+    "gold": [
+      [
+        0,
+        7,
+        "carrier"
+      ],
+      [
+        24,
+        34,
+        "destination_city"
+      ],
+      [
+        36,
+        43,
+        "carrier"
+      ]
+    ],
+    "vote": [
+      [
+        0,
+        7,
+        "carrier"
+      ],
+      [
+        24,
+        34,
+        "destination_city"
+      ],
+      [
+        36,
+        43,
+        "carrier"
+      ]
+    ],
+    "confidence": 0.95
+  },
+  {
+    "item_id": "ship-04",
+    "code": "e06951c8507cfab9",
+    "gold": [],
+    "vote": [],
+    "confidence": 0.95
+  },
+  {
+    "item_id": "ship-05",
+    "code": "01bfaa5914f32727",
+    "gold": [
+      [
+        0,
+        9,
+        "carrier"
+      ],
+      [
+        20,
+        28,
+        "tracking_code"
+      ],
+      [
+        58,
+        63,
+        "destination_city"
+      ]
+    ],
+    "vote": [
+      [
+        0,
+        9,
+        "carrier"
+      ],
+      [
+        20,
+        28,
+        "tracking_code"
+      ],
+      [
+        58,
+        63,
+        "destination_city"
+      ]
+    ],
+    "confidence": 0.95
+  },
+  {
+    "item_id": "ship-06",
+    "code": "160692aad4f369de",
+    "gold": [
+      [
+        55,
+        60,
+        "tracking_code"
+      ]
+    ],
+    "vote": [
+      [
+        55,
+        60,
+        "tracking_code"
+      ]
+    ],
+    "confidence": 0.95
+  },
+  {
+    "item_id": "ship-07",
+    "code": "9101292011a29caa",
+    "gold": [
+      [
+        13,
+        18,
+        "tracking_code"
+      ],
+      [
+        23,
+        28,
+        "tracking_code"
+      ],
+      [
+        48,
+        53,
+        "destination_city"
+      ]
+    ],
+    "vote": [
+      [
+        13,
+        18,
+        "tracking_code"
+      ],
+      [
+        23,
+        28,
+        "tracking_code"
+      ],
+      [
+        48,
+        53,
+        "destination_city"
+      ]
+    ],
+    "confidence": 0.95
+  },
+  {
+    "item_id": "ship-08",
+    "code": "eec6a2a87db5236c",
+    "gold": [
+      [
+        0,
+        9,
+        "carrier"
+      ],
+      [
+        14,
+        24,
+        "carrier"
+      ],
+      [
+        41,
+        46,
+        "destination_city"
+      ]
+    ],
+    "vote": [
+      [
+        0,
+        9,
+        "carrier"
+      ],
+      [
+        14,
+        24,
+        "carrier"
+      ],
+      [
+        41,
+        46,
+        "destination_city"
+      ]
+    ],
+    "confidence": 0.95
+  },
+  {
+    "item_id": "ship-09",
+    "code": "1322b4bcd299db20",
+    "gold": [
+      [
+        18,
+        23,
+        "destination_city"
+      ],
+      [
+        29,
+        38,
+        "carrier"
+      ],
+      [
+        45,
+        53,
+        "tracking_code"
+      ]
+    ],
+    "vote": [
+      [
+        18,
+        23,
+        "destination_city"
+      ],
+      [
+        29,
+        38,
+        "carrier"
+      ],
+      [
+        45,
+        53,
+        "tracking_code"
+      ]
+    ],
+    "confidence": 0.95
+  },
+  {
+    "item_id": "ship-10",
+    "code": "6bb8b8871dc970ab",
+    "gold": [],
+    "vote": [],
+    "confidence": 0.95
+  },
+  {
+    "item_id": "ship-11",
+    "code": "6f6da5fd8188965e",
+    "gold": [
+      [
+        0,
+        9,
+        "tracking_code"
+      ],
+      [
+        21,
+        29,
+        "destination_city"
+      ]
+    ],
+    "vote": [
+      [
+        0,
+        9,
+        "tracking_code"
+      ],
+      [
+        21,
+        29,
+        "destination_city"
+      ]
+    ],
+    "confidence": 0.95
+  },
+  {
+    "item_id": "ship-12",
+    "code": "3a61d656b14652dd",
+    "gold": [],
+    "vote": [],
+    "confidence": 0.95
+  }
+]

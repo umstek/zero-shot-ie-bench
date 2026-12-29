@@ -1,0 +1,47 @@
+{
+ "run_id": "languages-v2-colab-l4-credence.ollaya-2026-12-28",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "credence.ollaya",
+ "model_version": "credence-v1@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "llama.cpp",
+   "dtype": null,
+   "quant": "Q8_0",
+   "device": "cuda",
+   "torch": "2.15.0+cu132",
+   "transformers": "5.17.0",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "ollaya:credence": [
+     "credence:latest ab2f84b84846 8.7 GB 2 minutes ago"
+    ]
+   }
+  }
+ },
+ "suite": "decision/languages-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:25e67e272742e21cc8be88959e4abd129b82125662cdd2d4b6fe8381985c822e",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "6641c6d5f369f0b930e8f0326588071f17c7dcce"
+ },
+ "started_at": "2026-12-28T08:05:43.000Z",
+ "finished_at": "2026-12-28T08:05:43.000Z",
+ "totals": {
+  "items": 35,
+  "correct": 34,
+  "cost_usd": 0,
+  "p50_ms": 72.69045200064284,
+  "p95_ms": 82.67660700039414,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

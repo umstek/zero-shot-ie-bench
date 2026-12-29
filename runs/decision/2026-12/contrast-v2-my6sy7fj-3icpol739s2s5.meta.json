@@ -1,0 +1,36 @@
+{
+ "run_id": "contrast-v2-my6sy7fj-3icpol739s2s5",
+ "status": "partial",
+ "deferred_reason": null,
+ "deployment": "span-01-lite.openrouter-free",
+ "model_version": "span-01-lite@2026-09",
+ "served_version": "respan/span-01-lite-20260925",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "respan/span-01-lite:free",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/contrast-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:7b5ec00299ad711d00a07822524b60abe1f43d1d7186e65695ebd5cff3502de2",
+ "params": {
+  "choice_as_noul": true
+ },
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "c48892423c029ac102d9d8bbe4227b110f3e8065"
+ },
+ "started_at": "2026-12-28T04:53:51.775Z",
+ "finished_at": "2026-12-28T04:55:02.854Z",
+ "totals": {
+  "items": 28,
+  "correct": 25,
+  "cost_usd": 0,
+  "p50_ms": 528,
+  "p95_ms": 9481,
+  "errors": 1
+ },
+ "source": "bench"
+}

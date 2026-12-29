@@ -1,0 +1,47 @@
+{
+ "run_id": "records-v2-colab-l4-mglinerx.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "mglinerx.local",
+ "model_version": "mglinerx@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "fp32",
+   "quant": null,
+   "device": "cuda",
+   "torch": "2.15.0+cu132",
+   "transformers": "5.17.0",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "patronus-studio/mGLiNERx": [
+     "af3188e387b8eb69c2414e1a16256224b73ae1d6"
+    ]
+   }
+  }
+ },
+ "suite": "ner/records-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:d50e80752fb2e20673dbbdd7df0d6373637ace32a65e45396c8d8c016bc2cb37",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "85f74bfe45a70be64903dbb1ad7c33b4abaf86a3"
+ },
+ "started_at": "2026-12-27T17:44:44.000Z",
+ "finished_at": "2026-12-27T17:44:44.000Z",
+ "totals": {
+  "items": 22,
+  "correct": 10,
+  "cost_usd": 0,
+  "p50_ms": 18.18667899999582,
+  "p95_ms": 23.136847000046146,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

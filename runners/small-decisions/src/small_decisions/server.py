@@ -1,7 +1,7 @@
 """The small-decisions runner app.
 
 One FastAPI app (runner_protocol.create_app) serves the island's
-catalog-assigned decision models under POST /v1/decision, /v1/score and
+catalog-assigned decision models under POST /v1/decision, /v1/score, /v1/ner and
 /v1/classify (the NLI classifiers claim classify; the System One engines
 claim decision + score), plus GET /info and GET /healthz. There is no
 Gradio UI here: these engines' self-host UIs were the legacy demos; the
@@ -23,7 +23,8 @@ from .models import MODELS, predict
 
 # decision + score: every catalog model's claim here; classify: the two
 # MoritzLaurer NLI classifiers (catalog claims classify + text).
-TRACKS = ["decision", "classify", "score"]
+# ner: the Vela encoders and mGLiNERx.
+TRACKS = ["decision", "classify", "score", "ner"]
 
 
 def build_app() -> FastAPI:

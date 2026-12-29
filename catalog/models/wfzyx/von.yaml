@@ -23,7 +23,7 @@ claims:
     text_embeddings: false
     runs_offline: true
     image_input: false
-status: active
+status: retired  # archived by its author 2026-10-19, who points to LiquidAI/d1-omni-600M
 links:
   card: https://huggingface.co/wfzyx/von-1.0
   paper: null
@@ -40,6 +40,7 @@ versions:
     option_marker.pt); the HF card now describes von-1.2, this repo pins the von-1.0 weights
 deployments:
 - id: von-1.0.local
+  status: retired
   kind: local
   version: von-1.0@fbc0196efa4fa1825557a8d5adad464fa1e872bb
   runner: von

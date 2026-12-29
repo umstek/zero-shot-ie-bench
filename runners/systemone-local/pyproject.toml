@@ -19,6 +19,8 @@ dependencies = [
     # kev folds its LoRA through peft (kev.evaluate.load imports PeftModel).
     "peft==0.21.0",
     "accelerate>=1.15",
+    # the kev clone's kev.data imports datasets at module level.
+    "datasets>=5",
     # decider-0.8b engine (PyPI; decider.infer.Decider.system_one is the
     # in-process API). flash-linear-attention rides along as its dependency —
     # the historical serve ran without it and transformers fell back to its

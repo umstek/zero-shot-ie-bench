@@ -1,0 +1,2 @@
+{"item_id":"rd-02","lang":"fr","tier":null,"input":{"text":"Le magasin est ouvert tous les jours sauf le lundi. Le mardi, il ferme plus tôt.","images":[]},"question":{"type":"choice","options":["Monday","Tuesday","Sunday"],"instructions":"On which day is the shop closed all day?"},"gold":"Monday"}
+{"item_id":"rd-12","lang":"fr","tier":null,"input":{"text":"Omar voulait payer le repas, mais finalement c'est Ana qui a payé.","images":[]},"question":{"type":"choice","options":["Ana","Omar"],"instructions":"Who paid for the meal?"},"gold":"Ana"}

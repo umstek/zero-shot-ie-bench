@@ -1,0 +1,240 @@
+[
+  {
+    "item_id": "au-01a",
+    "gold": "knock",
+    "vote": "knock",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "au-01b",
+    "gold": "whistle",
+    "vote": "whistle",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "au-02a",
+    "gold": "three",
+    "vote": "three",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "au-02b",
+    "gold": "four",
+    "vote": "four",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "au-03a",
+    "gold": "rises",
+    "vote": "rises",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "au-03b",
+    "gold": "falls",
+    "vote": "falls",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "au-04a",
+    "gold": "after the rain",
+    "vote": "after the rain",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "au-04b",
+    "gold": "during the rain",
+    "vote": "during the rain",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "au-05a",
+    "gold": "yes",
+    "vote": "yes",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "au-05b",
+    "gold": "no",
+    "vote": "no",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "au-06a",
+    "gold": "whistle",
+    "vote": "whistle",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "au-06b",
+    "gold": "bell",
+    "vote": "bell",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "mu-01a",
+    "gold": "up",
+    "vote": "up",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "mu-01b",
+    "gold": "down",
+    "vote": "down",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "mu-02a",
+    "gold": "faster",
+    "vote": "faster",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "mu-02b",
+    "gold": "slower",
+    "vote": "slower",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "mu-03a",
+    "gold": "same",
+    "vote": "same",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "mu-03b",
+    "gold": "different",
+    "vote": "different",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "in-01",
+    "gold": "piano",
+    "vote": "piano",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "in-02",
+    "gold": "violin",
+    "vote": "violin",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "in-03",
+    "gold": "trumpet",
+    "vote": "trumpet",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "sp-01a",
+    "gold": "Leeds",
+    "vote": "Leeds",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "sp-01b",
+    "gold": "York",
+    "vote": "York",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "sp-02a",
+    "gold": "Friday",
+    "vote": "Friday",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "sp-02b",
+    "gold": "Tuesday",
+    "vote": "Tuesday",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "sp-03a",
+    "gold": "fifteen",
+    "vote": "fifteen",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "sp-03b",
+    "gold": "fifty",
+    "vote": "fifty",
+    "confidence": 0.75
+  },
+  {
+    "item_id": "sp-04a",
+    "gold": "B6",
+    "vote": "B6",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "sp-04b",
+    "gold": "D6",
+    "vote": "D6",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "sp-05a",
+    "gold": "no",
+    "vote": "no",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "sp-05b",
+    "gold": "yes",
+    "vote": "yes",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "sl-01",
+    "gold": "Spanish",
+    "vote": "Portuguese",
+    "confidence": 0.5,
+    "checked": "A speech-to-text model heard Spanish and wrote out the planned sentence."
+  },
+  {
+    "item_id": "sl-02",
+    "gold": "Portuguese",
+    "vote": "Italian",
+    "confidence": 0.5,
+    "checked": "A speech-to-text model heard Portuguese and wrote out the planned sentence."
+  },
+  {
+    "item_id": "sl-03",
+    "gold": "Italian",
+    "vote": "Spanish",
+    "confidence": 0.5,
+    "checked": "A speech-to-text model heard Italian and wrote out the planned sentence."
+  },
+  {
+    "item_id": "sl-04",
+    "gold": "German",
+    "vote": "German",
+    "confidence": 0.5
+  },
+  {
+    "item_id": "sl-05",
+    "gold": "Dutch",
+    "vote": "German",
+    "confidence": 0.5,
+    "checked": "A speech-to-text model heard Dutch and wrote out the planned sentence, bar one word."
+  },
+  {
+    "item_id": "sl-06",
+    "gold": "Sinhala",
+    "vote": "Sinhala",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "sl-07",
+    "gold": "Tamil",
+    "vote": "Tamil",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "sl-08",
+    "gold": "Hindi",
+    "vote": "Hindi",
+    "confidence": 0.95
+  }
+]

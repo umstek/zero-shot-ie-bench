@@ -1,7 +1,8 @@
 """The island's model registry: catalog model ids -> model modules.
 
 Every entry mirrors a catalog deployment with `runner: gliner`
-(catalog/models/{knowledgator,jackboyla,convaiinnovations}/*.yaml): the
+(catalog/models/{knowledgator,jackboyla,convaiinnovations,fastino,
+minimodels-ai,altslate,whoisjones}/*.yaml): the
 served_id is the catalog MODEL id — the wire convention every island uses,
 so the bench can drive the deployment directly — the alias also accepts the
 catalog deployment id, the version the catalog version id, runtime the
@@ -26,8 +27,10 @@ import importlib
 from dataclasses import dataclass, field
 from typing import Any
 
-_MODULES = ("gliformer", "gliner_relex", "glirel", "gliclass", "laya")
-gliformer, gliner_relex, glirel, gliclass, laya = (
+_MODULES = ("gliformer", "gliner_relex", "glirel", "gliclass", "laya", "fastino",
+            "nli", "indic_gliner", "otter")
+(gliformer, gliner_relex, glirel, gliclass, laya, fastino,
+ nli, indic_gliner, otter) = (
     importlib.import_module(f"gliner_runner.models.{name}") for name in _MODULES)
 
 
@@ -90,6 +93,27 @@ _REGISTRY: tuple[ModelSpec, ...] = (
               alias="laya-multilingual.local",
               runtime={"engine": "torch", "dtype": "fp32", "quant": None,
                        "device": "cpu"}),
+    ModelSpec("fastino/gliner2.5-small", "gliner2.5-small@2026-09",
+              "fastino/gliner2.5-small-v1", fastino, ("classify", "ner"),
+              alias="gliner2.5-small.local"),
+    ModelSpec("fastino/gliner2.5-base", "gliner2.5-base@2026-09",
+              "fastino/gliner2.5-base-v1", fastino, ("classify", "ner"),
+              alias="gliner2.5-base.local"),
+    ModelSpec("fastino/gliner2.5-multi", "gliner2.5-multi@2026-09",
+              "fastino/gliner2.5-multi-v1", fastino, ("classify", "ner"),
+              alias="gliner2.5-multi.local"),
+    ModelSpec("fastino/gliner2.5-decide", "gliner2.5-decide@2026-09",
+              "fastino/GLiNER2.5-Decide", fastino, ("classify", "ner"),
+              alias="gliner2.5-decide.local"),
+    ModelSpec("minimodels-ai/classify-500m", "classify-500m@2026-12",
+              "minimodels-ai/classify-500m", nli, ("decision",),
+              alias="classify-500m.local"),
+    ModelSpec("altslate/indic-gliner-base", "indic-gliner-base@2026-12",
+              "altslate/indic-gliner-base", indic_gliner, ("ner",),
+              alias="indic-gliner-base.local"),
+    ModelSpec("whoisjones/otter-cross-mmbert", "otter-cross-mmbert@2026-08",
+              "whoisjones/otter-cross-mmbert", otter, ("ner",),
+              alias="otter-cross-mmbert.local"),
 )
 
 MODELS: dict[str, ModelSpec] = {}
@@ -132,6 +156,8 @@ def normalize_suite_payload(spec: ModelSpec, payload: dict[str, Any]):
             question["criteria"] = {opt: None for opt in options}
             question.setdefault("instructions", "Choose the best option.")
             return input_value, question
+        if question.get("criteria"):
+            question.pop("options", None)
         if qtype in ("choice", "score", "noul"):
             return input_value, question
     if isinstance(options, list) and not question.get("labels"):

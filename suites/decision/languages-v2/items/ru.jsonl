@@ -1,0 +1,1 @@
+{"item_id":"lg-09","lang":"ru","tier":null,"input":{"text":"Мне, пожалуйста, чашку кофе без сахара.","images":[]},"question":{"type":"choice","options":["Ukrainian","Russian","Bulgarian"],"instructions":"Which language is this text written in?"},"gold":"Russian"}

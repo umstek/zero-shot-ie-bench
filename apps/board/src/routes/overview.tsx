@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { WORDS } from "../lib/words";
 import { useBoardData } from "../queries/data";
 
 interface SystemType {
@@ -20,9 +21,9 @@ const SYSTEM_TYPES: SystemType[] = [
     what: "Small and mid-size language models trained to answer one structured question. They pick one option, give a yes/no, or score text against a rubric. Instead of free text they return a probability for every allowed answer.",
     example:
       "“Is this review positive, negative, or mixed?” returns positive 0.91, mixed 0.07, negative 0.02.",
-    how: "Choice questions from the mixed pool (sentiment and topic) and the 9-language multilingual pool. We score accuracy and, where a model reports probabilities, Brier and ECE for whether they are trustworthy.",
+    how: "Choice questions about sentiment, topic and short policies. A separate set asks about texts in nine languages. We score accuracy and, where a model reports probabilities, Brier and ECE for whether they are trustworthy.",
     families:
-      "Jev, SubQ Snap, Mo, Bailian, Nimble, meraGPT Decider, Kai, Djev, Snowflake Decision, Decider, D1, Solar Decide, Laya, Lumma, Decision 2.0 / D3, TypeLLM, Clef, Gemini Decision, Mammoth, Joey, Bison, Groundhog, Nemotron Decision, HeyGen Decision, Sage, Celeris, ScaleDown, LingDT, raven-1, Parallel…",
+      "Jev, SubQ Snap, Mo, Bailian, Nimble, meraGPT Decider, Kai, Djev, Snowflake Decision, Decider, D1, Solar Decide, Laya, Lumma, Decision 2.0 / D3, Vela, GLiClass v4, TypeLLM, Clef, Gemini Decision, Mammoth, Joey, Bison, Groundhog, Nemotron Decision, HeyGen Decision, Sage, Celeris, ScaleDown, LingDT, raven-1, Parallel…",
   },
   {
     key: "classify",
@@ -32,7 +33,8 @@ const SYSTEM_TYPES: SystemType[] = [
     example:
       "Text: “My card was charged twice.” Labels: billing, shipping, login. Answer: billing.",
     how: "The same choice questions as the decision models. The highest-scoring label is the answer, so accuracy can be compared directly.",
-    families: "BART MNLI, NLI DeBERTa-v3 / ModernBERT, GLiClass, GLiNER2, GLiNER2.5, GLiFormer",
+    families:
+      "BART MNLI, NLI DeBERTa-v3 / ModernBERT, Classify 500M, GLiClass, GLiNER2, GLiNER2.5, GLiFormer",
   },
   {
     key: "rerank",
@@ -41,7 +43,7 @@ const SYSTEM_TYPES: SystemType[] = [
     what: "Cross-encoders built for search. Given a query and a list of documents, they score how relevant each document is so the best results come first. Retrieval and RAG pipelines use them as a second stage.",
     example:
       "Query: “refund policy”. They rank the FAQ entry on returns above the one on shipping times.",
-    how: "Used as classifiers: the question is the query and each label is a document. The top-ranked label is the answer, and a softmax over the scores gives probabilities.",
+    how: "Used as classifiers: the text is the query and each label, with its description, is a document. The top-ranked label is the answer, and a softmax over the scores gives probabilities.",
     families:
       "Jina Reranker, Cohere Rerank, Voyage Rerank, BGE reranker, mxbai-rerank, GTE reranker, Amazon Rerank, Nemotron Rerank, Qwen3 Reranker",
   },
@@ -52,8 +54,9 @@ const SYSTEM_TYPES: SystemType[] = [
     what: "Named-entity recognition (NER) finds and labels exact spans of text, such as people, places, drugs, or invoice numbers, for any entity types you name at run time. Relation extraction then links pairs of entities, for example person → works at → company.",
     example:
       "“Dr. Silva prescribed 20 mg atorvastatin in Kandy” gives person: Dr. Silva, dosage: 20 mg, drug: atorvastatin, location: Kandy.",
-    how: "The graded NER pool. Strict micro-F1 needs exact span boundaries and labels, while partial F1 also credits overlapping spans. Results are on the NER tab.",
-    families: "Extract-it, GLiNER2, GLiNER2.5, GLiNER-relex, GLiFormer, GLiREL, ReLiK",
+    how: "Short texts with people, companies, products and places. Strict micro-F1 needs exact span boundaries and labels, while partial F1 also credits overlapping spans. Results are on the results page.",
+    families:
+      "Extract-it, GLiNER2, GLiNER2.5, GLiNER-relex, Indic GLiNER, GLiNER-MoE, mGLiNERx, Otter, Vela, GLiFormer, GLiREL, ReLiK",
   },
   {
     key: "typed-extract",
@@ -61,7 +64,7 @@ const SYSTEM_TYPES: SystemType[] = [
     tracks: ["typed-extract"],
     what: "These models read named fields from a document and can return supporting spans or a probability that a value is absent.",
     example: "From “Invoice INV-594, total 20 USD”, return INV-594 as text and 20 as a number.",
-    how: "Try text, number and date fields in the browser. Scoring awaits a versioned suite.",
+    how: "Short invoices, one point per field. A field the document leaves out must come back empty. You can also try your own fields in the browser.",
     families: "Clairic, Clairic Flash, Schematron, ScaleDown Extract",
   },
 ];
@@ -72,41 +75,6 @@ const MODALITIES = [
   { key: "audio", label: "Audio" },
   { key: "video", label: "Video" },
 ] as const;
-
-const GLOSSARY: [string, string][] = [
-  [
-    "Zero-shot",
-    "The task is described only at inference time, through labels, descriptions, or an entity schema. The model sees no training examples for it.",
-  ],
-  [
-    "Hosted vs. local",
-    "Hosted means a paid API endpoint (OpenRouter, Workers AI, vendor APIs). Local means open weights running on our own CPU or GPU machine through a runner.",
-  ],
-  [
-    "Deployment",
-    "One way to run a model: a specific provider endpoint or a specific local runtime. The same model can have several deployments with different speed and cost.",
-  ],
-  [
-    "Accuracy",
-    "Share of choice questions answered correctly. This is the main metric for decision models, classifiers, and rerankers used as classifiers.",
-  ],
-  [
-    "Brier / ECE",
-    "Calibration metrics. They measure whether a model that says 90% is right about 90% of the time. Lower is better.",
-  ],
-  [
-    "Strict / partial F1",
-    "NER span scores. Strict needs exact boundaries and the right label; partial also credits overlapping spans with the right label.",
-  ],
-  [
-    "p50 / p95 latency",
-    "Median and 95th-percentile time per item. For local runs this is the runner's measured compute time, and for hosted runs it is client-side wall time.",
-  ],
-  [
-    "ZDR",
-    "Zero data retention means prompts and outputs are discarded after processing. Unknown includes routes that depend on account settings.",
-  ],
-];
 
 export function OverviewPage() {
   const { deployments, runs } = useBoardData();
@@ -127,7 +95,7 @@ export function OverviewPage() {
   return (
     <section>
       <header className="page-head">
-        <h1>Zero-Shot IE &amp; Decision Benchmark</h1>
+        <h1>About this benchmark</h1>
         <p>
           <code>zsib</code> (<code>zero-shot-ie-bench</code>) is an open, reproducible benchmark
           comparing hosted APIs and local on-device models on zero-shot text classification, typed
@@ -158,38 +126,8 @@ export function OverviewPage() {
         </div>
 
         <div className="overview-actions">
-          <Link to="/picks" className="btn btn-primary">
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-            </svg>
-            See Top Picks →
-          </Link>
-          <Link to="/explore" className="btn">
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="3" y="3" width="18" height="18" rx="2" />
-              <path d="M3 9h18M9 21V9" />
-            </svg>
-            Browse Explorer
+          <Link to="/results/$job" params={{ job: "text" }} className="btn btn-primary">
+            See the results →
           </Link>
           <a href="/try/" className="btn">
             <svg
@@ -263,9 +201,12 @@ export function OverviewPage() {
         <h3 className="overview-subhead">Input modalities</h3>
         <p className="muted">
           A modality is the kind of input a model can read. Every model reads text, and some also
-          accept images, audio, or video.{" "}
-          <strong>The benchmark suites are text-only for now</strong>, so the other modalities are
-          listed as the vendor describes them and have not been measured yet.
+          accept images, audio, or video. <strong>Most questions are text.</strong> Version 2 also
+          has small sets of pictures, sounds and clips, and the{" "}
+          <Link to="/results/$job" params={{ job: "text" }}>
+            results page
+          </Link>{" "}
+          shows which models have been tested on them. The counts here are what the vendors claim.
         </p>
         <div className="overview-stats">
           {MODALITIES.map((m) => (
@@ -273,15 +214,15 @@ export function OverviewPage() {
               <span className="stat-value">{countByModality(m.key)}</span>
               <span className="stat-label muted">
                 {m.label}
-                {m.key === "text" ? " (benchmarked)" : " (claimed, not yet benchmarked)"}
+                {m.key === "text" ? " (benchmarked)" : " (claimed, partly tested)"}
               </span>
             </div>
           ))}
         </div>
 
-        <h3 className="overview-subhead">Glossary</h3>
+        <h3 className="overview-subhead">What the words mean</h3>
         <dl className="glossary">
-          {GLOSSARY.map(([term, def]) => (
+          {Object.values(WORDS).map(([term, def]) => (
             <div key={term}>
               <dt>{term}</dt>
               <dd className="muted">{def}</dd>
@@ -293,32 +234,18 @@ export function OverviewPage() {
       <article className="card">
         <h2>How to use this site</h2>
         <div className="overview-grid">
-          <Link to="/picks" className="guide-card">
-            <strong>Picks</strong>
+          <Link to="/results/$job" params={{ job: "text" }} className="guide-card">
+            <strong>Version 2 results</strong>
             <span className="muted">
-              Concrete answers — cheapest at ≥90% accuracy, fastest on CPU, best on rare languages —
-              computed from the latest runs.
+              The current benchmark. Accuracy, speed and price for cloud models, a GPU and a laptop,
+              plus name-finding and invoice fields.
             </span>
           </Link>
-          <Link to="/explore" className="guide-card">
-            <strong>Explorer</strong>
+          <Link to="/v1" className="guide-card">
+            <strong>Version 1</strong>
             <span className="muted">
-              Filterable, sortable table of every deployment with accuracy, p50 latency, measured
-              cost per 1k items, and ZDR status.
-            </span>
-          </Link>
-          <Link to="/compare" className="guide-card">
-            <strong>Charts</strong>
-            <span className="muted">
-              Speed vs. accuracy, price vs. accuracy, cost vs. speed Pareto frontiers, top-20
-              rankings, item difficulty spectrum, and language coverage.
-            </span>
-          </Link>
-          <Link to="/ner" className="guide-card">
-            <strong>NER</strong>
-            <span className="muted">
-              Span-extraction leaderboard ranked by strict and partial micro-F1 on the graded NER
-              pool.
+              The first benchmark: picks, a filterable explorer, charts, and results in nine
+              languages.
             </span>
           </Link>
           <a href="/try/" className="guide-card">
@@ -335,10 +262,9 @@ export function OverviewPage() {
         <h2>Methodology at a glance</h2>
         <ul className="overview-list">
           <li>
-            <strong>Versioned suites:</strong> Mixed-pool decision suite (48 sentiment &amp; topic
-            items), 9-language parallel multilingual suite (54 items across popular, medium, and
-            rare tiers), and graded NER pool (18 items), each SHA-256 hashed so edits never rewrite
-            history.
+            <strong>Versioned questions:</strong> Every question set has a version and a SHA-256
+            hash, so an edit never rewrites past results. The first version, with nine languages, is
+            under <Link to="/v1">Version 1</Link>.
           </li>
           <li>
             <strong>Append-only run history:</strong> Every run in <code>runs/</code> is immutable
@@ -346,13 +272,14 @@ export function OverviewPage() {
             measurements.
           </li>
           <li>
-            <strong>Truthful latency &amp; cost:</strong> Local runs report runner-measured{" "}
-            <code>compute_ms</code> and amortized hardware cost (never <code>$0</code>); hosted runs
-            report client-side latency and provider-reported usage.
+            <strong>Truthful latency &amp; cost:</strong> Local runs report the model’s own time (
+            <code>compute_ms</code>). Their hardware cost is not worked out yet, so they show no
+            price. Hosted runs report client-side latency and the cost the provider charged.
           </li>
           <li>
-            <strong>Zero Data Retention (ZDR):</strong> The Explorer shows the catalog assessment
-            for each route. Check your account settings before sending sensitive data.
+            <strong>Zero Data Retention (ZDR):</strong> The <Link to="/v1/explore">Explorer</Link>{" "}
+            shows the catalog assessment for each route. Check your account settings before sending
+            sensitive data.
           </li>
         </ul>
         <p className="muted overview-doc-links">

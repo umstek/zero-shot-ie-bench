@@ -1,0 +1,34 @@
+{
+ "run_id": "hard-v2-hosted-clef-omni.openrouter-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "clef-omni.openrouter",
+ "model_version": "clef-omni@2026-10",
+ "served_version": "cloudflare/clef-omni-20261009",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "cloudflare/clef-omni",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/hard-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:4167139fd5374c44080652b4fd017af7abda2e7890b8e8e0048c3d480f6f6bb5",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "68f15e11dcd5d0168d6cc030d2d7666632c0fd40"
+ },
+ "started_at": "2026-12-27T12:31:00.097Z",
+ "finished_at": "2026-12-27T12:31:09.760Z",
+ "totals": {
+  "items": 48,
+  "correct": 44,
+  "cost_usd": 0.0016438499999999994,
+  "p50_ms": 205,
+  "p95_ms": 298,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

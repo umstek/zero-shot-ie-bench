@@ -59,7 +59,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        island: [_protocol, gliner, systemone-local, von, relik, small-decisions, nanodiff]
+        island: [_protocol, gliner, systemone-local, von, relik, small-decisions, nanodiff, gliner-moe]
     steps:
       - uses: actions/checkout@v7
       # EXACT tag: astral-sh stopped publishing moving major tags after v6,

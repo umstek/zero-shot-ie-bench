@@ -1,0 +1,47 @@
+{
+ "run_id": "contrast-v2-colab-l4-llama-nemotron-rerank-1b-v2.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "llama-nemotron-rerank-1b-v2.local",
+ "model_version": "llama-nemotron-rerank-1b-v2@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "fp32",
+   "quant": null,
+   "device": "cuda",
+   "torch": "2.15.0+cu132",
+   "transformers": "5.17.0",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "nvidia/llama-nemotron-rerank-1b-v2": [
+     "828765652b05bd439c9789d2a6d093db1caa1443"
+    ]
+   }
+  }
+ },
+ "suite": "decision/contrast-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:7b5ec00299ad711d00a07822524b60abe1f43d1d7186e65695ebd5cff3502de2",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "ba5abc26421db7a22363408536f6634520c3690c"
+ },
+ "started_at": "2026-12-27T12:42:43.000Z",
+ "finished_at": "2026-12-27T12:42:43.000Z",
+ "totals": {
+  "items": 28,
+  "correct": 20,
+  "cost_usd": 0,
+  "p50_ms": 37.67413799869246,
+  "p95_ms": 39.00409500056412,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

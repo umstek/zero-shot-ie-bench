@@ -30,14 +30,27 @@ dependencies = [
     # the vendored LFM2.5-RLCD engine imports jsonschema at module level
     # (schema validation before the constrained decode).
     "jsonschema>=4.23",
+    # the vllm-sr snapshots load with device_map, which transformers refuses
+    # without accelerate.
+    "accelerate>=1.15",
     # k2type loads the pointer head through safetensors.torch.load_file.
     "safetensors>=0.6",
     # the Intern-Decision snapshots' standalone inference.py imports PIL at
     # module level (the vision tower path), and d1's image state rides PIL
     # images — both are snapshot-resolved code this island imports.
     "pillow>=11",
+    # the Decision 3.0 snapshots read video files through OpenCV.
+    "opencv-python-headless>=4.10",
     # snapshot availability checks + hub loads (certo, mojev, rlcd, julia).
     "huggingface-hub>=0.34",
+    # GLiClass v4 checkpoints need transformers 5.
+    "gliclass==0.1.22",
+    # mGLiNERx subclasses this exact release (its card pins it).
+    "gliner==0.2.30",
+    # the rerankers: mxbai v2 ships its score head as a 5.4+ module.
+    "sentence-transformers>=5.4",
+    # JevK5-Lite runs through its author's package, not on PyPI.
+    "jevk5[lite]",
     # --- server + protocol (current-major floors, shared with _protocol) ---
     "fastapi>=0.141",
     "uvicorn>=0.53",
@@ -50,6 +63,7 @@ required-version = ">=0.13"
 
 [tool.uv.sources]
 runner-protocol = { path = "../_protocol", editable = true }
+jevk5 = { git = "https://github.com/allebee/jevk5", rev = "c6d1b01b194d2f36c8be129159c6bd270f3510b4" }
 # CPU-only torch builds (Windows PyPI is CPU by default; Linux PyPI is not —
 # this keeps the docker image off the multi-GB CUDA wheels). torchvision
 # rides the same index so its Linux wheel matches the CPU torch build.

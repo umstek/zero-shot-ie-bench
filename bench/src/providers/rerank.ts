@@ -34,7 +34,11 @@ function ranker(provider: string, key: string, path = "/rerank"): Adapter {
       const results = [];
       const usage = [];
       for (const item of req.items) {
-        const q = item.question as { type?: string; options?: string[] };
+        const q = item.question as {
+          type?: string;
+          options?: string[];
+          criteria?: Record<string, string>;
+        };
         if (q?.type !== "choice" || !q.options?.length) {
           results.push({
             item_id: item.item_id,
@@ -46,7 +50,8 @@ function ranker(provider: string, key: string, path = "/rerank"): Adapter {
         }
         const query = inputText(item);
         const model = ctx.endpoint || req.model_id;
-        const documents = q.options;
+        // a described label is ranked as "label: description"
+        const documents = q.options.map((o) => (q.criteria?.[o] ? `${o}: ${q.criteria[o]}` : o));
         let url = ctx.baseUrl + path;
         let body: unknown = { model, query, documents };
         if (provider === "mixedbread") {
@@ -112,7 +117,7 @@ function ranker(provider: string, key: string, path = "/rerank"): Adapter {
           if (score > (scores.get(best) ?? -Infinity)) best = index;
         results.push({
           item_id: item.item_id,
-          prediction: documents[best] ?? null,
+          prediction: q.options[best] ?? null,
           prob: softmaxAt(scores, best),
           error: null,
         });

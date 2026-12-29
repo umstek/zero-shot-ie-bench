@@ -1,0 +1,12 @@
+# Each input is an independent synthetic document. Ask all fields together.
+fields: {invoice_number: text, due_date: date, total_due: number}
+# ID, source, answers in field order. Missing means JSON null.
+documents:
+  - [doc-01, "Invoice IN-007. Due 12 March 2027. Total due USD 19.50.", ["IN-007", "2027-03-12", 19.5]]
+  - [doc-02, "Order PO-821. Issued 2027-06-11. Total due USD 0.00.", [null, null, 0]]
+  - [doc-03, "Invoice 00042. Subtotal 80.00. Tax 8.00. Total due 88.00.", ["00042", null, 88]]
+  - [doc-04, "Invoice X-13. Old due date 2027-01-12. Revised due date 2027-01-18.", ["X-13", "2027-01-18", null]]
+  - [doc-05, "Payment reminder. Due 5 April 2027. Total due USD 1,240.05.", [null, "2027-04-05", 1240.05]]
+  - [doc-06, "Quote Q-003. Estimated price 48. Valid until 2027-09-10.", [null, null, null]]
+  - [doc-07, "Invoice A-9. Issued 2027-09-10. Pay by 2027-10-01. Total due EUR 23.", ["A-9", "2027-10-01", 23]]
+  - [doc-08, "Invoice B-81. Contact desk 47 for payment details.", ["B-81", null, null]]

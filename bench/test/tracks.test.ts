@@ -394,8 +394,21 @@ describe("track registry", () => {
   test("tracks expose scorer + suites namespace", () => {
     expect(tracks.decision?.id).toBe("decision");
     expect(tracks.ner?.id).toBe("ner");
-    expect(tracks.decision?.suites.list()).toEqual(["canary", "mixed-pool", "multilingual-pool"]);
-    expect(tracks.ner?.suites.list()).toEqual(["canary", "graded-pool"]);
+    expect(tracks.decision?.suites.list()).toEqual([
+      "audio-v2",
+      "canary",
+      "contrast-v2",
+      "hard-v2",
+      "image-hard-v2",
+      "image-v2",
+      "languages-v2",
+      "mixed-pool",
+      "mixed-v2",
+      "multilingual-pool",
+      "speech-languages-v2",
+      "video-v2",
+    ]);
+    expect(tracks.ner?.suites.list()).toEqual(["canary", "graded-pool", "records-v2", "spans-v2"]);
     const loaded = tracks.ner?.suites.load("graded-pool");
     expect(loaded?.items).toHaveLength(18);
   });
@@ -463,4 +476,14 @@ describe("track registry", () => {
     expect(miss.metrics.strict_fn).toBe(1);
     expect(miss.metrics.partial_fn).toBe(1);
   });
+});
+
+test("no answer is wrong even when there is nothing to find", async () => {
+  const items = (await loadSuite("ner/spans-v2")).items;
+  const empty = items.find((i) => (i.gold as unknown[]).length === 0);
+  if (!empty) throw new Error("no item without names");
+  const { scoreItem } = getScorer("ner");
+  expect(scoreItem(empty, [])).toEqual({ correct: true, score: 1 });
+  for (const bad of [null, "none", [[0, 9999, "person"]]])
+    expect(scoreItem(empty, bad)).toEqual({ correct: false, score: 0 });
 });

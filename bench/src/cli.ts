@@ -13,9 +13,16 @@ import {
 } from "./local/runner-client.ts";
 import type { AdapterContext } from "./providers/index.ts";
 import { AdapterError, getAdapter } from "./providers/index.ts";
+import {
+  implementationDigest,
+  type RequestIdentity,
+  requestFingerprint,
+} from "./run/fingerprint.ts";
+import { withMedia } from "./run/media.ts";
 import { type RunIdentity, RunWriter } from "./run/writer.ts";
 import { getScorer } from "./tracks/index.ts";
 import { loadSuite } from "./tracks/suite.ts";
+import { askedQuestion } from "./tracks/wording.ts";
 
 const ENV_URL_PREFIX = "ZSIB_RUNNER_"; // ZSIB_RUNNER_GLINER=http://127.0.0.1:8000
 
@@ -102,6 +109,23 @@ function probsOf(
   return typeof p === "object" && p !== null ? (p as Record<string, number>) : null;
 }
 
+/** optional run-item identity fields; empty for errors and unknown revisions */
+function identityOf(
+  error: string | null,
+  id: RequestIdentity,
+): Pick<RunItemOut, "observed_revision" | "request_fingerprint"> {
+  if (error !== null || !id.observed_revision) return {};
+  const fingerprint = requestFingerprint(id);
+  return {
+    observed_revision: id.observed_revision,
+    ...(fingerprint ? { request_fingerprint: fingerprint } : {}),
+  };
+}
+
+/** The name every hosted question is sent under. Suite IDs are numbered in order, so
+ *  they could hint at the answer. */
+const ASKED = "question";
+
 async function runDeployment(
   deploymentId: string,
   suiteId: string,
@@ -121,6 +145,15 @@ async function runDeployment(
     suite_hash: suite.hash,
     params: {},
   };
+  const implementation = implementationDigest();
+  const { modality } = suite.meta;
+  if (modality && !model.claims.modalities.includes(modality))
+    throw new Error(`${model.id} does not take ${modality} input`);
+  // other islands would ignore the file and guess
+  if (modality && deployment.kind === "local" && deployment.runner !== "small-decisions")
+    throw new Error(`the ${deployment.runner} runner does not take ${modality} files`);
+  // read and check every file before the first request
+  const inputs = new Map(suite.items.map((i) => [i.item_id, withMedia(i.input, suite.dir)]));
 
   if (deployment.kind === "hosted") {
     const status = deploymentStatus({ ...deployment, status: deployment.status ?? model.status });
@@ -156,23 +189,38 @@ async function runDeployment(
     // the bench owns retry policy (adapters surface AdapterError with
     // status + retry-after): retry the rate-limit/transport class a few
     // times, pacing to the server's retry-after when given
-    const sendWithRetry = async (itemId: string, input: unknown, question: unknown) => {
+    const sendWithRetry = async (input: unknown, question: unknown) => {
       const requestCtx =
         provider.id === "djev" ? { ...ctx, operationId: crypto.randomUUID() } : ctx;
+      let name = ASKED;
       for (let attempt = 0; ; attempt++) {
         try {
-          return await adapter.send(
-            { model_id: deployment.endpoint, items: [{ item_id: itemId, input, question }] },
+          const t0 = performance.now();
+          const response = await adapter.send(
+            { model_id: deployment.endpoint, items: [{ item_id: name, input, question }] },
             requestCtx,
           );
+          // only the try that answered: failed tries and waits say nothing about the model
+          return { response, latencyMs: performance.now() - t0 };
         } catch (err) {
           if (
             err instanceof AdapterError &&
-            attempt < 4 &&
-            (err.status === 429 || err.status === 425 || err.status === 503 || err.retryAfterMs)
+            // SubQ Snap answers 502 to most pictures, free of charge, and always the same way
+            // for the same request. Another name for the question gets a new chance; the model
+            // does not see the name (same tokens, same probabilities).
+            attempt < (err.status === 502 ? 40 : 4) &&
+            (err.status === 429 ||
+              err.status === 425 ||
+              err.status === 503 ||
+              err.status === 502 ||
+              err.status === 504 ||
+              // the name lookup failed here, so nothing was sent
+              err.message.includes("EAI_AGAIN") ||
+              err.retryAfterMs)
           ) {
-            const wait = err.retryAfterMs ?? 3000;
+            const wait = err.retryAfterMs ?? (err.status === 502 ? 500 : 3000);
             await new Promise((resolve) => setTimeout(resolve, wait));
+            if (err.status === 502) name = `${ASKED}${attempt + 1}`;
             continue;
           }
           throw err;
@@ -190,22 +238,47 @@ async function runDeployment(
     const revisions = new Set<string>();
     for (const item of suite.items) {
       try {
-        const t0 = performance.now();
-        const response = await sendWithRetry(item.item_id, item.input, item.question);
-        const latencyMs = performance.now() - t0;
+        const { response, latencyMs } = await sendWithRetry(
+          inputs.get(item.item_id),
+          askedQuestion(suite.meta.id, item.question),
+        );
         if (typeof response.served_version === "string") revisions.add(response.served_version);
-        const result = response.results.find((r) => r.item_id === item.item_id);
+        const result = response.results[0];
         const prediction = result?.prediction ?? null;
         const scored = scorer.scoreItem(item, prediction);
         // the provider's own accounting is the measured cost — never $0 for
         // metered endpoints (usage.cost when present; tokens always recorded)
         const usage = usageOf(response.usage);
+        // a success needs a result row; a missing one carries no identity
+        const failure = result ? (result.error ?? null) : "missing result";
         writer.push({
+          ...identityOf(failure, {
+            deployment: deployment.id,
+            model_version: deployment.version,
+            observed_revision:
+              typeof response.served_version === "string" ? response.served_version : null,
+            implementation,
+            route: {
+              kind: "hosted",
+              provider: provider.id,
+              adapter: deployment.adapter,
+              endpoint: deployment.endpoint,
+              base_url: ctx.baseUrl,
+              // the pinned slug, else the endpoint (also the request model_id)
+              wire_model: ctx.model ?? deployment.endpoint,
+              params: deployment.params ?? null,
+            },
+            track: suite.meta.track,
+            item_id: item.item_id,
+            lang: item.lang,
+            input: item.input,
+            question: askedQuestion(suite.meta.id, item.question),
+          }),
           item_id: item.item_id,
           lang: item.lang,
           prediction,
           gold: item.gold,
-          correct: scored.correct,
+          correct: failure === null && scored.correct,
           score: scored.score,
           prob: result?.prob ?? null,
           probs: probsOf(result),
@@ -215,7 +288,7 @@ async function runDeployment(
           compute_ms: response.compute_ms || null,
           cost_usd: usage.cost_usd,
           usage: usage.tokens,
-          error: result?.error ?? null,
+          error: failure,
         });
       } catch (err) {
         if (err instanceof AdapterError) {
@@ -305,27 +378,61 @@ async function runDeployment(
     model.deployments.filter((d) => d.runner === deployment.runner).length > 1
       ? deployment.id
       : model.id;
-  const served = info.models.find((m: { model_id: string }) => m.model_id === wireId);
-  const writer = new RunWriter(identity, {
-    kind: "local",
-    machine,
-    runtime: deployment.runtime,
-  });
+  // /info is a startup snapshot. A restarted runner can serve a different checkpoint.
+  const revisions = new Set<string | null>();
+  const where = { kind: "local" as const, machine, runtime: deployment.runtime as unknown };
+  const writer = new RunWriter(identity, where);
   for (const item of suite.items) {
     try {
       const { response, latencyMs } = await sendTrack(end, suite.meta.track, {
         model_id: wireId,
-        items: [{ item_id: item.item_id, input: item.input, question: item.question }],
+        items: [
+          {
+            item_id: item.item_id,
+            input: inputs.get(item.item_id),
+            question: askedQuestion(suite.meta.id, item.question),
+          },
+        ],
       });
+      if (response.model_id !== wireId)
+        throw new RunnerUnavailableError("unexpected response model");
+      // The catalog declares a default device; the runner says which one it used.
+      if (response.served_runtime) where.runtime = response.served_runtime;
+      const revision =
+        typeof response.served_version === "string" && response.served_version.trim()
+          ? response.served_version
+          : null;
+      revisions.add(revision);
       const result = response.results.find((r) => r.item_id === item.item_id);
       const prediction = result?.prediction ?? null;
       const scored = scorer.scoreItem(item, prediction);
+      const failure = result ? (result.error ?? null) : "missing result";
       writer.push({
+        ...identityOf(failure, {
+          deployment: deployment.id,
+          model_version: deployment.version,
+          observed_revision: revision,
+          implementation,
+          route: {
+            kind: "local",
+            runner: deployment.runner,
+            protocol: info.protocol,
+            machine,
+            wire_model: wireId,
+            runtime: deployment.runtime,
+            served_runtime: response.served_runtime,
+          },
+          track: suite.meta.track,
+          item_id: item.item_id,
+          lang: item.lang,
+          input: item.input,
+          question: askedQuestion(suite.meta.id, item.question),
+        }),
         item_id: item.item_id,
         lang: item.lang,
         prediction,
         gold: item.gold,
-        correct: scored.correct,
+        correct: failure === null && scored.correct,
         score: scored.score,
         prob: result?.prob ?? null,
         probs: probsOf(result),
@@ -335,7 +442,7 @@ async function runDeployment(
         compute_ms: response.compute_ms || null,
         cost_usd: 0,
         usage: null,
-        error: result?.error ?? null,
+        error: failure,
       });
     } catch (err) {
       if (err instanceof RunnerUnavailableError) {
@@ -360,7 +467,7 @@ async function runDeployment(
   }
   const written = await writer.write({
     status: statusOf(writer.snapshot()),
-    served_version: served?.version ?? null,
+    served_version: revisions.size === 1 ? ([...revisions][0] ?? null) : null,
     totals: totalsOf(writer.snapshot()),
   });
   console.log(`run ${writer.runId} written on ${machine} (${written.metaPath})`);
@@ -394,7 +501,8 @@ async function doctor(): Promise<void> {
 const [command, ...args] = process.argv.slice(2);
 const flags = new Map<string, string>();
 for (let i = 0; i < args.length; i++) {
-  if (args[i]?.startsWith("--")) flags.set(args[i]!.slice(2), args[i + 1] ?? "");
+  const name = args[i];
+  if (name?.startsWith("--")) flags.set(name.slice(2), args[i + 1] ?? "");
 }
 
 switch (command) {

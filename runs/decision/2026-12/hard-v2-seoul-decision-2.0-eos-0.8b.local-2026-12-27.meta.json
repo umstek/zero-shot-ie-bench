@@ -1,0 +1,47 @@
+{
+ "run_id": "hard-v2-seoul-decision-2.0-eos-0.8b.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "decision-2.0-eos-0.8b.local",
+ "model_version": "decision-2.0-eos-0.8b@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "fp32",
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "transformers": "5.17.0",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "vllm-sr/Decision-2.0-Eos-0.8B": [
+     "52cad37ef21f598302fe964cbfa164739cb965d5"
+    ]
+   }
+  }
+ },
+ "suite": "decision/hard-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:4167139fd5374c44080652b4fd017af7abda2e7890b8e8e0048c3d480f6f6bb5",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "6505fef54eb0ad8f5359726518ae325b22b5d35e"
+ },
+ "started_at": "2026-12-27T17:37:15.000Z",
+ "finished_at": "2026-12-27T17:37:15.000Z",
+ "totals": {
+  "items": 48,
+  "correct": 26,
+  "cost_usd": 0,
+  "p50_ms": 726.8519999997807,
+  "p95_ms": 1290.9060000019963,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

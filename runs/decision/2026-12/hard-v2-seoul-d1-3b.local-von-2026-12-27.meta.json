@@ -1,0 +1,48 @@
+{
+ "run_id": "hard-v2-seoul-d1-3b.local-von-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "d1-3b.local-von",
+ "model_version": "d1-3b@2026-10",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cpu",
+   "batch": null,
+   "torch": "2.15.0+cpu",
+   "transformers": "5.17.0",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "LiquidAI/d1-3B": [
+     "05b80faf55536582ad5ffb2da7456f6a653acf71"
+    ]
+   }
+  }
+ },
+ "suite": "decision/hard-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:4167139fd5374c44080652b4fd017af7abda2e7890b8e8e0048c3d480f6f6bb5",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "6505fef54eb0ad8f5359726518ae325b22b5d35e"
+ },
+ "started_at": "2026-12-27T19:43:27.000Z",
+ "finished_at": "2026-12-27T19:43:27.000Z",
+ "totals": {
+  "items": 48,
+  "correct": 36,
+  "cost_usd": 0,
+  "p50_ms": 9854.898099998536,
+  "p95_ms": 13475.186000003305,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

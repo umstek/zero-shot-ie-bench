@@ -1,0 +1,47 @@
+{
+ "run_id": "contrast-v2-seoul-gliclass-v4-edge.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "gliclass-v4-edge.local",
+ "model_version": "gliclass-v4-edge@2026-10",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "fp32",
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "transformers": "5.17.0",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "knowledgator/gliclass-v4-edge": [
+     "885af1af8a07edf4ed34df83ca0d995ed8201283"
+    ]
+   }
+  }
+ },
+ "suite": "decision/contrast-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:7b5ec00299ad711d00a07822524b60abe1f43d1d7186e65695ebd5cff3502de2",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "ba5abc26421db7a22363408536f6634520c3690c"
+ },
+ "started_at": "2026-12-27T12:51:02.000Z",
+ "finished_at": "2026-12-27T12:51:02.000Z",
+ "totals": {
+  "items": 28,
+  "correct": 26,
+  "cost_usd": 0,
+  "p50_ms": 294.5964000027743,
+  "p95_ms": 311.35680000443244,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

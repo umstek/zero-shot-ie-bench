@@ -34,7 +34,7 @@ _LOADED: dict[str, Any] = {}
 
 
 def load(repo: str) -> Any:
-    """Load one GLiFormer checkpoint on the CPU (fp32 weights, eval mode).
+    """Load one GLiFormer checkpoint on the CPU or GLINER_DEVICE (fp32 weights, eval mode).
 
     First use downloads the checkpoint into the HF cache (~0.8 GB base,
     ~2.3 GB large) — never at import, never in tests without weights.
@@ -42,7 +42,8 @@ def load(repo: str) -> Any:
     if repo not in _LOADED:
         from gliformer import GLiFormer  # the gliformer package (>=0.1.2)
 
-        _LOADED[repo] = GLiFormer.from_pretrained(repo, load_tokenizer=True).to("cpu").eval()
+        _LOADED[repo] = GLiFormer.from_pretrained(repo, load_tokenizer=True).to(
+            os.environ.get("GLINER_DEVICE", "cpu")).eval()
     return _LOADED[repo]
 
 

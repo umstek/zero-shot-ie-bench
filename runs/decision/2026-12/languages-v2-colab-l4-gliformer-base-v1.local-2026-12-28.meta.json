@@ -1,0 +1,47 @@
+{
+ "run_id": "languages-v2-colab-l4-gliformer-base-v1.local-2026-12-28",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "gliformer-base-v1.local",
+ "model_version": "gliformer-base-v1@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cuda",
+   "torch": "2.14.0+cu132",
+   "transformers": "4.57.6",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "knowledgator/gliformer-base-v1": [
+     "590f9d3f577ea2f6d685aaec84b2d66b6db86b15"
+    ]
+   }
+  }
+ },
+ "suite": "decision/languages-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:25e67e272742e21cc8be88959e4abd129b82125662cdd2d4b6fe8381985c822e",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "417a99917ea60dacf95a03c2f06de0b60d78f469"
+ },
+ "started_at": "2026-12-28T07:02:16.000Z",
+ "finished_at": "2026-12-28T07:02:16.000Z",
+ "totals": {
+  "items": 35,
+  "correct": 7,
+  "cost_usd": 0,
+  "p50_ms": 36.89340300002186,
+  "p95_ms": 155.31620900003418,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

@@ -1,0 +1,1 @@
+{"item_id":"lg-01","lang":"da","tier":null,"input":{"text":"Jeg vil gerne have en kop kaffe uden sukker, tak.","images":[]},"question":{"type":"choice","options":["Danish","Norwegian","Swedish"],"instructions":"Which language is this text written in?"},"gold":"Danish"}

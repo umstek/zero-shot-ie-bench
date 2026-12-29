@@ -1,0 +1,1 @@
+{"item_id":"lg-06","lang":"gl","tier":null,"input":{"text":"Quero unha cunca de café sen azucre, por favor.","images":[]},"question":{"type":"choice","options":["Spanish","Portuguese","Galician","Catalan"],"instructions":"Which language is this text written in?"},"gold":"Galician"}

@@ -1,0 +1,34 @@
+{
+ "run_id": "mixed-v2-my6t17ou-jrq9cfgj8963",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "celeris-1.1-decision.openrouter",
+ "model_version": "celeris-1.1-decision@2026-12",
+ "served_version": "celeris/celeris-1.1-decision-20261203",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "celeris/celeris-1.1-decision",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/mixed-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:9e1d653fd5c074492e6ddaaabd7042701dcd15d75972ab331d980872f3a65229",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "c48892423c029ac102d9d8bbe4227b110f3e8065"
+ },
+ "started_at": "2026-12-28T04:56:12.078Z",
+ "finished_at": "2026-12-28T04:56:26.846Z",
+ "totals": {
+  "items": 48,
+  "correct": 48,
+  "cost_usd": 0.000027023999999999997,
+  "p50_ms": 274,
+  "p95_ms": 508,
+  "errors": 0
+ },
+ "source": "bench"
+}

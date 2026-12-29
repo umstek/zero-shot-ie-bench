@@ -22,8 +22,8 @@ legacy/app.py's GLiREL tab and legacy/demos/demo_glirel.py:
 Entities come from the question when it carries them (preferred — the bench
 controls the spans): "ner" in GLiREL token format, or "entities" as char
 spans. Otherwise the island lazily loads the relex checkpoint as the span
-producer (classic gliner NER). Legacy fed it GLiNER 2.5 spans, which this
-island does not serve — pass entities explicitly for parity with v0 demos.
+producer (classic gliner NER). Legacy fed it GLiNER2.5 spans — pass
+entities explicitly for parity with v0 demos.
 """
 
 from __future__ import annotations
@@ -44,7 +44,7 @@ RELATION_THRESHOLD = 0.3  # the legacy tab's slider default
 DEFAULT_TOP_K = 2  # the legacy tab's predict_relations top_k
 
 # the classic-gliner checkpoint this island falls back to for entity spans
-# (GLiNER 2.5, which legacy used, is not served here)
+# (legacy used GLiNER2.5, see models/fastino.py)
 RELEX_SPAN_REPO = "knowledgator/gliner-relex-multi-v1.0"
 
 # Weights live here after the first load; tests stub entries in this dict

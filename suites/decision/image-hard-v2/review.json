@@ -1,0 +1,147 @@
+[
+  {
+    "item_id": "hi-01a",
+    "gold": "3",
+    "vote": "3",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "hi-01b",
+    "gold": "2",
+    "vote": "2",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "hi-02a",
+    "gold": "1:50",
+    "vote": "1:50",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "hi-02b",
+    "gold": "9:50",
+    "vote": "9:50",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "hi-03a",
+    "gold": "8",
+    "vote": "8",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "hi-03b",
+    "gold": "9",
+    "vote": "9",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "hi-04a",
+    "gold": "Apr",
+    "vote": "Apr",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "hi-04b",
+    "gold": "Mar",
+    "vote": "Mar",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "hi-05a",
+    "gold": "5 cm",
+    "vote": "5 cm",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "hi-05b",
+    "gold": "6 cm",
+    "vote": "6 cm",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "hi-06a",
+    "gold": "Order 2",
+    "vote": "Order 2",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "hi-06b",
+    "gold": "Order 3",
+    "vote": "Order 3",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "hi-07a",
+    "gold": "Cafe",
+    "vote": "Cafe",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "hi-07b",
+    "gold": "School",
+    "vote": "School",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "hi-08a",
+    "gold": "C",
+    "vote": "C",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "hi-08b",
+    "gold": "A",
+    "vote": "C",
+    "confidence": 0.95,
+    "checked": "Turning the blue shape in code gives A. B and C match only its mirror image."
+  },
+  {
+    "item_id": "hi-09a",
+    "gold": "blue",
+    "vote": "blue",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "hi-09b",
+    "gold": "yellow",
+    "vote": "yellow",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "hi-10a",
+    "gold": "Travel",
+    "vote": "Travel",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "hi-10b",
+    "gold": "Food",
+    "vote": "Food",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "hi-11a",
+    "gold": "Pine",
+    "vote": "Pine",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "hi-11b",
+    "gold": "Elm",
+    "vote": "Elm",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "hi-12a",
+    "gold": "Desk 2",
+    "vote": "Desk 2",
+    "confidence": 0.95
+  },
+  {
+    "item_id": "hi-12b",
+    "gold": "Desk 3",
+    "vote": "Desk 3",
+    "confidence": 0.95
+  }
+]

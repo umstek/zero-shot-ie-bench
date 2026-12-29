@@ -20,10 +20,14 @@ import {
 } from "@zsib/schema";
 import { parse as parseYaml } from "yaml";
 import { z } from "zod";
+import { parseSpans, type SpanTriple } from "./ner.ts";
+import { type NerSuite, nerItemKey } from "./ner-metrics.ts";
+import { loadSuite } from "./suite.ts";
 
 const repoRoot = join(import.meta.dir, "..", "..", "..");
 
-// walk only the data roots we read (catalog/, runs/) — never legacy/ or venvs
+// walk only the data roots we read (catalog/, runs/; suites/ is read by id) —
+// never legacy/ or venvs
 function walk(rootDir: string, out: string[] = []): string[] {
   const dir = join(repoRoot, rootDir);
   if (!existsSync(dir)) return out; // runs/ may not exist yet
@@ -84,6 +88,30 @@ export function loadCatalog(): Catalog {
     readFileSync(join(repoRoot, "catalog/languages.yaml"), "utf8"),
   );
   return { models, providers, machines, tracks, languages };
+}
+
+/** Load the same validated inputs and byte hash used at inference time. */
+export function loadNerSuite(id: string): NerSuite {
+  const source = loadSuite(id);
+  if (source.meta.track !== "ner") throw new Error(`Expected an NER suite, got ${id}`);
+  const items = new Map<string, { text: string; labels: Set<string>; gold: SpanTriple[] }>();
+  for (const item of source.items) {
+    const { text } = item.input;
+    const labels = new Set(item.question.options);
+    const gold = text === null ? null : parseSpans(item.gold, text, labels);
+    const key = nerItemKey(item.lang, item.item_id);
+    if (
+      item.question.type !== "ner-labels" ||
+      !labels.size ||
+      text === null ||
+      gold === null ||
+      items.has(key)
+    ) {
+      throw new Error(`suites/${id}: invalid or duplicate item ${item.item_id}`);
+    }
+    items.set(key, { text, labels, gold });
+  }
+  return { hash: source.hash, items };
 }
 
 export type LoadedRun = { meta: RunMetaOut; items: RunItemOut[] };

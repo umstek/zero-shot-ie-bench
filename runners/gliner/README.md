@@ -1,7 +1,7 @@
 # gliner runner island
 
 The GLiNER lineage as one independent uv project: GLiFormer, GLiREL,
-GLiNER-relex, GLiClass and Laya on the validated transformers **4.57.6** CPU
+GLiNER-relex, GLiClass, Laya and GLiNER2.5 on the transformers **4.57.6** CPU
 stack (torch 2.14.0 CPU build). One FastAPI process serves the bench API and
 would mount a Gradio UI when one is added; it speaks the shared runner
 protocol from `runners/_protocol`.
@@ -21,18 +21,37 @@ protocol from `runners/_protocol`.
 | `laya.router` | convaiinnovations/laya (+ typed-decisions, via `laya.Router`) | laya | decision | ~3 GB resident |
 | `laya-typed-decisions.local` | convaiinnovations/laya-typed-decisions | laya | decision | ~3 GB |
 | `laya-multilingual.local` | convaiinnovations/laya-multilingual (322M) | laya | decision | ~2 GB |
+| `gliner2.5-small.local` | fastino/gliner2.5-small-v1 (74M) | gliner2 | classify, ner | ~0.3 GB† |
+| `gliner2.5-base.local` | fastino/gliner2.5-base-v1 (194M) | gliner2 | classify, ner | ~0.8 GB† |
+| `gliner2.5-multi.local` | fastino/gliner2.5-multi-v1 (287M) | gliner2 | classify, ner | ~1.2 GB† |
+| `gliner2.5-decide.local` | fastino/GLiNER2.5-Decide (340M) | gliner2 | classify, ner | ~1.4 GB† |
+| `classify-500m.local` | minimodels-ai/classify-500m | transformers | decision | not measured |
+| `indic-gliner-base.local` | altslate/indic-gliner-base | gliner | ner | not measured |
+| `otter-cross-mmbert.local` | whoisjones/otter-cross-mmbert | transformers | ner | not measured |
 
 `model_id`s are the catalog deployment ids (`runner: gliner` in
-`catalog/models/{knowledgator,jackboyla,convaiinnovations}/*.yaml`); `version`s
-are the catalog version ids (`...@unversioned`).
+`catalog/models/{knowledgator,jackboyla,convaiinnovations,fastino}/*.yaml`);
+`version`s are the catalog version ids (`...@unversioned`, `...@2026-09`).
+
+† catalog estimate from the weight size alone, no runtime overhead.
 
 \* relex classification rides the vendor multitask prompt (the classic-gliner
 classification surface ported from `legacy/engines/glinerx_client.py`) and is
 a census row at best — the card claims NER + relations only. The GLiNER-X
 checkpoints that mapping was measured on are culled and stay in their own
 legacy venv (`.venv-glinerx`, `gliner[stanza]` wants transformers 5.x); they
-are **not** served here. GLiNER2.5 (`gliner2`) is likewise not in this
-island's catalog slice.
+are **not** served here.
+
+GLiNER2.5 classification uses a fixed task named `label` over the bare label
+names and returns no `prob`. Classification and NER accept a numeric
+`params.threshold` from 0 to 1. The default is 0.5. Each span must select
+the reported text exactly. Malformed results produce an item error.
+Relation extraction remains unwired for this family.
+
+Keep `protobuf` installed with the pinned Transformers version. It lets the
+GLiNER2 loader handle older list-valued special token metadata. For offline
+checkpoints include `encoder_config/config.json` alongside the root config,
+tokenizer and weights. Use `AutoExtractor` to select the correct architecture.
 
 ## Wire contract
 
@@ -54,8 +73,8 @@ inferred from the question shape (the same shapes v0 benches used):
 |---|---|---|
 | `{"type": "choice"\|"score"\|"noul", "instructions", "criteria"}` | decision | laya* |
 | `{"relations": [...], "entity_labels": [...]}` | relation | relex, glirel |
-| `{"labels": {label: description}}` | classify | gliformer, gliclass, relex* |
-| `{"labels": [str, ...]}` | ner | gliformer, relex |
+| `{"labels": {label: description}}` | classify | gliformer, gliclass, relex*, gliner2.5 |
+| `{"labels": [str, ...]}` | ner | gliformer, relex, gliner2.5 |
 
 Laya's question dicts are the Jev/Laya typed-question shape
 (`engines/jev_client.choice/score/noul`): a choice answers its label string
@@ -72,8 +91,8 @@ GLiREL needs entity spans as input (its catalog note: "needs entity spans as
 input"). Its question may carry them directly — `"ner"` in GLiREL token
 format (`[start_token, end_token_inclusive, type, text]`) or `"entities"` as
 char spans — otherwise the island lazily loads the relex checkpoint as the
-span producer (legacy used GLiNER 2.5 spans, which this island does not
-serve; pass entities explicitly for parity).
+span producer (legacy used GLiNER2.5 spans; pass entities explicitly for
+parity).
 
 ## Start
 

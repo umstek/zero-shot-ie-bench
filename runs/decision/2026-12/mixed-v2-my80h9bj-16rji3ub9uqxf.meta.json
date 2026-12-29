@@ -1,0 +1,36 @@
+{
+ "run_id": "mixed-v2-my80h9bj-16rji3ub9uqxf",
+ "status": "partial",
+ "deferred_reason": null,
+ "deployment": "classify-1.openrouter",
+ "model_version": "classify-1@2026-12",
+ "served_version": "scaledown/classify-1-20260928",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "scaledown/classify-1",
+  "adapter": "openrouter.decisions"
+ },
+ "suite": "decision/mixed-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:9e1d653fd5c074492e6ddaaabd7042701dcd15d75972ab331d980872f3a65229",
+ "params": {
+  "label_descriptions": true
+ },
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "bd501c5b6005bf4e98bbed030be6f0f6fcc6a403"
+ },
+ "started_at": "2026-12-29T01:12:24.175Z",
+ "finished_at": "2026-12-29T01:32:05.116Z",
+ "totals": {
+  "items": 48,
+  "correct": 43,
+  "cost_usd": 0.00052244,
+  "p50_ms": 24587,
+  "p95_ms": 36169,
+  "errors": 5
+ },
+ "source": "bench"
+}

@@ -1,6 +1,7 @@
 // openrouter adapters. The systemone contract rides OpenRouter's
 // /api/v1/systemone router (same {model, state, questions} wire as TypeSafe,
 // per legacy/engines/jev_client.py + openrouter_client.py).
+import { isExtraction, sendOpenrouterExtraction } from "./extract.ts";
 import { sendSystemone } from "./systemone.ts";
 import type { Adapter } from "./types.ts";
 
@@ -12,11 +13,13 @@ export { rerank } from "./rerank.ts";
 export const systemone: Adapter = {
   id: "openrouter.systemone",
   send: (req, ctx) =>
-    sendSystemone(req, ctx, {
-      url: `${ctx.baseUrl}/systemone`,
-      bearer: ctx.auth.OPENROUTER_API_KEY,
-      provider: "openrouter",
-    }),
+    isExtraction(req)
+      ? sendOpenrouterExtraction(req, ctx)
+      : sendSystemone(req, ctx, {
+          url: `${ctx.baseUrl}/systemone`,
+          bearer: ctx.auth.OPENROUTER_API_KEY,
+          provider: "openrouter",
+        }),
 };
 
 /** Decisions v1 preserves the keyed answers used by System One. */

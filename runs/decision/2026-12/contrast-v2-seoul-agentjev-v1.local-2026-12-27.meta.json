@@ -1,0 +1,53 @@
+{
+ "run_id": "contrast-v2-seoul-agentjev-v1.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "agentjev-v1.local",
+ "model_version": "agentjev-v1@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "fp32",
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.8.0+cpu",
+   "transformers": "5.17.0",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "aimeigaoshou/agent-jev": [
+     "0e2593e6e6c0eade0700712ac13c4389aa7654cc"
+    ],
+    "Qwen/Qwen3-0.6B": [
+     "c1899de289a04d12100db370d81485cdf75e47ca"
+    ],
+    "https://github.com/malevrigns/agent-jev": [
+     "fbe1bc97c76873d08f0820adf0dead55e95d5fc6"
+    ]
+   }
+  }
+ },
+ "suite": "decision/contrast-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:7b5ec00299ad711d00a07822524b60abe1f43d1d7186e65695ebd5cff3502de2",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "b54e7c8c82de46f23f89533d523fcd3e24135ce8"
+ },
+ "started_at": "2026-12-27T15:03:46.000Z",
+ "finished_at": "2026-12-27T15:03:46.000Z",
+ "totals": {
+  "items": 28,
+  "correct": 24,
+  "cost_usd": 0,
+  "p50_ms": 264.2947999993339,
+  "p95_ms": 295.82510000182083,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

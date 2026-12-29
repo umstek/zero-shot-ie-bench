@@ -27,7 +27,7 @@ export default Alchemy.Stack(
       assets: {
         directory: "./dist-site",
         htmlHandling: "auto-trailing-slash",
-        notFoundHandling: "single-page-application",
+        notFoundHandling: "404-page",
       },
     });
 

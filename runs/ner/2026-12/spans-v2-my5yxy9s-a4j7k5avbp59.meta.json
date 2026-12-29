@@ -1,0 +1,34 @@
+{
+ "run_id": "spans-v2-my5yxy9s-a4j7k5avbp59",
+ "status": "partial",
+ "deferred_reason": null,
+ "deployment": "schematron-v2-small.openrouter",
+ "model_version": "schematron-v2-small@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "inference-net/schematron-v2-small",
+  "adapter": "openrouter.extractions"
+ },
+ "suite": "ner/spans-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:974492da0ef7a6dc4b14b03898df7bdf6975b05db7e4fe062f17bb17212816e7",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "dbb415d201c973d236512c55d318217ddc632b85"
+ },
+ "started_at": "2026-12-27T14:53:51.424Z",
+ "finished_at": "2026-12-27T14:54:05.406Z",
+ "totals": {
+  "items": 30,
+  "correct": 6,
+  "cost_usd": 0.00033442,
+  "p50_ms": 392,
+  "p95_ms": 654,
+  "errors": 3
+ },
+ "source": "bench"
+}

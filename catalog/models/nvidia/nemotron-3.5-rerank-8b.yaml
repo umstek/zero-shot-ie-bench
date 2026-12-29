@@ -56,4 +56,4 @@ deployments:
     (instruction, label) pair scores, argmax. 32k ctx; free tier.'
   display: nemotron-3.5-rerank-8b (OpenRouter, free)
   zdr_safe: false
-notes: Size closed - params_b 8. claims.languages is null until measured; the suites are text-only.
+notes: OpenRouter lists image input, but its only provider (DeepInfra) refused every picture on 2026-12-28. Size closed - params_b 8. claims.languages is null until measured; the suites are text-only.

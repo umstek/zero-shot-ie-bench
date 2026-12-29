@@ -5,8 +5,13 @@ import { inputText, mergeUsage, postJson } from "./wire.ts";
 
 type Row = TrackResponseOut["results"][number];
 type Answer = Pick<Row, "prediction" | "prob" | "error">;
-type Query = { type?: string; options?: string[]; instructions?: string };
-type Call = (text: string, labels: string[], instructions?: string) => unknown;
+type Query = {
+  type?: string;
+  options?: string[];
+  instructions?: string;
+  criteria?: Record<string, string>;
+};
+type Call = (text: string, labels: string[], question: Query) => unknown;
 
 // One document per request. A malformed response should never count as
 // an empty entity set or as a confident negative answer.
@@ -30,7 +35,7 @@ function perItem(
         if (q?.type !== type || !q.options?.length)
           throw new AdapterError(`${id} requires ${type}`, 400, null);
         const text = inputText(item);
-        const payload = await request(text, q.options, q.instructions);
+        const payload = await request(text, q.options, q);
         usage.push((payload as { usage?: unknown } | null)?.usage);
         results.push({ item_id: item.item_id, ...parse(payload, q.options, text) });
       }
@@ -55,7 +60,7 @@ function choice(label: unknown, options: string[], pairs: [string, number][]): A
 }
 
 const openai = perItem("openai.decisions", "choice", (ctx) => ({
-  request: (input, labels, instructions) =>
+  request: (input, labels, { instructions, criteria }) =>
     postJson(
       ctx.baseUrl,
       {
@@ -66,7 +71,7 @@ const openai = perItem("openai.decisions", "choice", (ctx) => ({
             name: "answer",
             type: "choice",
             instructions: instructions ?? "Choose the best option.",
-            choices: labels.map((value) => ({ value, description: value })),
+            choices: labels.map((value) => ({ value, description: criteria?.[value] ?? value })),
           },
         ],
       },

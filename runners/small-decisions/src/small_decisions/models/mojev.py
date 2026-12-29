@@ -23,6 +23,7 @@ mojev@0c8695b6252f4205907433d4e196a94f032e60c3, deployment mojev.local
 
 from __future__ import annotations
 
+import os
 import json
 import threading
 from typing import Any
@@ -118,6 +119,20 @@ def available() -> bool:
     return _base.hf_snapshot(REPO) is not None
 
 
+def _match_mask_dtype(encoder: Any, args: Any, kwargs: dict[str, Any]) -> tuple[Any, dict[str, Any]]:
+    """Give the encoder its additive mask in the encoder's own dtype. The
+    checkpoint builds an fp32 mask for a bf16 encoder, which CUDA attention
+    refuses and CPU attention accepts. Blocked positions stay at the dtype's
+    lowest finite value, so the same positions are visible."""
+    import torch  # noqa: PLC0415 — the heavy stack, lazy
+
+    mask, dtype = kwargs["attention_mask"], next(encoder.parameters()).dtype
+    if mask.dtype != dtype:
+        lowest = torch.finfo(dtype).min
+        kwargs["attention_mask"] = torch.where(mask < 0, lowest, 0.0).to(dtype)
+    return args, kwargs
+
+
 def _load_typed_engine(device: str = "cpu") -> Any:
     """(score, answer_typed, tokenizer) sharing one loaded checkpoint.
     answer_typed(state, questions) -> (answers keyed by question name,
@@ -130,6 +145,7 @@ def _load_typed_engine(device: str = "cpu") -> Any:
 
     model = AutoModel.from_pretrained(REPO, revision=REVISION, trust_remote_code=True)
     model = model.to(device).eval()
+    model.encoder.register_forward_pre_hook(_match_mask_dtype, with_kwargs=True)
     tokenizer = AutoTokenizer.from_pretrained(REPO, revision=REVISION)
     context_tokens = int(model.config.context_tokens)
 
@@ -187,7 +203,7 @@ def predict(payload: dict[str, Any]) -> dict[str, Any]:
     with _LOCK:
         answer_typed = _ENGINE.get("answer_typed")
         if answer_typed is None:
-            answer_typed = _load_typed_engine()
+            answer_typed = _load_typed_engine(os.environ.get("MOJEV_DEVICE", "cpu"))
             _ENGINE["answer_typed"] = answer_typed
     answers, _usage = answer_typed(state, {"q": question})
     return _systemone.answer_to_result(question["type"], answers["q"])

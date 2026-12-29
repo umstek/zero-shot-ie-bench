@@ -1,0 +1,47 @@
+{
+ "run_id": "mixed-v2-seoul-nli.ollaya-2026-12-28",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "nli.ollaya",
+ "model_version": "deberta-v3-large@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": null,
+   "dtype": null,
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "transformers": "5.17.0",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "ollaya:nli": [
+     "ollaya version is 0.18.0 | NAME ID SIZE MODIFIED nli:latest b33142f79a03 884 MB Less than a second ago"
+    ]
+   }
+  }
+ },
+ "suite": "decision/mixed-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:9e1d653fd5c074492e6ddaaabd7042701dcd15d75972ab331d980872f3a65229",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "6b1e035ad8f058f5f7fef6d9e41826097e7d1572"
+ },
+ "started_at": "2026-12-28T14:32:09.526Z",
+ "finished_at": "2026-12-28T14:32:09.526Z",
+ "totals": {
+  "items": 48,
+  "correct": 43,
+  "cost_usd": 0,
+  "p50_ms": 335.6362000013178,
+  "p95_ms": 369.9812999984715,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

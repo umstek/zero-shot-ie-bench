@@ -4,7 +4,11 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./calibration": "./src/calibration.ts"
+    "./calibration": "./src/calibration.ts",
+    "./decision": "./src/decision.ts",
+    "./suite": "./src/suite.ts",
+    "./fields": "./src/fields.ts",
+    "./ner": "./src/ner.ts"
   },
   "scripts": {
     "build": "bun src/build.ts",

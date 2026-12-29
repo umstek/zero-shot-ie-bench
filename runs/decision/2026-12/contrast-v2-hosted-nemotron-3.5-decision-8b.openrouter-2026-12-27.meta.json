@@ -1,0 +1,34 @@
+{
+ "run_id": "contrast-v2-hosted-nemotron-3.5-decision-8b.openrouter-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "nemotron-3.5-decision-8b.openrouter",
+ "model_version": "nemotron-3.5-decision-8b@2026-12",
+ "served_version": "nvidia/nemotron-3.5-decision-8b-20261208",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "nvidia/nemotron-3.5-decision-8b",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/contrast-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:7b5ec00299ad711d00a07822524b60abe1f43d1d7186e65695ebd5cff3502de2",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "ba5abc26421db7a22363408536f6634520c3690c"
+ },
+ "started_at": "2026-12-27T07:59:13.851Z",
+ "finished_at": "2026-12-27T07:59:26.270Z",
+ "totals": {
+  "items": 28,
+  "correct": 26,
+  "cost_usd": 0.00021520800000000002,
+  "p50_ms": 424,
+  "p95_ms": 562,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

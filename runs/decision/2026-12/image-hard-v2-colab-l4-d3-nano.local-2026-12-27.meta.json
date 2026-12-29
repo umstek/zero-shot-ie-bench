@@ -1,0 +1,47 @@
+{
+ "run_id": "image-hard-v2-colab-l4-d3-nano.local-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "d3-nano.local",
+ "model_version": "d3-nano@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "bf16",
+   "quant": null,
+   "device": "cuda",
+   "torch": "2.15.0+cu132",
+   "transformers": "5.17.0",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "vllm-sr/d3-nano": [
+     "8198c9f763b046605b2f4827b4999971fa2c92c4"
+    ]
+   }
+  }
+ },
+ "suite": "decision/image-hard-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:81dc31fe341ccf80a6f5fb8764767338779732105dcee43a104b21256e0a222c",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "85f74bfe45a70be64903dbb1ad7c33b4abaf86a3"
+ },
+ "started_at": "2026-12-27T17:49:00.000Z",
+ "finished_at": "2026-12-27T17:49:00.000Z",
+ "totals": {
+  "items": 24,
+  "correct": 13,
+  "cost_usd": 0,
+  "p50_ms": 201.71453900002234,
+  "p95_ms": 204.65463100003944,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

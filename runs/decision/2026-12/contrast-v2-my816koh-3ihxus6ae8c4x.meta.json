@@ -1,0 +1,36 @@
+{
+ "run_id": "contrast-v2-my816koh-3ihxus6ae8c4x",
+ "status": "partial",
+ "deferred_reason": null,
+ "deployment": "classify-1.openrouter",
+ "model_version": "classify-1@2026-12",
+ "served_version": "scaledown/classify-1-20260928",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "scaledown/classify-1",
+  "adapter": "openrouter.decisions"
+ },
+ "suite": "decision/contrast-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:7b5ec00299ad711d00a07822524b60abe1f43d1d7186e65695ebd5cff3502de2",
+ "params": {
+  "label_descriptions": true
+ },
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "bd501c5b6005bf4e98bbed030be6f0f6fcc6a403"
+ },
+ "started_at": "2026-12-29T01:32:05.297Z",
+ "finished_at": "2026-12-29T01:41:57.877Z",
+ "totals": {
+  "items": 28,
+  "correct": 25,
+  "cost_usd": 0.00031512000000000006,
+  "p50_ms": 22662,
+  "p95_ms": 27154,
+  "errors": 2
+ },
+ "source": "bench"
+}

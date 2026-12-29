@@ -72,9 +72,10 @@ from the catalog and need no edits.
   and a route in `apps/board/src/routes/` + `router.tsx` + `scripts/prerender.ts`.
 - Docs: the track table in `docs/methodology.md`, the **What's covered**
   section in README, and `SYSTEM_TYPES` / `MODALITIES` in `overview.tsx`.
-- New modality: suites are text-only today. Image/audio/video claims are shown
-  as "claimed, not yet benchmarked" until a suite for that modality exists.
-  Update that wording in `overview.tsx` and README when one lands.
+- Media suites: set `modality` in `suite.yaml` and give each item
+  `input.media` (`type`, `file`, `mime`, `sha256`), with the files in `assets/`
+  under names that say nothing about the answer. `scripts/media-suites.ts`
+  builds them. The bench refuses a model that does not claim the modality.
 
 ## Where things live
 
@@ -86,7 +87,7 @@ from the catalog and need no edits.
 | `bench/` | Bun CLI: `run`, `canary`, `doctor`; provider adapters; scorers; README renderer |
 | `runners/` | Python/uv dependency islands speaking one HTTP protocol (`runners/_protocol`) |
 | `packages/schema`, `packages/lake` | Zod schemas (source of truth) and lake builder (`build/*.json`) |
-| `apps/board` | static board (Overview, Picks, Explorer, Charts, NER) |
+| `apps/board` | static board (current results, Questions, About, and version 1 under `/v1`) |
 | `apps/cloud` | `/try/` BYOK tryer; lists hosted deployments from the catalog automatically |
 | `apps/local` | local playground |
 

@@ -1,0 +1,47 @@
+{
+ "run_id": "languages-v2-colab-l4-decima-small.ollaya-2026-12-28",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "decima-small.ollaya",
+ "model_version": "decima-small-1.1@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "colab-l4",
+  "runtime": {
+   "engine": null,
+   "dtype": null,
+   "quant": null,
+   "device": "cuda",
+   "torch": "2.15.0+cu132",
+   "transformers": "5.17.0",
+   "threads": 6,
+   "gpu": "NVIDIA L4",
+   "revisions": {
+    "ollaya:decima:small": [
+     "decima:small ae8ba9b80ee1 510 MB 57 seconds ago"
+    ]
+   }
+  }
+ },
+ "suite": "decision/languages-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:25e67e272742e21cc8be88959e4abd129b82125662cdd2d4b6fe8381985c822e",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "6641c6d5f369f0b930e8f0326588071f17c7dcce"
+ },
+ "started_at": "2026-12-28T08:03:52.000Z",
+ "finished_at": "2026-12-28T08:03:52.000Z",
+ "totals": {
+  "items": 35,
+  "correct": 17,
+  "cost_usd": 0,
+  "p50_ms": 10.345113999392197,
+  "p95_ms": 11.234919000344235,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

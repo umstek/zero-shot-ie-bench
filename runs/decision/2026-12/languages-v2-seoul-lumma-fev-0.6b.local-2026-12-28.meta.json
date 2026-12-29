@@ -1,0 +1,47 @@
+{
+ "run_id": "languages-v2-seoul-lumma-fev-0.6b.local-2026-12-28",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "lumma-fev-0.6b.local",
+ "model_version": "lumma-fev-0.6b@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": null,
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "transformers": "5.17.0",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "FrontiersMind/Lumma-fev-0.6b": [
+     "1b8506ed511d9e632cf7bcc94c8779e3b0e8a517"
+    ]
+   }
+  }
+ },
+ "suite": "decision/languages-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:25e67e272742e21cc8be88959e4abd129b82125662cdd2d4b6fe8381985c822e",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "72cd70c96ac483fad4e3cafe070d67c7ebe30889"
+ },
+ "started_at": "2026-12-28T10:22:26.315Z",
+ "finished_at": "2026-12-28T10:22:26.315Z",
+ "totals": {
+  "items": 35,
+  "correct": 9,
+  "cost_usd": 0,
+  "p50_ms": 144.85530000092695,
+  "p95_ms": 265.0286000007327,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

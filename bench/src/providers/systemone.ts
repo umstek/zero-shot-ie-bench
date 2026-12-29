@@ -18,7 +18,7 @@
 import { optionDistribution } from "@zsib/lake/calibration";
 import type { TrackRequestOut, TrackResponseOut } from "@zsib/schema";
 import { type AdapterContext, AdapterError } from "./types.ts";
-import { bodyModel, inputText, mergeUsage, postJson, safeJson } from "./wire.ts";
+import { bodyModel, inputState, mergeUsage, postJson, safeJson } from "./wire.ts";
 
 type TrackItem = TrackRequestOut["items"][number];
 
@@ -36,13 +36,20 @@ type MappedAnswer = Pick<ResultRow, "prediction" | "prob" | "error"> & {
  *  keep their native shape. */
 export function systemoneQuestion(item: TrackItem, describe = false): unknown {
   const q = item.question as
-    | { type?: string; options?: string[]; instructions?: string }
+    | {
+        type?: string;
+        options?: string[];
+        instructions?: string;
+        criteria?: Record<string, string>;
+      }
     | undefined;
   if (q?.type === "choice" && q.options) {
     return {
       type: "choice",
       instructions: q.instructions ?? "Choose the best option.",
-      criteria: Object.fromEntries(q.options.map((option) => [option, describe ? option : null])),
+      criteria: Object.fromEntries(
+        q.options.map((option) => [option, q.criteria?.[option] ?? (describe ? option : null)]),
+      ),
     };
   }
   return item.question;
@@ -55,6 +62,8 @@ type AnswerRow = {
   probabilities?: number[] | Record<string, number>;
   noul?: unknown;
   score?: unknown;
+  /** "refusal" when the model declines, with no answer beside it */
+  type?: unknown;
 };
 
 /** the options a choice question asked for (null for any other question) */
@@ -123,8 +132,49 @@ export function mapAnswerRow(answer: unknown, options: readonly string[] | null)
   return {
     prediction: null,
     prob: null,
-    error: answer === undefined ? "no answer for item" : "unrecognized answer row",
+    error:
+      answer === undefined
+        ? "no answer for item"
+        : row?.type === "refusal"
+          ? "model refused"
+          : "unrecognized answer row",
   };
+}
+
+/** One yes/no question per option, for scorers that reject choice questions.
+ *  They share the state, so they ride one request. `criteria` must stay
+ *  absent: Span rejects an explicit null. */
+export function noulQuestions(
+  name: string,
+  options: readonly string[],
+  described: { instructions?: string; criteria?: Record<string, string> } = {},
+): Record<string, unknown> {
+  return Object.fromEntries(
+    options.map((option, i) => [
+      `${name}__${i}`,
+      {
+        type: "noul",
+        instructions: described.criteria?.[option]
+          ? `${described.instructions ?? ""} Is it "${option}" (${described.criteria[option]})?`.trim()
+          : `${described.instructions ?? ""} Is the best label for this text "${option}"?`.trim(),
+      },
+    ]),
+  );
+}
+
+/** The highest yes-probability wins. The scores are independent, not a
+ *  distribution over the options, so no prob is recorded. */
+export function pickNoul(rows: readonly unknown[], options: readonly string[]): MappedAnswer {
+  if (rows.some((row) => (row as AnswerRow | undefined)?.type === "refusal"))
+    return { prediction: null, prob: null, error: "model refused" };
+  const scores = rows.map((row) => finite((row as AnswerRow | undefined)?.noul));
+  let best = 0;
+  for (const [i, score] of scores.entries()) {
+    if (score === null)
+      return { prediction: null, prob: null, error: `no yes/no answer for ${options[i]}` };
+    if (score > (scores[best] ?? 0)) best = i;
+  }
+  return { prediction: options[best] ?? null, prob: null, error: null };
 }
 
 /** Cloudflare's REST v4 failure envelope can ride HTTP 200
@@ -169,20 +219,31 @@ export async function sendSystemone(
   },
 ): Promise<TrackResponseOut> {
   if (req.items.length === 0) throw new AdapterError("empty request", 400, null);
-  const groups = new Map<string, TrackRequestOut["items"]>();
+  const groups = new Map<string, { state: string | unknown[]; items: TrackRequestOut["items"] }>();
   for (const item of req.items) {
-    const state = inputText(item);
-    const group = groups.get(state);
-    if (group) group.push(item);
-    else groups.set(state, [item]);
+    const state = inputState(item);
+    const key = JSON.stringify(state);
+    const group = groups.get(key);
+    if (group) group.items.push(item);
+    else groups.set(key, { state, items: [item] });
   }
   const answers = new Map<string, unknown>();
   const usageRows: unknown[] = [];
   const served = new Set<string>();
-  for (const [state, items] of groups) {
+  for (const { state, items } of groups.values()) {
     const questions: Record<string, unknown> = {};
-    for (const item of items)
-      questions[item.item_id] = systemoneQuestion(item, ctx.params?.label_descriptions);
+    for (const item of items) {
+      const options = ctx.params?.choice_as_noul ? choiceOptions(item) : null;
+      const asked = options
+        ? noulQuestions(item.item_id, options, item.question as object)
+        : { [item.item_id]: systemoneQuestion(item, ctx.params?.label_descriptions) };
+      for (const [name, question] of Object.entries(asked)) {
+        // An item called "a__0" would take the answer meant for option 0 of "a".
+        if (Object.hasOwn(questions, name))
+          throw new AdapterError(`question name ${name} is used twice`, 400, null);
+        questions[name] = question;
+      }
+    }
     const payload = await postJson(
       opts.url,
       {
@@ -215,7 +276,14 @@ export async function sendSystemone(
     compute_ms: 0, // hosted: measured client-side by the bench, not here
     usage: usageRows.length === 1 ? (usageRows[0] ?? null) : mergeUsage(usageRows),
     results: req.items.map((item) => {
-      const mapped = mapAnswerRow(answers.get(item.item_id), choiceOptions(item));
+      const options = choiceOptions(item);
+      const mapped =
+        ctx.params?.choice_as_noul && options
+          ? pickNoul(
+              options.map((_, i) => answers.get(`${item.item_id}__${i}`)),
+              options,
+            )
+          : mapAnswerRow(answers.get(item.item_id), options);
       return { item_id: item.item_id, ...mapped };
     }),
   };

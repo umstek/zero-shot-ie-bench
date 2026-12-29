@@ -1,0 +1,36 @@
+{
+ "run_id": "image-hard-v2-my83z28y-3j4g7d5gz4xcf",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "classify-1.openrouter",
+ "model_version": "classify-1@2026-12",
+ "served_version": "scaledown/classify-1-20260928",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "scaledown/classify-1",
+  "adapter": "openrouter.decisions"
+ },
+ "suite": "decision/image-hard-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:81dc31fe341ccf80a6f5fb8764767338779732105dcee43a104b21256e0a222c",
+ "params": {
+  "label_descriptions": true
+ },
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "d041c5a17c932dafe87ac5acfaf46f5551fdb999"
+ },
+ "started_at": "2026-12-29T02:50:13.665Z",
+ "finished_at": "2026-12-29T02:57:45.717Z",
+ "totals": {
+  "items": 24,
+  "correct": 5,
+  "cost_usd": 0.00083168,
+  "p50_ms": 17823,
+  "p95_ms": 28763,
+  "errors": 0
+ },
+ "source": "bench"
+}

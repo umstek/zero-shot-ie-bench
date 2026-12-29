@@ -100,6 +100,14 @@
         "string",
         "null"
       ]
+    },
+    "observed_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "request_fingerprint": {
+      "type": "string",
+      "pattern": "^zsib-request-v\\d+:[0-9a-f]{64}$"
     }
   },
   "required": [

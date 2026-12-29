@@ -39,6 +39,9 @@ DEFAULT_RUN = "jaredpalmer/kev-0.8b"
 MAX_STATE_TOKENS = 8192
 MAX_BRANCH_TOKENS = 8192
 
+# The last revision with kev.evaluate.load; later ones moved loading elsewhere.
+CLONE_REVISION = "3aa96e53f8ed00a87434d69cb62b24bb16246816"
+
 _STATE: dict[str, Any] = {"tok": None, "model": None, "device": None}
 _LOCK = threading.Lock()
 
@@ -88,7 +91,7 @@ def _load() -> None:
         if not (clone / "kev" / "model.py").is_file():
             raise RuntimeError(
                 f"kev-0.8b: no kev clone at {clone} — clone https://github.com/jaredpalmer/kev "
-                "next to this repo or point KEV_HOME at it"
+                f"at {CLONE_REVISION} next to this repo or point KEV_HOME at it"
             )
         if str(clone) not in sys.path:
             sys.path.insert(0, str(clone))
@@ -107,11 +110,11 @@ def predict(payload: dict[str, Any]) -> dict[str, Any]:
     item; probabilities are taken unrounded (kev.api.to_answers rounds to
     2 decimals for the wire format).
     """
+    _load()  # first: it puts the clone on sys.path
     from kev.api import SystemOneRequest, to_record  # noqa: PLC0415 # pyrefly: ignore[missing-import] — the clone, on sys.path at runtime
 
     question = _systemone.normalize_question(payload.get("question"))
     state = _systemone.state_text(payload.get("input"))
-    _load()
     request = SystemOneRequest(state=state, model=MODEL_ID, questions={"q": question})
     record, meta = to_record(request)
     model = _STATE["model"]

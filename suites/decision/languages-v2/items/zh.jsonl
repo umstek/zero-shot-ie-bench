@@ -1,0 +1,2 @@
+{"item_id":"rd-03","lang":"zh","tier":null,"input":{"text":"这家店除了星期日每天都营业。星期一提前关门。","images":[]},"question":{"type":"choice","options":["Monday","Tuesday","Sunday"],"instructions":"On which day is the shop closed all day?"},"gold":"Sunday"}
+{"item_id":"rd-13","lang":"zh","tier":null,"input":{"text":"Ana本来想付饭钱，但最后是Omar付的。","images":[]},"question":{"type":"choice","options":["Ana","Omar"],"instructions":"Who paid for the meal?"},"gold":"Omar"}

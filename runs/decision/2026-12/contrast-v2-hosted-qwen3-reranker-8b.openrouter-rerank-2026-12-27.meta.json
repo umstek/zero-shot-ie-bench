@@ -1,0 +1,34 @@
+{
+ "run_id": "contrast-v2-hosted-qwen3-reranker-8b.openrouter-rerank-2026-12-27",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "qwen3-reranker-8b.openrouter-rerank",
+ "model_version": "qwen3-reranker-8b@2026-09",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "qwen/qwen3-reranker-8b",
+  "adapter": "openrouter.rerank"
+ },
+ "suite": "decision/contrast-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:7b5ec00299ad711d00a07822524b60abe1f43d1d7186e65695ebd5cff3502de2",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "ba5abc26421db7a22363408536f6634520c3690c"
+ },
+ "started_at": "2026-12-27T08:02:43.068Z",
+ "finished_at": "2026-12-27T08:03:08.788Z",
+ "totals": {
+  "items": 28,
+  "correct": 24,
+  "cost_usd": 0.0017906,
+  "p50_ms": 564,
+  "p95_ms": 3427,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

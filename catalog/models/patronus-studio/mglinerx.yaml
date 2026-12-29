@@ -1,0 +1,54 @@
+id: patronus-studio/mglinerx
+family: gliner
+org: Patronus Studio
+license: Apache-2.0
+open_weights: true
+params_b: 0.135
+claims:
+  tracks:
+  - ner
+  modalities:
+  - text
+  languages: null
+  capabilities:
+    ner_spans: true
+    text_classification: false
+    one_pass: true
+    relations: false
+    span_attributes: false
+    structured_records: false
+    ordinal_rubrics: false
+    yes_no: false
+    text_embeddings: false
+    runs_offline: true
+    image_input: false
+status: active
+links:
+  card: https://huggingface.co/patronus-studio/mGLiNERx
+  paper: null
+versions:
+- id: mglinerx@2026-12
+  hf_revision: af3188e387b8eb69c2414e1a16256224b73ae1d6
+  api_slug: null
+  released: '2026-12-22'
+  params_b: 0.135
+  hf_repo: patronus-studio/mGLiNERx
+  notes: 135M mmBERT-small with ten optional specialist heads; the card claims 16 languages
+deployments:
+- id: mglinerx.local
+  kind: local
+  version: mglinerx@2026-12
+  runner: small-decisions
+  runtime:
+    engine: torch
+    dtype: fp32
+    quant: null
+    device: cpu
+  requires:
+    vram_gb: 0
+    ram_gb: 1
+    accel: cpu
+    note: ram_gb estimated from params (fp32)
+  notes: transformers remote code at the pinned revision; all ten specialist heads on, threshold 0.5
+  display: mGLiNERx
+  zdr_safe: true

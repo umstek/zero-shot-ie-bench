@@ -1,0 +1,34 @@
+{
+ "run_id": "image-hard-v2-my63ofau-2hnhpjphbtxqm",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "pplx-decider-v1.3.openrouter-free",
+ "model_version": "pplx-decider-v1.3@2026-12",
+ "served_version": "perplexity/pplx-decider-v1.3-20261112",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "perplexity/pplx-decider-v1.3:free",
+  "adapter": "openrouter.systemone"
+ },
+ "suite": "decision/image-hard-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:81dc31fe341ccf80a6f5fb8764767338779732105dcee43a104b21256e0a222c",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "9f55f4c9ad89baaef437b88ecd17a8c883266829"
+ },
+ "started_at": "2026-12-27T17:06:25.014Z",
+ "finished_at": "2026-12-27T17:08:03.744Z",
+ "totals": {
+  "items": 24,
+  "correct": 23,
+  "cost_usd": 0,
+  "p50_ms": 2304,
+  "p95_ms": 9617,
+  "errors": 0
+ },
+ "source": "bench"
+}

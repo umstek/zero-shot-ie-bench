@@ -5,7 +5,7 @@ The benchmark board (`apps/board`) and browser BYOK tryer (`apps/cloud`) are bui
 ## Domains and Routing
 
 - **Production:** `https://zsib.umstek.com` (Worker `zsib`)
-  - `/` (overview, plus `/picks`, `/explore`, `/compare`, `/ner`, `/model/*`) → `apps/board`
+  - `/` (current results, plus `/questions`, `/about`, `/v1`, `/v1/explore`, `/v1/compare`, `/v1/ner`, `/model/*`; `_redirects` sends the old version 1 addresses there) → `apps/board`
   - `/try/` → `apps/cloud`
 - **Staging:** `https://zsib.staging.umstek.com` (Worker `zsib-staging`, same unified layout)
 - **301 Redirect aliases** → `https://zsib.umstek.com` (preserving path and query string):
@@ -18,7 +18,7 @@ The benchmark board (`apps/board`) and browser BYOK tryer (`apps/cloud`) are bui
 
 - **Build command:** `bun install && bun run build:site`
 - **Output directory:** `dist-site`
-- **Cloudflare config:** [`alchemy.run.ts`](../alchemy.run.ts) (`assets.htmlHandling: "auto-trailing-slash"`, `assets.notFoundHandling: "single-page-application"`, stage-specific Worker name and custom domain).
+- **Cloudflare config:** [`alchemy.run.ts`](../alchemy.run.ts) (`assets.htmlHandling: "auto-trailing-slash"`, `assets.notFoundHandling: "404-page"`: every page is prerendered, so an unknown address gets `404.html`, stage-specific Worker name and custom domain).
 
 `bun run build:site` builds the data lake (`bun run lake`), builds and prerenders `apps/board`, builds `apps/cloud`, and runs `scripts/build-site.ts` to assemble `dist-site/` along with `_headers`, `robots.txt`, and `sitemap.xml` (using `SITE_ORIGIN`, defaulting to `https://zsib.umstek.com`).
 
