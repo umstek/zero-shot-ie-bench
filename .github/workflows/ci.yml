@@ -1,8 +1,11 @@
 name: ci
+# Called by deploy-staging.yml, once per push to main. PRs run nothing.
 on:
-  push:
-    branches: [main]
-  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   ts:
@@ -45,14 +48,13 @@ jobs:
 
   append-only:
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request'
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: oven-sh/setup-bun@v2
       - name: runs/ is append-only
-        run: bun run scripts/check-append-only.ts origin/${{ github.base_ref }}
+        run: bun run scripts/check-append-only.ts ${{ github.event.before || 'HEAD^' }}
 
   runners:
     runs-on: ubuntu-latest

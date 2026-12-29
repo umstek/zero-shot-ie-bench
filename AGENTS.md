@@ -102,6 +102,7 @@ bun run build:site               # board + tryer + prerender
 bun scripts/smoke-tryer.ts       # built tryer starts without Node globals
 ```
 
-CI also runs schema-diff, the phase acceptance scripts, the append-only check,
-and each runner's offline `uv` tests. `main` deploys to staging; a GitHub
+Run all of this locally before merging: PRs run no CI. A push to `main` runs it,
+then deploys staging. CI also runs schema-diff, the phase acceptance scripts, the append-only check,
+and each runner's offline `uv` tests. A GitHub
 release deploys production (see [docs/hosting.md](docs/hosting.md)).

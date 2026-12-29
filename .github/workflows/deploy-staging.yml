@@ -5,12 +5,19 @@ on:
     branches: [main]
   workflow_dispatch:
 
-concurrency:
-  group: deploy-staging
-  cancel-in-progress: false
-
 jobs:
+  # A newer push cancels older checks, but never a deploy that has started.
+  verify:
+    uses: ./.github/workflows/ci.yml
+    concurrency:
+      group: verify-staging
+      cancel-in-progress: true
+
   deploy-staging:
+    needs: verify
+    concurrency:
+      group: deploy-staging
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     environment:
       name: staging
