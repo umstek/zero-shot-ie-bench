@@ -1,0 +1,36 @@
+{
+ "run_id": "languages-v2-my826foc-2f5v5ko3pkkqy",
+ "status": "partial",
+ "deferred_reason": null,
+ "deployment": "classify-1.openrouter",
+ "model_version": "classify-1@2026-12",
+ "served_version": "scaledown/classify-1-20260928",
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "scaledown/classify-1",
+  "adapter": "openrouter.decisions"
+ },
+ "suite": "decision/languages-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:25e67e272742e21cc8be88959e4abd129b82125662cdd2d4b6fe8381985c822e",
+ "params": {
+  "label_descriptions": true
+ },
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "bd501c5b6005bf4e98bbed030be6f0f6fcc6a403"
+ },
+ "started_at": "2026-12-29T01:59:58.428Z",
+ "finished_at": "2026-12-29T02:12:09.566Z",
+ "totals": {
+  "items": 35,
+  "correct": 25,
+  "cost_usd": 0.00026851999999999996,
+  "p50_ms": 19569,
+  "p95_ms": 26287,
+  "errors": 9
+ },
+ "source": "bench"
+}

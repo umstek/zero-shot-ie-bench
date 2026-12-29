@@ -1,0 +1,36 @@
+{
+ "run_id": "fields-v2-my80h9bx-2i4lett4zdqz0",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "extract.openrouter",
+ "model_version": "extract@2026-12",
+ "served_version": null,
+ "where": {
+  "kind": "hosted",
+  "provider": "openrouter",
+  "endpoint": "scaledown/extract",
+  "adapter": "openrouter.extractions"
+ },
+ "suite": "typed-extract/fields-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:7f0ac84352c7fd128c47b66f542d56aa8007ad9235d8e966ecfc536b5b4f4d5e",
+ "params": {
+  "text_fields": true
+ },
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "bd501c5b6005bf4e98bbed030be6f0f6fcc6a403"
+ },
+ "started_at": "2026-12-29T01:12:24.189Z",
+ "finished_at": "2026-12-29T01:16:22.691Z",
+ "totals": {
+  "items": 8,
+  "correct": 8,
+  "cost_usd": 0.00009292000000000001,
+  "p50_ms": 25004,
+  "p95_ms": 51895,
+  "errors": 0
+ },
+ "source": "bench"
+}
