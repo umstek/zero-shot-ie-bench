@@ -4,6 +4,12 @@ One entry per release or arrival round. The run history itself lives in
 `runs/` (append-only); every table below is generated from the lake by
 `bun run render` — nothing here is a hand-edited number.
 
+## v2.0.2 (2026-12-29)
+
+- Updated every dependency that cannot change a model's answers, and closed
+  the security alerts that allows. Model libraries stay on their validated
+  versions.
+
 ## v2.0.1 (2026-12-29)
 
 - CI runs once, on `main` before staging, and no longer on pull requests.
