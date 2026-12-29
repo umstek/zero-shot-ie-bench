@@ -23,7 +23,6 @@ versions:
   released: '2026-10-13'
 deployments:
 - id: classify-1.openrouter
-  status: unavailable
   kind: hosted
   version: classify-1@2026-12
   provider: openrouter
