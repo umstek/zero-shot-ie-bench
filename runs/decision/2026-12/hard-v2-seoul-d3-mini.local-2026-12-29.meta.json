@@ -1,0 +1,47 @@
+{
+ "run_id": "hard-v2-seoul-d3-mini.local-2026-12-29",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "d3-mini.local",
+ "model_version": "d3-mini@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "bf16",
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "transformers": "5.17.0",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "vllm-sr/d3-mini": [
+     "df99bf4ca4418bc6908ee68e9b7479af1f3b8800"
+    ]
+   }
+  }
+ },
+ "suite": "decision/hard-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:4167139fd5374c44080652b4fd017af7abda2e7890b8e8e0048c3d480f6f6bb5",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "e9b2feb89f3582b979fc850b0c71370cc47ff7fe"
+ },
+ "started_at": "2026-12-29T01:06:40.826Z",
+ "finished_at": "2026-12-29T01:06:40.826Z",
+ "totals": {
+  "items": 48,
+  "correct": 45,
+  "cost_usd": 0,
+  "p50_ms": 32107.73459999473,
+  "p95_ms": 39313.28229999781,
+  "errors": 0
+ },
+ "source": "import:v2"
+}

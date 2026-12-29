@@ -1,0 +1,47 @@
+{
+ "run_id": "mixed-v2-seoul-d3-flash.local-2026-12-29",
+ "status": "ok",
+ "deferred_reason": null,
+ "deployment": "d3-flash.local",
+ "model_version": "d3-flash@unversioned",
+ "served_version": null,
+ "where": {
+  "kind": "local",
+  "machine": "seoul",
+  "runtime": {
+   "engine": "torch",
+   "dtype": "bf16",
+   "quant": null,
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "transformers": "5.17.0",
+   "threads": 16,
+   "gpu": null,
+   "revisions": {
+    "vllm-sr/d3-flash": [
+     "67e03e1bc157961c582ee7c6a35d9b15fada3dec"
+    ]
+   }
+  }
+ },
+ "suite": "decision/mixed-v2",
+ "suite_version": 2,
+ "suite_hash": "sha256:9e1d653fd5c074492e6ddaaabd7042701dcd15d75972ab331d980872f3a65229",
+ "params": {},
+ "params_hash": null,
+ "bench": {
+  "version": "0.1.0",
+  "git_sha": "e9b2feb89f3582b979fc850b0c71370cc47ff7fe"
+ },
+ "started_at": "2026-12-29T01:06:31.680Z",
+ "finished_at": "2026-12-29T01:06:31.680Z",
+ "totals": {
+  "items": 48,
+  "correct": 48,
+  "cost_usd": 0,
+  "p50_ms": 41247.239600001194,
+  "p95_ms": 46150.82229999825,
+  "errors": 0
+ },
+ "source": "import:v2"
+}
