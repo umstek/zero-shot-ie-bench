@@ -88,6 +88,11 @@ One entry per release or arrival round. The run history itself lives in
 - Benchmarked OpenRouter Snap 1.3, Jev 1.13 and 1.14, Parallel Decisions
   Fast, raven-1 and ScaleDown Classify-1. ScaleDown encountered upstream
   timeouts. See the generated README tables and board run history.
+- Model pages start with a short summary of their version 2 results, made from the data,
+  and link to similar models.
+- Pages have clear titles, link previews, structured data and dates in the sitemap. Wrong
+  addresses now give a real 404 page, and models without a result stay out of search engines.
+- The chart library loads only on pages with charts.
 
 ## v1.3.0 (2026-12-21)
 

@@ -3,7 +3,7 @@
 //   /try/   -> apps/cloud/dist/**
 // Plus Cloudflare _headers, robots.txt, and a dynamically discovered sitemap.xml.
 import { existsSync, statSync } from "node:fs";
-import { cp, mkdir, readdir, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -54,6 +54,7 @@ const REDIRECTS_CONTENT = Object.entries({
   "/compare": "/v1/compare/",
   "/ner": "/v1/ner/",
   "/v2": "/",
+  "/results": "/results/text/",
 })
   .flatMap(([from, to]) => [`${from} ${to} 301`, `${from}/ ${to} 301`, ""])
   .join("\n");
@@ -114,9 +115,30 @@ function renderRobotsTxt(siteOrigin: string, allowIndexing: boolean): string {
   return `User-agent: *\nAllow: /\nSitemap: ${siteOrigin}/sitemap.xml\n`;
 }
 
-function renderSitemapXml(siteOrigin: string, routes: string[]): string {
-  const urls = routes.map(
-    (route) => `  <url>\n    <loc>${escapeXml(`${siteOrigin}${route}`)}</loc>\n  </url>`,
+/** Pages that ask search engines to stay away are not in the sitemap. */
+async function sitemapEntries(outDir: string, routes: string[]) {
+  const pages = await Promise.all(
+    routes.map(async (route) => {
+      const html = await readFile(join(outDir, route, "index.html"), "utf8");
+      return {
+        route,
+        hidden: html.includes('<meta name="robots" content="noindex"'),
+        modified: html.match(/<meta name="last-modified" content="(\d{4}-\d{2}-\d{2})"/)?.[1],
+      };
+    }),
+  );
+  return pages.filter((p) => !p.hidden);
+}
+
+function renderSitemapXml(
+  siteOrigin: string,
+  pages: { route: string; modified?: string }[],
+): string {
+  const urls = pages.map(
+    ({ route, modified }) =>
+      `  <url>\n    <loc>${escapeXml(`${siteOrigin}${route}`)}</loc>\n${
+        modified ? `    <lastmod>${modified}</lastmod>\n` : ""
+      }  </url>`,
   );
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -165,7 +187,8 @@ export async function assembleSite(options: AssembleSiteOptions): Promise<Assemb
   await writeFile(join(outDir, "robots.txt"), renderRobotsTxt(siteOrigin, allowIndexing), "utf8");
 
   const routes = await discoverRoutes(outDir);
-  await writeFile(join(outDir, "sitemap.xml"), renderSitemapXml(siteOrigin, routes), "utf8");
+  const pages = await sitemapEntries(outDir, routes);
+  await writeFile(join(outDir, "sitemap.xml"), renderSitemapXml(siteOrigin, pages), "utf8");
 
   verifyCriticalFiles(outDir);
   return { outDir, siteOrigin, allowIndexing, routes };

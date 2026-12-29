@@ -468,7 +468,7 @@ export function ResultsPage() {
     <section>
       <header className="page-head">
         <h1>
-          Results <span className="version">Version 2</span>
+          {job.headline} <span className="version">Version 2</span>
         </h1>
         <p>
           Choose a job, then where the model runs. Click a column title to sort. Hover or tap an

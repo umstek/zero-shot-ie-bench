@@ -111,6 +111,10 @@ export const WORDS = {
     "The company that answers, or the program that runs the model.",
   ],
   date: ["Run date", "The day we asked the questions. Cloud models can change after that."],
+  rank: [
+    "Place",
+    "Where the model stands among all models tested on this job in the same place. Equal scores share a place.",
+  ],
 } as const satisfies Record<string, readonly [name: string, meaning: string]>;
 
 export type WordId = keyof typeof WORDS;

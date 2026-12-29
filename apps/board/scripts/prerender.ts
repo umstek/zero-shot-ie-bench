@@ -2,8 +2,8 @@
 // real content (the board's stated purpose is an SEO-friendly static app).
 // Runs after `vite build` — reads dist/index.html as the shell, renders each
 // route with react-dom/static over a memory-history router, and writes
-// dist/<path>/index.html. dist/index.html stays as the SPA fallback for any
-// path not prerendered. The browser entry hydrates the same markup.
+// dist/<path>/index.html. Every route is
+// rendered here, so any other address is a real 404. The browser entry hydrates the same markup.
 //
 // Run from apps/board: `bun scripts/prerender.ts` (wired into `npm run build`).
 
@@ -30,20 +30,15 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
 }) as typeof fetch;
 
 // Import after the fetch patch: module code may capture references eagerly.
-const { createAppRouter, ROUTE_META } = await import("../src/router");
+const { createAppRouter } = await import("../src/router");
+const { pageMeta, structuredData } = await import("../src/lib/seo");
+const { boardData } = await import("../src/queries/data");
 const { JOBS } = await import("../src/lib/jobs");
 
-type Deployment = { model_id: string; display: string };
-const deployments: Deployment[] = await Bun.file(join(distDir, "data/deployments.json")).json();
-const modelIds = [...new Set(deployments.map((d) => d.model_id))].sort();
-const displayOf = new Map<string, string>();
-for (const d of deployments) {
-  displayOf.set(d.model_id, displayOf.has(d.model_id) ? d.model_id : (d.display ?? d.model_id));
-}
+const data = await boardData();
+const modelIds = [...new Set(data.deployments.map((d) => d.model_id))].sort();
 
 const shell = await Bun.file(join(distDir, "index.html")).text();
-const fallbackDescription =
-  shell.match(/<meta\s+name="description"\s+content="([^"]*)"/)?.[1] ?? "";
 const siteOrigin = (process.env.SITE_ORIGIN?.trim() || "https://zsib.umstek.com").replace(
   /\/+$/,
   "",
@@ -62,36 +57,51 @@ function escapeAttr(value: string): string {
     .replaceAll(">", "&gt;");
 }
 
-function metaFor(path: string): { title: string; description: string } {
-  if (path.startsWith("/model/")) {
-    const display = displayOf.get(path.slice("/model/".length)) ?? path;
-    return {
-      title: `${display} — zsib board`,
-      description: `Benchmark runs for ${display}: accuracy, latency and measured price across the decision and NER pools.`,
-    };
-  }
-  return ROUTE_META[path] ?? { title: "zsib — decision board", description: fallbackDescription };
-}
-
 // $ in replacement strings is a pattern — always replace through functions.
 function renderPage(path: string, html: string): string {
-  const meta = metaFor(path);
-  const canonicalTag = `<link rel="canonical" href="${escapeAttr(canonicalUrlFor(path))}" />`;
-  const withCanonical = /<link\s+rel="canonical"[^>]*>/i.test(shell)
-    ? shell.replace(/<link\s+rel="canonical"[^>]*>/i, () => canonicalTag)
-    : shell.replace(/<\/head>/i, () => `  ${canonicalTag}\n  </head>`);
-  return withCanonical
-    .replace(/<title>[^<]*<\/title>/, () => `<title>${meta.title}</title>`)
+  const meta = pageMeta(path, data);
+  const url = canonicalUrlFor(path);
+  const image = `${siteOrigin}/og.png`;
+  const property = (name: string, content: string) =>
+    `<meta property="${name}" content="${escapeAttr(content)}" />`;
+  const named = (name: string, content: string) =>
+    `<meta name="${name}" content="${escapeAttr(content)}" />`;
+  const head = [
+    ...(meta.noindex
+      ? [named("robots", "noindex")]
+      : [`<link rel="canonical" href="${escapeAttr(url)}" />`]),
+    // build-site.ts reads this one for the sitemap
+    ...(meta.modified ? [named("last-modified", meta.modified)] : []),
+    property("og:type", "website"),
+    property("og:site_name", "zsib"),
+    property("og:title", meta.title.replace(/ \| zsib$/, "")),
+    property("og:description", meta.description),
+    property("og:url", url),
+    property("og:image", image),
+    property("og:image:width", "1200"),
+    property("og:image:height", "630"),
+    property("og:image:alt", "zsib: which AI model should you use?"),
+    named("twitter:card", "summary_large_image"),
+    ...structuredData(path, meta, siteOrigin).map(
+      (d) =>
+        `<script type="application/ld+json">${JSON.stringify(d).replaceAll("<", "\\u003c")}</script>`,
+    ),
+  ];
+  return shell
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${escapeAttr(meta.title)}</title>`)
     .replace(
       /<meta\s+name="description"\s+content="[^"]*"/,
-      () => `<meta name="description" content="${meta.description}"`,
+      () => `<meta name="description" content="${escapeAttr(meta.description)}"`,
     )
-    .replace(/<div id="root"><\/div>/, () => `<div id="root">${html}</div>`);
+    .replace(/<\/head>/i, () => `  ${head.join("\n    ")}\n  </head>`)
+    .replace(
+      /<div id="root"><\/div>/,
+      () => `<div id="root"${path === "/404" ? " data-fresh" : ""}>${html}</div>`,
+    );
 }
 
 const routes = [
   "/",
-  "/results",
   ...JOBS.map((j) => `/results/${j.id}`),
   "/questions",
   "/about",
@@ -100,11 +110,14 @@ const routes = [
   "/v1/compare",
   "/v1/ner",
   ...modelIds.map((m) => `/model/${m}`),
+  "/404",
 ];
 
 let rendered = 0;
 for (const path of routes) {
-  const router = createAppRouter(createMemoryHistory({ initialEntries: [path] }));
+  const router = createAppRouter(
+    createMemoryHistory({ initialEntries: [path === "/" ? path : `${path}/`] }),
+  );
   await router.load(); // resolve matches before rendering, like the SSR docs
   // Finished HTML, with nothing left to stream: streaming leaves scripts inside #root,
   // which the browser's first render then does not match.
@@ -116,7 +129,9 @@ for (const path of routes) {
     throw new Error(`prerender: ${path} rendered badly (${html.length} bytes) — see errors above`);
   }
 
-  const out = resolve(distDir, `.${path}`, "index.html");
+  // the host serves 404.html, with status 404, for every address without a page
+  const out =
+    path === "/404" ? resolve(distDir, "404.html") : resolve(distDir, `.${path}`, "index.html");
   await mkdir(dirname(out), { recursive: true });
   await writeFile(out, renderPage(path, html));
   rendered += 1;

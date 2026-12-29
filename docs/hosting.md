@@ -18,7 +18,7 @@ The benchmark board (`apps/board`) and browser BYOK tryer (`apps/cloud`) are bui
 
 - **Build command:** `bun install && bun run build:site`
 - **Output directory:** `dist-site`
-- **Cloudflare config:** [`alchemy.run.ts`](../alchemy.run.ts) (`assets.htmlHandling: "auto-trailing-slash"`, `assets.notFoundHandling: "single-page-application"`, stage-specific Worker name and custom domain).
+- **Cloudflare config:** [`alchemy.run.ts`](../alchemy.run.ts) (`assets.htmlHandling: "auto-trailing-slash"`, `assets.notFoundHandling: "404-page"`: every page is prerendered, so an unknown address gets `404.html`, stage-specific Worker name and custom domain).
 
 `bun run build:site` builds the data lake (`bun run lake`), builds and prerenders `apps/board`, builds `apps/cloud`, and runs `scripts/build-site.ts` to assemble `dist-site/` along with `_headers`, `robots.txt`, and `sitemap.xml` (using `SITE_ORIGIN`, defaulting to `https://zsib.umstek.com`).
 

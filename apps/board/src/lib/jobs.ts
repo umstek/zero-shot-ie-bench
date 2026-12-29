@@ -74,6 +74,8 @@ function text({ main, hard }: V2Row): Score | null {
 export const JOBS = [
   {
     id: "text",
+    headline: "Best zero-shot text classification models",
+    suites: ["decision/mixed-v2", "decision/hard-v2", "decision/contrast-v2"],
     title: "Pick a label for a text",
     short: "Text",
     hint: "Is this review happy? Which team should get this ticket?",
@@ -83,6 +85,8 @@ export const JOBS = [
   },
   {
     id: "languages",
+    headline: "Best zero-shot models for other languages",
+    suites: ["decision/languages-v2"],
     title: "Read other languages",
     short: "Other languages",
     hint: "Texts in nine languages, from Spanish to Sinhala.",
@@ -92,6 +96,8 @@ export const JOBS = [
   },
   {
     id: "pictures",
+    headline: "Best zero-shot models for pictures",
+    suites: ["decision/image-v2", "decision/image-hard-v2"],
     title: "Understand pictures",
     short: "Pictures",
     hint: "Read a clock, follow a line, add up an order.",
@@ -101,6 +107,8 @@ export const JOBS = [
   },
   {
     id: "sound",
+    headline: "Best zero-shot models for sound",
+    suites: ["decision/audio-v2", "decision/speech-languages-v2"],
     title: "Understand sound",
     short: "Sound",
     hint: "Speech and other sounds.",
@@ -110,6 +118,8 @@ export const JOBS = [
   },
   {
     id: "video",
+    headline: "Best zero-shot models for video",
+    suites: ["decision/video-v2"],
     title: "Understand video",
     short: "Video",
     hint: "Short clips, some of them with sound.",
@@ -119,6 +129,8 @@ export const JOBS = [
   },
   {
     id: "names",
+    headline: "Best zero-shot NER models for finding names",
+    suites: ["ner/spans-v2"],
     title: "Find names",
     short: "Names",
     hint: "People, companies, products and places in a text.",
@@ -128,6 +140,8 @@ export const JOBS = [
   },
   {
     id: "details",
+    headline: "Best NER models for delivery details",
+    suites: ["ner/records-v2"],
     title: "Find delivery details",
     short: "Deliveries",
     hint: "Tracking codes, cities, dates, times and rooms.",
@@ -137,6 +151,8 @@ export const JOBS = [
   },
   {
     id: "fields",
+    headline: "Best models for reading invoice fields",
+    suites: ["typed-extract/fields-v2"],
     title: "Read invoice fields",
     short: "Invoice fields",
     hint: "Invoice number, due date and total.",
@@ -146,6 +162,9 @@ export const JOBS = [
   },
 ] as const satisfies readonly {
   id: string;
+  /** the page heading: what one would search for */
+  headline: string;
+  suites: readonly string[];
   title: string;
   short: string;
   hint: string;

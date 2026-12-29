@@ -1,7 +1,7 @@
 import { Link, useSearch } from "@tanstack/react-router";
 import { useMemo, useSyncExternalStore } from "react";
 import { type At, PLACES, type Row } from "../lib/jobs";
-import { v2Rows } from "../lib/v2";
+import { allRows } from "../lib/model-summary";
 import { useBoardData } from "../queries/data";
 
 const never = () => () => {};
@@ -20,13 +20,7 @@ export function usePageSearch() {
 
 export function useRows(): Row[] {
   const { deployments, runs } = useBoardData();
-  return useMemo(
-    () =>
-      PLACES.flatMap(({ id, place }) =>
-        v2Rows(deployments, runs, place).map((r) => ({ ...r, at: id })),
-      ),
-    [deployments, runs],
-  );
+  return useMemo(() => allRows(deployments, runs), [deployments, runs]);
 }
 
 export const placeTitle = (at: At) => PLACES.find((p) => p.id === at)?.title ?? "All";

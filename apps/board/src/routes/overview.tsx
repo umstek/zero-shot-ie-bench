@@ -126,7 +126,7 @@ export function OverviewPage() {
         </div>
 
         <div className="overview-actions">
-          <Link to="/results" className="btn btn-primary">
+          <Link to="/results/$job" params={{ job: "text" }} className="btn btn-primary">
             See the results →
           </Link>
           <a href="/try/" className="btn">
@@ -203,8 +203,10 @@ export function OverviewPage() {
           A modality is the kind of input a model can read. Every model reads text, and some also
           accept images, audio, or video. <strong>Most questions are text.</strong> Version 2 also
           has small sets of pictures, sounds and clips, and the{" "}
-          <Link to="/results">results page</Link> shows which models have been tested on them. The
-          counts here are what the vendors claim.
+          <Link to="/results/$job" params={{ job: "text" }}>
+            results page
+          </Link>{" "}
+          shows which models have been tested on them. The counts here are what the vendors claim.
         </p>
         <div className="overview-stats">
           {MODALITIES.map((m) => (
@@ -232,7 +234,7 @@ export function OverviewPage() {
       <article className="card">
         <h2>How to use this site</h2>
         <div className="overview-grid">
-          <Link to="/results" className="guide-card">
+          <Link to="/results/$job" params={{ job: "text" }} className="guide-card">
             <strong>Version 2 results</strong>
             <span className="muted">
               The current benchmark. Accuracy, speed and price for cloud models, a GPU and a laptop,

@@ -3,14 +3,17 @@ import {
   createRoute,
   createRouter,
   Link,
+  notFound,
   Outlet,
   type RouterHistory,
+  redirect,
   useRouterState,
 } from "@tanstack/react-router";
 import { Suspense, useEffect } from "react";
 import { FeedbackSection } from "./components/feedback";
 import { fmtDate } from "./lib/format";
 import { JOBS } from "./lib/jobs";
+import { pageMeta } from "./lib/seo";
 import { useBoardData } from "./queries/data";
 import { ComparePage } from "./routes/compare";
 import { ExplorerPage } from "./routes/explore";
@@ -26,63 +29,9 @@ import { ResultsPage } from "./routes/results";
 // src/routes/ with the planned names, registered here. Planned-but-unbuilt
 // views live in docs/board-roadmap.md — no stub pages on the site.
 
-/** Per-route <title>/description — shared by the client title effect and the
- *  build-time prerenderer so SPA navigation and served HTML always agree. */
-export const ROUTE_META: Record<string, { title: string; description: string }> = {
-  "/": {
-    title: "zsib v2 — zero-shot IE & decision benchmark",
-    description:
-      "Open benchmark of zero-shot decision, reranking, name-finding and field-reading models: accuracy, speed and measured price in the cloud, on a GPU and on a laptop.",
-  },
-  "/results": {
-    title: "zsib v2 — all results",
-    description:
-      "Every version 2 result in sortable tables: right answers, speed, price and memory for cloud and self-hosted models.",
-  },
-  ...Object.fromEntries(
-    JOBS.map((j) => [
-      `/results/${j.id}`,
-      {
-        title: `zsib v2 — ${j.title.toLowerCase()}`,
-        description: `Which model is best? ${j.title}: right answers, speed, price and memory for cloud and self-hosted models.`,
-      },
-    ]),
-  ),
-  "/questions": {
-    title: "zsib — answer the questions yourself",
-    description:
-      "Every question of the benchmark, with its text, picture, sound or video. Answer them, see where you would rank among the models, and challenge an answer you disagree with.",
-  },
-  "/about": {
-    title: "zsib — what is tested and how",
-    description:
-      "The kinds of zero-shot models zsib covers, how each kind is tested, and what the terms mean.",
-  },
-  "/v1": {
-    title: "zsib v1 — decision system picks",
-    description:
-      "Which decision system is cheapest at ≥90% accuracy, fastest on CPU, best on rare languages — answered from measured runs.",
-  },
-  "/v1/explore": {
-    title: "zsib v1 — deployment explorer",
-    description:
-      "All benchmarked decision-system deployments with accuracy, p50 latency and measured price per 1k items, faceted in memory.",
-  },
-  "/v1/compare": {
-    title: "zsib v1 — charts: speed, price, accuracy, languages",
-    description:
-      "Cross-deployment charts: speed vs accuracy, price vs accuracy, cost vs speed with Pareto frontiers, and per-language support.",
-  },
-  "/v1/ner": {
-    title: "zsib v1 — NER: strict micro-F1",
-    description:
-      "Span extraction on the graded pool: strict micro-F1 per system, ranked, from measured runs.",
-  },
-};
-
 const NAV = [
   { to: "/", label: "Overview", exact: true },
-  { to: "/results", label: "Results", exact: false },
+  { to: "/results/$job", label: "Results", exact: false },
   { to: "/questions", label: "Questions", exact: false },
   { to: "/about", label: "About", exact: false },
   { to: "/v1", label: "Version 1", exact: false },
@@ -97,6 +46,7 @@ const V1_NAV = [
 ] as const;
 
 function Nav() {
+  const inResults = useRouterState({ select: (s) => s.location.pathname.startsWith("/results") });
   return (
     <nav className="nav">
       <Link to="/" className="brand">
@@ -106,8 +56,10 @@ function Nav() {
         <Link
           key={item.to}
           to={item.to}
+          params={{ job: "text" }}
           activeOptions={{ exact: item.exact }}
           activeProps={{ className: "active" }}
+          className={inResults && item.label === "Results" ? "active" : undefined}
         >
           {item.label}
         </Link>
@@ -154,16 +106,37 @@ function V1Nav() {
   );
 }
 
-/** Keeps the tab title in sync with SPA navigation (model pages refine it
- *  themselves once their data resolves). */
-function useRouteTitle() {
+/** Keeps the tab title in step while one moves around; the served HTML has the same one. */
+function RouteTitle() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const data = useBoardData();
   useEffect(() => {
-    const meta = ROUTE_META[pathname];
-    document.title =
-      meta?.title ??
-      (pathname.startsWith("/model/") ? "model — zsib board" : "zsib — decision board");
-  }, [pathname]);
+    document.title = pageMeta(pathname, data).title;
+  }, [pathname, data]);
+  return null;
+}
+
+/** A wrong address has nothing to comment on. */
+function PageFeedback() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const data = useBoardData();
+  return pageMeta(pathname, data).missing ? null : <FeedbackSection />;
+}
+
+function NotFound() {
+  return (
+    <section className="card">
+      <h1>Page not found</h1>
+      <p>There is no page at this address.</p>
+      <p>
+        <Link to="/">See the best models</Link>, or{" "}
+        <Link to="/results/$job" params={{ job: "text" }}>
+          all results
+        </Link>
+        .
+      </p>
+    </section>
+  );
 }
 
 /** "data as of <date> · N runs" — the freshest run in the lake. */
@@ -178,7 +151,6 @@ function DataStamp() {
 }
 
 function RootLayout() {
-  useRouteTitle();
   return (
     <div className="shell">
       <Nav />
@@ -188,7 +160,12 @@ function RootLayout() {
           <Outlet />
         </Suspense>
       </main>
-      <FeedbackSection />
+      <Suspense fallback={null}>
+        <RouteTitle />
+      </Suspense>
+      <Suspense fallback={null}>
+        <PageFeedback />
+      </Suspense>
       <footer className="muted">
         Static board over <code>build/*.json</code> (packages/lake). No backend; refresh data with{" "}
         <code>bun run lake</code>.{" "}
@@ -215,13 +192,18 @@ function RootError({ error }: { error: unknown }) {
 
 const rootRoute = createRootRoute({
   component: RootLayout,
+  notFoundComponent: NotFound,
   errorComponent: RootError,
 });
+
+// The host serves every page at an address that ends in "/", so links must too.
+// The type says "never" so that code can still write `to="/about"`.
+const trailingSlash = "always" as string as "never";
 
 /** Router factory: the browser entry uses the default history; the build-time
  *  prerenderer passes a memory history per rendered path. */
 export function createAppRouter(history?: RouterHistory) {
-  return createRouter({ routeTree, history });
+  return createRouter({ routeTree, history, trailingSlash });
 }
 
 const overviewRoute = createRoute({
@@ -264,15 +246,20 @@ const homeRoute = createRoute({
   component: HomePage,
 });
 
-// The first job, or one named in the address. ?at= says where the model runs.
 const resultsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/results",
-  component: ResultsPage,
+  beforeLoad: () => {
+    throw redirect({ to: "/results/$job", params: { job: "text" } });
+  },
 });
+// ?at= says where the model runs
 const jobRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/results/$job",
+  beforeLoad: ({ params }) => {
+    if (!JOBS.some((j) => j.id === params.job)) throw notFound();
+  },
   component: ResultsPage,
 });
 
@@ -295,7 +282,7 @@ const routeTree = rootRoute.addChildren([
   modelRoute,
 ]);
 
-export const router = createRouter({ routeTree });
+export const router = createRouter({ routeTree, trailingSlash });
 
 declare module "@tanstack/react-router" {
   interface Register {

@@ -1,57 +1,39 @@
-import { BarChart, HeatmapChart, LineChart, ScatterChart } from "echarts/charts";
-import {
-  GridComponent,
-  LegendComponent,
-  MarkPointComponent,
-  TooltipComponent,
-  VisualMapComponent,
-} from "echarts/components";
 import type { EChartsCoreOption } from "echarts/core";
-import * as echarts from "echarts/core";
-import { LabelLayout } from "echarts/features";
-import { CanvasRenderer } from "echarts/renderers";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { Chart } from "./engine";
 
-// Tree-shaken ECharts: only the chart types and components the board uses are
-// registered here, and every chart on the site renders through this wrapper.
-
-echarts.use([
-  BarChart,
-  LineChart,
-  HeatmapChart,
-  ScatterChart,
-  GridComponent,
-  LegendComponent,
-  MarkPointComponent,
-  TooltipComponent,
-  VisualMapComponent,
-  LabelLayout,
-  CanvasRenderer,
-]);
-
-type Chart = ReturnType<typeof echarts.init>;
-
+/** Every chart on the site. The chart library is big, so it loads on its own,
+ *  after the page, and only where there is a chart. */
 export function EChart({ option, height = 320 }: { option: EChartsCoreOption; height?: number }) {
   const elRef = useRef<HTMLDivElement | null>(null);
-  const chartRef = useRef<Chart | null>(null);
+  const [chart, setChart] = useState<Chart | null>(null);
 
   useEffect(() => {
     const el = elRef.current;
     if (!el) return;
-    const chart = echarts.init(el);
-    chartRef.current = chart;
-    const observer = new ResizeObserver(() => chart.resize());
-    observer.observe(el);
+    let stop = () => {};
+    let gone = false;
+    import("./engine").then(({ init }) => {
+      if (gone) return;
+      const made = init(el);
+      const observer = new ResizeObserver(() => made.resize());
+      observer.observe(el);
+      setChart(made);
+      stop = () => {
+        observer.disconnect();
+        made.dispose();
+      };
+    });
     return () => {
-      observer.disconnect();
-      chart.dispose();
-      chartRef.current = null;
+      gone = true;
+      stop();
+      setChart(null);
     };
   }, []);
 
   useEffect(() => {
-    chartRef.current?.setOption(option, true);
-  }, [option]);
+    if (chart && !chart.isDisposed()) chart.setOption(option, true);
+  }, [chart, option]);
 
   return <div ref={elRef} style={{ width: "100%", height }} />;
 }

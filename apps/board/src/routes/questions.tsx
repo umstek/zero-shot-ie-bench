@@ -536,7 +536,10 @@ export function QuestionsPage() {
         <p>
           All {entries.length} scored questions of version 2. Answer them yourself, see where you
           would rank among the models, and challenge an answer you disagree with. You see the same
-          words the models get. <Link to="/results">Model results</Link>
+          words the models get.{" "}
+          <Link to="/results/$job" params={{ job: "text" }}>
+            Model results
+          </Link>
         </p>
       </header>
       <Standing
