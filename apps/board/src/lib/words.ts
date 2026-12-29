@@ -110,6 +110,7 @@ export const WORDS = {
     "Provider or program",
     "The company that answers, or the program that runs the model.",
   ],
+  date: ["Run date", "The day we asked the questions. Cloud models can change after that."],
 } as const satisfies Record<string, readonly [name: string, meaning: string]>;
 
 export type WordId = keyof typeof WORDS;

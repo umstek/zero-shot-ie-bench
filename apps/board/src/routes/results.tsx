@@ -6,8 +6,17 @@ import { type Column, DataTable } from "../components/data-table";
 import { PlaceSwitch, placeTitle, usePageSearch, useRows } from "../components/place-switch";
 import { Term } from "../components/term";
 import { measuredPerItem } from "../lib/cost";
-import { fmtMs, fmtPct, fmtUsdCompact, platformOf } from "../lib/format";
-import { type At, JOBS, type JobId, PLACES, type Row, ranked, shortName } from "../lib/jobs";
+import { fmtDate, fmtMs, fmtPct, fmtUsdCompact, platformOf } from "../lib/format";
+import {
+  type At,
+  JOBS,
+  type Job,
+  type JobId,
+  PLACES,
+  type Row,
+  ranked,
+  shortName,
+} from "../lib/jobs";
 import { namesOnly, V2_SUITES } from "../lib/v2";
 import type { WordId } from "../lib/words";
 import type { NerMetrics, Run } from "../types";
@@ -75,6 +84,8 @@ interface View {
   run: (r: Row) => Run | undefined;
   columns: Column<Row>[];
   about: ReactNode;
+  /** what a reader must know to read the table right */
+  notes: string[];
 }
 
 const VIEWS: Record<JobId, View> = {
@@ -95,6 +106,10 @@ const VIEWS: Record<JobId, View> = {
       answers("harder", "Harder", "harder", (r) => r.hard),
       portion("pairs", "Pairs", "pairs", (r) => r.pairs?.pairs),
     ],
+    notes: [
+      "A pair counts only when both of its answers are right.",
+      "Rerankers never see the question, only the text and the label descriptions.",
+    ],
     about: (
       <>
         <p>
@@ -114,6 +129,7 @@ const VIEWS: Record<JobId, View> = {
   languages: {
     run: (r) => r.languages,
     columns: [portion("score", "Right answers", "right", (r) => r.languages?.languages?.read)],
+    notes: ["Rerankers never see the question, so here they can only guess."],
     about: (
       <p>
         <code>{V2_SUITES.languages}</code>. Short texts in Spanish, French, Chinese, Vietnamese,
@@ -128,6 +144,10 @@ const VIEWS: Record<JobId, View> = {
     columns: [
       answers("score", "Harder pictures", "hardPictures", (r) => r.imageHard),
       answers("easy", "Easy pictures", "easyPictures", (r) => r.image),
+    ],
+    notes: [
+      "The easy pictures only show which models can read one. The ranking uses the harder ones.",
+      "A dash means there is no score, nearly always because the model does not take that kind of file.",
     ],
     about: (
       <p>
@@ -144,6 +164,10 @@ const VIEWS: Record<JobId, View> = {
       answers("score", "Right answers", "right", (r) => r.audio),
       portion("which", "Which language", "which", (r) => r.spoken?.languages?.which),
       portion("says", "What it says", "says", (r) => r.spoken?.languages?.read),
+    ],
+    notes: [
+      "“Which language” and “What it says” are a separate set of nine clips, read by an AI voice. No person has checked them. The ranking does not use them.",
+      "A dash means there is no score, nearly always because the model does not take that kind of file.",
     ],
     about: (
       <>
@@ -162,17 +186,25 @@ const VIEWS: Record<JobId, View> = {
   video: {
     run: (r) => r.video,
     columns: [answers("score", "Right answers", "right", (r) => r.video)],
+    notes: [
+      "Each question has two options, so guessing gets about half right.",
+      "Eight of the 20 clips also need the sound, which Decision 3.0 cannot hear.",
+    ],
     about: (
       <p>
         <code>{V2_SUITES.video}</code>. Each question has two options, so guessing gets about half
-        right. Eight of the 20 clips also need the sound, which Decision 3.0 cannot hear. One person
-        answered every question before testing.
+        right. Every clip was drawn by code or made by an AI model for this test, so no model can
+        have trained on it. One person answered every question before testing.
       </p>
     ),
   },
   names: {
     run: (r) => r.spans,
     columns: spanColumns((r) => r.spans),
+    notes: [
+      "A dash in the scores means the model returned names that are not in the text, so it has no score.",
+      "Some cloud models answer differently when asked again.",
+    ],
     about: (
       <p>
         <code>{V2_SUITES.spans}</code>. One person and one AI model checked the answers blind. Some
@@ -184,6 +216,10 @@ const VIEWS: Record<JobId, View> = {
   details: {
     run: (r) => r.records,
     columns: spanColumns((r) => r.records),
+    notes: [
+      "A dash in the scores means the model returned names that are not in the text, so it has no score.",
+      "Some texts have nothing to find, and the right answer is then to find nothing.",
+    ],
     about: (
       <p>
         <code>{V2_SUITES.records}</code>. Short messages with tracking codes, cities, carriers,
@@ -198,6 +234,10 @@ const VIEWS: Record<JobId, View> = {
       portion("stated", "Stated fields", "stated", (r) => r.fields?.fields?.present),
       portion("absent", "Missing fields left empty", "absent", (r) => r.fields?.fields?.absent),
       answers("whole", "Whole texts right", "whole", (r) => r.fields),
+    ],
+    notes: [
+      "Some documents leave a field out on purpose, and the right answer is then to leave it empty.",
+      "This set has only eight short documents.",
     ],
     about: (
       <p>
@@ -301,6 +341,16 @@ function columnsFor(view: View, at: At): Column<Row>[] {
       value: (r) => platformOf(r.deployment),
       show: (r) => platformOf(r.deployment),
     },
+    {
+      id: "date",
+      label: "Run date",
+      word: "date",
+      value: (r) => view.run(r)?.started_at.slice(0, 10) ?? null,
+      show: (r) => {
+        const run = view.run(r);
+        return run ? fmtDate(run.started_at) : "—";
+      },
+    },
   ];
 }
 
@@ -330,6 +380,43 @@ function Tradeoffs({ points, measure }: { points: ComparePoint[]; measure: strin
           <EChart option={price} height={380} />
         </>
       )}
+    </div>
+  );
+}
+
+/** The caveats of a table, always in view below it. */
+function Notes({ job, at, rows }: { job: Job; at: At; rows: Row[] }) {
+  return (
+    <div className="notes">
+      <h3>Good to know</h3>
+      <ul className="plain">
+        <li>
+          Small gaps mean little. If one model wins six questions that another gets wrong and loses
+          none, the difference just passes a 5% test. Five is not enough.
+        </li>
+        {VIEWS[job.id].notes.map((note) => (
+          <li key={note}>{note}</li>
+        ))}
+        {rows.some((r) => namesOnly(r.deployment)) && (
+          <li>* These models read label names only, never the descriptions.</li>
+        )}
+        {at === "cloud" && <li>Times include the network trip and any wait at the provider.</li>}
+        {at === "gpu" && (
+          <li>Every model ran alone on the same NVIDIA L4. Times are the model’s own.</li>
+        )}
+        {at === "laptop" && <li>Every model ran alone on the same laptop, without a GPU.</li>}
+        {at === "all" && (
+          <li>
+            Cloud times include the network trip and local times do not, so compare them with care.
+          </li>
+        )}
+        {at !== "cloud" && (
+          <li>
+            The same model can differ by a question or two between GPU and laptop. When it is almost
+            50/50 between two answers, tiny rounding differences can change its choice.
+          </li>
+        )}
+      </ul>
     </div>
   );
 }
@@ -476,23 +563,10 @@ export function ResultsPage() {
             ) : (
               <p>No model that runs here has a result for this job. Try another place.</p>
             )}
-            <p className="muted small">
-              {shown.some((r) => namesOnly(r.deployment)) &&
-                "* These models read label names only, never the descriptions. "}
-              {at === "cloud" && "Times include the network trip and any wait at the provider."}
-              {at === "gpu" &&
-                "Every model ran alone on the same NVIDIA L4. Times are the model’s own."}
-              {at === "laptop" && "Every model ran alone on the same laptop, without a GPU."}
-              {at === "all" &&
-                "Cloud times include the network trip and local times do not, so compare them with care."}
-            </p>
+            <Notes job={job} at={at} rows={tested} />
             <details>
               <summary>How this was tested</summary>
               {view.about}
-              <p>
-                Small gaps mean little. If one model wins six questions that another gets wrong and
-                loses none, the difference just passes a 5% test. Five is not enough.
-              </p>
               {at === "cloud" && (
                 <p>
                   Asking several questions about one text in a single request usually costs less per

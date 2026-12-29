@@ -473,6 +473,18 @@ code,
   padding-left: 20px;
 }
 
+.notes {
+  margin: 16px 0;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.notes h3 {
+  margin: 0 0 4px;
+  color: var(--ink);
+  font-size: 14px;
+}
+
 /* results: the jobs are on top on small screens, at the side on wide ones */
 
 .toc {

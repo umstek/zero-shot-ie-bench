@@ -361,7 +361,8 @@ export function HomePage() {
       </div>
       <p className="muted small">
         A <Term word="lead">clear lead</Term> is rare: most sets are small, so one or two more right
-        answers can be luck. Underlined words have an explanation.
+        answers can be luck. Pictures are ranked by the harder set. Models that are no longer
+        offered are left out here, but stay in the results. Underlined words have an explanation.
       </p>
       <Finder rows={rows} job={job} where={where} by={by} />
       <HostingBox rows={rows} job={job} />
