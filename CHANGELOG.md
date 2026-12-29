@@ -4,7 +4,7 @@ One entry per release or arrival round. The run history itself lives in
 `runs/` (append-only); every table below is generated from the lake by
 `bun run render` — nothing here is a hand-edited number.
 
-## Unreleased
+## v2.0.0 (2026-12-29)
 
 - Added eight local models: GLiClass v4 Edge, Vela 3.1 Pico 150M, Vela 3
   Fast, Classify 500M, Indic GLiNER Base, Otter Cross, mGLiNERx and
