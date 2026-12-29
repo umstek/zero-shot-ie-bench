@@ -4,6 +4,11 @@ One entry per release or arrival round. The run history itself lives in
 `runs/` (append-only); every table below is generated from the lake by
 `bun run render` — nothing here is a hand-edited number.
 
+## v2.0.1 (2026-12-29)
+
+- CI runs once, on `main` before staging, and no longer on pull requests.
+- Replaced Renovate with Dependabot security updates.
+
 ## v2.0.0 (2026-12-29)
 
 - Added eight local models: GLiClass v4 Edge, Vela 3.1 Pico 150M, Vela 3
